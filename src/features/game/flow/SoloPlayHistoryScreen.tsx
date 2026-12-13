@@ -26,7 +26,7 @@ const statusLabel = (record: SoloPlayRecord): string => {
     : record.verificationStatus === "not_performed" ? "Not completed · no score" : "Not verified";
 };
 
-function usePlayOwner() {
+export function usePlayOwner() {
   const auth = useAuth();
   const dog = useCurrentDog();
   const loading = auth.isLoading || dog.isLoading;

@@ -10,6 +10,8 @@ import { ProfileDog } from "@/features/profile/components/ProfileDog";
 import { useCurrentDog } from "@/hooks/useCurrentDog";
 import { accent, bg, border, layout, pastel, radius, scene, space, text, type } from "@/constants/design";
 import { GameButton, GameHeading, GameScreen, ui } from "./GameFlowUI";
+import { DuelGamesPreview, DuelSteps } from "./DuelEntryPanels";
+import { ModeHero } from "./ModeHero";
 import { GameSelectionPanel, JoinGamePanel, RoomInvitePanel } from "./DuelLobbyPanels";
 import { PlayroomSheet } from "./PlayroomSheet";
 import { DuelQrScanner } from "./DuelQrScanner";
@@ -179,6 +181,7 @@ export function DuelPlayroom() {
     if (!state.room) void createRoom();
   }, [params.action, busy, dog.isLoading, state.location, state.room]);
   const reconnecting = state.connection === "reconnecting";
+  const entry = !state.room && !joining && !returnRequested;
   const remote = state.location === "remote";
   const findMatch = () => setMatchUnavailable(true);
   const selfName = room.snapshot?.players.find(player => player.userId === room.snapshot?.meUserId)?.name || dog.data?.name || "Your dog";
@@ -200,12 +203,14 @@ export function DuelPlayroom() {
             const measured = Math.round(event.nativeEvent.layout.height);
             if (measured > 0) setParticipantHeight(measured);
           }} testID="duel-participant-header">
-          <View testID="duel-entry-heading">
-            <GameHeading title={returnRequested && !state.room ? "Returning to your room" : state.room ? choosingGame ? "Pick a game" : state.friend ? "Ready to play?" : "Invite your friend" : "Play together"}
+          {entry ? <ModeHero mode="duel" badge="1 on 1" title="Duel"
+            headline={remote ? "Find a partner. Same challenge, best score wins." : "Two dogs, one room. Take turns on one challenge."} />
+          : <View testID="duel-entry-heading">
+            <GameHeading eyebrow="Duel" title={returnRequested && !state.room ? "Returning to your room" : state.room ? choosingGame ? "Pick a game" : state.friend ? "Ready to play?" : "Invite your friend" : "Play together"}
               description={returnRequested && !state.room ? "Reconnect to keep playing together" : state.room ? choosingGame ? state.room.role === "host" ? "Choose a challenge. You’ll take turns" : "Your host is choosing the challenge" : state.friend ? "Both tap ready to choose your game" : "Share the code or scan the QR" : remote ? "Find a partner to play with" : "Create a room or join with a code"} />
-          </View>
-          <View style={[styles.players, { paddingTop: Math.min(48, Math.max(16, (usableHeight - 600) * 0.18)) }]}>
-            <ParticipantSpot name={selfName} subtitle={selfName === "Your dog" ? "You" : "Your dog"}
+          </View>}
+          <View style={[styles.players, { paddingTop: entry ? space.lg : Math.min(48, Math.max(16, (usableHeight - 600) * 0.18)) }]}>
+            <ParticipantSpot reserveStatus={!entry} name={selfName} subtitle={selfName === "Your dog" ? "You" : "Your dog"}
               ready={state.room ? state.selfReady : undefined}
               onUnready={state.selfReady && !state.starting && !busy ? () => void room.ready(false) : undefined} />
             <View style={styles.paws} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
@@ -213,7 +218,7 @@ export function DuelPlayroom() {
                 <PawPrintIcon size={13} color={scene.sage} weight="fill" />
               </View>)}
             </View>
-            <ParticipantSpot friend name={state.friend?.name ?? (remote ? "Opponent" : "Your friend")}
+            <ParticipantSpot reserveStatus={!entry} friend name={state.friend?.name ?? (remote ? "Opponent" : "Your friend")}
               subtitle={state.friend?.ownerLabel ?? (state.friend ? "Your friend" : remote ? "Matchmaking" : state.room ? "Waiting for a friend" : "Empty spot")}
               empty={!state.friend} ready={state.friend ? state.friend.ready : undefined}
               reconnecting={reconnecting} matchmaking={remote}
@@ -246,16 +251,20 @@ export function DuelPlayroom() {
                 </View> : null}
                 {error ? <Text accessibilityRole="alert" style={styles.inlineError}>{error}</Text> : null}
               </View> : null}
-            </> : <LocationControl value={state.location} onChange={location => {
-              if (busy) return;
-              setLocation(location); setMatchUnavailable(false); setFormError(""); room.clearError();
-            }} />}
+            </> : <>
+              <LocationControl value={state.location} onChange={location => {
+                if (busy) return;
+                setLocation(location); setMatchUnavailable(false); setFormError(""); room.clearError();
+              }} />
+              <DuelGamesPreview />
+              <DuelSteps remote={remote} />
+            </>}
           {choosingGame && error ? <Text accessibilityRole="alert" style={styles.inlineError}>{error}</Text> : null}
         </View>
       </ScrollView>
 
       <View style={[styles.actionDock, (state.room || joining) && styles.roomActionDock,
-        { paddingBottom: insets.bottom + (state.room ? space.xxl + space.xl : joining || compact || keyboardVisible ? space.xxl : ACTION_BOTTOM_CLEARANCE) }]} testID="duel-action-dock">
+        { paddingBottom: insets.bottom + (state.room ? space.xxl + space.xl : joining || compact || keyboardVisible || (entry && needsScroll) ? space.xxl : ACTION_BOTTOM_CLEARANCE) }]} testID="duel-action-dock">
         <View style={state.room || joining ? styles.roomActionStack : styles.actionStack}>
           {joining ?
             <GameButton label={room.operation === "join" ? "Joining game…" : "Join game"} disabled={busy || dog.isLoading}
@@ -291,8 +300,8 @@ export function DuelPlayroom() {
   </GameScreen>;
 }
 
-function ParticipantSpot({ name, subtitle, friend = false, empty = false, ready, reconnecting = false, matchmaking = false, emptyActionLabel, onEmptyPress, onUnready }: {
-  name: string; subtitle: string; friend?: boolean; empty?: boolean; ready?: boolean | null; reconnecting?: boolean;
+function ParticipantSpot({ reserveStatus = true, name, subtitle, friend = false, empty = false, ready, reconnecting = false, matchmaking = false, emptyActionLabel, onEmptyPress, onUnready }: {
+  reserveStatus?: boolean; name: string; subtitle: string; friend?: boolean; empty?: boolean; ready?: boolean | null; reconnecting?: boolean;
   matchmaking?: boolean; emptyActionLabel?: string; onEmptyPress?: () => void; onUnready?: () => void;
 }) {
   return <View style={styles.participant} testID={friend ? "duel-friend-spot" : "duel-self-spot"}>
@@ -304,7 +313,7 @@ function ParticipantSpot({ name, subtitle, friend = false, empty = false, ready,
     </View>
     <Text accessibilityLabel={name} style={styles.dogName} numberOfLines={2}>{name}</Text>
     <Text style={styles.owner} numberOfLines={2}>{subtitle}</Text>
-    <View style={styles.statusSpace} accessibilityLiveRegion="polite">
+    <View style={[styles.statusSpace, !reserveStatus && styles.statusCollapsed]} accessibilityLiveRegion="polite">
       {onUnready ? <PressScale accessibilityRole="button" accessibilityLabel="Not ready yet" accessibilityHint="Cancel your ready status"
         onPress={onUnready} style={styles.readyChipAction}>
         <View style={[styles.readyChip, styles.readyChipOn]}><CheckIcon size={13} color={text.primary} /><Text style={styles.readyText}>Ready</Text></View>
@@ -363,6 +372,7 @@ const styles = StyleSheet.create({
   dogName: { ...type.cardTitle, fontWeight: "600", color: text.primary, textAlign: "center", marginTop: space.md, minHeight: type.cardTitle.lineHeight, width: "100%" },
   owner: { ...type.supporting, color: text.secondary, textAlign: "center", minHeight: type.supporting.lineHeight, width: "100%" },
   statusSpace: { minHeight: layout.iconButton, marginTop: space.sm, alignItems: "center", justifyContent: "flex-start", width: "100%" },
+  statusCollapsed: { minHeight: 0, marginTop: 0 },
   readyChip: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, borderWidth: 1, borderColor: border.default, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6, maxWidth: "100%" },
   readyChipAction: { minHeight: layout.iconButton, minWidth: layout.iconButton, alignItems: "center" },
   readyChipOn: { backgroundColor: pastel.pistachio, borderColor: pastel.pistachio },
