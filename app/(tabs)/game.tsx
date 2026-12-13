@@ -10,8 +10,11 @@ import { useState } from "react";
 import { PressScale } from "@/components/ui/PressScale";
 import { PlayMenu } from "@/features/game/components/PlayMenu";
 import { MakeSheet } from "@/features/rooms/components/PlayStart";
-import { HeroDeck, type HeroSlide } from "@/features/game/components/HeroDeck";
-import { ModeDeck, type DeckCard } from "@/features/game/components/ModeDeck";
+import type { HeroSlide } from "@/features/game/components/HeroDeck";
+import { FeatureDeck } from "@/features/game/components/FeatureDeck";
+import { ModeGrid, type ModeTile } from "@/features/game/components/ModeGrid";
+import { ModeIllustration, modeAspect } from "@/features/game/components/ModeIllustration";
+import { play, playType } from "@/features/game/look";
 import { WeekBest, weekMeta } from "@/features/game/components/WeekBest";
 import { TournamentArt } from "@/features/tournament/components/TournamentArt";
 import { useDuels } from "@/hooks/useArena";
@@ -162,9 +165,12 @@ export default function GameTabScreen() {
   const tourTop = top((g) => TOURNAMENT_GAMES.has(g.game));
   const waiting = (duels.data ?? []).filter((d) => d.myTurnOpen).length;
   const leader = games[0];
-  const cards: DeckCard[] = [
-    { key: "solo", title: "Solo", badge: leader && soloTop === leader ? "Most played" : "Just you", headline: soloTop ? `${weekMeta(soloTop)?.name}. ${plays(soloTop.plays)}` : "Find the Treat. 3 minutes to start.", color: "#3F7A5C", ink: "#FFFFFF", soft: "#D6EBDD", art: "challenge", onPress: () => router.push("/game/challenge") },
-    { key: "duel", title: "Duel", badge: waiting > 0 ? "Your turn" : "1 on 1", headline: waiting > 0 ? `${waiting} ${waiting === 1 ? "duel waits" : "duels wait"} for you` : duelTop ? `${weekMeta(duelTop)?.name}. ${plays(duelTop.plays)}` : "Send a code. Best score wins.", color: "#B9552F", ink: "#FFFFFF", soft: "#F8DCCF", art: "duel", onPress: () => router.push("/game/duel") },
+  const live = overview.data?.activeCount ?? 0;
+  const modeArt = (mode: "challenge" | "duel") => <ModeIllustration mode={mode} width={Math.min(118, 92 * modeAspect(mode))} />;
+  const tiles: ModeTile[] = [
+    { key: "solo", title: "Solo", badge: leader && soloTop === leader ? "Most played" : "Just you", headline: soloTop ? `${weekMeta(soloTop)?.name}. ${plays(soloTop.plays)}` : "Find the Treat. 3 minutes to start.", tint: play.modeTint.solo, art: modeArt("challenge"), onPress: () => router.push("/game/challenge") },
+    { key: "duel", title: "Duel", badge: waiting > 0 ? "Your turn" : "1 on 1", headline: waiting > 0 ? `${waiting} ${waiting === 1 ? "duel waits" : "duels wait"} for you` : duelTop ? `${weekMeta(duelTop)?.name}. ${plays(duelTop.plays)}` : "Send a code. Best score wins.", tint: play.modeTint.duel, art: modeArt("duel"), onPress: () => router.push("/game/duel") },
+    { key: "tournament", title: "Tournament", badge: live > 0 ? `${live} live` : "Everyone", headline: tourTop ? `${weekMeta(tourTop)?.name}. ${plays(tourTop.plays)}` : "Online and nearby games with everyone.", tint: play.modeTint.tournament, wide: true, art: <TournamentArt game="largest_country" width={88} height={88} />, onPress: () => router.push("/game/tournament") },
   ];
 
   return (
@@ -187,13 +193,13 @@ export default function GameTabScreen() {
         </View>
 
         <Animated.View entering={reduceMotion ? undefined : FadeIn.duration(260)} style={styles.hero}>
-          <HeroDeck slides={slides} />
+          <FeatureDeck slides={slides} />
         </Animated.View>
 
         <Text style={styles.section} accessibilityRole="header">
           Modes
         </Text>
-        <ModeDeck cards={cards} />
+        <ModeGrid tiles={tiles} />
 
         <WeekBest games={week.data?.games} loading={week.isLoading} />
       </ScrollView>
@@ -203,13 +209,13 @@ export default function GameTabScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#FFFFFF" },
+  screen: { flex: 1, backgroundColor: play.ground },
   head: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", paddingHorizontal: layout.gutter },
-  title: { fontSize: 40, lineHeight: 44, fontWeight: "800", letterSpacing: -1.4, color: text.primary },
+  title: playType.large,
   actions: { flexDirection: "row", alignItems: "center", gap: space.sm },
-  shop: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: "#F4F4F2", alignItems: "center", justifyContent: "center" },
-  hero: { marginTop: space.xl },
-  section: { fontSize: 24, lineHeight: 29, fontWeight: "800", letterSpacing: -0.6, color: text.primary, paddingHorizontal: layout.gutter, marginTop: space.lg },
+  shop: { width: 48, height: 48, borderRadius: radius.pill, backgroundColor: play.card, borderWidth: 1, borderColor: play.line, alignItems: "center", justifyContent: "center" },
+  hero: { marginTop: space.lg },
+  section: { ...playType.section, paddingHorizontal: layout.gutter, marginTop: space.xxl, marginBottom: space.md },
 });
 
 const art = StyleSheet.create({

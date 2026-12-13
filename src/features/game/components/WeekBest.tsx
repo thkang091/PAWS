@@ -10,6 +10,7 @@ import { ModeIllustration, modeAspect } from "@/features/game/components/ModeIll
 import type { WeekGame } from "@/services/weekService";
 import type { TournamentGame } from "@/services/tournamentService";
 import { bg, layout, motion, space, text } from "@/constants/design";
+import { play, playType } from "@/features/game/look";
 
 type Meta = { name: string; route: string; art?: TournamentGame; icon?: "paw" | "bolt"; tint: string };
 
@@ -82,9 +83,9 @@ export const WeekBest = ({ games, loading }: { games: readonly WeekGame[] | unde
         <View style={styles.list}>
           {rows.map((r, i) => (
             <Animated.View key={r.key} entering={reduceMotion ? FadeIn.duration(motion.duration.enter) : FadeInDown.delay(i * 50).duration(motion.duration.enter).easing(motion.easing.out).withInitialValues({ opacity: 0, transform: [{ translateY: 8 }] })}>
-              <PressScale accessibilityRole="button" accessibilityLabel={r.label} scaleTo={0.98} style={styles.row} onPress={() => router.push(r.route as never)}>
+              <PressScale accessibilityRole="button" accessibilityLabel={r.label} scaleTo={0.98} style={[styles.row, i > 0 && styles.rowDivided]} onPress={() => router.push(r.route as never)}>
                 <View style={[styles.tile, { backgroundColor: r.tint }]}>
-                  {r.art ? <TournamentArt game={r.art} width={66} height={66} /> : <TileArt kind={r.icon ?? "paw"} />}
+                  {r.art ? <TournamentArt game={r.art} width={52} height={52} /> : <TileArt kind={r.icon ?? "paw"} />}
                 </View>
                 <View style={styles.text}>
                   {r.stars > 0 ? (
@@ -114,24 +115,25 @@ export const WeekBest = ({ games, loading }: { games: readonly WeekGame[] | unde
 const TileArt = ({ kind }: { kind: "paw" | "bolt" }) =>
   kind === "paw" ? (
     <View style={styles.tileArt}>
-      <GameArt game="treat" width={Math.min(60, 50 * gameArtAspect("treat"))} />
+      <GameArt game="treat" width={Math.min(48, 40 * gameArtAspect("treat"))} />
     </View>
   ) : (
     <View style={styles.tileArt}>
-      <ModeIllustration mode="duel" width={Math.min(62, 52 * modeAspect("duel"))} />
+      <ModeIllustration mode="duel" width={Math.min(50, 42 * modeAspect("duel"))} />
     </View>
   );
 
 const styles = StyleSheet.create({
   tileArt: { flex: 1, alignSelf: "stretch", alignItems: "center", justifyContent: "flex-end", paddingBottom: 4 },
   wrap: { paddingHorizontal: layout.gutter, marginTop: space.section },
-  heading: { fontSize: 24, lineHeight: 29, fontWeight: "800", letterSpacing: -0.6, color: text.primary },
-  list: { gap: space.lg, marginTop: space.lg },
-  row: { flexDirection: "row", alignItems: "center", gap: space.lg },
-  tile: { width: 66, height: 66, borderRadius: 20, overflow: "hidden", alignItems: "center", justifyContent: "center" },
+  heading: playType.section,
+  list: { marginTop: space.md, borderRadius: 20, borderWidth: 1, borderColor: play.line, backgroundColor: play.card },
+  row: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.lg, paddingVertical: space.md },
+  rowDivided: { borderTopWidth: 1, borderTopColor: play.divider },
+  tile: { width: 52, height: 52, borderRadius: 14, overflow: "hidden", alignItems: "center", justifyContent: "center" },
   text: { flex: 1, gap: 3 },
   stars: { flexDirection: "row", gap: 2 },
-  name: { fontSize: 17, fontWeight: "800", letterSpacing: -0.2, color: text.primary },
-  line: { fontSize: 13, fontWeight: "600", color: text.tertiary },
-  skeleton: { height: 66, borderRadius: 20, backgroundColor: bg.subtle },
+  name: { fontSize: 16, fontWeight: "800", letterSpacing: -0.2, color: text.primary },
+  line: { fontSize: 13, fontWeight: "600", color: text.secondary },
+  skeleton: { height: 52, margin: space.md, borderRadius: 14, backgroundColor: bg.subtle },
 });

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAWS Game 탭 시안 3종</title>
+<style>
+  :root { --sf: -apple-system, "SF Pro Text", "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sf); background: #E9E8E4; color: #1C1B1A; padding: 40px 32px 80px; }
+  .doc-title { font-size: 30px; font-weight: 800; letter-spacing: -0.8px; }
+  .doc-sub { color: #5F5E59; margin-top: 6px; font-size: 15px; max-width: 900px; line-height: 1.5; }
+  section.concept { margin-top: 48px; background: #F6F5F2; border-radius: 28px; padding: 32px; }
+  .c-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin-bottom: 28px; }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #77756F; }
+  .c-name { font-size: 28px; font-weight: 800; letter-spacing: -0.6px; margin-top: 4px; }
+  .c-thesis { font-size: 16px; color: #3D3C39; margin-top: 8px; line-height: 1.5; }
+  .facts { font-size: 13.5px; line-height: 1.55; color: #3D3C39; }
+  .facts b { color: #1C1B1A; }
+  .facts p + p { margin-top: 8px; }
+  .chips { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .chip { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #4A4945; }
+  .chip i { width: 22px; height: 22px; border-radius: 6px; display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+  .phones { display: flex; gap: 28px; flex-wrap: wrap; }
+  .phone-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .phone-label { font-size: 13px; font-weight: 700; color: #5F5E59; }
+  .phone { width: 390px; height: 844px; border-radius: 48px; overflow: hidden; position: relative; box-shadow: 0 0 0 10px #1C1B1A, 0 24px 60px rgba(0,0,0,.25); background: #fff; }
+  .status { height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 30px 0 36px; font-size: 16px; font-weight: 600; position: relative; z-index: 3; }
+  .status .island { position: absolute; left: 50%; top: 11px; width: 120px; height: 34px; margin-left: -60px; background: #000; border-radius: 20px; }
+  .tabbar { position: absolute; left: 16px; right: 16px; bottom: 22px; height: 66px; border-radius: 33px; display: flex; align-items: center; justify-content: space-around; z-index: 4; }
+  .tabbar span { width: 52px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center; }
+  .tabbar svg { width: 24px; height: 24px; }
+  .scroll { position: absolute; top: 50px; left: 0; right: 0; bottom: 0; overflow: hidden; }
+  .navbar { height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+  .navbar .back { display: flex; align-items: center; gap: 2px; font-size: 17px; }
+  .navbar .ttl { font-size: 17px; font-weight: 600; }
+  .btn-round { width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; }
+  .synthetic { position: absolute; right: 30px; top: 18px; font-size: 10px; color: rgba(0,0,0,.35); z-index: 5; }
+  img.art { display: block; object-fit: contain; }
+
+  /* ============ A. STAMP CARD ============ */
+  .A { --card: #2D5BD8; --card-deep: #1E43AE; --red: #E5432B; --indigo: #1B2A6B; --paper: #FFFFFF; --ground: #EEF2FB; background: var(--ground); }
+  .A .status { color: #1C1B1A; }
+  .A .lt { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; padding: 6px 20px 0; display: flex; justify-content: space-between; align-items: center; }
+  .A .lt .acts { display: flex; gap: 8px; }
+  .A .lt .btn-round { background: #fff; border: 1px solid #D7DEF0; }
+  .A .stampcard { margin: 14px 16px 0; background: var(--card); border-radius: 22px; padding: 18px 18px 16px; color: #fff; position: relative; overflow: hidden; }
+  .A .stampcard::after { content: ""; position: absolute; left: 0; right: 0; top: 54px; border-top: 2px dashed rgba(255,255,255,.35); }
+  .A .sc-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .A .sc-top b { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+  .A .sc-top span { font-size: 13px; font-weight: 700; }
+  .A .slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 8px; margin-top: 26px; }
+  .A .slot { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .A .ring { width: 62px; height: 62px; border-radius: 50%; border: 2px dashed rgba(255,255,255,.55); display: flex; align-items: center; justify-content: center; position: relative; }
+  .A .ring.done { border: none; }
+  .A .ink { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--red); color: var(--red); background: rgba(255,255,255,.96); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); font-weight: 900; font-size: 17px; line-height: 1; box-shadow: inset 0 0 0 3px rgba(255,255,255,.96), inset 0 0 0 5px var(--red); }
+  .A .ink small { font-size: 8px; letter-spacing: .5px; margin-top: 2px; }
+  .A .ink.r2 { transform: rotate(9deg); }
+  .A .ink.r3 { transform: rotate(-4deg); }
+  .A .ink.indigo { color: var(--indigo); border-color: var(--indigo); box-shadow: inset 0 0 0 3px rgba(255,255,255,.96), inset 0 0 0 5px var(--indigo); }
+  .A .slot em { font-style: normal; font-size: 11px; font-weight: 700; text-align: center; line-height: 1.15; }
+  .A .ring .num { font-size: 15px; font-weight: 800; }
+  .A .sc-foot { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+  .A .sc-foot .go { background: #fff; color: var(--card-deep); border-radius: 18px; padding: 9px 14px; font-weight: 800; }
+  .A h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; padding: 22px 20px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .A h3 small { font-size: 13px; font-weight: 600; color: #6B7083; letter-spacing: 0; }
+  .A .ticket { margin: 0 16px 10px; background: #fff; border-radius: 18px; display: flex; align-items: stretch; overflow: hidden; border: 1px solid #DDE3F2; }
+  .A .ticket .stub { width: 74px; display: flex; align-items: center; justify-content: center; border-right: 2px dashed #D3DAEC; position: relative; }
+  .A .ticket .stub .mini { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--red); color: var(--red); font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center; transform: rotate(-10deg); }
+  .A .ticket .stub .mini.empty { border: 2px dashed #B9C2DA; color: #9AA3BC; transform: none; }
+  .A .ticket .stub .mini.ind { border-color: var(--indigo); color: var(--indigo); }
+  .A .ticket .body { flex: 1; padding: 12px 14px; }
+  .A .ticket .body b { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; display: block; }
+  .A .ticket .body span { font-size: 13px; color: #5D6274; display: block; margin-top: 2px; }
+  .A .ticket .body .tag { display: inline-block; margin-top: 7px; font-size: 11px; font-weight: 800; color: #fff; background: var(--red); border-radius: 8px; padding: 3px 7px; }
+  .A .ticket .chev { display: flex; align-items: center; padding-right: 14px; color: #9AA3BC; font-size: 20px; }
+  .A .tabbar { background: #fff; border: 1px solid #DDE3F2; }
+  .A .tabbar .on { background: var(--card); }
+  .A .gamerow { margin: 0 16px 10px; background: #fff; border-radius: 18px; padding: 12px; display: flex; gap: 12px; align-items: center; border: 1px solid #DDE3F2; }
+  .A .gamerow .pic { width: 76px; height: 68px; border-radius: 14px; background: #F2F5FC; position: relative; display: flex; align-items: center; justify-content: center; }
+  .A .gamerow .pic .stamp-over { position: absolute; right: -8px; top: -8px; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--red); color: var(--red); background: #fff; font-size: 11px; font-weight: 900; display: flex; align-items: center; justify-content: center; transform: rotate(-12deg); }
+  .A .gamerow .tx { flex: 1; }
+  .A .gamerow .tx b { font-size: 16.5px; font-weight: 800; display: block; letter-spacing: -0.2px; }
+  .A .gamerow .tx span { font-size: 12.5px; color: #5D6274; display: block; margin-top: 2px; }
+  .A .bar { margin-top: 8px; height: 6px; background: #E6EAF5; border-radius: 3px; position: relative; }
+  .A .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--red); border-radius: 3px; }
+  .A .bar u { text-decoration: none; position: absolute; right: 0; top: 8px; font-size: 10px; color: #8C93A8; }
+  .A .pill { background: var(--card); color: #fff; font-size: 13px; font-weight: 800; border-radius: 16px; padding: 8px 12px; }
+  .A .pill.ghost { background: #EEF2FB; color: var(--card-deep); }
+  .A .duelcard { margin: 12px 16px 0; background: var(--card); border-radius: 22px; padding: 16px; color: #fff; }
+  .A .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .A .lane { background: rgba(255,255,255,.12); border-radius: 16px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .A .lane b { font-size: 15px; font-weight: 800; }
+  .A .lane .who { font-size: 11px; font-weight: 700; opacity: .8; margin-top: -6px; }
+  .A .lane .row3 { display: flex; gap: 6px; }
+  .A .lane .row3 .r { width: 36px; height: 36px; border-radius: 50%; border: 2px dashed rgba(255,255,255,.5); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; opacity: .9; }
+  .A .lane .ink-legend { font-size: 10.5px; font-weight: 800; border-radius: 6px; padding: 2px 6px; background: #fff; }
+  .A .primary { margin: 14px 16px 0; height: 54px; border-radius: 27px; background: var(--red); color: #fff; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .A .secondary { margin: 10px 16px 0; height: 50px; border-radius: 25px; background: #fff; border: 1px solid #D3DAEC; color: var(--card-deep); font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .A .seg { margin: 14px 16px 0; background: #fff; border: 1px solid #DDE3F2; border-radius: 12px; padding: 3px; display: flex; }
+  .A .seg span { flex: 1; text-align: center; font-size: 14px; font-weight: 700; padding: 8px 0; border-radius: 9px; color: #5D6274; }
+  .A .seg span.on { background: var(--card); color: #fff; }
+
+  /* ============ B. AGILITY COURSE ============ */
+  .B { --turf: #1F7A4D; --turf-deep: #145A37; --yellow: #FFD23F; --blue: #2363D1; --red: #E2402F; --white: #fff; --ground: #F3F6F2; background: var(--ground); }
+  .B .header { background: var(--turf); color: #fff; padding: 0 0 18px; position: relative; overflow: hidden; }
+  .B .header .status { color: #fff; }
+  .B .lt { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; padding: 6px 20px 0; display: flex; justify-content: space-between; align-items: center; }
+  .B .lt .btn-round { background: rgba(255,255,255,.16); color: #fff; }
+  .B .lt .acts { display: flex; gap: 8px; }
+  .B .course { position: relative; height: 250px; margin: 6px 12px 0; }
+  .B .course svg.path { position: absolute; inset: 0; }
+  .B .station { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 112px; }
+  .B .station .ob { width: 76px; height: 76px; border-radius: 20px; display: flex; align-items: center; justify-content: center; position: relative; background: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+  .B .station .no { position: absolute; left: -8px; top: -8px; width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); color: #1C1B1A; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; border: 2px solid var(--turf); }
+  .B .station b { font-size: 15px; font-weight: 800; }
+  .B .station span { font-size: 11.5px; font-weight: 700; opacity: .85; margin-top: -5px; text-align: center; }
+  .B .dogpin { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: var(--yellow); border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .B .stripe { height: 10px; background: repeating-linear-gradient(90deg, var(--yellow) 0 18px, var(--red) 18px 36px); }
+  .B h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; padding: 20px 20px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .B h3 small { font-size: 13px; color: #5E6A61; font-weight: 600; letter-spacing: 0; }
+  .B .run { margin: 0 16px 10px; background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid #DCE5DD; }
+  .B .run .top { height: 8px; background: repeating-linear-gradient(90deg, var(--yellow) 0 14px, var(--blue) 14px 28px); }
+  .B .run .in { padding: 12px 14px; display: flex; gap: 12px; align-items: center; }
+  .B .run .in b { font-size: 16.5px; font-weight: 800; display: block; }
+  .B .run .in span { font-size: 12.5px; color: #5E6A61; display: block; margin-top: 2px; }
+  .B .run .in .badge { margin-left: auto; background: var(--blue); color: #fff; font-size: 12px; font-weight: 800; padding: 7px 10px; border-radius: 12px; white-space: nowrap; }
+  .B .board { margin: 0 16px; background: #fff; border-radius: 18px; border: 1px solid #DCE5DD; padding: 6px 14px; }
+  .B .board .l { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid #EEF2EE; font-size: 14px; }
+  .B .board .l:last-child { border-bottom: none; }
+  .B .board .l .pos { margin-left: 0; width: 24px; height: 24px; border-radius: 7px; background: var(--turf); color: #fff; font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .B .board .l b { font-weight: 800; }
+  .B .board .l span:last-child { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .B .tabbar { background: #fff; border: 1px solid #DCE5DD; }
+  .B .tabbar .on { background: var(--yellow); }
+  .B .navbar { color: #fff; }
+  .B .strip { display: flex; gap: 8px; padding: 14px 16px 0; }
+  .B .strip .ob2 { flex: 1; background: rgba(255,255,255,.12); border-radius: 14px; padding: 10px 6px; text-align: center; color: #fff; }
+  .B .strip .ob2 .n { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--yellow); color: #1C1B1A; font-weight: 900; font-size: 12px; align-items: center; justify-content: center; }
+  .B .strip .ob2 b { display: block; font-size: 18px; font-weight: 900; margin-top: 6px; }
+  .B .strip .ob2 span { font-size: 10.5px; font-weight: 700; opacity: .85; }
+  .B .obrow { margin: 0 16px 10px; background: #fff; border-radius: 18px; border: 1px solid #DCE5DD; overflow: hidden; display: flex; }
+  .B .obrow .edge { width: 8px; }
+  .B .obrow .in { flex: 1; padding: 12px; display: flex; gap: 12px; align-items: center; }
+  .B .obrow .in .tx { flex: 1; }
+  .B .obrow .in b { font-size: 16.5px; font-weight: 800; display: block; }
+  .B .obrow .in span { font-size: 12.5px; color: #5E6A61; display: block; margin-top: 1px; }
+  .B .timeline { margin-top: 8px; height: 12px; border-radius: 4px; background: #EEF2EE; position: relative; overflow: hidden; }
+  .B .timeline i { position: absolute; left: 0; top: 0; bottom: 0; }
+  .B .timeline .ticks { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), rgba(0,0,0,.12) calc(25% - 1px) 25%); }
+  .B .tl-label { display: flex; justify-content: space-between; font-size: 10px; color: #7A857C; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .B .obrow .in .go, .B .go { background: var(--turf); color: #fff; font-weight: 800; font-size: 13px; padding: 8px 12px; border-radius: 14px; }
+  .B .track { margin: 14px 16px 0; background: #fff; border-radius: 20px; border: 1px solid #DCE5DD; overflow: hidden; }
+  .B .lane2 { display: flex; align-items: center; gap: 10px; padding: 12px 14px; position: relative; }
+  .B .lane2 + .lane2 { border-top: 2px dashed #DCE5DD; }
+  .B .lane2 .av { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .B .lane2 b { font-size: 15.5px; font-weight: 800; display: block; }
+  .B .lane2 span { font-size: 12px; color: #5E6A61; display: block; }
+  .B .lane2 .marks { margin-left: auto; display: flex; gap: 5px; }
+  .B .lane2 .marks i { width: 26px; height: 26px; border-radius: 7px; background: #EEF2EE; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; font-weight: 900; color: #9AA59C; }
+  .B .primary { margin: 14px 16px 0; height: 54px; border-radius: 16px; background: var(--yellow); color: #1C1B1A; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #C9A21C; }
+  .B .secondary { margin: 12px 16px 0; height: 50px; border-radius: 16px; background: #fff; border: 1px solid #DCE5DD; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; color: var(--turf-deep); }
+  .B .seg { margin: 14px 16px 0; background: rgba(255,255,255,.14); border-radius: 12px; padding: 3px; display: flex; }
+  .B .seg span { flex: 1; text-align: center; font-size: 14px; font-weight: 700; padding: 8px 0; border-radius: 9px; color: #fff; }
+  .B .seg span.on { background: #fff; color: var(--turf-deep); }
+
+  /* ============ C. THE USUAL ============ */
+  .C { --action: #FCD46F; --ink: #1C1B1A; --muted: #6B6A65; --ground: #FAF9F6; background: var(--ground); }
+  .C .lt { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; padding: 6px 20px 0; display: flex; justify-content: space-between; align-items: center; }
+  .C .lt .acts { display: flex; gap: 8px; }
+  .C .lt .btn-round { background: #fff; border: 1px solid #E8E7E2; }
+  .C .lt .btn-round.y { background: var(--action); border: none; }
+  .C .feature { margin: 14px 16px 0; height: 210px; border-radius: 26px; background: #2F2E2B; color: #fff; padding: 20px; position: relative; overflow: hidden; }
+  .C .feature .t { font-size: 12px; font-weight: 800; background: #fff; color: #2F2E2B; border-radius: 12px; padding: 5px 9px; display: inline-block; }
+  .C .feature b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.6px; margin-top: 12px; }
+  .C .feature span { display: block; font-size: 14px; opacity: .8; margin-top: 4px; }
+  .C .feature .play { position: absolute; left: 20px; bottom: 20px; background: var(--action); color: #1C1B1A; font-weight: 800; padding: 11px 18px; border-radius: 22px; font-size: 15px; }
+  .C .feature .dots { position: absolute; right: 20px; bottom: 30px; display: flex; gap: 5px; }
+  .C .feature .dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.4); }
+  .C .feature .dots i:first-child { width: 16px; background: #fff; }
+  .C h3 { font-size: 21px; font-weight: 800; letter-spacing: -0.4px; padding: 22px 20px 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .C h3 small { font-size: 14px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+  .C .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px; }
+  .C .mode { border-radius: 22px; padding: 14px; height: 170px; position: relative; overflow: hidden; }
+  .C .mode b { font-size: 20px; font-weight: 800; display: block; }
+  .C .mode span { font-size: 12.5px; color: var(--muted); display: block; margin-top: 2px; }
+  .C .mode img { position: absolute; right: 4px; bottom: 4px; }
+  .C .mode.wide { grid-column: span 2; height: 108px; }
+  .C .list { margin: 0 16px; background: #fff; border-radius: 20px; border: 1px solid #EDECE8; }
+  .C .list .l { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #F0EFEB; font-size: 15px; }
+  .C .list .l:last-child { border-bottom: none; }
+  .C .list .l .ic { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .C .list .l b { font-weight: 700; display: block; }
+  .C .list .l span { color: var(--muted); font-size: 12.5px; display: block; }
+  .C .list .l .r { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .C .tabbar { background: #fff; border: 1px solid #EDECE8; }
+  .C .tabbar .on { background: var(--action); }
+  .C .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px; }
+  .C .gcard { border-radius: 22px; padding: 12px; height: 206px; position: relative; display: flex; flex-direction: column; }
+  .C .gcard img { margin: 0 auto; }
+  .C .gcard b { font-size: 15.5px; font-weight: 800; margin-top: auto; }
+  .C .gcard span { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .C .gcard .best { position: absolute; right: 10px; top: 10px; background: #fff; border-radius: 10px; font-size: 11px; font-weight: 800; padding: 4px 7px; }
+  .C .summary { margin: 10px 16px 0; background: #fff; border: 1px solid #EDECE8; border-radius: 20px; display: flex; padding: 14px 0; }
+  .C .summary div { flex: 1; text-align: center; }
+  .C .summary b { font-size: 22px; font-weight: 800; display: block; }
+  .C .summary span { font-size: 12px; color: var(--muted); }
+  .C .summary div + div { border-left: 1px solid #EDECE8; }
+  .C .vs { margin: 16px 16px 0; background: #fff; border-radius: 24px; border: 1px solid #EDECE8; padding: 18px; display: flex; align-items: center; justify-content: space-between; }
+  .C .vs .p { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 120px; }
+  .C .vs .p .av { width: 84px; height: 84px; border-radius: 50%; background: #FDF6DF; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .C .vs .p .av.empty { background: #fff; border: 2px dashed #CFCDC6; font-size: 28px; color: #9B9A94; }
+  .C .vs .p b { font-size: 15px; font-weight: 800; }
+  .C .vs .p span { font-size: 12px; color: var(--muted); margin-top: -4px; }
+  .C .vs .x { font-size: 18px; font-weight: 900; color: #C9C7C0; }
+  .C .primary { margin: 14px 16px 0; height: 54px; border-radius: 27px; background: var(--action); font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .C .secondary { margin: 10px 16px 0; height: 50px; border-radius: 25px; background: #fff; border: 1px solid #E8E7E2; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .C .seg { margin: 14px 16px 0; background: #F0EFEA; border-radius: 22px; padding: 3px; display: flex; }
+  .C .seg span { flex: 1; text-align: center; font-size: 14px; font-weight: 700; padding: 9px 0; border-radius: 20px; color: var(--muted); }
+  .C .seg span.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-train" viewBox="0 0 24 24"><path d="M5 18c3-1 4-5 7-5s3 3 7 2M6 8a2 2 0 1 0 0-.1M18 6a2 2 0 1 0 0-.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-care" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="5" fill="currentColor"/><path d="M8 10v5M5.5 12.5h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1.2" fill="#fff"/><circle cx="18" cy="14" r="1.2" fill="#fff"/></symbol>
+    <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<h1 class="doc-title">PAWS Game 탭 개편 시안 3종</h1>
+<p class="doc-sub">기능은 지금 그대로 두고 보이는 방식만 바꾼 시안이에요. 시안마다 Play 메인, Solo 게임 선택, Duel 진입 세 화면을 그렸어요. 점수, 플레이 수, 이름은 모두 예시 데이터예요. 기본 iOS 탭바·뒤로가기·버튼 구조는 세 시안 모두 유지했어요.</p>
+
+<!-- ======================= A ======================= -->
+<section class="concept" id="A">
+  <div class="c-head">
+    <div>
+      <div class="kicker">시안 A · 추첨으로 배정된 방향</div>
+      <div class="c-name">스탬프 카드</div>
+      <p class="c-thesis">공원 스탬프 투어 카드처럼, 이번 주에 깬 게임마다 도장이 하나씩 찍혀요. 탭을 열면 "이번 주에 뭘 했고 뭐가 남았는지"가 한 장의 카드로 보여요.</p>
+      <div class="chips">
+        <span class="chip"><i style="background:#2D5BD8"></i>카드 파랑</span>
+        <span class="chip"><i style="background:#E5432B"></i>내 도장 잉크</span>
+        <span class="chip"><i style="background:#1B2A6B"></i>상대 도장 잉크</span>
+        <span class="chip"><i style="background:#EEF2FB"></i>바탕</span>
+      </div>
+    </div>
+    <div class="facts">
+      <p><b>시그니처 동작:</b> 라운드를 끝내고 점수가 확정되면, 그 게임 칸에 빨간 도장이 살짝 기울어지며 "쾅" 찍혀요. Duel에서는 내 도장은 빨강, 친구 도장은 남색이라 한 카드에서 누가 몇 판 이겼는지 보여요.</p>
+      <p><b>화면 구조:</b> Play 메인 맨 위가 이번 주 스탬프 카드, 그 아래 진행 중인 온라인 게임과 모드(Solo·Duel·Tournament)는 절취선이 있는 티켓 모양이에요.</p>
+      <p><b>다른 후보에서 가져온 규칙:</b> 무용 기보법에서 "시간은 정확한 길이로" (버티기 기록을 20초 기준 막대 길이로 표시), 행사 카탈로그에서 "칸은 줄이지 않고 통째로 재배치", 각주 조판에서 "색은 세 가지만" (카드 파랑, 잉크 두 색).</p>
+      <p><b>솔직한 위험:</b> 주간 단위로 도장이 초기화돼서 처음 연 사람에게는 빈 카드가 보여요. 빈 칸을 "다음에 할 것"으로 읽히게 만드는 게 관건이에요.</p>
+    </div>
+  </div>
+  <div class="phones">
+    <!-- A1 Play main -->
+    <div class="phone-wrap"><div class="phone-label">Play 메인</div>
+    <div class="phone A">
+      <div class="status"><span>9:41</span><div class="island"></div><span></span></div>
+      <div class="scroll">
+        <div class="lt">Play<div class="acts"><span class="btn-round"><svg width="22" height="22"><use href="#i-plus"/></svg></span><span class="btn-round"><svg width="22" height="22"><use href="#i-box"/></svg></span></div></div>
+        <div class="stampcard">
+          <div class="sc-top"><b>Week 50 card</b><span>5 / 8 stamped</span></div>
+          <div class="slots">
+            <div class="slot"><div class="ring done"><div class="ink">86<small>SIT</small></div></div><em>Longest Sit</em></div>
+            <div class="slot"><div class="ring done"><div class="ink r2">72<small>COMBO</small></div></div><em>Trick Combo</em></div>
+            <div class="slot"><div class="ring"><span class="num">3</span></div><em>Spot Sprint</em></div>
+            <div class="slot"><div class="ring done"><div class="ink r3">64<small>GO</small></div></div><em>Red Light</em></div>
+            <div class="slot"><div class="ring done"><div class="ink indigo">W<small>DUEL</small></div></div><em>하나 더!</em></div>
+            <div class="slot"><div class="ring"><span class="num">6</span></div><em>딱 맞춰!</em></div>
+            <div class="slot"><div class="ring done"><div class="ink r2">✓<small>REELS</small></div></div><em>Dog Reels</em></div>
+            <div class="slot"><div class="ring"><span class="num">8</span></div><em>Photo Pose</em></div>
+          </div>
+          <div class="sc-foot"><span>3 left this week · resets Mon</span><span class="go">Next: Spot Sprint</span></div>
+        </div>
+        <h3>Live this week <small>2 games</small></h3>
+        <div class="ticket"><div class="stub"><div class="mini">✓</div></div><div class="body"><b>Dog Reels Battle</b><span>15 seconds of your dog. Most votes wins.</span><span class="tag">Voting · 2d left</span></div><div class="chev">›</div></div>
+        <h3>Modes</h3>
+        <div class="ticket"><div class="stub"><div class="mini">4/4</div></div><div class="body"><b>Solo</b><span>Just you · best 86 this week</span></div><div class="chev">›</div></div>
+        <div class="ticket"><div class="stub"><div class="mini ind">1W</div></div><div class="body"><b>Duel</b><span>1 on 1 in the same room</span></div><div class="chev">›</div></div>
+      </div>
+      <div class="synthetic">예시 데이터</div>
+      <div class="tabbar"><span style="color:#8B93AA"><svg><use href="#i-train"/></svg></span><span style="color:#8B93AA"><svg><use href="#i-care"/></svg></span><span class="on" style="color:#fff"><svg><use href="#i-game"/></svg></span><span style="color:#8B93AA"><svg><use href="#i-me"/></svg></span></div>
+    </div></div>
+
+    <!-- A2 Solo -->
+    <div class="phone-wrap"><div class="phone-label">Solo 게임 선택</div>
+    <div class="phone A">
+      <div class="status"><span>9:41</span><div class="island"></div><span></span></div>
+      <div class="scroll">
+        <div class="navbar"><span class="back" style="color:#2D5BD8"><svg width="22" height="22"><use href="#i-back"/></svg>Play</span><span class="ttl">Solo</span><span style="width:60px"></span></div>
+        <div class="stampcard" style="margin-top:6px">
+          <div class="sc-top"><b>Solo · Week 50</b><span>3 / 4 stamped</span></div>
+          <div class="slots">
+            <div class="slot"><div class="ring done"><div class="ink">86<small>SIT</small></div></div><em>Longest Sit</em></div>
+            <div class="slot"><div class="ring done"><div class="ink r2">72<small>COMBO</small></div></div><em>Trick Combo</em></div>
+            <div class="slot"><div class="ring"><span class="num">3</span></div><em>Spot Sprint</em></div>
+            <div class="slot"><div class="ring done"><div class="ink r3">64<small>GO</small></div></div><em>Red Light</em></div>
+          </div>
+          <div class="sc-foot"><span>Best score 86 · 9 plays</span><span class="go">Records</span></div>
+        </div>
+        <h3>Games <small>20-second rounds</small></h3>
+        <div class="gamerow"><div class="pic"><img class="art" src="../../../assets/images/game/longest-sit.png" width="66" height="58"><div class="stamp-over">86</div></div><div class="tx"><b>Longest Sit / Down</b><span>Hold the pose as long as you can</span><div class="bar"><i style="width:71%"></i><u>14.2s / 20s</u></div></div></div>
+        <div class="gamerow"><div class="pic"><img class="art" src="../../../assets/images/game/trick-combo.png" width="66" height="58"><div class="stamp-over">72</div></div><div class="tx"><b>Random Trick Combo</b><span>Three tricks in order, fast</span><div class="bar"><i style="width:28%"></i><u>5.6s</u></div></div></div>
+        <div class="gamerow"><div class="pic"><img class="art" src="../../../assets/images/game/spot-sprint.png" width="66" height="58"></div><div class="tx"><b>Spot Sprint</b><span>Four paws on the mat</span></div><span class="pill">Play</span></div>
+        <div class="gamerow"><div class="pic"><img class="art" src="../../../assets/images/game/paws-says.png" width="66" height="58"><div class="stamp-over">64</div></div><div class="tx"><b>Red Light, Green Light</b><span>Go on green, stop on red</span></div><span class="pill ghost">Again</span></div>
+      </div>
+      <div class="synthetic">예시 데이터</div>
+    </div></div>
+
+    <!-- A3 Duel -->
+    <div class="phone-wrap"><div class="phone-label">Duel 진입</div>
+    <div class="phone A">
+      <div class="status"><span>9:41</span><div class="island"></div><span></span></div>
+      <div class="scroll">
+        <div class="navbar"><span class="back" style="color:#2D5BD8"><svg width="22" height="22"><use href="#i-back"/></svg>Play</span><span class="ttl">Duel</span><span style="width:60px"></span></div>
+        <div class="duelcard">
+          <div class="sc-top"><b style="font-size:19px;font-weight:800">Two-player card</b><span style="font-size:13px;font-weight:700;opacity:.85">Same place</span></div>
+          <div class="lanes">
+            <div class="lane"><img class="art" src="../../../assets/images/game/longest-sit.png" width="78" height="64"><b>Bori</b><span class="who">You</span><span class="ink-legend" style="color:#E5432B">Red ink</span><div class="row3"><span class="r">1</span><span class="r">2</span><span class="r">3</span></div></div>
+            <div class="lane" style="border:2px dashed rgba(255,255,255,.4);background:transparent"><div style="width:64px;height:64px;border-radius:50%;border:2px dashed rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:28px;margin:7px 0">+</div><b>Your friend</b><span class="who">Empty spot</span><span class="ink-legend" style="color:#1B2A6B">Navy ink</span><div class="row3"><span class="r">1</span><span class="r">2</span><span class="r">3</span></div></div>
+          </div>
+        </div>
+        <div class="seg"><span class="on">Same place</span><span>Remote</span></div>
+        <div class="primary">Create room</div>
+        <div class="secondary"><svg width="20" height="20"><use href="#i-qr"/></svg>Join with code or QR</div>
+        <h3>Games the host can pick</h3>
+        <div class="ticket"><div class="stub"><div class="mini empty">2 sets</div></div><div class="body"><b>하나 더! <span style="display:inline;font-weight:600;font-size:13px;color:#5D6274">One More!</span></b><span>Repeat the sequence, then add a move</span></div></div>
+        <div class="ticket"><div class="stub"><div class="mini empty">3 rds</div></div><div class="body"><b>딱 맞춰! <span style="display:inline;font-weight:600;font-size:13px;color:#5D6274">Just Right!</span></b><span>Hold for the shared target time</span></div></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======================= B ======================= -->
+<section class="concept" id="B">
+  <div class="c-head">
+    <div>
+      <div class="kicker">시안 B · Impeccable 추천</div>
+      <div class="c-name">어질리티 코스</div>
+      <p class="c-thesis">강아지 어질리티 대회 코스맵처럼, 게임 하나하나가 번호 붙은 장애물이에요. 잔디색 위에 노랑·빨강 접촉 구간 줄무늬, 파란 터널 색으로 "운동장에 나왔다"는 느낌을 줘요.</p>
+      <div class="chips">
+        <span class="chip"><i style="background:#1F7A4D"></i>잔디</span>
+        <span class="chip"><i style="background:#FFD23F"></i>접촉 구간 노랑</span>
+        <span class="chip"><i style="background:#E2402F"></i>허들 빨강</span>
+        <span class="chip"><i style="background:#2363D1"></i>터널 파랑</span>
+      </div>
+    </div>
+    <div class="facts">
+      <p><b>시그니처 동작:</b> Play 메인 상단이 코스맵이에요. Solo·Duel·Tournament가 1·2·3번 장애물로 점선 경로에 이어져 있고, 내 강아지 핀이 마지막으로 플레이한 장애물 위에 서 있어요. 기록은 20초를 4칸으로 나눈 타임라인 막대에 정확한 길이로 찍혀요.</p>
+      <p><b>화면 구조:</b> 상단 잔디 헤더(코스맵·모드), 아래 흰 카드 목록(이번 주 경기, 주간 순위). Duel은 두 레인 경주 트랙으로 내 기록과 친구 기록을 나란히 보여줘요.</p>
+      <p><b>솔직한 위험:</b> 가장 익숙한 방향이에요. 코스·경로 모양은 게임 앱에서 흔하고, 특히 Train 탭이 이미 "경로" 구조라서 두 탭이 비슷해 보일 수 있어요.</p>
+    </div>
+  </div>
+  <div class="phones">
+    <div class="phone-wrap"><div class="phone-label">Play 메인</div>
+    <div class="phone B">
+      <div class="header">
+        <div class="status"><span>9:41</span><div class="island"></div><span></span></div>
+        <div class="lt">Play<div class="acts"><span class="btn-round"><svg width="22" height="22"><use href="#i-plus"/></svg></span><span class="btn-round"><svg width="22" height="22"><use href="#i-box"/></svg></span></div></div>
+        <div class="course">
+          <svg class="path" viewBox="0 0 366 250"><path d="M60 70 C 140 70, 160 190, 240 180 S 320 90, 300 70" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+          <div class="station" style="left:4px;top:18px"><div class="ob" style="background:#fff"><span class="no">1</span><img class="art" src="../../../assets/images/game/longest-sit.png" width="60" height="56"></div><b>Solo</b><span>Best 86 this week</span></div>
+          <div class="station" style="left:128px;top:118px"><div class="ob" style="background:#2363D1"><span class="no">2</span><svg width="44" height="30" viewBox="0 0 44 30"><path d="M4 28 A18 18 0 0 1 40 28" fill="none" stroke="#fff" stroke-width="6"/><path d="M12 28 A10 10 0 0 1 32 28" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="4"/></svg></div><b>Duel</b><span>1 on 1</span></div>
+          <div class="station" style="left:250px;top:14px"><div class="ob" style="background:#FFD23F"><span class="no" style="background:#fff">3</span><svg width="40" height="40" viewBox="0 0 40 40"><g stroke="#E2402F" stroke-width="4"><path d="M8 4v32M20 4v32M32 4v32"/></g></svg></div><b>Tournament</b><span>Week 50 open</span></div>
+          <div class="dogpin" style="left:58px;top:2px">🐾</div>
+        </div>
+      </div>
+      <div class="stripe"></div>
+      <div class="scroll" style="top:auto;bottom:0;height:470px;position:absolute">
+        <h3>Today's run <small>Online · 2 live</small></h3>
+        <div class="run"><div class="top"></div><div class="in"><div><b>Dog Reels Battle</b><span>15 seconds of your dog. Most votes wins.</span></div><span class="badge">Vote · 2d</span></div></div>
+        <div class="run"><div class="top" style="background:repeating-linear-gradient(90deg,#FFD23F 0 14px,#E2402F 14px 28px)"></div><div class="in"><div><b>Largest Country</b><span>Walk to claim the biggest area</span></div><span class="badge" style="background:#1F7A4D">Join</span></div></div>
+        <h3>Week's best <small>Longest Sit</small></h3>
+        <div class="board">
+          <div class="l"><span class="pos">1</span><b>Mochi</b><span>19.8s</span></div>
+          <div class="l"><span class="pos" style="background:#FFD23F;color:#1C1B1A">7</span><b>Bori · you</b><span>14.2s</span></div>
+        </div>
+      </div>
+      <div class="synthetic">예시 데이터</div>
+      <div class="tabbar"><span style="color:#8D998F"><svg><use href="#i-train"/></svg></span><span style="color:#8D998F"><svg><use href="#i-care"/></svg></span><span class="on" style="color:#1C1B1A"><svg><use href="#i-game"/></svg></span><span style="color:#8D998F"><svg><use href="#i-me"/></svg></span></div>
+    </div></div>
+
+    <div class="phone-wrap"><div class="phone-label">Solo 게임 선택</div>
+    <div class="phone B">
+      <div class="header" style="padding-bottom:16px">
+        <div class="status"><span>9:41</span><div class="island"></div><span></span></div>
+        <div class="navbar"><span class="back"><svg width="22" height="22"><use href="#i-back"/></svg>Play</span><span class="ttl">Solo course</span><span style="width:60px"></span></div>
+        <div class="strip">
+          <div class="ob2"><span class="n">1</span><b>86</b><span>Sit</span></div>
+          <div class="ob2"><span class="n">2</span><b>72</b><span>Combo</span></div>
+          <div class="ob2" style="background:rgba(255,210,63,.95);color:#1C1B1A"><span class="n" style="background:#fff">3</span><b>Next</b><span>Spot</span></div>
+          <div class="ob2"><span class="n">4</span><b>64</b><span>Red light</span></div>
+        </div>
+      </div>
+      <div class="stripe"></div>
+      <div class="scroll" style="top:auto;bottom:0;height:610px">
+        <h3>Obstacles <small>20s each</small></h3>
+        <div class="obrow"><div class="edge" style="background:#FFD23F"></div><div class="in"><img class="art" src="../../../assets/images/game/longest-sit.png" width="60" height="56"><div class="tx"><b>1 · Longest Sit / Down</b><span>Pause table · best hold</span><div class="timeline"><i style="width:71%;background:#1F7A4D"></i><div class="ticks"></div></div><div class="tl-label"><span>0</span><span>14.2s</span><span>20s</span></div></div></div></div>
+        <div class="obrow"><div class="edge" style="background:#E2402F"></div><div class="in"><img class="art" src="../../../assets/images/game/trick-combo.png" width="60" height="56"><div class="tx"><b>2 · Random Trick Combo</b><span>Weave · fastest combo</span><div class="timeline"><i style="width:28%;background:#E2402F"></i><div class="ticks"></div></div><div class="tl-label"><span>0</span><span>5.6s</span><span>20s</span></div></div></div></div>
+        <div class="obrow"><div class="edge" style="background:#2363D1"></div><div class="in"><img class="art" src="../../../assets/images/game/spot-sprint.png" width="60" height="56"><div class="tx"><b>3 · Spot Sprint</b><span>Target mat · not run yet</span></div><span class="go">Run</span></div></div>
+        <div class="obrow"><div class="edge" style="background:#1F7A4D"></div><div class="in"><img class="art" src="../../../assets/images/game/paws-says.png" width="60" height="56"><div class="tx"><b>4 · Red Light, Green Light</b><span>Start gate · stop and go</span><div class="timeline"><i style="width:45%;background:#2363D1"></i><div class="ticks"></div></div><div class="tl-label"><span>0</span><span>9.0s</span><span>20s</span></div></div></div></div>
+      </div>
+      <div class="synthetic">예시 데이터</div>
+    </div></div>
+
+    <div class="phone-wrap"><div class="phone-label">Duel 진입</div>
+    <div class="phone B">
+      <div class="header" style="padding-bottom:16px">
+        <div class="status"><span>9:41</span><div class="island"></div><span></span></div>
+        <div class="navbar"><span class="back"><svg width="22" height="22"><use href="#i-back"/></svg>Play</span><span class="ttl">Duel</span><span style="width:60px"></span></div>
+        <div style="padding:6px 20px 0"><div style="font-size:30px;font-weight:900;letter-spacing:-0.8px">Two lanes, one course</div><div style="font-size:14px;font-weight:600;opacity:.85;margin-top:4px">Take turns on the same obstacle. Best run wins each heat.</div></div>
+        <div class="seg"><span class="on">Same place</span><span>Remote</span></div>
+      </div>
+      <div class="stripe"></div>
+      <div class="scroll" style="top:auto;bottom:0;height:590px">
+        <div class="track">
+          <div class="lane2"><div class="av" style="background:#FFF4CC"><img class="art" src="../../../assets/images/game/longest-sit.png" width="40" height="38"></div><div><b>Bori</b><span>Lane 1 · you</span></div><div class="marks"><i>H1</i><i>H2</i><i>H3</i></div></div>
+          <div class="lane2"><div class="av" style="border:2px dashed #B7C4BA;color:#8D998F">+</div><div><b>Your friend</b><span>Lane 2 · waiting</span></div><div class="marks"><i>H1</i><i>H2</i><i>H3</i></div></div>
+        </div>
+        <div class="primary">Open a course</div>
+        <div class="secondary"><svg width="20" height="20" style="margin-right:8px"><use href="#i-qr"/></svg>Join with code or QR</div>
+        <h3>Heats <small>Host picks</small></h3>
+        <div class="obrow"><div class="edge" style="background:#FFD23F"></div><div class="in"><div class="tx"><b>하나 더! · One More!</b><span>Repeat the sequence, add a move · 2 sets</span></div></div></div>
+        <div class="obrow"><div class="edge" style="background:#E2402F"></div><div class="in"><div class="tx"><b>딱 맞춰! · Just Right!</b><span>Hold for the target time · 3 rounds</span></div></div></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ======================= C ======================= -->
+<section class="concept" id="C">
+  <div class="c-head">
+    <div>
+      <div class="kicker">시안 C · 정석형</div>
+      <div class="c-name">정석형 (잘 다듬은 기본)</div>
+      <p class="c-thesis">익숙한 앱 문법 그대로, 따뜻한 흰 바탕에 큰 일러스트 카드와 노란 버튼 하나. 지금 PAWS의 느낌을 유지하면서 정리만 깔끔하게 한 방향이에요.</p>
+      <div class="chips">
+        <span class="chip"><i style="background:#FAF9F6"></i>바탕</span>
+        <span class="chip"><i style="background:#FCD46F"></i>행동 노랑</span>
+        <span class="chip"><i style="background:#2F2E2B"></i>특집 카드</span>
+        <span class="chip"><i style="background:#E6F3EA"></i>게임별 파스텔</span>
+      </div>
+    </div>
+    <div class="facts">
+      <p><b>시그니처 동작:</b> 따로 없어요. 노란색은 "누를 수 있는 것"에만 쓰고, 나머지는 일러스트와 파스텔이 맡아요.</p>
+      <p><b>화면 구조:</b> Play 메인은 특집 카드, 2열 모드 카드, 이번 주 기록 목록. Solo는 요약 숫자와 2열 게임 카드. Duel은 VS 카드와 버튼 두 개.</p>
+      <p><b>솔직한 위험:</b> 가장 안전하지만 "갈아엎었다"는 느낌은 약해요. 다른 반려견 앱이나 일반 게임 허브와 구분이 덜 돼요.</p>
+    </div>
+  </div>
+  <div class="phones">
+    <div class="phone-wrap"><div class="phone-label">Play 메인</div>
+    <div class="phone C">
+      <div class="status"><span>9:41</span><div class="island"></div><span></span></div>
+      <div class="scroll">
+        <div class="lt">Play<div class="acts"><span class="btn-round y"><svg width="22" height="22"><use href="#i-plus"/></svg></span><span class="btn-round"><svg width="22" height="22"><use href="#i-box"/></svg></span></div></div>
+        <div class="feature"><span class="t">New game</span><b>Dog Reels Battle</b><span>15 seconds of your dog. Most votes wins.</span><span class="play">Play</span><div class="dots"><i></i><i></i><i></i></div></div>
+        <h3>Modes</h3>
+        <div class="modes">
+          <div class="mode" style="background:#E6F3EA"><b>Solo</b><span>Just you</span><img class="art" src="../../../assets/images/game/spot-sprint.png" width="110" height="96"></div>
+          <div class="mode" style="background:#FDEFE3"><b>Duel</b><span>1 on 1</span><img class="art" src="../../../assets/images/game/trick-combo.png" width="110" height="96"></div>
+          <div class="mode wide" style="background:#E7F1FB"><b>Tournament</b><span>Week 50 · open</span><img class="art" src="../../../assets/images/game/longest-sit.png" width="96" height="86"></div>
+        </div>
+        <h3>This week <small>See all</small></h3>
+        <div class="list">
+          <div class="l"><span class="ic" style="background:#FCF8E0">⏱</span><div><b>Longest Sit</b><span>Your best</span></div><span class="r">14.2s</span></div>
+        </div>
+      </div>
+      <div class="synthetic">예시 데이터</div>
+      <div class="tabbar"><span style="color:#9B9A94"><svg><use href="#i-train"/></svg></span><span style="color:#9B9A94"><svg><use href="#i-care"/></svg></span><span class="on" style="color:#1C1B1A"><svg><use href="#i-game"/></svg></span><span style="color:#9B9A94"><svg><use href="#i-me"/></svg></span></div>
+    </div></div>
+
+    <div class="phone-wrap"><div class="phone-label">Solo 게임 선택</div>
+    <div class="phone C">
+      <div class="status"><span>9:41</span><div class="island"></div><span></span></div>
+      <div class="scroll">
+        <div class="navbar"><span class="back"><svg width="22" height="22"><use href="#i-back"/></svg>Play</span><span class="ttl">Solo</span><span style="width:60px"></span></div>
+        <div class="summary"><div><b>9</b><span>Plays</span></div><div><b>86</b><span>Best score</span></div><div><b>3/4</b><span>Played</span></div></div>
+        <h3>Games <small>20s rounds</small></h3>
+        <div class="grid2">
+          <div class="gcard" style="background:#FCF8E0"><span class="best">86</span><img class="art" src="../../../assets/images/game/longest-sit.png" width="120" height="110"><b>Longest Sit / Down</b><span>Longest hold</span></div>
+          <div class="gcard" style="background:#E7F1FB"><span class="best">72</span><img class="art" src="../../../assets/images/game/trick-combo.png" width="120" height="110"><b>Trick Combo</b><span>Fastest combo</span></div>
+          <div class="gcard" style="background:#E6F3EA"><span class="best" style="background:#FCD46F">New</span><img class="art" src="../../../assets/images/game/spot-sprint.png" width="120" height="110"><b>Spot Sprint</b><span>Time in spot</span></div>
+          <div class="gcard" style="background:#F1F4E6"><span class="best">64</span><img class="art" src="../../../assets/images/game/paws-says.png" width="120" height="110"><b>Red Light, Green Light</b><span>Stop &amp; go</span></div>
+        </div>
+      </div>
+      <div class="synthetic">예시 데이터</div>
+    </div></div>
+
+    <div class="phone-wrap"><div class="phone-label">Duel 진입</div>
+    <div class="phone C">
+      <div class="status"><span>9:41</span><div class="island"></div><span></span></div>
+      <div class="scroll">
+        <div class="navbar"><span class="back"><svg width="22" height="22"><use href="#i-back"/></svg>Play</span><span class="ttl">Duel</span><span style="width:60px"></span></div>
+        <div style="padding:10px 20px 0"><div style="font-size:30px;font-weight:800;letter-spacing:-0.7px">Play together</div><div style="color:#6B6A65;margin-top:4px">Create a room or join with a code</div></div>
+        <div class="vs"><div class="p"><div class="av"><img class="art" src="../../../assets/images/game/longest-sit.png" width="80" height="74"></div><b>Bori</b><span>You</span></div><span class="x">VS</span><div class="p"><div class="av empty">+</div><b>Your friend</b><span>Empty spot</span></div></div>
+        <div class="seg"><span class="on">Same place</span><span>Remote</span></div>
+        <div class="primary">Create game</div>
+        <div class="secondary">Join game</div>
+        <h3>Games</h3>
+        <div class="list">
+          <div class="l"><span class="ic" style="background:#FDEFE3">＋</span><div><b>하나 더! One More!</b><span>2 sets · Take turns</span></div></div>
+          <div class="l"><span class="ic" style="background:#FDEFE3">⌛</span><div><b>딱 맞춰! Just Right!</b><span>3 rounds</span></div></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</section>
+<script>
+  const only = new URLSearchParams(location.search).get("only");
+  if (only) {
+    document.querySelectorAll("section.concept, .doc-title, .doc-sub").forEach((el) => { if (el.id !== only) el.style.display = "none"; });
+    document.getElementById(only).style.marginTop = "0";
+    document.body.style.padding = "24px";
+  }
+</script>
+</body>
+</html>

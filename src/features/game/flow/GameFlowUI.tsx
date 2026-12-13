@@ -8,6 +8,7 @@ import { useReducedMotion } from "react-native-reanimated";
 import { PressScale } from "@/components/ui/PressScale";
 import { accent, bg, border, icon as iconSize, layout, pastel, radius, space, text, type } from "@/constants/design";
 import type { PlayGame, PlayGameId } from "./gameFlow";
+import { play, playType } from "@/features/game/look";
 
 const ART = {
   "longest-sit": require("../../../../assets/images/game/longest-sit.png"),
@@ -162,12 +163,12 @@ export function MissingGame() {
 }
 
 export const ui = StyleSheet.create({
-  screen: { flex: 1, width: "100%", maxWidth: 520, alignSelf: "center", backgroundColor: bg.canvas },
+  screen: { flex: 1, width: "100%", maxWidth: 520, alignSelf: "center", backgroundColor: play.ground },
   darkScreen: { backgroundColor: "#191F1B" },
   header: { flexDirection: "row", alignItems: "center", gap: space.sm, paddingHorizontal: layout.gutter, paddingBottom: space.sm },
-  iconButton: { width: layout.iconButton, height: layout.iconButton, borderRadius: radius.pill, borderWidth: 1, borderColor: border.soft, alignItems: "center", justifyContent: "center" },
-  darkOutline: { borderColor: "#41473F" },
-  headerLabel: { ...type.supporting, color: text.secondary, flex: 1, textAlign: "center" },
+  iconButton: { width: layout.iconButton, height: layout.iconButton, borderRadius: radius.pill, borderWidth: 1, borderColor: play.line, backgroundColor: play.card, alignItems: "center", justifyContent: "center" },
+  darkOutline: { borderColor: "#41473F", backgroundColor: "transparent" },
+  headerLabel: { fontSize: 17, lineHeight: 22, fontWeight: "700", color: text.primary, flex: 1, textAlign: "center" },
   previewButton: { width: layout.iconButton, height: layout.iconButton, alignItems: "center", justifyContent: "center" },
   previewText: { ...type.caption, color: text.secondary },
   progress: { flexDirection: "row", gap: space.sm, paddingHorizontal: layout.gutter, paddingBottom: space.sm },
@@ -177,21 +178,21 @@ export const ui = StyleSheet.create({
   centered: { justifyContent: "center" },
   stack: { gap: space.xl },
   heading: { gap: 8 },
-  title: { ...type.pageTitle, color: text.primary },
-  sectionTitle: { ...type.sectionTitle, color: text.primary },
+  title: playType.title,
+  sectionTitle: playType.section,
   body: { ...type.body, color: text.secondary },
   caption: { ...type.supporting, color: text.secondary },
   small: { ...type.caption, color: text.secondary },
   eyebrow: { ...type.caption, color: text.secondary },
-  footer: { gap: space.sm, paddingHorizontal: layout.gutter, paddingTop: space.md, backgroundColor: bg.canvas, borderTopWidth: 1, borderTopColor: border.soft },
+  footer: { gap: space.sm, paddingHorizontal: layout.gutter, paddingTop: space.md, backgroundColor: play.ground, borderTopWidth: 1, borderTopColor: play.line },
   darkFooter: { backgroundColor: "#191F1B", borderTopColor: "#30372F" },
   button: { minHeight: layout.controlHeight, paddingHorizontal: space.lg, paddingVertical: space.md, borderRadius: radius.pill, backgroundColor: accent.deep, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm },
-  secondaryButton: { backgroundColor: bg.canvas, borderWidth: 1, borderColor: border.soft },
-  buttonText: { ...type.cardTitle, fontWeight: "700", color: text.primary, textAlign: "center", flexShrink: 1 },
+  secondaryButton: { backgroundColor: play.card, borderWidth: 1, borderColor: play.line },
+  buttonText: { ...type.cardTitle, fontSize: 17, fontWeight: "800", color: text.primary, textAlign: "center", flexShrink: 1 },
   disabled: { opacity: 0.4 },
   textAction: { minHeight: 44, alignItems: "center", justifyContent: "center", paddingHorizontal: 12 },
   textActionText: { ...type.supporting, fontWeight: "600", color: text.secondary },
-  note: { flexDirection: "row", gap: space.sm, alignItems: "flex-start", padding: space.md, borderRadius: radius.input, backgroundColor: bg.subtle },
+  note: { flexDirection: "row", gap: space.sm, alignItems: "flex-start", padding: space.md, borderRadius: radius.input, backgroundColor: play.track },
   noteText: { ...type.caption, color: text.secondary, flexShrink: 1 },
   flex: { flex: 1, gap: 4 },
   rowTitle: { ...type.body, color: text.primary, fontWeight: "500" },
@@ -206,8 +207,8 @@ export const ui = StyleSheet.create({
   cardAction: { flexDirection: "row", alignItems: "center", gap: space.xs, minHeight: 32, paddingHorizontal: space.md, borderRadius: radius.pill, backgroundColor: "rgba(255,255,255,0.82)" },
   cardActionText: { ...type.caption, fontWeight: "600", color: text.primary },
   arrowDisc: { width: 34, height: 34, borderRadius: 17, backgroundColor: accent.primary, alignItems: "center", justifyContent: "center" },
-  panel: { backgroundColor: bg.subtle, borderRadius: radius.card, padding: space.lg, gap: space.md },
-  choiceRow: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, minHeight: 56, borderRadius: radius.card, backgroundColor: bg.subtle, borderWidth: 1.5, borderColor: "transparent" },
+  panel: { backgroundColor: play.card, borderWidth: 1, borderColor: play.line, borderRadius: radius.card, padding: space.lg, gap: space.md },
+  choiceRow: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, minHeight: 56, borderRadius: radius.card, backgroundColor: play.card, borderWidth: 1.5, borderColor: play.line },
   choiceSelected: { backgroundColor: accent.soft, borderColor: accent.primary },
   radioChoice: { minHeight: 72 },
   checkbox: { width: 22, height: 22, borderRadius: 8, borderWidth: 1, borderColor: border.default, backgroundColor: bg.canvas, alignItems: "center", justifyContent: "center" },
