@@ -1,0 +1,301 @@
+{
+  "geometry": {
+    "checks": 12,
+    "preprocessingVersion": "dog-detector-crop-v1",
+    "status": "passed"
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "cases": 25,
+      "errorCount": 0,
+      "extractor": "modules/paws-pose/ios/HoldPoseExtractor.swift",
+      "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+      "statuses": [
+        "extracted"
+      ]
+    },
+    {
+      "variant": "candidate",
+      "cases": 25,
+      "errorCount": 0,
+      "extractor": "scripts/hold-validation/native/HoldPoseExtractorDogCrop.swift",
+      "extractorSha256": "f84926f8bff4608113c78e473e8704782cb7770db311a9a8c640e31b4f45e3a3",
+      "statuses": [
+        "extracted"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "baseline/compiler.txt",
+      "sha256": "519ea4f6a9f7e555c0d6771b0e8aa9a59208201e000b84a8c4334c0872a05894",
+      "bytes": 2435
+    },
+    {
+      "path": "baseline/down-rug-a.analysis.json",
+      "sha256": "7b9094610462de0fe2fb4d597506655768f9921e217ee7ebaa4d157d48d7f242",
+      "bytes": 49696
+    },
+    {
+      "path": "baseline/down-sofa-b.analysis.json",
+      "sha256": "4ae9eaca193fb9273fcc3cf0629563b311e9950e48b81d95072091747ff5a09d",
+      "bytes": 36135
+    },
+    {
+      "path": "baseline/fresh-down-golden-crate.analysis.json",
+      "sha256": "966f4b973d0e5465cde9011bc681ebd864da226c46e0afe3285dea95f9d300ea",
+      "bytes": 20449
+    },
+    {
+      "path": "baseline/fresh-down-merle.analysis.json",
+      "sha256": "7146e07af07105d8855f38d41d3e65ab6e2285f32392755801ec2a5cd6a67d13",
+      "bytes": 22365
+    },
+    {
+      "path": "baseline/fresh-moving-black.analysis.json",
+      "sha256": "0dd58f2f432963eb554dfe58839868acd798d825a1ee24f33c2f2f0ec63b39a6",
+      "bytes": 27960
+    },
+    {
+      "path": "baseline/fresh-moving-yellow.analysis.json",
+      "sha256": "753f0da9a0a95e0e44763088dd53fe822a7ae402415bb2f508827a9c6af340bc",
+      "bytes": 42294
+    },
+    {
+      "path": "baseline/fresh-sit-white-front.analysis.json",
+      "sha256": "2d204289bc10d1c7bee74305a8a6c8df844c741b09845c30bb65f3d0a77565f2",
+      "bytes": 18956
+    },
+    {
+      "path": "baseline/fresh-sit-white-side.analysis.json",
+      "sha256": "71b4b3db2a93d24b25746009becb46fea1fa34b5b4284a3b7d0b828c45f969b6",
+      "bytes": 36363
+    },
+    {
+      "path": "baseline/fresh-standing-corgi.analysis.json",
+      "sha256": "dda896efc8ff2c5a5ee6d6e12f468a4d6ad34d4be2d641c0a9ebbc39b3613082",
+      "bytes": 27301
+    },
+    {
+      "path": "baseline/native-run.json",
+      "sha256": "be430c586583b1ac220a56b8e7088ac9aada735fea5b380cfe63344bfac4dedb",
+      "bytes": 18453
+    },
+    {
+      "path": "baseline/negative-multiple.analysis.json",
+      "sha256": "db0ea7a7ad0f9f8a570f04f6f08962010c21a9d4d5ec8f4ca7f46bce963034b9",
+      "bytes": 44723
+    },
+    {
+      "path": "baseline/negative-no-dog.analysis.json",
+      "sha256": "a0bb452582b0ad6820ac404809b5299a1fc52ce09b3b354b18d6998c1eb0c067",
+      "bytes": 1421
+    },
+    {
+      "path": "baseline/negative-occluded.analysis.json",
+      "sha256": "659a3e5307426f75069d0e370907a659e22cea9a69bf76da4c167c4dab536709",
+      "bytes": 7020
+    },
+    {
+      "path": "baseline/negative-stand.analysis.json",
+      "sha256": "a3f3e7b08bce3e427fce7b2dba2a2cbd63229428af893081d5090c7f288983ab",
+      "bytes": 10245
+    },
+    {
+      "path": "baseline/sit-platform-a.analysis.json",
+      "sha256": "45210444d01b4e58e9e1b2a73f87ed159ff07f5b73b362c1411048b55ccaa8f0",
+      "bytes": 47925
+    },
+    {
+      "path": "baseline/sit-platform-b.analysis.json",
+      "sha256": "76e304dc3319338db95ece189185d5aa350be56f66d13bf35a75fac01091f418",
+      "bytes": 16272
+    },
+    {
+      "path": "baseline/sit-transition.analysis.json",
+      "sha256": "cf4d8e8c0844449043bfd3b271554873f200d940117983ddfd4f876f8c3e986f",
+      "bytes": 56767
+    },
+    {
+      "path": "baseline/v2-cropped-dog.analysis.json",
+      "sha256": "85a3a3c8235dd285a7eff0b1f7359857a9a4a9ab52d50ff94412c183fc810151",
+      "bytes": 43469
+    },
+    {
+      "path": "baseline/v2-down-lab.analysis.json",
+      "sha256": "e6e11e4414fb3ae9e1890ed6b4206ef71a2e388f9a0929ed89e9ae16891e0fb5",
+      "bytes": 31647
+    },
+    {
+      "path": "baseline/v2-down-shepherd.analysis.json",
+      "sha256": "87cb596cea6c27c330a266bd4b0de30531058b782d291189ea127f7ed3aa7ebf",
+      "bytes": 43503
+    },
+    {
+      "path": "baseline/v2-multiple-dogs.analysis.json",
+      "sha256": "613ee1185a4517530ed1e5b368fedd4b9d8faa5216210c79498a0ad0003346e1",
+      "bytes": 2182
+    },
+    {
+      "path": "baseline/v2-side-lying.analysis.json",
+      "sha256": "1fd7beb38a86410f6051610668096c1f9acdd1c06c2fc2c3a8b9e5e69d459d50",
+      "bytes": 40083
+    },
+    {
+      "path": "baseline/v2-sit-handling.analysis.json",
+      "sha256": "c0469146435e70a993cd9f88e1b4d392baad4406ad7d93d58c2a8032bc0de13c",
+      "bytes": 44088
+    },
+    {
+      "path": "baseline/v2-sit-rise.analysis.json",
+      "sha256": "2680ed9aa11a00c0fbd7faae040156278c958a37496e58990a122cd1366ec549",
+      "bytes": 49818
+    },
+    {
+      "path": "baseline/v2-walking-lab.analysis.json",
+      "sha256": "4eda1a3e45b8c18cfe22ca9306239d1101c3a4990dac0cfc7e047d3dfbf8ded9",
+      "bytes": 36443
+    },
+    {
+      "path": "baseline/v2-walking-small.analysis.json",
+      "sha256": "f0dda235799cdaf3e4bb1c0bc74833865bb4354de402ca301f2da20f39081154",
+      "bytes": 34247
+    },
+    {
+      "path": "candidate/compiler.txt",
+      "sha256": "5f9924b783855895004cf622fc0915fcb9366cff52d9a37f57570f953882137e",
+      "bytes": 2483
+    },
+    {
+      "path": "candidate/down-rug-a.analysis.json",
+      "sha256": "072203449f6e9220a6fbaee700aecfe450de5b635b97ce96208b39c7252ea971",
+      "bytes": 52340
+    },
+    {
+      "path": "candidate/down-sofa-b.analysis.json",
+      "sha256": "84ec13440eb637642d3492665a9adf376940599c9e0f4a2d88486b9499976c72",
+      "bytes": 39367
+    },
+    {
+      "path": "candidate/fresh-down-golden-crate.analysis.json",
+      "sha256": "e19678ce4fc214dd5f7269592b9e5aa9c704e6579bdca9f8238e7c3668e427e3",
+      "bytes": 22432
+    },
+    {
+      "path": "candidate/fresh-down-merle.analysis.json",
+      "sha256": "e583de4fa981438ca6d3baf37b139d52bbfa7b8ec38538c4fa3e93595d29e1e8",
+      "bytes": 24102
+    },
+    {
+      "path": "candidate/fresh-moving-black.analysis.json",
+      "sha256": "2dad31c14feb702aedf664dc6c2914da29edca37daf95035c26236dd6a432e87",
+      "bytes": 14512
+    },
+    {
+      "path": "candidate/fresh-moving-yellow.analysis.json",
+      "sha256": "0b2f9d0523fbca8e1034655d5b2c4a09e0c64ffb608e9a81e41ff47ffac81f7a",
+      "bytes": 3180
+    },
+    {
+      "path": "candidate/fresh-sit-white-front.analysis.json",
+      "sha256": "966623ba0081bdfbb9ab74fa192119fb889259ad342e7e54ffccd8487233788f",
+      "bytes": 3180
+    },
+    {
+      "path": "candidate/fresh-sit-white-side.analysis.json",
+      "sha256": "72d3c3b677d1c90880958665b16a1ca7790403eac28140762adb297510937c23",
+      "bytes": 4660
+    },
+    {
+      "path": "candidate/fresh-standing-corgi.analysis.json",
+      "sha256": "b5c0f443c424e00785a079faeacc01a61f992f1a1c957f9e3105794c1216f632",
+      "bytes": 29518
+    },
+    {
+      "path": "candidate/native-run.json",
+      "sha256": "ca8b379377cd6bdebface26a2ea67a649e1baa666babaffd531d41b885c3c26c",
+      "bytes": 18463
+    },
+    {
+      "path": "candidate/negative-multiple.analysis.json",
+      "sha256": "e0a75159d528b76b457db6e79c3e84a9ac3cdb5bf357a1b6f521861f74fb0354",
+      "bytes": 46709
+    },
+    {
+      "path": "candidate/negative-no-dog.analysis.json",
+      "sha256": "8323492d44a5be572da3f815a8165000be4f32fe5238be181eeaed5297e70c38",
+      "bytes": 1503
+    },
+    {
+      "path": "candidate/negative-occluded.analysis.json",
+      "sha256": "0ba2b4983b17bad778e386224b629b29af8375e3c84748842e42622dc2c442c9",
+      "bytes": 3644
+    },
+    {
+      "path": "candidate/negative-stand.analysis.json",
+      "sha256": "0d0ef81cd40e8d4846e76721b903b0bd0977bb48d0b13077c49d92b1ecf74906",
+      "bytes": 11068
+    },
+    {
+      "path": "candidate/sit-platform-a.analysis.json",
+      "sha256": "10397e0daec15af839af6b4936a1ca0533c5b2613e098307ed60db8939485e4d",
+      "bytes": 52048
+    },
+    {
+      "path": "candidate/sit-platform-b.analysis.json",
+      "sha256": "686dbb24c4bf8f1bcf09723e3752a6054dbf8edd3078abbfa06e32d4bb7d93ff",
+      "bytes": 17617
+    },
+    {
+      "path": "candidate/sit-transition.analysis.json",
+      "sha256": "1ff7ebb9a15de88b5b4a1a4c9950f6df8a3ea46a547ef253bf205c4b922e714b",
+      "bytes": 59142
+    },
+    {
+      "path": "candidate/v2-cropped-dog.analysis.json",
+      "sha256": "0d18c5585d079e42ad30a7b5e59f39e6890abd80823dbf7a64ca03d13b5d180b",
+      "bytes": 33208
+    },
+    {
+      "path": "candidate/v2-down-lab.analysis.json",
+      "sha256": "3c80c097e31f50d0a5395eaef0738bcdbe65b74954b4b4b91b06d6ce669e73a3",
+      "bytes": 34487
+    },
+    {
+      "path": "candidate/v2-down-shepherd.analysis.json",
+      "sha256": "529138adcbd736d81f05dc23ba6d78dcaeaf8b29ad30c4f3302825d59e342d81",
+      "bytes": 47032
+    },
+    {
+      "path": "candidate/v2-multiple-dogs.analysis.json",
+      "sha256": "90a1c9c0d6f208774f51d2dd6e0b0c2e8ca4c282dd94e0c234844a5323fc2c4e",
+      "bytes": 2264
+    },
+    {
+      "path": "candidate/v2-side-lying.analysis.json",
+      "sha256": "e88c6d5e5b52a6ecb9d3a36937ad661c615c9edae2501c9fa097e85cfca55ce2",
+      "bytes": 43062
+    },
+    {
+      "path": "candidate/v2-sit-handling.analysis.json",
+      "sha256": "bdb492b4d16d6301868eca0599a0203b73ef7387c252b6e1e307dbeb7daaca9e",
+      "bytes": 47871
+    },
+    {
+      "path": "candidate/v2-sit-rise.analysis.json",
+      "sha256": "76dbb82fda266cea504c5cc3492de8dbf4112fb61a8f4d126ad0fad6ebed2193",
+      "bytes": 11598
+    },
+    {
+      "path": "candidate/v2-walking-lab.analysis.json",
+      "sha256": "2e5618672210b65d39a735ffdbef329d40a92a91e2b5a82892220764e3a55d1f",
+      "bytes": 21657
+    },
+    {
+      "path": "candidate/v2-walking-small.analysis.json",
+      "sha256": "b063f1bf28c320c75a896ae7eeb4ac73190aca547100abc81ac4ebe8cc381f36",
+      "bytes": 8488
+    }
+  ]
+}

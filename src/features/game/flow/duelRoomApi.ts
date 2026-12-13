@@ -1,12 +1,13 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { DuelRoomState } from "./duelRoomState";
+import { DEFAULT_DUEL_GAME_ID, DUEL_GAME_IDS, isDuelGamePaused, type DuelGameId } from "../duel/duelFlow";
 
 const snapshotSchema = z.object({
   room: z.object({
     id: z.string().uuid(), code: z.string().regex(/^[A-Z0-9]{6}$/), hostUserId: z.string().uuid(),
     phase: z.enum(["waiting", "selecting", "playing", "closed"]),
-    selectedGame: z.literal("paws-says").nullable(), revision: z.number().int().nonnegative(), expiresAt: z.string(),
+    selectedGame: z.enum(["paws-says", ...DUEL_GAME_IDS]).nullable(), revision: z.number().int().nonnegative(), expiresAt: z.string(),
   }),
   players: z.array(z.object({
     userId: z.string().uuid(), dogId: z.string().uuid(), name: z.string().min(1),
@@ -32,6 +33,7 @@ const errorCopy: Record<string, string> = {
   DUEL_HOST_REQUIRED: "Only the host can choose and start the game.",
   DUEL_GAME_REQUIRED: "Choose a game first.",
   DUEL_GAME_INVALID: "This game isn’t available.",
+  DUEL_GAME_PAUSED: "Rock, Paper, Woof is on hold. Choose another game.",
   DUEL_GAME_IN_PROGRESS: "This game has already started.",
   DUEL_INVALID_REQUEST: "Couldn’t complete that request. Try again.",
   DUEL_CREATE_FAILED: "Couldn’t create a room. Try again.",
@@ -122,7 +124,10 @@ export class DuelRoomApi {
   }
   get(roomId: string) { return this.snapshot("get_duel_room", { target_room_id: roomId }); }
   ready(roomId: string, ready: boolean) { return this.snapshot("set_duel_ready", { target_room_id: roomId, is_ready: ready }); }
-  select(roomId: string) { return this.snapshot("select_duel_game", { target_room_id: roomId, game_slug: "paws-says" }); }
+  select(roomId: string, game: DuelGameId | "paws-says" = DEFAULT_DUEL_GAME_ID) {
+    if (isDuelGamePaused(game)) return Promise.reject(new Error("DUEL_GAME_PAUSED"));
+    return this.snapshot("select_duel_game", { target_room_id: roomId, game_slug: game });
+  }
   start(roomId: string) { return this.snapshot("start_duel_room", { target_room_id: roomId }); }
   heartbeat(roomId: string) { return this.snapshot("heartbeat_duel_room", { target_room_id: roomId }); }
   reset(roomId: string) { return this.snapshot("reset_duel_round", { target_room_id: roomId }); }

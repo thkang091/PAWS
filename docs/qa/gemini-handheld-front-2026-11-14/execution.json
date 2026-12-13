@@ -1,0 +1,35 @@
+{
+  "endedAt": "2026-11-14T08:18:12.876392+00:00",
+  "httpStatus": 200,
+  "latencySeconds": 36.37377849989571,
+  "requestedModel": "gemini-4-hydrogen",
+  "returnedModel": "gemini-4-hydrogen",
+  "status": "completed",
+  "id": null,
+  "usage": {
+    "total_tokens": 18627,
+    "total_input_tokens": 12684,
+    "input_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 1164
+      },
+      {
+        "modality": "video",
+        "tokens": 11520
+      }
+    ],
+    "total_cached_tokens": 0,
+    "total_output_tokens": 1337,
+    "output_tokens_by_modality": [
+      {
+        "modality": "text",
+        "tokens": 1337
+      }
+    ],
+    "total_tool_use_tokens": 0,
+    "total_thought_tokens": 4606,
+    "initial_input_tokens": 12684
+  },
+  "responseSha256": "b3b35a09a017363ad6f6c8f5f06848b3905b0e1b2ff9b711ae36c98880f960e9"
+}

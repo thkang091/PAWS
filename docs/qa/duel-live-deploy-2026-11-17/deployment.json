@@ -1,0 +1,103 @@
+{
+  "project": {
+    "name": "PAWS",
+    "ref": "ytitmpodghiehzlmrhte",
+    "newProjectCreated": false
+  },
+  "migration": {
+    "name": "duel_live_games",
+    "version": "20261117182917",
+    "sha256": "0870079B95700ECCCCFE1352E56C2CD2575FDA64921A64353A99E40D62BB2E3E",
+    "sqlChangedDuringVersionReconciliation": false
+  },
+  "edgeFunction": {
+    "id": "92c1a293-a226-4bd4-abb6-1235bc2bef72",
+    "slug": "duel-live",
+    "name": "duel-live",
+    "status": "ACTIVE",
+    "version": 1,
+    "created_at": 1794940209043,
+    "updated_at": 1794940209043,
+    "verify_jwt": false,
+    "import_map": false,
+    "entrypoint_path": "file:///tmp/user_fn_ytitmpodghiehzlmrhte_92c1a293-a226-4bd4-abb6-1235bc2bef72_1/source/supabase/functions/duel-live/index.ts",
+    "ezbr_sha256": "162a36e870edb985d47de063be97f349f82709ab403f7d2b789c0790fa846e2a"
+  },
+  "postDeploymentChecks": {
+    "bucket": {
+      "id": "duel-live-evidence",
+      "public": false,
+      "file_size_limit": 524288,
+      "allowed_mime_types": [
+        "image/jpeg"
+      ]
+    },
+    "tables": [
+      {
+        "rls": true,
+        "name": "duel_live_commits"
+      },
+      {
+        "rls": true,
+        "name": "duel_live_matches"
+      }
+    ],
+    "rpcGrants": [
+      {
+        "anon": false,
+        "name": "duel_live_commit",
+        "search_path": [
+          "search_path=\"\""
+        ],
+        "service_role": true,
+        "authenticated": false,
+        "security_definer": false
+      },
+      {
+        "anon": false,
+        "name": "duel_live_context",
+        "search_path": [
+          "search_path=\"\""
+        ],
+        "service_role": true,
+        "authenticated": false,
+        "security_definer": false
+      }
+    ],
+    "scopedAdvisorFindings": [
+      {
+        "lint": "rls_enabled_no_policy",
+        "level": "INFO",
+        "metadata": {
+          "name": "duel_live_commits",
+          "type": "table",
+          "schema": "private"
+        },
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+      },
+      {
+        "lint": "rls_enabled_no_policy",
+        "level": "INFO",
+        "metadata": {
+          "name": "duel_live_matches",
+          "type": "table",
+          "schema": "private"
+        },
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy"
+      }
+    ],
+    "advisorExplanation": "Private service-only tables intentionally have no client policies; INFO only. Pre-existing unrelated findings were not changed."
+  },
+  "manualAuth": "Every HTTP request and initial WebSocket message authenticates the user via auth.getUser, then verifies room membership and action scope. Platform JWT precheck disabled for WebSocket first-message auth.",
+  "deviceTesting": {
+    "secondDeviceDeferredByUser": true,
+    "physicalTwoIphoneTestPerformed": false
+  },
+  "verificationFiles": [
+    "hosted-smoke.json",
+    "render-checks.json",
+    "iphone-server.json",
+    "game-main-unchanged.json"
+  ],
+  "gitCommitPushMergePerformed": false
+}

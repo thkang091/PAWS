@@ -10,6 +10,7 @@
  */
 
 import Foundation
+import UIKit
 import Vision
 
 // MARK: - Keypoint
@@ -79,7 +80,7 @@ struct PoseExtractionConfig {
 ///   leftBackElbow,  rightBackElbow
 ///   leftBackKnee,   rightBackKnee
 ///   leftBackPaw,    rightBackPaw
-///   neck, tailBase
+///   neck, tailBottom (tail root; tailTop is the tip)
 ///
 /// We map to the 10 keypoint names used by the server.
 enum JointMapping {
@@ -94,7 +95,7 @@ enum JointMapping {
         "rightFrontElbow":   "right_shoulder",
         "leftBackElbow":     "left_hip",
         "rightBackElbow":    "right_hip",
-        "tailBase":          "tail_base",
+        "tailBottom":        "tail_base",
     ]
 }
 

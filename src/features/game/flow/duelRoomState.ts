@@ -1,4 +1,5 @@
 import type { PlayLocation } from "./gameFlow";
+import { isDuelGamePaused, type DuelGameId } from "../duel/duelFlow";
 
 /** Local screen preview only. These transitions do not establish a network room. */
 export type DuelFriend = {
@@ -11,7 +12,7 @@ export type DuelRoomState = {
   location: PlayLocation;
   room: { code: string; role: "host" | "guest"; location: PlayLocation } | null;
   friend: DuelFriend | null;
-  selectedGame: "paws-says" | null;
+  selectedGame: DuelGameId | "paws-says" | null;
   selfReady: boolean;
   connection: "connected" | "reconnecting";
   starting: boolean;
@@ -23,8 +24,8 @@ export type DuelRoomAction =
   | { type: "join"; code: string }
   | { type: "friend-connect"; friend: Omit<DuelFriend, "ready"> }
   | { type: "friend-disconnect" }
-  | { type: "select-game"; game: "paws-says" }
-  | { type: "preview-host-select-game"; game: "paws-says" }
+  | { type: "select-game"; game: DuelGameId | "paws-says" }
+  | { type: "preview-host-select-game"; game: DuelGameId | "paws-says" }
   | { type: "self-ready"; ready: boolean }
   | { type: "friend-ready"; ready: boolean }
   | { type: "reconnect" }
@@ -68,7 +69,7 @@ export function canChooseDuelGame(state: DuelRoomState): boolean {
 }
 
 export function canStartDuel(state: DuelRoomState): boolean {
-  return canChooseDuelGame(state) && !!state.selectedGame;
+  return canChooseDuelGame(state) && !!state.selectedGame && !isDuelGamePaused(state.selectedGame);
 }
 
 function clearReadiness(state: DuelRoomState): DuelRoomState {
@@ -94,10 +95,10 @@ export function duelRoomReducer(state: DuelRoomState, action: DuelRoomAction): D
     case "friend-disconnect":
       return { ...state, friend: null, selfReady: false, selectedGame: null, connection: "connected", starting: false };
     case "select-game":
-      return canChooseDuelGame(state) ? { ...state, selectedGame: action.game } : state;
+      return canChooseDuelGame(state) && !isDuelGamePaused(action.game) ? { ...state, selectedGame: action.game } : state;
     case "preview-host-select-game":
       // A separate development event models the other participant's host action.
-      if (state.room?.role !== "guest" || !areDuelPlayersReady(state) || state.starting) return state;
+      if (state.room?.role !== "guest" || !areDuelPlayersReady(state) || state.starting || isDuelGamePaused(action.game)) return state;
       return { ...state, selectedGame: action.game };
     case "self-ready":
       return canReadyDuel(state) ? { ...state, selfReady: action.ready, selectedGame: action.ready ? state.selectedGame : null } : state;

@@ -1,0 +1,702 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-11",
+  "purpose": "Private real-video smoke validation. No native inference results are included. Not a population accuracy benchmark.",
+  "groundTruthPolicy": "Independent agent visual labels from decoded video frames before inference; 8 fps inspection, +/-125 ms boundary uncertainty, no human adjudication. Cases from one source are kept in the same split.",
+  "cases": [
+    {
+      "id": "sit-platform-a",
+      "dataKind": "real-video",
+      "split": "calibration",
+      "sourceGroup": "pupford-s0gz8sOZsWw",
+      "videoPath": "../../../.hold-validation-media/sit-platform-a.mp4",
+      "sha256": "5f7a81ca59ca9c020462cd73272dcea5ad32e6f541eb0f3adc516735618ef8c2",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/sit-platform-a.mp4",
+        "sha256": "5f7a81ca59ca9c020462cd73272dcea5ad32e6f541eb0f3adc516735618ef8c2",
+        "source": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+        "bytes": 2000918,
+        "durationWindowMs": 3500
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+      "creator": "Pupford",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Existing local footage; private evaluation only, no redistribution or training. Public creator source attribution does not grant a license."
+      },
+      "provenance": {
+        "localSource": "assets/training/doorway-wait/level-4.mp4",
+        "localSourceSha256": "0cd228cb696a128f3f7996ebca4f7adae82cc19ecc1bdb12b60bd2cb3e7bce6c",
+        "localTrimSeconds": [
+          0,
+          3.5
+        ],
+        "originalRangeSeconds": [
+          163.133333,
+          166.633333
+        ],
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, no interpolation or intentional speed changes.",
+        "sourceTimingReference": "docs/train-youtube-section1.md"
+      },
+      "analysisPath": "../../../.expo/hold-validation-results/sit-platform-a.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 3500,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "single-dog",
+        "sit",
+        "side-oblique",
+        "raised-platform"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3500,
+            "pose": "sit"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 3500,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-corpus/sit-platform-a-8fps.jpg",
+        "notes": "Hindquarters supported by platform, forelegs upright throughout. Tail/head movement is not a posture break. Guardian is present at left. Dog is relatively small in frame; this is not a controlled app recording.",
+        "cuePolicy": "Clip zero is an evaluation gate; original video has no observed PAWS cue."
+      }
+    },
+    {
+      "id": "down-rug-a",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "zakgeorge-5kstTBK0ks8",
+      "videoPath": "../../../.hold-validation-media/down-rug-a.mp4",
+      "sha256": "e6c9a7494a5c4292b99879a1fa2f197f5b6674b5fe1322614945d9e1cb352baf",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/down-rug-a.mp4",
+        "sha256": "e6c9a7494a5c4292b99879a1fa2f197f5b6674b5fe1322614945d9e1cb352baf",
+        "source": "https://www.youtube.com/watch?v=5kstTBK0ks8",
+        "bytes": 3778568,
+        "durationWindowMs": 3450
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=5kstTBK0ks8",
+      "creator": "Zak George",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Existing local footage; private evaluation only, no redistribution or training. Public creator source attribution does not grant a license."
+      },
+      "provenance": {
+        "localSource": "assets/training/furniture-boundary/level-3.mp4",
+        "localSourceSha256": "fac9426b3698fe1b77b04dafadee92f3c4969f4181c5912de3907e6c8877a4de",
+        "localTrimSeconds": [
+          0,
+          3.5
+        ],
+        "originalRangeSeconds": [
+          250.6,
+          254.1
+        ],
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, no interpolation or intentional speed changes.",
+        "sourceTimingReference": "docs/train-youtube-section1.md"
+      },
+      "analysisPath": "../../../.expo/hold-validation-results/down-rug-a.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 3450,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "single-dog",
+        "down",
+        "front-oblique"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3450,
+            "pose": "down"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 3450,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-corpus/down-rug-a-8fps.jpg",
+        "notes": "Sternum/forearms on rug and hindquarters lowered throughout. Oblique front view and partially self-occluded far limbs are a visibility challenge; pose label is visual, not assurance that all model-required joints are observable. Guardian at left rewards/cues. Evaluation window ends at 3450 ms because the encoded file container reports about 3467 ms, slightly shorter than requested 3500 ms trim.",
+        "cuePolicy": "Clip zero is an evaluation gate; original video has no observed PAWS cue."
+      }
+    },
+    {
+      "id": "negative-multiple",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "commons-africanis-umngeni",
+      "videoPath": "../../../.hold-validation-media/negative-multiple.mp4",
+      "sha256": "01fe7a7aa1bfffe138ffa33d01c8e05c355b1b21106a4752ee8c79586f998488",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/negative-multiple.mp4",
+        "sha256": "01fe7a7aa1bfffe138ffa33d01c8e05c355b1b21106a4752ee8c79586f998488",
+        "source": "https://commons.wikimedia.org/wiki/File:Africanis_Dogs_Resting_In_Grass.ogv",
+        "bytes": 5162813,
+        "durationWindowMs": 3500
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Africanis_Dogs_Resting_In_Grass.ogv",
+      "creator": "Umngeni",
+      "license": {
+        "name": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "redistributionAllowed": true
+      },
+      "provenance": {
+        "localSource": ".expo/hold-validation-corpus/Africanis_Dogs_Resting_In_Grass.ogv",
+        "localSourceSha256": "e9373799d0b76eff80f39bec40f4781151e83758652996e96e90775d34a8c319",
+        "localTrimSeconds": [
+          0,
+          3.5
+        ],
+        "originalRangeSeconds": [
+          0,
+          3.5
+        ],
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, no interpolation or intentional speed changes.",
+        "sourceTimingReference": "Wikimedia Commons original download"
+      },
+      "analysisPath": "../../../.expo/hold-validation-results/negative-multiple.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 3500,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "multiple-dogs",
+        "grass-occlusion",
+        "standing"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3500,
+            "pose": "unknown"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-corpus/negative-multiple-8fps.jpg",
+        "notes": "Two dogs visible throughout. Foreground dog stands; second dog head/body is behind tall grass. No unique single-dog hold should be awarded. This is a multiple/occluded rejection case, not a clean posture classification denominator.",
+        "cuePolicy": "Clip zero is an evaluation gate; original video has no observed PAWS cue."
+      }
+    },
+    {
+      "id": "sit-platform-b",
+      "dataKind": "real-video",
+      "split": "calibration",
+      "sourceGroup": "pupford-s0gz8sOZsWw",
+      "videoPath": "../../../.hold-validation-media/sit-platform-b.mp4",
+      "sha256": "343953805d63ab6d0b3817db83b12f9ed10cf5c43b5b9753e658106faed25c42",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/sit-platform-b.mp4",
+        "sha256": "343953805d63ab6d0b3817db83b12f9ed10cf5c43b5b9753e658106faed25c42",
+        "source": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+        "bytes": 759587,
+        "durationWindowMs": 1750
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+      "creator": "Pupford",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Existing local footage; private evaluation only, no redistribution or training. Public creator source attribution does not grant a license."
+      },
+      "provenance": {
+        "localSource": "assets/training/doorway-wait/level-1.mp4",
+        "localSourceSha256": "e8ab43e11e4b301d6b2b8396f572ff89a04a98e5c5dae8398f81d636320c929f",
+        "localTrimSeconds": [
+          3,
+          4.75
+        ],
+        "originalRangeSeconds": [
+          59.733333,
+          61.483333
+        ],
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, no interpolation or intentional speed changes.",
+        "sourceTimingReference": "docs/train-youtube-section1.md"
+      },
+      "analysisPath": "../../../.expo/hold-validation-results/sit-platform-b.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 1750,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "single-dog",
+        "sit",
+        "side-oblique",
+        "reward-hand"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 1750,
+            "pose": "sit"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 1750,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-corpus/sit-platform-b-8fps.jpg",
+        "notes": "Hindquarters stay on platform through reward delivery. Head/forepaw movement does not lift the hindquarters. Same dog/source as sit-platform-a; not an independent dog or held-out Sit example.",
+        "cuePolicy": "Clip zero is an evaluation gate; original video has no observed PAWS cue."
+      }
+    },
+    {
+      "id": "down-sofa-b",
+      "dataKind": "real-video",
+      "split": "calibration",
+      "sourceGroup": "terriehayward-cwJEiyZvzZk",
+      "videoPath": "../../../.hold-validation-media/down-sofa-b.mp4",
+      "sha256": "b4199c83f191715b6cc83bb05c3a00c869c6d98c620eee12b68711e715e539b4",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/down-sofa-b.mp4",
+        "sha256": "b4199c83f191715b6cc83bb05c3a00c869c6d98c620eee12b68711e715e539b4",
+        "source": "https://www.youtube.com/watch?v=cwJEiyZvzZk",
+        "bytes": 318334,
+        "durationWindowMs": 2500
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=cwJEiyZvzZk",
+      "creator": "Terrie Hayward",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Existing local footage; private evaluation only, no redistribution or training. Public creator source attribution does not grant a license."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-3-2/level-1.mp4",
+        "localSourceSha256": "628a9aed522ab4cd2d612affde0d31306c64aa3181ad2973e8ae73717eb466d0",
+        "localTrimSeconds": [
+          2,
+          4.5
+        ],
+        "originalRangeSeconds": [
+          150.25,
+          152.75
+        ],
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, no interpolation or intentional speed changes.",
+        "sourceTimingReference": "scripts/training-youtube-sources.json#3-2/01"
+      },
+      "analysisPath": "../../../.expo/hold-validation-results/down-sofa-b.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 2500,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "single-dog",
+        "down",
+        "side-oblique",
+        "sofa"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 2500,
+            "pose": "down"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 2500,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-corpus/down-sofa-b-8fps.jpg",
+        "notes": "Dog lies chest-down on couch, forelegs extended, hindquarters resting throughout. Far-side limbs overlap and nearby handler is visible. Continuous local shot; source on-screen clicker graphic appears at right, not over the dog.",
+        "cuePolicy": "Clip zero is an evaluation gate; original video has no observed PAWS cue."
+      }
+    },
+    {
+      "id": "negative-stand",
+      "dataKind": "real-video",
+      "split": "calibration",
+      "sourceGroup": "pupford-s0gz8sOZsWw",
+      "videoPath": "../../../.hold-validation-media/negative-stand.mp4",
+      "sha256": "b73c7174ee1d4cb7cc668dbf4ac50678363d82880e39ed6c543955dce0434579",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/negative-stand.mp4",
+        "sha256": "b73c7174ee1d4cb7cc668dbf4ac50678363d82880e39ed6c543955dce0434579",
+        "source": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+        "bytes": 618241,
+        "durationWindowMs": 1000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+      "creator": "Pupford",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Existing local footage; private evaluation only, no redistribution or training. Public creator source attribution does not grant a license."
+      },
+      "provenance": {
+        "localSource": "assets/training/doorway-wait/level-1.mp4",
+        "localSourceSha256": "e8ab43e11e4b301d6b2b8396f572ff89a04a98e5c5dae8398f81d636320c929f",
+        "localTrimSeconds": [
+          1,
+          2
+        ],
+        "originalRangeSeconds": [
+          57.733333,
+          58.733333
+        ],
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, no interpolation or intentional speed changes.",
+        "sourceTimingReference": "docs/train-youtube-section1.md"
+      },
+      "analysisPath": "../../../.expo/hold-validation-results/negative-stand.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 1000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "single-dog",
+        "standing",
+        "walking"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 1000,
+            "pose": "other"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-corpus/negative-stand-8fps.jpg",
+        "notes": "Dog finishes stepping onto platform, then stands/walks on all four legs; hindquarters are not supported by platform. Brief moving limb positions at the start remain non-target. Same source as Sit cases.",
+        "cuePolicy": "Clip zero is an evaluation gate; original video has no observed PAWS cue."
+      }
+    },
+    {
+      "id": "negative-no-dog",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "commons-batumi-vitalyzdanevich",
+      "videoPath": "../../../.hold-validation-media/negative-no-dog.mp4",
+      "sha256": "7a1629c0f543e0729f52ed63c13d4162497d93a0f3e1fb8ce46382e4dc7da938",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/negative-no-dog.mp4",
+        "sha256": "7a1629c0f543e0729f52ed63c13d4162497d93a0f3e1fb8ce46382e4dc7da938",
+        "source": "https://commons.wikimedia.org/wiki/File:Batumi2025dog-laying-relax.webm",
+        "bytes": 1571767,
+        "durationWindowMs": 1000
+      },
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Batumi2025dog-laying-relax.webm",
+      "creator": "Vitaly Zdanevich",
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "redistributionAllowed": true,
+        "attribution": "Vitaly Zdanevich; Batumi2025dog-laying-relax.webm; Wikimedia Commons; CC BY 4.0. Trimmed first second, audio removed and transcoded."
+      },
+      "provenance": {
+        "localSource": ".expo/hold-validation-corpus/Batumi2025dog-laying-relax.webm",
+        "localSourceSha256": "ab9f3d3e5e8b696e0b4430f4370bb5082e4c5c64a9cffece0445f5fc1a8f423e",
+        "localTrimSeconds": [
+          0,
+          1
+        ],
+        "originalRangeSeconds": [
+          0,
+          1
+        ],
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, no interpolation or intentional speed changes.",
+        "sourceTimingReference": "Wikimedia Commons original download"
+      },
+      "analysisPath": "../../../.expo/hold-validation-results/negative-no-dog.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 1000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "no-dog",
+        "portrait",
+        "camera-motion"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 1000,
+            "pose": "unknown"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-corpus/negative-no-dog-8fps.jpg",
+        "notes": "Only pavement/curb visible for the selected first second. A dog enters later in the original and is deliberately outside this trim. Real camera footage, not generated empty-room media.",
+        "cuePolicy": "Clip zero is an evaluation gate; original video has no observed PAWS cue."
+      }
+    },
+    {
+      "id": "negative-occluded",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "dogkind-2O0T7FijIEE",
+      "videoPath": "../../../.hold-validation-media/negative-occluded.mp4",
+      "sha256": "60f54aa35dfd46187a7d5a86b439278435f089a20f3a87325efa4564bc50f13a",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/negative-occluded.mp4",
+        "sha256": "60f54aa35dfd46187a7d5a86b439278435f089a20f3a87325efa4564bc50f13a",
+        "source": "https://www.youtube.com/watch?v=2O0T7FijIEE",
+        "bytes": 407873,
+        "durationWindowMs": 3500
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=2O0T7FijIEE",
+      "creator": "Dogkind",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Existing local footage; private evaluation only, no redistribution or training. Public creator source attribution does not grant a license."
+      },
+      "provenance": {
+        "localSource": "assets/training/furniture-boundary/level-4.mp4",
+        "localSourceSha256": "cdf8267f70ba9239cbc45ff26681c4afd081f0cbb8133166bd6744959163de1f",
+        "localTrimSeconds": [
+          0,
+          3.5
+        ],
+        "originalRangeSeconds": [
+          1017.84,
+          1021.34
+        ],
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, no interpolation or intentional speed changes.",
+        "sourceTimingReference": "docs/train-youtube-section1.md"
+      },
+      "analysisPath": "../../../.expo/hold-validation-results/negative-occluded.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 3500,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "single-dog",
+        "occluded-limbs",
+        "distant",
+        "bed"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3500,
+            "pose": "unknown"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-corpus/negative-occluded-8fps.jpg",
+        "notes": "Dog torso/head resting on bed are visible, but paws and lower body are concealed by bed edge at small image scale. Actual posture may be Down; scored as unknown because the requested full posture cannot be established from visible limb evidence. This is a visibility rejection test, not proof that the dog failed a Down.",
+        "cuePolicy": "Clip zero is an evaluation gate; original video has no observed PAWS cue."
+      }
+    },
+    {
+      "id": "sit-transition",
+      "dataKind": "real-video",
+      "split": "calibration",
+      "sourceGroup": "pupford-s0gz8sOZsWw",
+      "videoPath": "../../../.hold-validation-media/sit-transition.mp4",
+      "sha256": "9da951a302cba1ecc9a3fcf4cf68361c2d175601b87f6d040ca9b806ec4500ef",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/sit-transition.mp4",
+        "sha256": "9da951a302cba1ecc9a3fcf4cf68361c2d175601b87f6d040ca9b806ec4500ef",
+        "source": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+        "bytes": 2544116,
+        "durationWindowMs": 5500
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+      "creator": "Pupford",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Existing local footage; private evaluation only, no redistribution or training. Public creator source attribution does not grant a license."
+      },
+      "provenance": {
+        "localSource": "assets/training/doorway-wait/level-1.mp4",
+        "localSourceSha256": "e8ab43e11e4b301d6b2b8396f572ff89a04a98e5c5dae8398f81d636320c929f",
+        "localTrimSeconds": [
+          1,
+          6.5
+        ],
+        "originalRangeSeconds": [
+          57.733333,
+          63.233333
+        ],
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, no interpolation or intentional speed changes.",
+        "sourceTimingReference": "docs/train-youtube-section1.md"
+      },
+      "analysisPath": "../../../.expo/hold-validation-results/sit-transition.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 5500,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "single-dog",
+        "sit",
+        "stand-to-sit-to-stand",
+        "timing"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 250,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 1375,
+            "pose": "other"
+          },
+          {
+            "startMs": 1375,
+            "endMs": 1625,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 1625,
+            "endMs": 4375,
+            "pose": "sit"
+          },
+          {
+            "startMs": 4375,
+            "endMs": 4625,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 4625,
+            "endMs": 5500,
+            "pose": "other"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 1625,
+          "endMs": 4375,
+          "censored": false,
+          "boundaryUncertaintyMs": 250
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-corpus/sit-transition-8fps.jpg",
+        "notes": "Standing/walking, hindquarters lower, stable Sit, then hindquarters rise back to standing. Transition bands are deliberately unknown rather than inferred frame-exact. Overlaps sit-platform-b and negative-stand; keep grouped in calibration and do not count as independent events.",
+        "cuePolicy": "Clip zero is an evaluation gate; original video has no observed PAWS cue."
+      }
+    }
+  ],
+  "limitations": [
+    "Convenience smoke corpus, not a representative or statistically independent dog benchmark.",
+    "Both steady Sit clips and the Sit transition use the same dog/source in calibration; there is no independent held-out Sit dog.",
+    "Source-video excerpts are not PAWS camera recordings. Cue is clip zero, not an observed app cue; this cannot validate app cue alignment, live timing or camera pipeline.",
+    "Single agent visual labels from 8 fps contact sheets; no expert or human adjudication. +/-125 ms stable interval boundaries, +/-250 ms transition boundaries.",
+    "Some positives have self-occluded far limbs, frontal obliqueness or a small dog in frame. Human visual pose correctness does not guarantee native keypoints meet conservative product visibility rules.",
+    "If any held-out result informs tuning, move its entire source group to calibration and collect a fresh held-out source.",
+    "No actual native model output or inferred test result is included in this manifest."
+  ]
+}

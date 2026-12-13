@@ -1,0 +1,246 @@
+{
+  "realAppRender": true,
+  "twoAuthenticatedSessions": true,
+  "sqlBacked": true,
+  "nativeCameraCaptured": false,
+  "judgments": "manual dev inputs: R1 both pass; R2 Rumi passes, Bean misses",
+  "completedRounds": 2,
+  "completedTurns": 4,
+  "totalRounds": 3,
+  "frames": [
+    {
+      "file": "00-choose-toys.png",
+      "description": "Choose three shared objects, from smaller to larger",
+      "device": "Rumi",
+      "round": 1,
+      "turn": 1,
+      "phase": "setup",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 0
+        },
+        {
+          "name": "Bean",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "file": "01-ready.png",
+      "description": "Both participants ready for the same objects",
+      "device": "Rumi",
+      "round": 1,
+      "turn": 1,
+      "phase": "setup",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 0
+        },
+        {
+          "name": "Bean",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "file": "02-r1-rumi-playing-rumi-view.png",
+      "description": "1: rumi performs; Rumi's perspective",
+      "device": "Rumi",
+      "round": 1,
+      "turn": 1,
+      "phase": "playing",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 0
+        },
+        {
+          "name": "Bean",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "file": "12-dev-control.png",
+      "description": "Explicit development judgment, not AI",
+      "device": "Rumi",
+      "round": 1,
+      "turn": 1,
+      "phase": "playing",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 0
+        },
+        {
+          "name": "Bean",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "file": "03-r1-rumi-result-rumi-view.png",
+      "description": "1: rumi passes; shared scores updated",
+      "device": "Rumi",
+      "round": 1,
+      "turn": 1,
+      "phase": "turn_result",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 1
+        },
+        {
+          "name": "Bean",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "file": "04-r1-bean-playing-rumi-view.png",
+      "description": "1: bean performs; Rumi's perspective",
+      "device": "Rumi",
+      "round": 1,
+      "turn": 2,
+      "phase": "playing",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 1
+        },
+        {
+          "name": "Bean",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "file": "05-r1-bean-playing-bean-view.png",
+      "description": "The same turn on Bean’s device",
+      "device": "Bean",
+      "round": 1,
+      "turn": 2,
+      "phase": "playing",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 1
+        },
+        {
+          "name": "Bean",
+          "score": 0
+        }
+      ]
+    },
+    {
+      "file": "06-r1-bean-result-rumi-view.png",
+      "description": "1: bean passes; shared scores updated",
+      "device": "Rumi",
+      "round": 1,
+      "turn": 2,
+      "phase": "turn_result",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 1
+        },
+        {
+          "name": "Bean",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "file": "07-r2-rumi-playing-rumi-view.png",
+      "description": "2: rumi performs; Rumi's perspective",
+      "device": "Rumi",
+      "round": 2,
+      "turn": 3,
+      "phase": "playing",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 1
+        },
+        {
+          "name": "Bean",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "file": "08-r2-rumi-result-rumi-view.png",
+      "description": "2: rumi passes; shared scores updated",
+      "device": "Rumi",
+      "round": 2,
+      "turn": 3,
+      "phase": "turn_result",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 2
+        },
+        {
+          "name": "Bean",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "file": "09-r2-bean-playing-rumi-view.png",
+      "description": "2: bean performs; Rumi's perspective",
+      "device": "Rumi",
+      "round": 2,
+      "turn": 4,
+      "phase": "playing",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 2
+        },
+        {
+          "name": "Bean",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "file": "10-r2-bean-result-rumi-view.png",
+      "description": "2: bean misses; shared scores updated",
+      "device": "Rumi",
+      "round": 2,
+      "turn": 4,
+      "phase": "turn_result",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 2
+        },
+        {
+          "name": "Bean",
+          "score": 1
+        }
+      ]
+    },
+    {
+      "file": "11-round3-next.png",
+      "description": "Two shared rounds finished; third round is next, not game complete",
+      "device": "Rumi",
+      "round": 3,
+      "turn": 5,
+      "phase": "handoff",
+      "scores": [
+        {
+          "name": "Rumi",
+          "score": 2
+        },
+        {
+          "name": "Bean",
+          "score": 1
+        }
+      ]
+    }
+  ]
+}

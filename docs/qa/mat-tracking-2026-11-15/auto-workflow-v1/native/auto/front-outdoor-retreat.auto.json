@@ -1,0 +1,578 @@
+{
+  "kind" : "production-live-mat-scan-replay",
+  "limitation" : "Annotation-centroid taps on stored real frames; no iPhone capture or end-to-end tap latency validation.",
+  "osVersion" : "Version 26.4.1 (Build 25E253)",
+  "platform" : "macOS",
+  "queries" : [
+    {
+      "actualVideoMs" : 500,
+      "baseline" : {
+        "candidates" : [
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.62320071458816528,
+                "y" : 0.33820897340774536
+              },
+              {
+                "x" : 0.68774837255477905,
+                "y" : 0.32447081804275513
+              },
+              {
+                "x" : 0.70836102962493896,
+                "y" : 0.36192375421524048
+              },
+              {
+                "x" : 0.65691572427749634,
+                "y" : 0.37805110216140747
+              }
+            ]
+          },
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.12351708114147186,
+                "y" : 0.14019966125488281
+              },
+              {
+                "x" : 0.23202106356620789,
+                "y" : 0.1425546407699585
+              },
+              {
+                "x" : 0.23799760639667511,
+                "y" : 0.16605854034423828
+              },
+              {
+                "x" : 0.12116887420415878,
+                "y" : 0.16566157341003418
+              }
+            ]
+          },
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.46825596690177917,
+                "y" : 0.015181243419647217
+              },
+              {
+                "x" : 0.54014474153518677,
+                "y" : 0.0099295377731323242
+              },
+              {
+                "x" : 0.52119612693786621,
+                "y" : 0.054265975952148438
+              },
+              {
+                "x" : 0.46041533350944519,
+                "y" : 0.057141602039337158
+              }
+            ]
+          },
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.68212854862213135,
+                "y" : 0.019059121608734131
+              },
+              {
+                "x" : 0.74702566862106323,
+                "y" : 0.028304338455200195
+              },
+              {
+                "x" : 0.74848884344100952,
+                "y" : 0.071302831172943115
+              },
+              {
+                "x" : 0.68906593322753906,
+                "y" : 0.071302831172943115
+              }
+            ]
+          },
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.88927543163299561,
+                "y" : 0.69264218211174011
+              },
+              {
+                "x" : 0.96508204936981201,
+                "y" : 0.6933043897151947
+              },
+              {
+                "x" : 0.98348164558410645,
+                "y" : 0.72321611642837524
+              },
+              {
+                "x" : 0.84713840484619141,
+                "y" : 0.7306438684463501
+              }
+            ]
+          },
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.15632978081703186,
+                "y" : 0.0086966156959533691
+              },
+              {
+                "x" : 0.25191155076026917,
+                "y" : 0.012385427951812744
+              },
+              {
+                "x" : 0.26413658261299133,
+                "y" : 0.049295783042907715
+              },
+              {
+                "x" : 0.17329612374305725,
+                "y" : 0.049295783042907715
+              }
+            ]
+          },
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.34458905458450317,
+                "y" : 0.013905048370361328
+              },
+              {
+                "x" : 0.41943392157554626,
+                "y" : 0.0080877542495727539
+              },
+              {
+                "x" : 0.45020994544029236,
+                "y" : 0.052259206771850586
+              },
+              {
+                "x" : 0.3515009880065918,
+                "y" : 0.052548527717590332
+              }
+            ]
+          },
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.78340858221054077,
+                "y" : 0.029688894748687744
+              },
+              {
+                "x" : 0.87703025341033936,
+                "y" : 0.0107840895652771
+              },
+              {
+                "x" : 0.87245023250579834,
+                "y" : 0.073519468307495117
+              },
+              {
+                "x" : 0.80094701051712036,
+                "y" : 0.074576377868652344
+              }
+            ]
+          }
+        ],
+        "frameHeight" : 640,
+        "frameWidth" : 360,
+        "selectedIndex" : null,
+        "source" : "old-single-frame-rectangle-heuristic",
+        "timestampMs" : 500,
+        "version" : 1
+      },
+      "baselineProcessingMs" : 21.077166666657376,
+      "frameHeight" : 640,
+      "frameId" : 5,
+      "frameWidth" : 360,
+      "id" : "front-outdoor-retreat-500",
+      "live" : {
+        "candidates" : [
+
+        ],
+        "frameHeight" : 640,
+        "frameId" : 5,
+        "frameWidth" : 360,
+        "hostTimeMs" : 500,
+        "requestId" : "front-outdoor-retreat-500",
+        "selectedIndex" : null,
+        "source" : "apple-vision-live-rectangles-v2",
+        "timestampMs" : 500,
+        "version" : 2
+      },
+      "liveDiagnostic" : {
+        "clearMargin" : true,
+        "distinctCount" : 0,
+        "rawRectangleCounts" : [
+          11,
+          9,
+          11
+        ],
+        "requestFrameId" : 5,
+        "returnedCount" : 0,
+        "returnedFrameId" : 5,
+        "selected" : false,
+        "tapCandidates" : [
+
+        ],
+        "validRectangleCounts" : [
+          5,
+          6,
+          8
+        ]
+      },
+      "liveProcessingMs" : 91.016000000010422,
+      "manualSeedSupplied" : false,
+      "referenceTimestampMs" : 500,
+      "tap" : {
+        "x" : 0.43749999999999994,
+        "y" : 0.48554687499999999
+      },
+      "warmFrames" : [
+        {
+          "actualVideoMs" : 0,
+          "frameId" : 0,
+          "requestedVideoMs" : 0
+        },
+        {
+          "actualVideoMs" : 100,
+          "frameId" : 1,
+          "requestedVideoMs" : 100
+        },
+        {
+          "actualVideoMs" : 200,
+          "frameId" : 2,
+          "requestedVideoMs" : 200
+        },
+        {
+          "actualVideoMs" : 300,
+          "frameId" : 3,
+          "requestedVideoMs" : 300
+        },
+        {
+          "actualVideoMs" : 400,
+          "frameId" : 4,
+          "requestedVideoMs" : 400
+        },
+        {
+          "actualVideoMs" : 500,
+          "frameId" : 5,
+          "requestedVideoMs" : 500
+        }
+      ]
+    },
+    {
+      "actualVideoMs" : 1000,
+      "baseline" : {
+        "candidates" : [
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.51054477691650391,
+                "y" : 0.17826163768768311
+              },
+              {
+                "x" : 0.62766534090042114,
+                "y" : 0.17868655920028687
+              },
+              {
+                "x" : 0.63417869806289673,
+                "y" : 0.20284777879714966
+              },
+              {
+                "x" : 0.50852775573730469,
+                "y" : 0.20317840576171875
+              }
+            ]
+          },
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.5304456353187561,
+                "y" : 0.46018898487091064
+              },
+              {
+                "x" : 0.66943717002868652,
+                "y" : 0.4514843225479126
+              },
+              {
+                "x" : 0.65186470746994019,
+                "y" : 0.5144609808921814
+              },
+              {
+                "x" : 0.50850701332092285,
+                "y" : 0.48484706878662109
+              }
+            ]
+          },
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.80692899227142334,
+                "y" : 0.12066143751144409
+              },
+              {
+                "x" : 0.96431612968444824,
+                "y" : 0.1711885929107666
+              },
+              {
+                "x" : 0.93405908346176147,
+                "y" : 0.24199539422988892
+              },
+              {
+                "x" : 0.80692899227142334,
+                "y" : 0.24616813659667969
+              }
+            ]
+          }
+        ],
+        "frameHeight" : 640,
+        "frameWidth" : 360,
+        "selectedIndex" : null,
+        "source" : "old-single-frame-rectangle-heuristic",
+        "timestampMs" : 1000,
+        "version" : 1
+      },
+      "baselineProcessingMs" : 8.0501666666634719,
+      "frameHeight" : 640,
+      "frameId" : 7,
+      "frameWidth" : 360,
+      "id" : "front-outdoor-retreat-1000",
+      "live" : {
+        "candidates" : [
+
+        ],
+        "frameHeight" : 640,
+        "frameId" : 7,
+        "frameWidth" : 360,
+        "hostTimeMs" : 1000,
+        "requestId" : "front-outdoor-retreat-1000",
+        "selectedIndex" : null,
+        "source" : "apple-vision-live-rectangles-v2",
+        "timestampMs" : 1000,
+        "version" : 2
+      },
+      "liveDiagnostic" : {
+        "clearMargin" : true,
+        "distinctCount" : 0,
+        "rawRectangleCounts" : [
+          8,
+          8,
+          6
+        ],
+        "requestFrameId" : 7,
+        "returnedCount" : 0,
+        "returnedFrameId" : 7,
+        "selected" : false,
+        "tapCandidates" : [
+
+        ],
+        "validRectangleCounts" : [
+          4,
+          4,
+          3
+        ]
+      },
+      "liveProcessingMs" : 23.65479166665807,
+      "manualSeedSupplied" : false,
+      "referenceTimestampMs" : 1000,
+      "tap" : {
+        "x" : 0.43472222222222223,
+        "y" : 0.46953124999999996
+      },
+      "warmFrames" : [
+        {
+          "actualVideoMs" : 300,
+          "frameId" : 0,
+          "requestedVideoMs" : 300
+        },
+        {
+          "actualVideoMs" : 400,
+          "frameId" : 1,
+          "requestedVideoMs" : 400
+        },
+        {
+          "actualVideoMs" : 500,
+          "frameId" : 2,
+          "requestedVideoMs" : 500
+        },
+        {
+          "actualVideoMs" : 600,
+          "frameId" : 3,
+          "requestedVideoMs" : 600
+        },
+        {
+          "actualVideoMs" : 700,
+          "frameId" : 4,
+          "requestedVideoMs" : 700
+        },
+        {
+          "actualVideoMs" : 800,
+          "frameId" : 5,
+          "requestedVideoMs" : 800
+        },
+        {
+          "actualVideoMs" : 900,
+          "frameId" : 6,
+          "requestedVideoMs" : 900
+        },
+        {
+          "actualVideoMs" : 1000,
+          "frameId" : 7,
+          "requestedVideoMs" : 1000
+        }
+      ]
+    },
+    {
+      "actualVideoMs" : 1500,
+      "baseline" : {
+        "candidates" : [
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.65465205907821655,
+                "y" : 0.70852389931678772
+              },
+              {
+                "x" : 0.76072418689727783,
+                "y" : 0.74309298396110535
+              },
+              {
+                "x" : 0.71730035543441772,
+                "y" : 0.7587762176990509
+              },
+              {
+                "x" : 0.63764947652816772,
+                "y" : 0.72973567247390747
+              }
+            ]
+          },
+          {
+            "confidence" : 1,
+            "corners" : [
+              {
+                "x" : 0.88296908140182495,
+                "y" : 0.56697222590446472
+              },
+              {
+                "x" : 0.95713698863983154,
+                "y" : 0.56464108824729919
+              },
+              {
+                "x" : 0.96636784076690674,
+                "y" : 0.60922926664352417
+              },
+              {
+                "x" : 0.88502007722854614,
+                "y" : 0.60842561721801758
+              }
+            ]
+          }
+        ],
+        "frameHeight" : 640,
+        "frameWidth" : 360,
+        "selectedIndex" : null,
+        "source" : "old-single-frame-rectangle-heuristic",
+        "timestampMs" : 1500,
+        "version" : 1
+      },
+      "baselineProcessingMs" : 8.5595416666564006,
+      "frameHeight" : 640,
+      "frameId" : 7,
+      "frameWidth" : 360,
+      "id" : "front-outdoor-retreat-1500",
+      "live" : {
+        "candidates" : [
+
+        ],
+        "frameHeight" : 640,
+        "frameId" : 7,
+        "frameWidth" : 360,
+        "hostTimeMs" : 1500,
+        "requestId" : "front-outdoor-retreat-1500",
+        "selectedIndex" : null,
+        "source" : "apple-vision-live-rectangles-v2",
+        "timestampMs" : 1500,
+        "version" : 2
+      },
+      "liveDiagnostic" : {
+        "clearMargin" : true,
+        "distinctCount" : 0,
+        "rawRectangleCounts" : [
+          10,
+          5,
+          9
+        ],
+        "requestFrameId" : 7,
+        "returnedCount" : 0,
+        "returnedFrameId" : 7,
+        "selected" : false,
+        "tapCandidates" : [
+
+        ],
+        "validRectangleCounts" : [
+          8,
+          4,
+          4
+        ]
+      },
+      "liveProcessingMs" : 23.221208333339405,
+      "manualSeedSupplied" : false,
+      "referenceTimestampMs" : 1500,
+      "tap" : {
+        "x" : 0.41180555555555554,
+        "y" : 0.46093749999999994
+      },
+      "warmFrames" : [
+        {
+          "actualVideoMs" : 800,
+          "frameId" : 0,
+          "requestedVideoMs" : 800
+        },
+        {
+          "actualVideoMs" : 900,
+          "frameId" : 1,
+          "requestedVideoMs" : 900
+        },
+        {
+          "actualVideoMs" : 1000,
+          "frameId" : 2,
+          "requestedVideoMs" : 1000
+        },
+        {
+          "actualVideoMs" : 1100,
+          "frameId" : 3,
+          "requestedVideoMs" : 1100
+        },
+        {
+          "actualVideoMs" : 1200,
+          "frameId" : 4,
+          "requestedVideoMs" : 1200
+        },
+        {
+          "actualVideoMs" : 1300,
+          "frameId" : 5,
+          "requestedVideoMs" : 1300
+        },
+        {
+          "actualVideoMs" : 1400,
+          "frameId" : 6,
+          "requestedVideoMs" : 1400
+        },
+        {
+          "actualVideoMs" : 1500,
+          "frameId" : 7,
+          "requestedVideoMs" : 1500
+        }
+      ]
+    }
+  ],
+  "version" : 1
+}

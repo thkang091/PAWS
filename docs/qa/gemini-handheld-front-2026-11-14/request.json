@@ -1,0 +1,99 @@
+{
+  "model": "gemini-4-hydrogen",
+  "store": false,
+  "input": [
+    {
+      "type": "video",
+      "data": "<BASE64_FROM_FROZEN_VIDEO>",
+      "mime_type": "video/mp4",
+      "processing": {
+        "type": "static",
+        "fps": 8
+      }
+    },
+    {
+      "type": "text",
+      "text": "Analyze only the visible dog in this silent, continuous 20-second video.\nReturn a chronological posture timeline over the full interval 00:00.000 to 00:20.000.\nUse these operational definitions:\n- sit: hindquarters resting on the ground, front legs supporting an upright chest.\n- down: chest/torso lowered to rest on the ground with forelegs extended or folded.\n- stand: torso supported above the ground on legs; include walking in this posture class.\n- unknown: transition between postures, occlusion, insufficient visible evidence, no dog,\n  or ambiguity between the definitions. Do not guess the hidden hind legs from the head alone.\nUse temporal visual evidence and body-ground relations. Distinguish camera motion from\ndog motion using the background. Do not interpret a change in image position alone as\nthe dog walking. A turned head alone does not change body posture.\nFor each segment give startMs/endMs in integer milliseconds relative to this clip,\npose, dogMotion (stationary/moving/transitioning/unknown),\ncameraMotion (still/moving/unknown), a short visible-evidence description, and\nany visibility limitation. Use English for evidence text.\nSegments must be sorted, contiguous, non-overlapping, start at 0 and end at 20000.\nDo not smooth across an ambiguous transition. Use unknown intervals explicitly.\nEstimate boundaries only as precisely as the imagery supports; report overall\nboundaryUncertaintyMs. Sampling is requested at 8 FPS, but this does not establish\n125 ms timing accuracy. Do not invent joint coordinates or occluded body parts.\nDo not award game scores or infer emotion. No reference timeline is supplied.\n"
+    }
+  ],
+  "response_format": {
+    "type": "text",
+    "mime_type": "application/json",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "startMs": {
+                "type": "integer"
+              },
+              "endMs": {
+                "type": "integer"
+              },
+              "pose": {
+                "type": "string",
+                "enum": [
+                  "sit",
+                  "down",
+                  "stand",
+                  "unknown"
+                ]
+              },
+              "dogMotion": {
+                "type": "string",
+                "enum": [
+                  "stationary",
+                  "moving",
+                  "transitioning",
+                  "unknown"
+                ]
+              },
+              "cameraMotion": {
+                "type": "string",
+                "enum": [
+                  "still",
+                  "moving",
+                  "unknown"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "visibilityLimitations": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "startMs",
+              "endMs",
+              "pose",
+              "dogMotion",
+              "cameraMotion",
+              "evidence",
+              "visibilityLimitations"
+            ]
+          }
+        },
+        "boundaryUncertaintyMs": {
+          "type": "integer"
+        },
+        "overallObservations": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "segments",
+        "boundaryUncertaintyMs",
+        "overallObservations"
+      ]
+    }
+  },
+  "generation_config": {
+    "max_output_tokens": 12000,
+    "thinking_level": "high",
+    "thinking_summaries": "none"
+  }
+}

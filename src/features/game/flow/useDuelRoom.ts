@@ -4,6 +4,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { getSupabaseClient } from "@/lib/supabase";
 import { useAuth } from "@/providers/AuthProvider";
+import { DEFAULT_DUEL_GAME_ID, type DuelGameId } from "../duel/duelFlow";
 import {
   createDuelRequestId, DuelRoomApi, duelErrorCode, duelErrorMessage, duelStateFromSnapshot, normalizeDuelCode,
   type DuelRoomOperation, type DuelRoomSnapshot,
@@ -312,7 +313,7 @@ export class DuelRoomController {
   }
 
   ready(ready: boolean): Promise<boolean> { return this.roomCommand("ready", roomId => this.api.ready(roomId, ready), !ready); }
-  select(): Promise<boolean> { return this.roomCommand("select", roomId => this.api.select(roomId)); }
+  select(game: DuelGameId = DEFAULT_DUEL_GAME_ID): Promise<boolean> { return this.roomCommand("select", roomId => this.api.select(roomId, game)); }
   start(): Promise<boolean> { return this.roomCommand("start", roomId => this.api.start(roomId)); }
   resetRound(): Promise<boolean> { return this.roomCommand("reset", roomId => this.api.reset(roomId)); }
 
@@ -413,7 +414,7 @@ export function useDuelRoom() {
   const create = useCallback((dogId?: string | null) => withController(current => current.create(dogId)), [withController]);
   const join = useCallback((code: string, dogId?: string | null) => withController(current => current.join(code, dogId)), [withController]);
   const ready = useCallback((value: boolean) => withController(current => current.ready(value)), [withController]);
-  const select = useCallback(() => withController(current => current.select()), [withController]);
+  const select = useCallback((game: DuelGameId = DEFAULT_DUEL_GAME_ID) => withController(current => current.select(game)), [withController]);
   const start = useCallback(() => withController(current => current.start()), [withController]);
   const leave = useCallback(() => withController(current => current.leave()), [withController]);
   const resetRound = useCallback(() => withController(current => current.resetRound()), [withController]);

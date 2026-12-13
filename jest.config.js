@@ -1,12 +1,14 @@
 /** @type {import('jest').Config} */
 module.exports = {
   testEnvironment: "node",
+  modulePathIgnorePatterns: ["<rootDir>/.expo/"],
   transform: {
     "^.+\\.tsx?$": [
       "ts-jest",
       {
         tsconfig: {
           strict: false,
+          allowImportingTsExtensions: true,
           esModuleInterop: true,
         },
       },

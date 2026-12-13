@@ -1,0 +1,19 @@
+{
+  "recordedBeforeInference": true,
+  "gameId": "longest-sit",
+  "stance": "sit",
+  "cueVideoMs": 0,
+  "idealVisibleEvidence": "one same dog, stationary sit throughout 0..20000; camera motion does not count as dog motion",
+  "idealRuleResult": {
+    "status": "verified",
+    "scoreMs": 20000,
+    "reasonCode": "cap_reached",
+    "capped": true
+  },
+  "highScoreCriterion": {
+    "status": "verified",
+    "minimumScoreMs": 19000,
+    "maximumScoreMs": 20000
+  },
+  "limitations": "Loop cuts may introduce ambiguity; preserve the actual returned result and do not change the scoring rules or prompt to obtain a high score. Positive result does not prove a genuine continuous hold."
+}

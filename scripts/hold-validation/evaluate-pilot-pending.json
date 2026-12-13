@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "production": {
+    "rulesVersion": "longest-hold-side-view-v1",
+    "method": "On-device posture check",
+    "files": [
+      {
+        "file": "src/features/game/flow/longestHoldVerification.ts",
+        "sha256": "853a1206c0e79bf68024f0e219f365ec33858838b6e62f775ade6b6687df1a5c"
+      },
+      {
+        "file": "src/features/game/flow/longestHoldRecords.ts",
+        "sha256": "5c15d35a099262eb334a7cc1fd536c02c1b015e130d0d8587fc1ba09da17c8dd"
+      },
+      {
+        "file": "modules/paws-pose/ios/HoldPoseExtractor.swift",
+        "sha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b"
+      }
+    ]
+  },
+  "scoreContract": {
+    "unit": "milliseconds",
+    "formula": "floor(endMs - startMs)",
+    "accuracyWeightedFormula": false,
+    "confidenceMeaning": "Keypoint observation confidence gates evidence; it is not action accuracy or a score weight.",
+    "rightCensoredMeaning": "capped=true reports a minimum observed duration, not a completed maximum hold."
+  },
+  "interpretation": [
+    "Real-video and synthetic cases are never pooled.",
+    "Zero-denominator rates are null, never 100%.",
+    "Unknown predictions are abstentions; ambiguous manual labels are excluded from accuracy denominators.",
+    "Frame metrics do not establish device, breed, or independent-dog generalization.",
+    "Agent visual review is not human adjudication. Native macOS results are not an iPhone runtime test.",
+    "Storage checks use production logic with an in-memory adapter, not AsyncStorage on a device."
+  ],
+  "totals": {
+    "declaredCases": 9,
+    "realVideoEvaluated": 0,
+    "syntheticEvaluated": 0,
+    "skippedCases": 9,
+    "errorCases": 0
+  },
+  "realVideo": {
+    "evaluatedCases": 0,
+    "uniqueVideos": 0,
+    "confusionMatrix": {
+      "sit": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "down": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "other": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "unknown": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      }
+    },
+    "matrixOrientation": "rows=manual label; columns=production prediction",
+    "knownGroundTruthFrames": 0,
+    "ambiguousGroundTruthFrames": 0,
+    "unknownPredictionsOnKnownFrames": 0,
+    "coverage": null,
+    "accuracyIncludingAbstentions": null,
+    "accuracyOnClassifiedKnownFrames": null,
+    "perClass": {
+      "sit": {
+        "truePositive": 0,
+        "predictedPositive": 0,
+        "actualPositive": 0,
+        "precision": null,
+        "recall": null
+      },
+      "down": {
+        "truePositive": 0,
+        "predictedPositive": 0,
+        "actualPositive": 0,
+        "precision": null,
+        "recall": null
+      },
+      "other": {
+        "truePositive": 0,
+        "predictedPositive": 0,
+        "actualPositive": 0,
+        "precision": null,
+        "recall": null
+      }
+    },
+    "diagnosticCounts": {},
+    "bySplit": {},
+    "duplicateFrameObservationsExcluded": 0,
+    "unlabelledFrameObservations": 0,
+    "scoreStatusCounts": {
+      "verified": 0,
+      "unclear": 0,
+      "not_performed": 0
+    },
+    "manuallyEligibleCases": 0,
+    "manuallyIneligibleCases": 0,
+    "falsePositiveVerifiedScores": 0,
+    "falsePositiveVerifiedScoreRate": null,
+    "eligibleCasesWithoutVerifiedScore": 0,
+    "verifiedScoresWithoutExpectedHoldAnnotation": 0,
+    "durationOverReportsBeyondAnnotationTolerance": 0,
+    "intervalsOutsideAnnotationTolerance": 0,
+    "holdIntervalErrorsMs": {
+      "matchedVerifiedCases": 0,
+      "startSigned": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "endSigned": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "durationSigned": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "startAbsolute": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "endAbsolute": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "durationAbsolute": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      }
+    },
+    "verifiedDurationDistributionMs": {
+      "sit": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "down": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      }
+    },
+    "storageContractFailures": [],
+    "groundTruthReviewers": []
+  },
+  "synthetic": {
+    "evaluatedCases": 0,
+    "uniqueVideos": 0,
+    "confusionMatrix": {
+      "sit": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "down": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "other": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "unknown": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      }
+    },
+    "matrixOrientation": "rows=manual label; columns=production prediction",
+    "knownGroundTruthFrames": 0,
+    "ambiguousGroundTruthFrames": 0,
+    "unknownPredictionsOnKnownFrames": 0,
+    "coverage": null,
+    "accuracyIncludingAbstentions": null,
+    "accuracyOnClassifiedKnownFrames": null,
+    "perClass": {
+      "sit": {
+        "truePositive": 0,
+        "predictedPositive": 0,
+        "actualPositive": 0,
+        "precision": null,
+        "recall": null
+      },
+      "down": {
+        "truePositive": 0,
+        "predictedPositive": 0,
+        "actualPositive": 0,
+        "precision": null,
+        "recall": null
+      },
+      "other": {
+        "truePositive": 0,
+        "predictedPositive": 0,
+        "actualPositive": 0,
+        "precision": null,
+        "recall": null
+      }
+    },
+    "diagnosticCounts": {},
+    "bySplit": {},
+    "duplicateFrameObservationsExcluded": 0,
+    "unlabelledFrameObservations": 0,
+    "scoreStatusCounts": {
+      "verified": 0,
+      "unclear": 0,
+      "not_performed": 0
+    },
+    "manuallyEligibleCases": 0,
+    "manuallyIneligibleCases": 0,
+    "falsePositiveVerifiedScores": 0,
+    "falsePositiveVerifiedScoreRate": null,
+    "eligibleCasesWithoutVerifiedScore": 0,
+    "verifiedScoresWithoutExpectedHoldAnnotation": 0,
+    "durationOverReportsBeyondAnnotationTolerance": 0,
+    "intervalsOutsideAnnotationTolerance": 0,
+    "holdIntervalErrorsMs": {
+      "matchedVerifiedCases": 0,
+      "startSigned": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "endSigned": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "durationSigned": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "startAbsolute": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "endAbsolute": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "durationAbsolute": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      }
+    },
+    "verifiedDurationDistributionMs": {
+      "sit": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "down": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      }
+    },
+    "storageContractFailures": [],
+    "groundTruthReviewers": []
+  },
+  "cases": [
+    {
+      "id": "sit-platform-a",
+      "dataKind": "real-video",
+      "status": "skipped",
+      "reason": "missing_native_output"
+    },
+    {
+      "id": "down-rug-a",
+      "dataKind": "real-video",
+      "status": "skipped",
+      "reason": "missing_native_output"
+    },
+    {
+      "id": "negative-multiple",
+      "dataKind": "real-video",
+      "status": "skipped",
+      "reason": "missing_native_output"
+    },
+    {
+      "id": "sit-platform-b",
+      "dataKind": "real-video",
+      "status": "skipped",
+      "reason": "missing_native_output"
+    },
+    {
+      "id": "down-sofa-b",
+      "dataKind": "real-video",
+      "status": "skipped",
+      "reason": "missing_native_output"
+    },
+    {
+      "id": "negative-stand",
+      "dataKind": "real-video",
+      "status": "skipped",
+      "reason": "missing_native_output"
+    },
+    {
+      "id": "negative-no-dog",
+      "dataKind": "real-video",
+      "status": "skipped",
+      "reason": "missing_native_output"
+    },
+    {
+      "id": "negative-occluded",
+      "dataKind": "real-video",
+      "status": "skipped",
+      "reason": "missing_native_output"
+    },
+    {
+      "id": "sit-transition",
+      "dataKind": "real-video",
+      "status": "skipped",
+      "reason": "missing_native_output"
+    }
+  ],
+  "manifestSha256": "74fab2cc5839a212620ee0a357620ffc689df2d03ba48e82976498bd45bdc630"
+}

@@ -1,0 +1,128 @@
+{
+  "kind": "web-rendering-only",
+  "realCameraExecuted": false,
+  "checks": [
+    {
+      "stage": "holding",
+      "file": "ui-fixture-holding-390.png",
+      "width": 390,
+      "height": 844,
+      "fixture": true,
+      "text": "Longest Down\nDevelopment fixture · no camera or record\n00:12\nDown & stay\nHolding · live estimate\nThe video check confirms your hold time.\nStop recording",
+      "horizontalOverflow": false,
+      "stopButton": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "fullyVisible": true
+      },
+      "clockLabel": "Recording. Time remaining",
+      "clockValue": null
+    },
+    {
+      "stage": "holding",
+      "file": "ui-fixture-holding-320.png",
+      "width": 320,
+      "height": 700,
+      "fixture": true,
+      "text": "Longest Down\nDevelopment fixture · no camera or record\n00:12\nDown & stay\nHolding · live estimate\nThe video check confirms your hold time.\nStop recording",
+      "horizontalOverflow": false,
+      "stopButton": {
+        "x": 24,
+        "y": 628,
+        "width": 272,
+        "height": 56,
+        "fullyVisible": true
+      },
+      "clockLabel": "Recording. Time remaining",
+      "clockValue": null
+    },
+    {
+      "stage": "ready",
+      "file": "ui-fixture-ready-390.png",
+      "width": 390,
+      "height": 844,
+      "fixture": true,
+      "text": "Longest Sit\nDevelopment fixture · no camera or record\nCancel\nReady…\n3",
+      "horizontalOverflow": false,
+      "stopButton": null
+    },
+    {
+      "stage": "sit",
+      "file": "ui-fixture-sit-390.png",
+      "width": 390,
+      "height": 844,
+      "fixture": true,
+      "text": "Longest Sit\nDevelopment fixture · no camera or record\n00:20\nSit & stay\nWaiting for a sit\nThe video check confirms your hold time.\nStop recording\nSit!",
+      "horizontalOverflow": false,
+      "stopButton": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "fullyVisible": true
+      },
+      "clockLabel": "Recording. Time remaining",
+      "clockValue": null
+    },
+    {
+      "stage": "instructions",
+      "title": "PAWS",
+      "url": "http://localhost:8082/game/play/longest-sit?mode=solo",
+      "text": "Solo\n20-second challenge\nLongest Sit / Down\nChoose a sit or down and try for your own best hold.\nLongest hold\nHow to play\n1\nChoose Sit or Down. Film your dog's full body from the side with all four paws visible.\n2\nReady… then Sit! or Down! The timer counts down from the cue.\n3\nTap Stop recording after your dog changes pose, or wait for the timer. Check the video to save the verified hold on this device.\nBring along\nA quiet spot and somewhere to prop your phone.\nSet up camera",
+      "controls": [
+        {
+          "role": "button",
+          "label": "Back",
+          "text": "",
+          "disabled": null
+        },
+        {
+          "role": "button",
+          "label": "About posture checks",
+          "text": "",
+          "disabled": null
+        },
+        {
+          "role": "button",
+          "label": "Set up camera",
+          "text": "Set up camera",
+          "disabled": null
+        }
+      ]
+    },
+    {
+      "stage": "actual-web-camera-unsupported",
+      "title": "PAWS",
+      "url": "http://localhost:8082/game/prepare?gameId=longest-sit&mode=solo&location=together&target=mat&stance=sit",
+      "text": "Record on your phone\nLongest Sit\nSit\nDown\nPosture checks need the updated PAWS iPhone app (iOS 17+).\nStart round",
+      "controls": [
+        {
+          "role": "button",
+          "label": "Close camera",
+          "text": "",
+          "disabled": null
+        },
+        {
+          "role": "radio",
+          "label": "Sit",
+          "text": "Sit",
+          "disabled": null
+        },
+        {
+          "role": "radio",
+          "label": "Down",
+          "text": "Down",
+          "disabled": null
+        },
+        {
+          "role": "button",
+          "label": "Start round",
+          "text": "Start round",
+          "disabled": "true"
+        }
+      ]
+    }
+  ]
+}

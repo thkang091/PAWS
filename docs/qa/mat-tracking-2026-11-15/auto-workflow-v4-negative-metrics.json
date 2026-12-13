@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "kind": "actual-native-negative-mat-tap-comparison",
+  "trackerSha256": "ac39182e0c57c96ab552b05fdb7c5cf0425f974447ad4b1665450d9028b34c0a",
+  "querySetSha256": "137756af3f35dce815d79ba8f5b1922153e15a6433341476eb1551742f69da06",
+  "actualNativeInference": true,
+  "actualIPhoneCapture": false,
+  "generalAccuracyEstablished": false,
+  "limitations": [
+    "Four manually chosen negative taps on three existing real frames; two source videos, not an independent population benchmark.",
+    "Existing positive ten queries and corner labels are untouched.",
+    "Expected no mat selection at the tap; other mats may be visible elsewhere in the image."
+  ],
+  "summary": {
+    "live": {
+      "queryCount": 4,
+      "falseSelections": 0,
+      "correctNoSelectionCount": 4,
+      "nativeErrors": 0,
+      "unmatchedFrames": 0
+    },
+    "baseline": {
+      "queryCount": 4,
+      "falseSelections": 0,
+      "correctNoSelectionCount": 4,
+      "nativeErrors": 0,
+      "unmatchedFrames": 0
+    }
+  },
+  "queries": [
+    {
+      "id": "front-outdoor-retreat-negative-1",
+      "caseId": "front-outdoor-retreat",
+      "timestampMs": 500,
+      "tap": {
+        "x": 0.8333333333333334,
+        "y": 0.78125
+      },
+      "reason": "Visible grass/dirt below and right of the platform; no mat at this point.",
+      "live": {
+        "selectedIndex": null,
+        "candidateCount": 9,
+        "selectedCandidate": null,
+        "nativeError": null,
+        "referenceFrameMatched": true,
+        "falseSelectionAtNonMatTap": false,
+        "correctNoSelection": true,
+        "processingMs": 14.443750000005195
+      },
+      "baseline": {
+        "selectedIndex": null,
+        "candidateCount": 8,
+        "selectedCandidate": null,
+        "nativeError": null,
+        "referenceFrameMatched": true,
+        "falseSelectionAtNonMatTap": false,
+        "correctNoSelection": true,
+        "processingMs": 12.99537499999559
+      }
+    },
+    {
+      "id": "front-indoor-occlusion-negative-1",
+      "caseId": "front-indoor-occlusion",
+      "timestampMs": 4000,
+      "tap": {
+        "x": 0.1388888888888889,
+        "y": 0.4296875
+      },
+      "reason": "Visible bare indoor floor left and above the foreground platform; not the distant green platform.",
+      "live": {
+        "selectedIndex": null,
+        "candidateCount": 7,
+        "selectedCandidate": null,
+        "nativeError": null,
+        "referenceFrameMatched": true,
+        "falseSelectionAtNonMatTap": false,
+        "correctNoSelection": true,
+        "processingMs": 15.178958333329717
+      },
+      "baseline": {
+        "selectedIndex": null,
+        "candidateCount": 9,
+        "selectedCandidate": null,
+        "nativeError": null,
+        "referenceFrameMatched": true,
+        "falseSelectionAtNonMatTap": false,
+        "correctNoSelection": true,
+        "processingMs": 13.610583333338866
+      }
+    },
+    {
+      "id": "front-flat-towel-negative-1",
+      "caseId": "front-flat-towel",
+      "timestampMs": 1000,
+      "tap": {
+        "x": 0.15625,
+        "y": 0.7777777777777778
+      },
+      "reason": "Visible wood floor below-left of the towel.",
+      "live": {
+        "selectedIndex": null,
+        "candidateCount": 7,
+        "selectedCandidate": null,
+        "nativeError": null,
+        "referenceFrameMatched": true,
+        "falseSelectionAtNonMatTap": false,
+        "correctNoSelection": true,
+        "processingMs": 15.334500000001583
+      },
+      "baseline": {
+        "selectedIndex": null,
+        "candidateCount": 4,
+        "selectedCandidate": null,
+        "nativeError": null,
+        "referenceFrameMatched": true,
+        "falseSelectionAtNonMatTap": false,
+        "correctNoSelection": true,
+        "processingMs": 13.593833333331418
+      }
+    },
+    {
+      "id": "front-flat-towel-negative-2",
+      "caseId": "front-flat-towel",
+      "timestampMs": 1000,
+      "tap": {
+        "x": 0.859375,
+        "y": 0.3611111111111111
+      },
+      "reason": "Visible bare wooden floor to the right of the towel, away from the radiator.",
+      "live": {
+        "selectedIndex": null,
+        "candidateCount": 7,
+        "selectedCandidate": null,
+        "nativeError": null,
+        "referenceFrameMatched": true,
+        "falseSelectionAtNonMatTap": false,
+        "correctNoSelection": true,
+        "processingMs": 7.48179166667029
+      },
+      "baseline": {
+        "selectedIndex": null,
+        "candidateCount": 4,
+        "selectedCandidate": null,
+        "nativeError": null,
+        "referenceFrameMatched": true,
+        "falseSelectionAtNonMatTap": false,
+        "correctNoSelection": true,
+        "processingMs": 7.304583333329617
+      }
+    }
+  ]
+}

@@ -1,0 +1,473 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-11T23:35:44.749Z",
+  "dataKind": "synthetic",
+  "realVideoCases": 0,
+  "purpose": "Production Solo verifier/store filesystem round-trip contract audit",
+  "storageAdapter": "Isolated Node filesystem files under .expo; not React Native AsyncStorage",
+  "production": {
+    "rulesVersion": "solo-evidence-v2",
+    "files": [
+      {
+        "file": "src/features/game/flow/soloGameVerification.ts",
+        "sha256": "250f54a99edc09e76cc78e7b6906e4728fee7e4d0950935ffcb926be33e977d6"
+      },
+      {
+        "file": "src/features/game/flow/longestPoseClassifier.ts",
+        "sha256": "6fcd5578b66321c7a1106b2082df29512c105430a6bcdd0bd0c836e889562832"
+      },
+      {
+        "file": "src/features/game/flow/redGreenLight.ts",
+        "sha256": "f4bb29011cfee1dba7a5017c1b623acab741d03e7e7424ed2ed1f1d6150c6e6e"
+      },
+      {
+        "file": "src/features/game/flow/soloGameRecords.ts",
+        "sha256": "c640b9ea91508c26a0aec03a6bbb38b74c9acc84ffba2eefe219ac467751e427"
+      }
+    ]
+  },
+  "harness": {
+    "file": "scripts/hold-validation/solo-storage-roundtrip.cjs",
+    "sha256": "add348dc92c988076cd157e71dd66c0ecf31e16ed75b9b3bde31c4f4e757a938"
+  },
+  "limitations": [
+    "Inputs are synthetic geometry and timelines. This is not measured animal-model accuracy.",
+    "Production verified originals are generated separately in each process; serialized results never authorize storage.",
+    "Actual files survive process exits, but native AsyncStorage, iPhone runtime, and power-loss durability are not tested.",
+    "Process phases are sequential; this does not test simultaneous independent processes writing the same record.",
+    "No actual user records, frozen heldout annotations, media, or remote services are accessed."
+  ],
+  "totals": {
+    "games": 3,
+    "processes": 12,
+    "checks": 45,
+    "passedGames": 3,
+    "failedGames": []
+  },
+  "cases": [
+    {
+      "gameId": "trick-combo",
+      "dataKind": "synthetic",
+      "fixtureSha256": "002cf537e6b31ab61256e101dc9f966763f5086e32ef7f3967fbb8d866a1798b",
+      "verification": {
+        "status": "verified",
+        "gameId": "trick-combo",
+        "metric": "combo_time",
+        "scoreMs": 2500,
+        "startMs": 0,
+        "endMs": 2500,
+        "capped": false,
+        "reasonCode": "combo_completed",
+        "rulesVersion": "solo-evidence-v2",
+        "evidence": {
+          "cueVideoMs": 0,
+          "cueUncertaintyMs": 0,
+          "requestedEndVideoMs": 3000,
+          "videoDurationMs": 3000,
+          "sampleIntervalMs": 125,
+          "frameCount": 25,
+          "targetFrameCount": 15,
+          "unknownFrameCount": 0,
+          "completedTricks": 3,
+          "redCheckedFrameCount": 0,
+          "completedRedStops": 0
+        }
+      },
+      "checks": {
+        "verifiedByProduction": true,
+        "distinctWorkerProcesses": true,
+        "cloneRejected": true,
+        "unclearRejected": true,
+        "cancellationRejected": true,
+        "noWritesFromRejectedResults": true,
+        "concurrentDuplicateIdempotent": true,
+        "freshProcessReloadMatches": true,
+        "freshProcessSameIdRetryIdempotent": true,
+        "exactIntervalAndConfigStored": true,
+        "scopeIsolated": true,
+        "writeFailureReachedAdapterAndRejected": true,
+        "failurePreservesFreshReload": true,
+        "failurePreservesFileBytes": true,
+        "noPersonalBestInvented": true
+      },
+      "passed": true,
+      "processPhases": [
+        {
+          "phase": "save",
+          "pid": 12064,
+          "workerInstance": "fe996415-4307-4a82-bb2b-4b5f9216aade",
+          "writes": 1,
+          "writeAttempts": 1,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "c998194ab776fa54f5d5d94b3bd62968567900939b0ae440945495de484d09cd"
+            }
+          ]
+        },
+        {
+          "phase": "reload",
+          "pid": 56588,
+          "workerInstance": "2242bd51-ed4a-495b-b20f-3ae62fcebb33",
+          "writes": 0,
+          "writeAttempts": 0,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "c998194ab776fa54f5d5d94b3bd62968567900939b0ae440945495de484d09cd"
+            }
+          ]
+        },
+        {
+          "phase": "failure",
+          "pid": 70492,
+          "workerInstance": "7b67e9a7-3f0c-4d55-a227-79e68c833209",
+          "writes": 0,
+          "writeAttempts": 1,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "c998194ab776fa54f5d5d94b3bd62968567900939b0ae440945495de484d09cd"
+            }
+          ]
+        },
+        {
+          "phase": "after-failure",
+          "pid": 80040,
+          "workerInstance": "0c233c07-874b-44be-8bf9-1636c4d373f3",
+          "writes": 0,
+          "writeAttempts": 0,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "c998194ab776fa54f5d5d94b3bd62968567900939b0ae440945495de484d09cd"
+            }
+          ]
+        }
+      ],
+      "storedRecord": {
+        "recordingId": "synthetic-trick-combo",
+        "userId": "synthetic-audit-user",
+        "dogId": "synthetic-audit-dog",
+        "gameId": "trick-combo",
+        "config": {
+          "gameId": "trick-combo",
+          "tricks": [
+            "sit",
+            "down",
+            "stand"
+          ]
+        },
+        "metric": "combo_time",
+        "scoreMs": 2500,
+        "startMs": 0,
+        "endMs": 2500,
+        "capped": false,
+        "reasonCode": "combo_completed",
+        "recordedAt": "2026-11-11T00:00:00.000Z",
+        "method": "On-device game check",
+        "rulesVersion": "solo-evidence-v2",
+        "source": "apple-vision-animal-pose-v1",
+        "nativeVersion": 1
+      }
+    },
+    {
+      "gameId": "spot-sprint",
+      "dataKind": "synthetic",
+      "fixtureSha256": "dbec64bb23649a41d94ef22bc9d0de9b2ea601cc8bcbfec83882f367be54b616",
+      "verification": {
+        "status": "verified",
+        "gameId": "spot-sprint",
+        "metric": "zone_hold",
+        "scoreMs": 1000,
+        "startMs": 0,
+        "endMs": 1000,
+        "capped": true,
+        "reasonCode": "zone_observed",
+        "rulesVersion": "solo-evidence-v2",
+        "evidence": {
+          "cueVideoMs": 0,
+          "cueUncertaintyMs": 0,
+          "requestedEndVideoMs": 1000,
+          "videoDurationMs": 1000,
+          "sampleIntervalMs": 125,
+          "frameCount": 9,
+          "targetFrameCount": 9,
+          "unknownFrameCount": 0,
+          "completedTricks": 0,
+          "redCheckedFrameCount": 0,
+          "completedRedStops": 0
+        }
+      },
+      "checks": {
+        "verifiedByProduction": true,
+        "distinctWorkerProcesses": true,
+        "cloneRejected": true,
+        "unclearRejected": true,
+        "cancellationRejected": true,
+        "noWritesFromRejectedResults": true,
+        "concurrentDuplicateIdempotent": true,
+        "freshProcessReloadMatches": true,
+        "freshProcessSameIdRetryIdempotent": true,
+        "exactIntervalAndConfigStored": true,
+        "scopeIsolated": true,
+        "writeFailureReachedAdapterAndRejected": true,
+        "failurePreservesFreshReload": true,
+        "failurePreservesFileBytes": true,
+        "noPersonalBestInvented": true
+      },
+      "passed": true,
+      "processPhases": [
+        {
+          "phase": "save",
+          "pid": 46780,
+          "workerInstance": "faa3efed-f385-42ac-8834-30aa7a316e20",
+          "writes": 1,
+          "writeAttempts": 1,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "59099f4e215db90b34ef2c595b5a5821222a225c4efcda93fbb6bfd6cd7bd1d0"
+            }
+          ]
+        },
+        {
+          "phase": "reload",
+          "pid": 58324,
+          "workerInstance": "8b14c613-5a52-4f93-8fc1-6b36548a852e",
+          "writes": 0,
+          "writeAttempts": 0,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "59099f4e215db90b34ef2c595b5a5821222a225c4efcda93fbb6bfd6cd7bd1d0"
+            }
+          ]
+        },
+        {
+          "phase": "failure",
+          "pid": 23316,
+          "workerInstance": "eb605a30-f33d-400b-a76d-4bedb292ec38",
+          "writes": 0,
+          "writeAttempts": 1,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "59099f4e215db90b34ef2c595b5a5821222a225c4efcda93fbb6bfd6cd7bd1d0"
+            }
+          ]
+        },
+        {
+          "phase": "after-failure",
+          "pid": 25748,
+          "workerInstance": "2b011169-b924-4380-919d-a02e1272a09c",
+          "writes": 0,
+          "writeAttempts": 0,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "59099f4e215db90b34ef2c595b5a5821222a225c4efcda93fbb6bfd6cd7bd1d0"
+            }
+          ]
+        }
+      ],
+      "storedRecord": {
+        "recordingId": "synthetic-spot-sprint",
+        "userId": "synthetic-audit-user",
+        "dogId": "synthetic-audit-dog",
+        "gameId": "spot-sprint",
+        "config": {
+          "gameId": "spot-sprint",
+          "targetPolygon": [
+            {
+              "x": 0.1,
+              "y": 0.1
+            },
+            {
+              "x": 0.9,
+              "y": 0.1
+            },
+            {
+              "x": 0.9,
+              "y": 0.9
+            },
+            {
+              "x": 0.1,
+              "y": 0.9
+            }
+          ],
+          "targetFrameSize": {
+            "width": 1000,
+            "height": 1000
+          }
+        },
+        "metric": "zone_hold",
+        "scoreMs": 1000,
+        "startMs": 0,
+        "endMs": 1000,
+        "capped": true,
+        "reasonCode": "zone_observed",
+        "recordedAt": "2026-11-11T00:00:00.000Z",
+        "method": "On-device game check",
+        "rulesVersion": "solo-evidence-v2",
+        "source": "apple-vision-animal-pose-v1",
+        "nativeVersion": 1
+      }
+    },
+    {
+      "gameId": "red-light-green-light",
+      "dataKind": "synthetic",
+      "fixtureSha256": "6ee73248b33d0d39410f9bfe935fa423466a63396fdb587a6940f1bba429f354",
+      "verification": {
+        "status": "verified",
+        "gameId": "red-light-green-light",
+        "metric": "finish_time",
+        "scoreMs": 6875,
+        "startMs": 0,
+        "endMs": 6875,
+        "capped": false,
+        "reasonCode": "green_finish",
+        "rulesVersion": "solo-evidence-v2",
+        "evidence": {
+          "cueVideoMs": 0,
+          "cueUncertaintyMs": 0,
+          "requestedEndVideoMs": 7500,
+          "videoDurationMs": 7500,
+          "sampleIntervalMs": 125,
+          "frameCount": 61,
+          "targetFrameCount": 5,
+          "unknownFrameCount": 0,
+          "completedTricks": 0,
+          "redCheckedFrameCount": 12,
+          "completedRedStops": 1
+        }
+      },
+      "checks": {
+        "verifiedByProduction": true,
+        "distinctWorkerProcesses": true,
+        "cloneRejected": true,
+        "unclearRejected": true,
+        "cancellationRejected": true,
+        "noWritesFromRejectedResults": true,
+        "concurrentDuplicateIdempotent": true,
+        "freshProcessReloadMatches": true,
+        "freshProcessSameIdRetryIdempotent": true,
+        "exactIntervalAndConfigStored": true,
+        "scopeIsolated": true,
+        "writeFailureReachedAdapterAndRejected": true,
+        "failurePreservesFreshReload": true,
+        "failurePreservesFileBytes": true,
+        "noPersonalBestInvented": true
+      },
+      "passed": true,
+      "processPhases": [
+        {
+          "phase": "save",
+          "pid": 53228,
+          "workerInstance": "012dc825-c3a5-4ab8-8001-9a4a7fc7b907",
+          "writes": 1,
+          "writeAttempts": 1,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "dec561f4fdec43d1014078a5be7f2ad2e19ad028965ec0fac9afafdbcd93cd2f"
+            }
+          ]
+        },
+        {
+          "phase": "reload",
+          "pid": 33748,
+          "workerInstance": "c167cd18-c2d1-4c13-92cd-3d6cc7460667",
+          "writes": 0,
+          "writeAttempts": 0,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "dec561f4fdec43d1014078a5be7f2ad2e19ad028965ec0fac9afafdbcd93cd2f"
+            }
+          ]
+        },
+        {
+          "phase": "failure",
+          "pid": 73308,
+          "workerInstance": "8ba0125b-e2f3-4cdd-b37d-fac89dbc728f",
+          "writes": 0,
+          "writeAttempts": 1,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "dec561f4fdec43d1014078a5be7f2ad2e19ad028965ec0fac9afafdbcd93cd2f"
+            }
+          ]
+        },
+        {
+          "phase": "after-failure",
+          "pid": 30424,
+          "workerInstance": "8a5f76ee-f3c7-4d08-8d40-34a3332084ce",
+          "writes": 0,
+          "writeAttempts": 0,
+          "records": 1,
+          "storageFiles": [
+            {
+              "file": "69d011eed639bf927eb389a1430b39b9af7a4eaee15cfbf8c8ef9a7750d29693.json",
+              "sha256": "dec561f4fdec43d1014078a5be7f2ad2e19ad028965ec0fac9afafdbcd93cd2f"
+            }
+          ]
+        }
+      ],
+      "storedRecord": {
+        "recordingId": "synthetic-red-light-green-light",
+        "userId": "synthetic-audit-user",
+        "dogId": "synthetic-audit-dog",
+        "gameId": "red-light-green-light",
+        "config": {
+          "gameId": "red-light-green-light",
+          "targetPolygon": [
+            {
+              "x": 0.65,
+              "y": 0.2
+            },
+            {
+              "x": 0.95,
+              "y": 0.2
+            },
+            {
+              "x": 0.95,
+              "y": 0.9
+            },
+            {
+              "x": 0.65,
+              "y": 0.9
+            }
+          ],
+          "targetFrameSize": {
+            "width": 1000,
+            "height": 1000
+          }
+        },
+        "metric": "finish_time",
+        "scoreMs": 6875,
+        "startMs": 0,
+        "endMs": 6875,
+        "capped": false,
+        "reasonCode": "green_finish",
+        "recordedAt": "2026-11-11T00:00:00.000Z",
+        "method": "On-device game check",
+        "rulesVersion": "solo-evidence-v2",
+        "source": "apple-vision-animal-pose-v1",
+        "nativeVersion": 1
+      }
+    }
+  ]
+}

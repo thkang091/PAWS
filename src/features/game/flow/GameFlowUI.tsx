@@ -18,13 +18,16 @@ const ART = {
 };
 const GAME_STAGES = ["Camera setup", "Play round", "Video review", "Result"];
 
-export function GameScreen({ label, children, footer, onBack, backLabel = "Back", centered = false, dark = false, progress, scrollable = true, headerAction, liveRooms = false }: {
+export function GameScreen({ label, children, footer, onBack, backLabel = "Back", centered = false, dark = false, progress, scrollable = true, headerAction, liveRooms = false, localHold = false, localSolo = false, aboutContent }: {
   label?: string; children: ReactNode; footer?: ReactNode; onBack?: () => void;
   backLabel?: string; centered?: boolean; dark?: boolean;
   progress?: { current: number; total: number };
   scrollable?: boolean;
   headerAction?: ReactNode;
   liveRooms?: boolean;
+  localHold?: boolean;
+  localSolo?: boolean;
+  aboutContent?: { title: string; description: string };
 }) {
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
@@ -38,7 +41,7 @@ export function GameScreen({ label, children, footer, onBack, backLabel = "Back"
       </PressScale>
       {label ? <Text style={[ui.headerLabel, dark && ui.onDark]} numberOfLines={1}>{label}</Text> : <View style={ui.flex} />}
       {headerAction}
-      <PressScale accessibilityRole="button" accessibilityLabel="About this preview" onPress={() => setAbout(true)} style={ui.previewButton}>
+      <PressScale accessibilityRole="button" accessibilityLabel={aboutContent ? "About this test" : (localSolo || localHold) ? "About play records" : "About this preview"} onPress={() => setAbout(true)} style={ui.previewButton}>
         <InfoIcon size={21} color={dark ? "white" : text.secondary} />
       </PressScale>
     </View>
@@ -54,10 +57,10 @@ export function GameScreen({ label, children, footer, onBack, backLabel = "Back"
     <Modal visible={about} transparent animationType={reduceMotion ? "none" : "fade"} onRequestClose={() => setAbout(false)}>
       <View style={ui.scrim}><View style={ui.dialog} accessibilityViewIsModal>
         <InfoIcon size={24} color={text.primary} />
-        <Text accessibilityRole="header" style={ui.sectionTitle}>Screen preview</Text>
-        <Text style={ui.body}>{liveRooms
+        <Text accessibilityRole="header" style={ui.sectionTitle}>{aboutContent?.title ?? ((localSolo || localHold) ? "Play records" : "Screen preview")}</Text>
+        <Text style={ui.body}>{aboutContent?.description ?? ((localSolo || localHold) ? "Submit a 20-second video for AI review. Internet required. Videos and results stay in Play records on this device." : liveRooms
           ? "Same place uses a shared room code and each player’s Ready status. Remote matchmaking and AI review are not connected yet. No coins are spent."
-          : "Solo videos stay on your phone. AI review and room connections are not connected yet. Demo results are not saved and no coins are spent."}</Text>
+          : "This screen is a preview. Demo results are not saved and no coins are spent. Solo rounds have a separate video review after recording.")}</Text>
         <GameButton label="Got it" onPress={() => setAbout(false)} />
       </View></View>
     </Modal>
@@ -148,7 +151,7 @@ export function CameraStage({ compact = false, children, label = "Camera off · 
       <View style={[ui.corner, ui.cornerTL]} /><View style={[ui.corner, ui.cornerTR]} />
       <View style={[ui.corner, ui.cornerBL]} /><View style={[ui.corner, ui.cornerBR]} />
     </View>
-    {children ?? <View style={ui.cameraCenter}><View style={[ui.cameraDisc, dark && ui.cameraDiscDark]}><VideoCameraSlashIcon size={28} color={dark ? "#CCD4C6" : "#657A59"} /></View><Text style={[ui.cameraHint, dark && ui.onDark]}>Keep all four paws in view</Text></View>}
+    {children ?? <View style={ui.cameraCenter}><View style={[ui.cameraDisc, dark && ui.cameraDiscDark]}><VideoCameraSlashIcon size={28} color={dark ? "#CCD4C6" : "#657A59"} /></View><Text style={[ui.cameraHint, dark && ui.onDark]}>Include the full body where possible</Text></View>}
   </View>;
 }
 

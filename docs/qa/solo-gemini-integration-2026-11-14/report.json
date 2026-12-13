@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "runId": "f0b94c95-21c4-4393-8de9-f86b16a77fdd",
+  "startedAt": "2026-11-14T14:38:25.969Z",
+  "endpoint": "https://ytitmpodghiehzlmrhte.supabase.co/functions/v1/verify-solo-video",
+  "marker": "solo-gemini-2026-11-14",
+  "videoPath": ".hold-validation-media/handheld-front-v1/front-iphone-round.mp4",
+  "videoSha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+  "videoBytes": 1543134,
+  "clipProvenance": "Existing public exploratory frontal handheld clip; not app-captured or iPhone E2E validation.",
+  "plannedProviderCalls": 1,
+  "providerAttempts": 1,
+  "automaticRetries": false,
+  "checks": [
+    {
+      "name": "invalid JWT rejected before provider",
+      "ok": true,
+      "httpStatus": 401
+    },
+    {
+      "name": "marked anonymous account created",
+      "ok": true,
+      "userId": "88678612-df31-43fb-abbb-9f46c2cf65c3"
+    },
+    {
+      "name": "isolated test dog created",
+      "ok": true,
+      "dogId": "05c9457f-8d49-4626-b8be-f2c26d43eb45"
+    },
+    {
+      "name": "authenticated wrong dog rejected before provider",
+      "ok": true,
+      "httpStatus": 403
+    },
+    {
+      "name": "actual video request returned HTTP 200",
+      "ok": false,
+      "httpStatus": 503,
+      "roundTripLatencyMs": 23810.931099999998
+    }
+  ],
+  "outcome": "failed",
+  "error": "Actual video verification returned HTTP 503; raw response retained, no retry.",
+  "endedAt": "2026-11-14T14:38:52.722Z"
+}

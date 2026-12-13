@@ -1,0 +1,209 @@
+{
+  "projectRef": "ytitmpodghiehzlmrhte",
+  "runId": "4e5abb9d-98be-4a48-ab3e-2d38ec19c825",
+  "startedAt": "2026-11-17T18:36:52.100Z",
+  "actualAppRoomApi": true,
+  "actualHostedDatabase": true,
+  "mode": "ai",
+  "checks": [
+    "Cleanup administrator credential verified using nonexistent random UUID",
+    "Rejected DUEL_LIVE_AUTH_REQUIRED (get)",
+    "host is an ordinary anonymous app user",
+    "host dog onboarding succeeded",
+    "guest is an ordinary anonymous app user",
+    "guest dog onboarding succeeded",
+    "outsider is an ordinary anonymous app user",
+    "outsider dog onboarding succeeded",
+    "one-more: Create retry idempotent",
+    "one-more: Join binds second participant",
+    "one-more: Join retry retains two seats",
+    "one-more: Both ready opens selection",
+    "one-more: Start launches selected game",
+    "one-more: Both clients receive identical initial match",
+    "one-more: Initial state has no invented verdict or score",
+    "one-more: Snapshot omits private state",
+    "Rejected DUEL_LIVE_NOT_MEMBER (get)",
+    "Rejected DUEL_LIVE_DEV_DISABLED (get)",
+    "Rejected DUEL_LIVE_DEV_DISABLED (dev_observation)",
+    "Rejected DUEL_LIVE_INVALID_REQUEST (get)",
+    "one-more: App role cannot invoke service context RPC",
+    "one-more: App role cannot commit forged verdict",
+    "Authenticated guest Realtime subscribed",
+    "one-more: Actor preparation accepted",
+    "one-more: Both preparation statuses synchronize",
+    "one-more: Actor cancellation persists",
+    "one-more: Preparation/cancellation triggers Realtime",
+    "one-more: Guest reload restores same latest state",
+    "just-right: Create retry idempotent",
+    "just-right: Join binds second participant",
+    "just-right: Join retry retains two seats",
+    "just-right: Both ready opens selection",
+    "just-right: Start launches selected game",
+    "just-right: Both clients receive identical initial match",
+    "just-right: Initial state has no invented verdict or score",
+    "just-right: Snapshot omits private state",
+    "Rejected DUEL_LIVE_NOT_MEMBER (get)",
+    "Rejected DUEL_LIVE_DEV_DISABLED (get)",
+    "Rejected DUEL_LIVE_DEV_DISABLED (dev_observation)",
+    "Rejected DUEL_LIVE_INVALID_REQUEST (get)",
+    "just-right: App role cannot invoke service context RPC",
+    "just-right: App role cannot commit forged verdict",
+    "Authenticated guest Realtime subscribed",
+    "Just Right exposes a server-selected target before play",
+    "Just Right host stance configuration persists",
+    "Just Right configuration triggers real Realtime update",
+    "just-right: Actor preparation accepted",
+    "just-right: Both preparation statuses synchronize",
+    "just-right: Actor cancellation persists",
+    "just-right: Preparation/cancellation triggers Realtime",
+    "just-right: Guest reload restores same latest state",
+    "pawrange: Create retry idempotent",
+    "pawrange: Join binds second participant",
+    "pawrange: Join retry retains two seats",
+    "pawrange: Both ready opens selection",
+    "pawrange: Start launches selected game",
+    "pawrange: Both clients receive identical initial match",
+    "pawrange: Initial state has no invented verdict or score",
+    "pawrange: Snapshot omits private state",
+    "Rejected DUEL_LIVE_NOT_MEMBER (get)",
+    "Rejected DUEL_LIVE_DEV_DISABLED (get)",
+    "Rejected DUEL_LIVE_DEV_DISABLED (dev_observation)",
+    "Rejected DUEL_LIVE_INVALID_REQUEST (get)",
+    "pawrange: App role cannot invoke service context RPC",
+    "pawrange: App role cannot commit forged verdict",
+    "Authenticated guest Realtime subscribed",
+    "Rejected DUEL_LIVE_NOT_YOUR_TURN (skip)",
+    "Pawrange explicit Skip hands durable turn to other participant without AI verdict",
+    "Pawrange handoff triggers real Realtime update",
+    "Pawrange guest restores handoff from hosted database",
+    "Rejected DUEL_LIVE_STALE_TURN (skip)",
+    "Pawrange two reciprocal skips preserve zero unverified scores",
+    "Pawrange reciprocal turn state matches on both clients"
+  ],
+  "games": [
+    {
+      "gameId": "one-more",
+      "passed": true,
+      "roomId": "ed7180fa-b7ac-46f4-92e8-aaec984f9d50"
+    },
+    {
+      "gameId": "just-right",
+      "passed": true,
+      "roomId": "a710cc80-546b-4717-959b-a6328df68c8c"
+    },
+    {
+      "gameId": "pawrange",
+      "passed": true,
+      "roomId": "bc34504c-58aa-4fb5-a3bb-745aeca48cdb"
+    }
+  ],
+  "realtime": [
+    {
+      "roomId": "ed7180fa-b7ac-46f4-92e8-aaec984f9d50",
+      "revision": 10,
+      "phase": "playing"
+    },
+    {
+      "roomId": "ed7180fa-b7ac-46f4-92e8-aaec984f9d50",
+      "revision": 11,
+      "phase": "playing"
+    },
+    {
+      "roomId": "ed7180fa-b7ac-46f4-92e8-aaec984f9d50",
+      "revision": 12,
+      "phase": "playing"
+    },
+    {
+      "roomId": "ed7180fa-b7ac-46f4-92e8-aaec984f9d50",
+      "revision": 13,
+      "phase": "playing"
+    },
+    {
+      "roomId": "a710cc80-546b-4717-959b-a6328df68c8c",
+      "revision": 10,
+      "phase": "playing"
+    },
+    {
+      "roomId": "a710cc80-546b-4717-959b-a6328df68c8c",
+      "revision": 11,
+      "phase": "playing"
+    },
+    {
+      "roomId": "a710cc80-546b-4717-959b-a6328df68c8c",
+      "revision": 12,
+      "phase": "playing"
+    },
+    {
+      "roomId": "a710cc80-546b-4717-959b-a6328df68c8c",
+      "revision": 13,
+      "phase": "playing"
+    },
+    {
+      "roomId": "bc34504c-58aa-4fb5-a3bb-745aeca48cdb",
+      "revision": 10,
+      "phase": "playing"
+    }
+  ],
+  "provider": {
+    "passed": true,
+    "code": "GEMINI_SETUP_READY",
+    "phase": "preparing",
+    "durationMs": 1081,
+    "imagesSent": 0,
+    "modelConfiguredInDeployment": "gemini-3.8-live",
+    "authenticatedAppSocket": true
+  },
+  "limitations": [
+    "No camera images sent; this checks provider setup, not physical-dog recognition or scoring.",
+    "Two ordinary app sessions run in Node; physical iPhone camera and lifecycle checks remain necessary."
+  ],
+  "cleanup": [
+    {
+      "kind": "rooms",
+      "count": 3,
+      "passed": true,
+      "code": null
+    },
+    {
+      "kind": "auth_user",
+      "userId": "fd917254-c765-4e46-ae06-c5c187c93637",
+      "passed": true,
+      "code": null
+    },
+    {
+      "kind": "auth_user",
+      "userId": "885cbfb8-164f-4f9d-89d4-b82cd1162483",
+      "passed": true,
+      "code": null
+    },
+    {
+      "kind": "auth_user",
+      "userId": "20532c2c-4409-4bea-b73c-8a88f72aecdb",
+      "passed": true,
+      "code": null
+    },
+    {
+      "kind": "auth_user_absent",
+      "userId": "fd917254-c765-4e46-ae06-c5c187c93637",
+      "passed": true
+    },
+    {
+      "kind": "auth_user_absent",
+      "userId": "885cbfb8-164f-4f9d-89d4-b82cd1162483",
+      "passed": true
+    },
+    {
+      "kind": "auth_user_absent",
+      "userId": "20532c2c-4409-4bea-b73c-8a88f72aecdb",
+      "passed": true
+    },
+    {
+      "kind": "rooms_absent",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "appApiSha256": "7bb7e0c5d7e59a3330a47014a491bd77e4db640536e58fec7cb2108aad04bd92",
+  "databaseAndProtocolPassed": true,
+  "finishedAt": "2026-11-17T18:37:06.501Z"
+}

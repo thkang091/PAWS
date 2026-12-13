@@ -23,7 +23,8 @@ out of chat and source files.
 
 `EXPO_NO_DOTENV` prevents local runtime configuration from being resolved into cloud
 project metadata. `.easignore` excludes environment files, backend source, local
-build output, and logs; all training media and package patches remain included.
+build output, and logs. Shipped app assets and package patches remain included;
+the private validation-video corpus and its harness are excluded.
 
 ## Build and install
 
@@ -129,12 +130,118 @@ secrets, OAuth providers, or database migrations.
   existing Expo status bar handling. **Physical-device tracking and recording
   transition checks remain pending.**
 
-Solo now records a real video after a three-second countdown and plays the local
-clip on the review screen. AI judging and result persistence remain a demo.
+Build 6 finished on **2026-11-10 (America/Chicago)** with the latest Longest Sit / Down changes:
+https://expo.dev/accounts/tminjae1124/projects/paws/builds/28b9b23b-130e-4ca8-b732-8a19d13ce703
+
+The downloaded IPA is 39,826,611 bytes, version `1.0.0`, build `6`, and uses the
+same app identifier and the same one registered iPhone as build 5. The signing
+profile expires 2027-07-15 UTC. Framework verification passed: 18 binaries and
+67 required `@rpath` references, including embedded `ExpoModulesJSI`. Native
+posture-extraction and camera timing/event markers were confirmed in the actual
+PAWS executable. The app minimum remains iOS 16.4; **posture checks require iOS 17+**.
+
+Install this build over the existing PAWS development app, then reconnect to the
+HTTPS development server. The installation QR and server-connection QR are different.
+Choose Longest Sit / Down → Set up camera → Sit or Down → Start round. After the
+Ready and posture cue, complete the 20-second countdown and submit the video for
+its on-device check. Stop recording cancels an unfinished round and returns to
+the ready screen. A signed-in account with a selected dog is required to save the result.
+Personal-best cards are currently hidden. Physical-device recording, inference
+accuracy, permissions, interruption recovery and save/reopen behavior still need
+the user's device test; successful compilation and IPA checks do not prove those.
+
+At the build 6 milestone, other Solo games recorded a real video and played the local
+clip on review, while judging and result persistence were still a demo. Build 7 replaces
+that path with the implementation described below.
 The framing guide's automatic object tracking requires build 5 or later; older
 binaries retain a manual center guide and can still record normally.
 
 Official guide: https://docs.expo.dev/tutorial/eas/ios-development-build-for-devices/
+
+## Build 9 — current Solo play flow
+
+Build 9 finished on 2026-11-13 at 10:05 UTC and is the current internal development build for the AI-independent Solo flow.
+[Build page](https://expo.dev/accounts/tminjae1124/projects/paws/builds/d6f15c3d-a65c-4692-8045-000ed945a082).
+Install it over the existing app, then reconnect to the HTTPS development server.
+
+Rules → camera and game settings → Ready → a complete 20-second round → video review → Save play record.
+Sit/Down is chosen in the camera. Combo keeps the selected three-trick order visible without marking tricks successful.
+Spot and Red/Green use a confirmed target boundary. The dog box remains a framing aid, including during recording.
+
+No posture verification runs in this play flow. A saved play has `verificationStatus: unverified` and `scoreMs: null`;
+20 seconds means the round window, never a claimed hold time. The full movie also includes the Ready pre-roll.
+Video copies and settings stay in app document storage on this device, scoped to the current user and dog.
+Open **Solo → Play records** to watch them again. Stop recording discards an incomplete round and returns to its rules screen.
+
+Build 9 decouples fixed recording orientation and recording clock events from posture analysis, and keeps the dog tracker
+attached while recording. Older build 8 supports the AI-free Hold/Combo recording clock, but target recordings and continued
+tracking require build 9. The build 8 native focus fix is retained.
+
+Compilation, automated state/storage checks, and browser render checks are separate from physical-device tests.
+Camera permission, optical focus, continuous tracking during filming, actual file playback and persistence after relaunch
+still need an iPhone test. No dog is required to test this unscored capture/save flow.
+
+See [implementation and QA](qa/solo-play-flow-2026-11-13/README.md) and [build evidence](qa/ios-build9-2026-11-13/README.md).
+
+## Build 8 — previous camera focus development build
+
+**Build 8 finished on 2026-11-12 at 00:03 America/Chicago.**
+[Install build 8](https://expo.dev/accounts/tminjae1124/projects/paws/builds/9b3adf05-2fb2-4fd5-9f2f-b95b894a9ea1)
+over the existing PAWS app; uninstalling is unnecessary.
+Use the [installation QR](qa/ios-build8-2026-11-11/install-qr.png), then the
+[development-server QR](qa/ios-build8-2026-11-11/server-qr.png).
+
+This build applies the requested focus mode to the actual camera device after
+input installation and session restart/foreground recovery. Build 7 could skip
+this when the requested React prop matched the native view's cached default.
+The actual device focus mode and adjustment state can now be inspected through
+read-only `getPawsFocusStatus`; development-only logs contain no images or unique
+device identifiers. Native changes require installing build 8, then reconnecting
+to the server. Reloading JavaScript alone cannot install this native fix.
+
+The 39,850,239-byte IPA passed the 18-binary/67-framework-reference check and all
+12 required PAWS native markers, including both new focus markers. It retains
+the same registered iPhone, app identifier and signing identity as build 7.
+Near/far optical focus on the actual iPhone is still pending verification.
+See the [focus fix and verification report](qa/ios-build8-2026-11-11/README.md).
+
+## Build 7 — previous Solo development build
+
+**Build 7 finished on 2026-11-11 at 21:19 America/Chicago.**
+[Install the internal development build](https://expo.dev/accounts/tminjae1124/projects/paws/builds/a888f09f-7564-4ef2-b7f5-dbdc685c8984).
+The [installation QR](qa/ios-build7-2026-11-11/install-qr.png) opens that build page.
+After installation, scan the separate [development-server QR](qa/ios-build7-2026-11-11/server-qr.png)
+to load the current app from the running HTTPS tunnel. Keep this PC and Metro running.
+The server manifest and actual iOS JavaScript bundle both returned HTTP 200 over HTTPS.
+This session disables file watching to avoid the Windows watcher startup failure;
+restart Metro after further source edits. It does not change the installed native app.
+
+The actual IPA passed ZIP/SHA256 checks, arm64/development-client inspection,
+all 18 binary/67 required framework-reference checks, and all ten required PAWS
+native markers. It includes the same one registered iPhone as build 6. The app
+minimum is still iOS 16.4; automatic pose/target checks require iOS 17 or later.
+The new target scanner and fixed preview/movie orientation capability are included.
+Spot Sprint and Red Light, Green Light require this capability; build 6 cannot
+start those target games with the current JavaScript.
+
+All four Solo games now connect native recording, review, local verification and
+per-account/per-dog records. Random Trick Combo uses three selected ordered poses;
+Spot measures continuous four-paw occupancy of the locked target; Red/Green verifies
+a complete red stop before a green finish. Longest Sit/Down keeps verified hold time.
+The new live-guide recovery fix lets an unconfirmed moving dog settle at a new position.
+
+**Recognition is not validated for reliable real-dog scoring.** The independent
+three-video posture run missed both normal holds; the three new games have no
+complete real-dog positive gameplay evaluation. The 333 passing tests cover rules,
+synthetic functional integration, compatibility and limited real-input regression.
+No physical iPhone is connected to this Windows host, so installation, camera
+alignment, live performance and on-device AsyncStorage are still untested.
+See [game-by-game methods and results](qa/ios-build7-2026-11-11/game-test-comparison.md),
+[IPA inspection](qa/ios-build7-2026-11-11/ipa-audit.json), and the
+[iPhone test plan](qa/ios-build7-2026-11-11/iphone-test-plan.md).
+
+No commit, push, merge, App Store submission, production deployment or OTA update
+was performed. This is only the user-authorized internal development build.
 
 ## Build 1 launch crash
 

@@ -84,6 +84,10 @@ export function GameReviewScreen() {
 export function GameResultScreen() {
   const { game, mode, params, routeParams } = useGameFlowParams();
   if (!game) return <MissingGame />;
+  if (mode === "solo") return <GameScreen localHold={game.id === "longest-sit"} localSolo={game.id !== "longest-sit"} label={game.title}
+    footer={<GameButton label="Set up camera" onPress={() => router.dismissTo({ pathname: "/game/prepare", params: routeParams })} />}>
+    <GameHeading title="Start a round" description="Complete a recorded round to see its checked result." />
+  </GameScreen>;
   const unclear = params.outcome === "unclear";
   const playAgain = () => router.dismissTo({ pathname: "/game/prepare", params: routeParams });
   return <GameScreen label={unclear ? "Video review" : "Results"} progress={{ current: 4, total: 4 }}
@@ -92,7 +96,7 @@ export function GameResultScreen() {
     <View style={styles.resultHeading}>
       <View style={styles.sampleRow}><Text style={styles.sampleTag}>Sample result</Text><Text style={ui.small}>Not saved</Text></View>
       <GameHeading title={unclear ? "Record another take" : mode === "tournament" ? "Final standings" : mode === "duel" ? "Round comparison" : game.title}
-        description={unclear ? "The finish was outside the frame." : mode === "solo" ? undefined : game.title} />
+        description={unclear ? "The finish was outside the frame." : game.title} />
     </View>
     {unclear ? <>
       <View style={styles.noScore}>

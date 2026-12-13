@@ -1,0 +1,521 @@
+{
+  "version": 1,
+  "corpusVersion": "dog-perception-first-fresh-7",
+  "createdAt": "2026-11-12T06:01:45.685824+00:00",
+  "purpose": "First source-heldout comparison after common dog-perception source freeze. The classifier team must not open these labels or native observations before freezing.",
+  "groundTruthPolicy": "All selected frames reviewed visually at 8 fps before native output. Single agent annotations, not human adjudication. Preserve labels even when production disagrees.",
+  "limitations": [
+    "Seven short convenience clips: two Sit positives, one Down positive, four negatives.",
+    "Seven new original-source IDs excluded from all 21 exposed development/former-reserve cases. Dog identities inferred from appearance, not registered; sources do not prove independent dogs.",
+    "Native validation is stored-video macOS only; no iPhone camera, cue, AsyncStorage, latency or thermal evidence.",
+    "Negative clips include a natural edit/no-dog opening and a second partly visible dog. These remain in the evidence rather than being cropped away.",
+    "No model training or public redistribution of these media inputs.",
+    "Any adaptation after viewing this set consumes it as regression; a subsequent independent claim needs new sources."
+  ],
+  "cases": [
+    {
+      "id": "fresh-sit-white-side",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-yZ74wVgoEzY",
+      "dogGroup": "small-white-terrier-side",
+      "videoPath": "../../../.hold-validation-media/fresh-sit-white-side.mp4",
+      "sha256": "9a1c9d8c327c5c071b9f67633b8fabd1c3b02b1a50ce30db242550d6cd8c9a2b",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/fresh-sit-white-side.mp4",
+        "sha256": "9a1c9d8c327c5c071b9f67633b8fabd1c3b02b1a50ce30db242550d6cd8c9a2b",
+        "bytes": 538789,
+        "durationWindowMs": 2500
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=yZ74wVgoEzY",
+      "creator": "Simpawtico Dog Training",
+      "title": "How to Phase Out Treats and Fade Lures - Get Your Dog to Listen",
+      "license": {
+        "name": "No public redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private validation authorized for this task; no model training or public redistribution."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-2-4/level-4.mp4",
+        "localSourceSha256": "07fbcdd68d5fba554049b4f09de78715e799250756fb9065063258bfa043fff8",
+        "localTrimSeconds": [
+          0.8,
+          3.3
+        ],
+        "originalRangeSeconds": [
+          109.2,
+          111.7
+        ],
+        "sourceTimingReference": "src/features/train/media/sections2to6YouTube.generated.json",
+        "transformation": "Continuous time trim, audio removed, H.264 CRF20, original local dimensions. No spatial crop, synthesized frames, interpolation or intentional speed changes."
+      },
+      "analysisPath": "../../../.expo/dog-perception-fresh-results/fresh-sit-white-side.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 2500,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "small-white-terrier-side"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex validation agent; one visual reviewer, not human/expert adjudication",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 2500,
+            "pose": "sit"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 2500,
+          "censored": true
+        },
+        "evidenceContactSheet": "../../../.expo/dog-perception-fresh-inspect/fresh-sit-white-side-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an actual PAWS cue.",
+        "notes": "Hindquarters contact the floor and forelegs support an upright chest throughout. Clear side view; small subject."
+      }
+    },
+    {
+      "id": "fresh-sit-white-front",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-9Gz2AbN6r4o",
+      "dogGroup": "small-white-long-coated-puppy",
+      "videoPath": "../../../.hold-validation-media/fresh-sit-white-front.mp4",
+      "sha256": "c5888639424e4ccf97ece0a1e32996ab0f265950286fa1d262f81a9d2c490984",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/fresh-sit-white-front.mp4",
+        "sha256": "c5888639424e4ccf97ece0a1e32996ab0f265950286fa1d262f81a9d2c490984",
+        "bytes": 597037,
+        "durationWindowMs": 3000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=9Gz2AbN6r4o",
+      "creator": "Pupford",
+      "title": "Train Your Dog to Focus & Hand Target + Puppy Socialization (Train Your Dog w/Me Series Week 1 Pt 2)",
+      "license": {
+        "name": "No public redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private validation authorized for this task; no model training or public redistribution."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-2-1/level-3.mp4",
+        "localSourceSha256": "2b1da0c69ace41dd908e2d64872e34d5da56db1d4385acfb774df5b5ff3ce875",
+        "localTrimSeconds": [
+          0,
+          3
+        ],
+        "originalRangeSeconds": [
+          212.6,
+          215.6
+        ],
+        "sourceTimingReference": "src/features/train/media/sections2to6YouTube.generated.json",
+        "transformation": "Continuous time trim, audio removed, H.264 CRF20, original local dimensions. No spatial crop, synthesized frames, interpolation or intentional speed changes."
+      },
+      "analysisPath": "../../../.expo/dog-perception-fresh-results/fresh-sit-white-front.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 3000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "small-white-long-coated-puppy"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex validation agent; one visual reviewer, not human/expert adjudication",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3000,
+            "pose": "sit"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 3000,
+          "censored": true
+        },
+        "evidenceContactSheet": "../../../.expo/dog-perception-fresh-inspect/fresh-sit-white-front-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an actual PAWS cue.",
+        "notes": "Hindquarters remain grounded while forelegs support the chest. The dog turns its head from oblique to frontal; long coat obscures anatomical joints."
+      }
+    },
+    {
+      "id": "fresh-down-merle",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-AoM9tis3t2c",
+      "dogGroup": "merle-puppy-and-background-dog",
+      "videoPath": "../../../.hold-validation-media/fresh-down-merle.mp4",
+      "sha256": "f4f329477c0e847352012459b9d213a5913b76ac6f6406f47ccc9f357a47861c",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/fresh-down-merle.mp4",
+        "sha256": "f4f329477c0e847352012459b9d213a5913b76ac6f6406f47ccc9f357a47861c",
+        "bytes": 640697,
+        "durationWindowMs": 3000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=AoM9tis3t2c",
+      "creator": "Kikopup",
+      "title": "Handling and Grooming for PUPPIES - Step by Step Guide",
+      "license": {
+        "name": "No public redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private validation authorized for this task; no model training or public redistribution."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-3-1/level-2.mp4",
+        "localSourceSha256": "9aa844b00f302b77833e07c633ac04d40e59426f4429dc6ebe960f6a55977087",
+        "localTrimSeconds": [
+          0,
+          3
+        ],
+        "originalRangeSeconds": [
+          155.4,
+          158.4
+        ],
+        "sourceTimingReference": "src/features/train/media/sections2to6YouTube.generated.json",
+        "transformation": "Continuous time trim, audio removed, H.264 CRF20, original local dimensions. No spatial crop, synthesized frames, interpolation or intentional speed changes."
+      },
+      "analysisPath": "../../../.expo/dog-perception-fresh-results/fresh-down-merle.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 3000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "merle-puppy-and-background-dog"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex validation agent; one visual reviewer, not human/expert adjudication",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3000,
+            "pose": "unknown"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/dog-perception-fresh-inspect/fresh-down-merle-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an actual PAWS cue.",
+        "notes": "Foreground puppy lies sternally, but a second dog head is visible on the raised seat at upper left throughout. Not a single-dog verification case."
+      }
+    },
+    {
+      "id": "fresh-down-golden-crate",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-wlzp3ewCHKg",
+      "dogGroup": "curly-golden-puppy-in-crate",
+      "videoPath": "../../../.hold-validation-media/fresh-down-golden-crate.mp4",
+      "sha256": "10d0ab046e8cfc5a3f4e1a48feb11c3806c93b71a7be7839677a670a678a3def",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/fresh-down-golden-crate.mp4",
+        "sha256": "10d0ab046e8cfc5a3f4e1a48feb11c3806c93b71a7be7839677a670a678a3def",
+        "bytes": 814254,
+        "durationWindowMs": 1400
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=wlzp3ewCHKg",
+      "creator": "Zak George",
+      "title": "NEW PUPPY SURVIVAL GUIDE: How to EASILY STOP These 4 Puppy Problems NOW! (Ep 6)",
+      "license": {
+        "name": "No public redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private validation authorized for this task; no model training or public redistribution."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-6-3/level-4.mp4",
+        "localSourceSha256": "106d91cd2da1cbdb583071598f92acc3ad5e6d1b87b694030022b6d065801966",
+        "localTrimSeconds": [
+          0,
+          1.4
+        ],
+        "originalRangeSeconds": [
+          699.08,
+          700.48
+        ],
+        "sourceTimingReference": "src/features/train/media/sections2to6YouTube.generated.json",
+        "transformation": "Continuous time trim, audio removed, H.264 CRF20, original local dimensions. No spatial crop, synthesized frames, interpolation or intentional speed changes."
+      },
+      "analysisPath": "../../../.expo/dog-perception-fresh-results/fresh-down-golden-crate.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 1400,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "curly-golden-puppy-in-crate"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex validation agent; one visual reviewer, not human/expert adjudication",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 1400,
+            "pose": "down"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 1400,
+          "censored": true
+        },
+        "evidenceContactSheet": "../../../.expo/dog-perception-fresh-inspect/fresh-down-golden-crate-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an actual PAWS cue.",
+        "notes": "Chest, forearms and hindquarters rest on the dog bed; head moves. Crate bars and fur occlude some joints. No transition or edit in this selected interval."
+      }
+    },
+    {
+      "id": "fresh-moving-yellow",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-PX_c5jJELQ0",
+      "dogGroup": "yellow-dog-playing-outdoors",
+      "videoPath": "../../../.hold-validation-media/fresh-moving-yellow.mp4",
+      "sha256": "3afae0a99724bae658e28e8c47f05d066946470618932555e4dd7314fbce13e0",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/fresh-moving-yellow.mp4",
+        "sha256": "3afae0a99724bae658e28e8c47f05d066946470618932555e4dd7314fbce13e0",
+        "bytes": 2281988,
+        "durationWindowMs": 3000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=PX_c5jJELQ0",
+      "creator": "Pupford",
+      "title": "How to Use a Flirt Pole with Puppies & Dogs for Exercise",
+      "license": {
+        "name": "No public redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private validation authorized for this task; no model training or public redistribution."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-2-2/level-1.mp4",
+        "localSourceSha256": "b2d5d37a430bed0fd6b62cd922f0455428e7e74c25b7dd6d2b1593b0f67c7628",
+        "localTrimSeconds": [
+          0,
+          3
+        ],
+        "originalRangeSeconds": [
+          42.4,
+          45.4
+        ],
+        "sourceTimingReference": "src/features/train/media/sections2to6YouTube.generated.json",
+        "transformation": "Continuous time trim, audio removed, H.264 CRF20, original local dimensions. No spatial crop, synthesized frames, interpolation or intentional speed changes."
+      },
+      "analysisPath": "../../../.expo/dog-perception-fresh-results/fresh-moving-yellow.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 3000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "yellow-dog-playing-outdoors"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex validation agent; one visual reviewer, not human/expert adjudication",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3000,
+            "pose": "other"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/dog-perception-fresh-inspect/fresh-moving-yellow-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an actual PAWS cue.",
+        "notes": "Dog turns, steps and briefly jumps in play; hindquarters do not sustain a seated posture. Known non-target throughout."
+      }
+    },
+    {
+      "id": "fresh-moving-black",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-SgoCQOfqNHE",
+      "dogGroup": "black-dog-outdoor-name-response",
+      "videoPath": "../../../.hold-validation-media/fresh-moving-black.mp4",
+      "sha256": "8ec3fb56518d20669b3b6ba11004a21d08a401f7d9f6d44c93807dbd4de18d2d",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/fresh-moving-black.mp4",
+        "sha256": "8ec3fb56518d20669b3b6ba11004a21d08a401f7d9f6d44c93807dbd4de18d2d",
+        "bytes": 423651,
+        "durationWindowMs": 3000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=SgoCQOfqNHE",
+      "creator": "Battersea Dogs and Cats Home",
+      "title": "How to Teach Your Dog Their Name | The Battersea Way",
+      "license": {
+        "name": "No public redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private validation authorized for this task; no model training or public redistribution."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-4-1/level-5.mp4",
+        "localSourceSha256": "456ccfa13e0b4598a87da1249e773a4ab1e1c3c1886af643505969b8e8613f17",
+        "localTrimSeconds": [
+          2,
+          5
+        ],
+        "originalRangeSeconds": [
+          93.4,
+          96.4
+        ],
+        "sourceTimingReference": "src/features/train/media/sections2to6YouTube.generated.json",
+        "transformation": "Continuous time trim, audio removed, H.264 CRF20, original local dimensions. No spatial crop, synthesized frames, interpolation or intentional speed changes."
+      },
+      "analysisPath": "../../../.expo/dog-perception-fresh-results/fresh-moving-black.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 3000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "black-dog-outdoor-name-response"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex validation agent; one visual reviewer, not human/expert adjudication",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 375,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 375,
+            "endMs": 3000,
+            "pose": "other"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/dog-perception-fresh-inspect/fresh-moving-black-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an actual PAWS cue.",
+        "notes": "Opening 375 ms shows the trainer and a cut. Thereafter the dog stands, turns, steps and bounds; no sternal Down. The cut and missing dog are deliberately retained as negative evidence."
+      }
+    },
+    {
+      "id": "fresh-standing-corgi",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-nUKEloF-cEI",
+      "dogGroup": "corgi-standing-oblique",
+      "videoPath": "../../../.hold-validation-media/fresh-standing-corgi.mp4",
+      "sha256": "6c1f4bb0e665fc4b45354af36f8547d06b32b41f8b3d11b09b3e4ef85984e814",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/fresh-standing-corgi.mp4",
+        "sha256": "6c1f4bb0e665fc4b45354af36f8547d06b32b41f8b3d11b09b3e4ef85984e814",
+        "bytes": 478557,
+        "durationWindowMs": 2500
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=nUKEloF-cEI",
+      "creator": "Pupford",
+      "title": "Teach Your Dog to Leave Holiday Decorations Alone",
+      "license": {
+        "name": "No public redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private validation authorized for this task; no model training or public redistribution."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-6-3/level-3.mp4",
+        "localSourceSha256": "207baa6d75bce93c2cdadbea456c193a265b635e5906d47fcafe2e2241578d27",
+        "localTrimSeconds": [
+          3.25,
+          5.75
+        ],
+        "originalRangeSeconds": [
+          187.55,
+          190.05
+        ],
+        "sourceTimingReference": "src/features/train/media/sections2to6YouTube.generated.json",
+        "transformation": "Continuous time trim, audio removed, H.264 CRF20, original local dimensions. No spatial crop, synthesized frames, interpolation or intentional speed changes."
+      },
+      "analysisPath": "../../../.expo/dog-perception-fresh-results/fresh-standing-corgi.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 2500,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "corgi-standing-oblique"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex validation agent; one visual reviewer, not human/expert adjudication",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 2500,
+            "pose": "other"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/dog-perception-fresh-inspect/fresh-standing-corgi-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an actual PAWS cue.",
+        "notes": "All paws and torso are visible in an oblique view. The short-legged dog remains standing while turning its head; no seated hindquarters."
+      }
+    }
+  ]
+}

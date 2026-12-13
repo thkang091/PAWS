@@ -1,0 +1,9 @@
+/Users/expo/workingdir/build/scripts/hold-validation/mat-tracking/main.swift:19:43: warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+17 |     let fps = Double(CommandLine.arguments[4])!
+18 |     let asset = AVURLAsset(url: video)
+19 |     let duration = CMTimeGetSeconds(asset.duration)
+   |                                           `- warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+20 |     guard duration.isFinite, duration > 0, duration <= 90, seedTime >= 0, seedTime < duration * 1000 else {
+21 |         throw NSError(domain: "MatReplay", code: 2, userInfo: [NSLocalizedDescriptionKey: "Invalid video or seed time"])
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>

@@ -1,0 +1,28 @@
+{
+  "projectId": "ytitmpodghiehzlmrhte",
+  "migration": "20261113100206_duel_unscored_game_flows",
+  "applied": true,
+  "smoke": {
+    "games": 4,
+    "passed": true,
+    "assertions": 182,
+    "limitations": "SQL protocol test only. No Auth API login, camera, media upload, Realtime delivery, or AI verification.",
+    "syntheticUsers": 3,
+    "completedRounds": 14,
+    "rollbackFollows": true
+  },
+  "cleanup": {
+    "remainingSmokeDogs": 0,
+    "persistedFlowMatches": 0
+  },
+  "metadata": {
+    "privateTablesWithRls": 3,
+    "directClientTableAccess": false,
+    "publicRpcSecurityInvoker": true,
+    "anonExecute": false,
+    "authenticatedExecute": true,
+    "internalHelpersExecutable": false,
+    "roomRealtimePublication": true
+  },
+  "realtimeDeliveryTested": false
+}

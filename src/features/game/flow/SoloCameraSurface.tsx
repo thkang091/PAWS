@@ -5,6 +5,9 @@ import { requireOptionalNativeModule } from "expo-modules-core";
 import { CameraIcon, CameraSlashIcon } from "phosphor-react-native";
 import { PressScale } from "@/components/ui/PressScale";
 import { accent, layout, radius, scene, space, text } from "@/constants/design";
+import type { RecordingClock } from "./longestHoldCapture";
+import { createSoloCameraPreparation, type SoloCameraPreparation } from "./soloCameraPreparation";
+import { validLiveTargetScanRequest, validTargetScanResult, type LiveTargetScanRequest, type TargetScanResult } from "./soloTargetGeometry";
 
 export type SoloCameraSurfaceProps = {
   active: boolean;
@@ -13,22 +16,83 @@ export type SoloCameraSurfaceProps = {
   trackingEnabled?: boolean;
   trackingResetToken?: number;
   onTrackingUpdate?: (event: unknown) => void;
+  poseEnabled?: boolean;
+  onPoseUpdate?: (event: unknown) => void;
+  onRecordingStarted?: (event: unknown) => void;
+  fixedTarget?: boolean;
+  targetTrackingEnabled?: boolean;
+  targetSeed?: string | null;
+  onTargetTrackingUpdate?: (event: unknown) => void;
 };
 
-// Older development builds and Android retain a manual guide and normal recording.
+export const soloTargetTrackingAvailable = (() => {
+  if (Platform.OS !== "ios") return false;
+  try { return requireOptionalNativeModule("ExpoCamera")?.pawsTargetTrackingVersion === 1; }
+  catch { return false; }
+})();
+
+export const soloLiveTargetScanAvailable = (() => {
+  if (!soloTargetTrackingAvailable) return false;
+  try { return requireOptionalNativeModule("ExpoCamera")?.pawsTargetScanVersion === 1; }
+  catch { return false; }
+})();
+
+// Live dog rectangles are optional framing assistance, independent of scoring.
 export const soloTrackingAvailable = (() => {
   if (Platform.OS !== "ios") return false;
   try { return requireOptionalNativeModule("ExpoCamera")?.pawsTrackingVersion === 1; }
   catch { return false; }
 })();
 
+export const soloHoldCameraAvailable = (() => {
+  if (Platform.OS !== "ios") return false;
+  try { return requireOptionalNativeModule("ExpoCamera")?.pawsPoseVersion === 1; }
+  catch { return false; }
+})();
+
+/** The native movie clock/start event are independent of pose-model availability.
+ * Build 7/8 already include both APIs, before the explicit recording marker. */
+export const soloRoundCameraAvailable = (() => {
+  if (Platform.OS !== "ios") return false;
+  try {
+    const native = requireOptionalNativeModule("ExpoCamera");
+    return native?.pawsRecordingVersion === 1 || native?.pawsFixedPreviewOrientationVersion === 1 || native?.pawsFocusVersion === 1;
+  } catch { return false; }
+})();
+
+/** Fixed regions need a preview-aligned movie without activating pose analysis. */
+export const soloFixedTargetCameraAvailable = (() => {
+  if (!soloRoundCameraAvailable) return false;
+  try { return requireOptionalNativeModule("ExpoCamera")?.pawsFixedRecordingOrientationVersion === 1; }
+  catch { return false; }
+})();
+
+export const soloRecordingTrackingAvailable = (() => {
+  if (!soloTrackingAvailable) return false;
+  try { return requireOptionalNativeModule("ExpoCamera")?.pawsRecordingTrackingVersion === 1; }
+  catch { return false; }
+})();
+
+const soloFocusDiagnosticsAvailable = (() => {
+  if (Platform.OS !== "ios") return false;
+  try { return requireOptionalNativeModule("ExpoCamera")?.pawsFocusVersion === 1; }
+  catch { return false; }
+})();
+
 export type SoloCameraHandle = {
   record: (options: { maxDuration: number }) => Promise<{ uri: string }>;
   stop: () => void;
+  markCue: () => Promise<RecordingClock>;
+  scanTarget: (request: LiveTargetScanRequest) => Promise<TargetScanResult>;
 };
 
 type PendingRecording = {
+  id: number;
   camera: CameraView;
+  stage: "preparing" | "recording";
+  cancelled: boolean;
+  preparation: SoloCameraPreparation | null;
+  clockRequested: boolean;
   stopRetry: ReturnType<typeof setInterval> | null;
   stopDeadline: number | null;
 };
@@ -38,7 +102,7 @@ function clearStopRetry(recording: PendingRecording | null) {
   if (recording) recording.stopRetry = null;
 }
 
-const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(function SoloCameraSurface({ active, onReadyChange, facing, trackingEnabled = false, trackingResetToken = 0, onTrackingUpdate }, ref) {
+const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(function SoloCameraSurface({ active, onReadyChange, facing, trackingEnabled = false, trackingResetToken = 0, onTrackingUpdate, poseEnabled = false, onPoseUpdate, onRecordingStarted, fixedTarget = false, targetTrackingEnabled = false, targetSeed = null, onTargetTrackingUpdate }, ref) {
   const [permission, requestPermission, getPermission] = useCameraPermissions({ get: false });
   const [microphone, requestMicrophone, getMicrophone] = useMicrophonePermissions({ get: false });
   const [mountError, setMountError] = useState<string | null>(null);
@@ -47,6 +111,8 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
   const [ready, setReady] = useState(false);
   const [retry, setRetry] = useState(0);
   const [foreground, setForeground] = useState(AppState.currentState === "active");
+  const [captureRequested, setCaptureRequested] = useState(0);
+  const captureSequence = useRef(0);
   const mounted = useRef(true);
   const camera = useRef<CameraView>(null);
   const recording = useRef<PendingRecording | null>(null);
@@ -55,9 +121,13 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
   const lastReady = useRef<boolean | null>(null);
   const previewKey = `${facing}:${retry}`;
   const granted = !!permission?.granted && !!microphone?.granted;
-  const current = useRef({ active: active && foreground && !checkingPermission, granted, previewKey, ready, trackingEnabled });
+  // Pose is optional. Plain recording never prepares or waits for a pose frame.
+  // New native builds can keep the existing rectangle output attached to video.
+  const effectivePose = poseEnabled && (!trackingEnabled || captureRequested !== 0);
+  const effectiveTracking = trackingEnabled && !effectivePose && (captureRequested === 0 || soloRecordingTrackingAvailable);
+  const current = useRef({ active: active && foreground && !checkingPermission, granted, previewKey, ready, trackingEnabled, poseEnabled, effectivePose, effectiveTracking, fixedTarget, targetTrackingEnabled });
   callback.current = onReadyChange;
-  current.current = { active: active && foreground && !checkingPermission, granted, previewKey, ready, trackingEnabled };
+  current.current = { active: active && foreground && !checkingPermission, granted, previewKey, ready, trackingEnabled, poseEnabled, effectivePose, effectiveTracking, fixedTarget, targetTrackingEnabled };
 
   const reportReady = useCallback((value: boolean) => {
     current.current.ready = value;
@@ -69,6 +139,11 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
   const stop = useCallback(() => {
     const pending = recording.current;
     if (!pending) return;
+    pending.cancelled = true;
+    if (pending.stage === "preparing") {
+      pending.preparation?.cancel();
+      return;
+    }
     const attemptStop = () => {
       try { pending.camera.stopRecording(); } catch {
         // A camera that was already unmounted rejects its pending recording itself.
@@ -96,6 +171,10 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
       if (!mounted.current || !current.current.active || !current.current.granted || !current.current.ready || !instance) {
         throw new Error("Camera is not ready. Try again.");
       }
+      if (current.current.fixedTarget && !soloFixedTargetCameraAvailable) {
+        throw new Error("Target games need the updated PAWS iPhone app to match the camera view and recording.");
+      }
+      if (current.current.poseEnabled && !soloHoldCameraAvailable) throw new Error("The pose camera is unavailable in this build.");
       if (!Number.isFinite(maxDuration) || maxDuration <= 0) throw new Error("Invalid recording duration.");
       if (recording.current?.camera === instance) throw new Error("A recording is already in progress.");
       // A new native camera can retry even if a retired view never settles its promise.
@@ -103,19 +182,80 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
         stop();
         clearStopRetry(recording.current);
       }
-      const pending: PendingRecording = { camera: instance, stopRetry: null, stopDeadline: null };
+      const pending: PendingRecording = { id: ++captureSequence.current, camera: instance,
+        stage: current.current.poseEnabled ? "preparing" : "recording", cancelled: false,
+        preparation: current.current.poseEnabled ? createSoloCameraPreparation() : null,
+        clockRequested: false, stopRetry: null, stopDeadline: null };
       recording.current = pending;
+      setCaptureRequested(pending.id);
       try {
-        const clip = await instance.recordAsync({ maxDuration });
+        if (pending.preparation) {
+          await pending.preparation.promise;
+          pending.preparation.assertReady();
+          if (pending.cancelled || recording.current !== pending || camera.current !== instance || !mounted.current ||
+              !current.current.active || !current.current.ready || !current.current.granted || !current.current.effectivePose) {
+            throw new Error("Camera preparation was cancelled.");
+          }
+        }
+        pending.stage = "recording";
+        const clip = await instance.recordAsync({ maxDuration, ...(Platform.OS === "ios" ? { codec: "avc1" as const } : {}) });
         if (!clip?.uri?.trim()) throw new Error("No video was recorded. Try again.");
         return { uri: clip.uri };
       } finally {
         clearStopRetry(pending);
-        if (recording.current === pending) recording.current = null;
+        if (recording.current === pending) {
+          recording.current = null;
+          if (mounted.current) setCaptureRequested(0);
+        }
       }
     },
     stop,
+    async scanTarget(request) {
+      const instance = camera.current as (CameraView & { scanPawsTarget?: (request: LiveTargetScanRequest) => Promise<unknown> }) | null;
+      const key = current.current.previewKey;
+      if (!soloLiveTargetScanAvailable || !mounted.current || !current.current.active || !current.current.granted ||
+          !current.current.ready || !current.current.targetTrackingEnabled || recording.current || !instance?.scanPawsTarget ||
+          !validLiveTargetScanRequest(request)) {
+        throw new Error("The live target scan is unavailable.");
+      }
+      const result = await instance.scanPawsTarget(request);
+      if (!mounted.current || !current.current.active || !current.current.ready || !current.current.targetTrackingEnabled ||
+          current.current.previewKey !== key || camera.current !== instance || recording.current) {
+        throw new Error("The camera changed during the target scan.");
+      }
+      if (!validTargetScanResult(result) || result.version !== 2 || result.requestId !== request.requestId || result.frameId < request.frameId) {
+        throw new Error("The live target scan did not return a matching frame.");
+      }
+      return result;
+    },
+    async markCue() {
+      const instance = camera.current as (CameraView & { getPawsRecordingTime?: () => Promise<RecordingClock> }) | null;
+      if (!soloRoundCameraAvailable || !mounted.current || !current.current.active || !current.current.ready ||
+          !recording.current || recording.current.stage !== "recording" || recording.current.camera !== instance || !instance?.getPawsRecordingTime) {
+        throw new Error("The recording clock is unavailable in this build.");
+      }
+      return instance.getPawsRecordingTime();
+    },
   }), [stop]);
+
+  // Runs after the render that commits tracking=false / pose=true. Sampling the
+  // native host clock here gives a barrier for fresh pose events; no guessed JS
+  // delay is treated as evidence that the capture output has been attached.
+  useEffect(() => {
+    const pending = recording.current;
+    if (!captureRequested || !pending || pending.id !== captureRequested || pending.stage !== "preparing") return;
+    if (!current.current.active || !current.current.ready || !current.current.granted || !effectivePose || camera.current !== pending.camera) {
+      pending.preparation?.cancel("Camera changed during preparation.");
+      return;
+    }
+    if (pending.clockRequested) return;
+    pending.clockRequested = true;
+    const instance = pending.camera as CameraView & { getPawsRecordingTime?: () => Promise<RecordingClock> };
+    if (!instance.getPawsRecordingTime) { pending.preparation?.cancel("The camera preparation clock is unavailable."); return; }
+    void instance.getPawsRecordingTime().then(clock => {
+      if (recording.current === pending && !pending.cancelled) pending.preparation?.setClock(clock);
+    }, () => pending.preparation?.cancel("The camera preparation clock failed. Try again."));
+  }, [captureRequested, effectivePose, active, foreground, granted, ready, previewKey]);
 
   useEffect(() => {
     mounted.current = true;
@@ -130,6 +270,40 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
   useEffect(() => {
     if (!active || !foreground) stop();
   }, [active, foreground, stop]);
+
+  // Development-only device telemetry: verify the hardware mode, not just the
+  // requested React prop. No frames, identifiers, or dog data are logged.
+  useEffect(() => {
+    if (!__DEV__ || !soloFocusDiagnosticsAvailable || !active || !foreground || !ready) return;
+    const instance = camera.current as (CameraView & { getPawsFocusStatus?: () => Promise<{
+      version: number; available: boolean;
+      requestedMode: string; actualMode: string | null; isAdjustingFocus: boolean;
+      lensPosition: number | null; deviceType: string | null; supportsContinuous: boolean;
+    }> }) | null;
+    if (!instance?.getPawsFocusStatus) return;
+    let cancelled = false;
+    let pending = false;
+    let last = "";
+    const sample = async () => {
+      if (cancelled || pending || camera.current !== instance) return;
+      pending = true;
+      try {
+        const status = await instance.getPawsFocusStatus!();
+        if (cancelled || camera.current !== instance) return;
+        const safe = { version: status.version, available: status.available,
+          requestedMode: status.requestedMode, actualMode: status.actualMode,
+          isAdjustingFocus: status.isAdjustingFocus, lensPosition: status.lensPosition,
+          deviceType: status.deviceType, supportsContinuous: status.supportsContinuous };
+        const value = JSON.stringify(safe);
+        if (value !== last) { last = value; console.info("[PAWS camera focus]", safe); }
+      } catch { /* Diagnostics must not block camera use in an older build. */ }
+      finally { pending = false; }
+    };
+    void sample();
+    const timer = setInterval(() => void sample(), 2000);
+    const deadline = setTimeout(() => clearInterval(timer), 30000);
+    return () => { cancelled = true; clearInterval(timer); clearTimeout(deadline); };
+  }, [active, foreground, ready, previewKey]);
 
   useEffect(() => {
     setReady(false);
@@ -232,16 +406,49 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
   const description = mountError ?? (!checking && !granted ? "Camera and microphone access is needed to record." : null);
 
   const trackingProps = soloTrackingAvailable ? {
-    pawsTrackingEnabled: trackingEnabled && canPreview,
+    pawsTrackingEnabled: effectiveTracking && canPreview,
     pawsTrackingResetToken: trackingResetToken,
+    ...(soloRecordingTrackingAvailable ? { pawsTrackingDuringRecording: !effectivePose && canPreview } : {}),
     onPawsTrackingUpdate: (event: unknown) => {
-      if (!mounted.current || !current.current.active || !current.current.trackingEnabled || current.current.previewKey !== previewKey) return;
+      if (!mounted.current || !current.current.active || !current.current.effectiveTracking || current.current.previewKey !== previewKey) return;
       onTrackingUpdate?.(event);
     },
   } : {};
 
+  const poseProps = soloHoldCameraAvailable ? {
+    pawsPoseEnabled: effectivePose && canPreview,
+    onPawsPoseUpdate: (event: unknown) => {
+      if (!mounted.current || !current.current.active || !current.current.effectivePose || current.current.previewKey !== previewKey) return;
+      const pending = recording.current;
+      if (pending?.stage === "preparing" && pending.camera === camera.current && !pending.cancelled) pending.preparation?.receive(event);
+      onPoseUpdate?.(event);
+    },
+  } : {};
+
+  const recordingProps = soloRoundCameraAvailable ? {
+    ...(soloFixedTargetCameraAvailable ? { pawsFixedRecordingOrientation: fixedTarget } : {}),
+    onPawsRecordingStarted: (event: unknown) => {
+      const pending = recording.current;
+      if (!mounted.current || !current.current.active || !pending || pending.cancelled ||
+          pending.camera !== camera.current || pending.stage !== "recording" || current.current.previewKey !== previewKey) return;
+      onRecordingStarted?.(event);
+    },
+  } : {};
+
+  // The target shares the native preview stream and stays attached during movie
+  // capture. It is guidance only and never changes the game clock or verdict.
+  const targetProps = soloTargetTrackingAvailable ? {
+    pawsTargetTrackingEnabled: targetTrackingEnabled && canPreview && !effectivePose && facing === "back",
+    pawsTargetSeed: targetSeed,
+    onPawsTargetUpdate: (event: unknown) => {
+      if (!mounted.current || !current.current.active || current.current.previewKey !== previewKey || !current.current.targetTrackingEnabled) return;
+      onTargetTrackingUpdate?.(event);
+    },
+  } : {};
+
   return <View style={styles.surface}>
-    {canPreview ? <CameraView ref={camera} key={previewKey} {...trackingProps} style={StyleSheet.absoluteFill} facing={facing} active={active} mode="video" videoQuality="720p" mute={false} autofocus="on"
+    {/* Expo iOS: "off" is continuous autofocus; "on" focuses once, then locks. */}
+    {canPreview ? <CameraView ref={camera} key={previewKey} {...trackingProps} {...poseProps} {...recordingProps} {...targetProps} style={StyleSheet.absoluteFill} facing={facing} active={active} mode="video" videoQuality="720p" videoBitrate={2_500_000} videoStabilizationMode={fixedTarget ? "off" : "auto"} mute={false} autofocus="off"
       onCameraReady={() => {
         if (!mounted.current || !current.current.active || !current.current.granted || current.current.previewKey !== previewKey) return;
         setReady(true);

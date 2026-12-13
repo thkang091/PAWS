@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "kind": "production-mat-tracker-native-replay",
+  "startedAt": "2026-11-15T20:18:32.392Z",
+  "compileStatus": "passed",
+  "trackerSource": "native/PawsTargetTracker.swift",
+  "trackerSha256": "d89b73375053bc15748b671bfdda934ada32049cdb5dfdf32dbcc9fd25851a94",
+  "harnessSha256": "2a77cd8dab0cc1e3a64cd762117e03a71d5cf076f11c21e8ee8dff1c3f4f1ab9",
+  "manifestSha256": "66b74f1530b696e9f38771c5f424a619798c2d972060da684828deedc5a9e12b",
+  "actualCamera": false,
+  "accuracyMeasured": false,
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "status": "replayed",
+      "videoSha256": "4f806427f3037b7a3eacc61b44da2f4d3a551a494a8f4a32a8683d848428b123",
+      "analysisFile": "front-outdoor-retreat.analysis.json",
+      "processExitCode": 0,
+      "processTimedOut": false
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "status": "replayed",
+      "videoSha256": "0de3e27d75da1457a87a953af0cc494c67c06c0616d9e1998e94368ffa3bc54b",
+      "analysisFile": "front-indoor-occlusion.analysis.json",
+      "processExitCode": 0,
+      "processTimedOut": false
+    }
+  ],
+  "completedAt": "2026-11-15T20:18:44.436Z",
+  "errorCount": 0
+}

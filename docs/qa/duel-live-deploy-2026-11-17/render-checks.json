@@ -1,0 +1,662 @@
+{
+  "passed": true,
+  "source": "Actual Expo app route + production DuelLiveView + real reducer simulation; no Gemini or phone test",
+  "checks": [
+    {
+      "game": "one-more",
+      "scene": "prepare",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "one-more-prepare-390.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=one-more&scene=prepare",
+      "text": "하나 더!\nMJ\n0\nYour turn\nYour friend\n0\nWatching\nChoose your next move\nChoose a move to add and ready your next turn\nSet 1 of 2\nDev simulation\nSit\nAdd + ready\nDown\nAdd + ready\nStand\nAdd + ready\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [
+        {
+          "complete": true,
+          "width": 853,
+          "height": 1844
+        }
+      ],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Add Sit and get ready",
+          "disabled": false,
+          "top": 712,
+          "bottom": 776,
+          "left": 24,
+          "right": 132.65625
+        },
+        {
+          "label": "Add Down and get ready",
+          "disabled": false,
+          "top": 712,
+          "bottom": 776,
+          "left": 140.65625,
+          "right": 249.328125
+        },
+        {
+          "label": "Add Stand and get ready",
+          "disabled": false,
+          "top": 712,
+          "bottom": 776,
+          "left": 257.328125,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 784,
+          "bottom": 828,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "one-more",
+      "scene": "complete",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "one-more-complete-390.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=one-more&scene=complete",
+      "text": "하나 더!\nMJ\n0\nFinished\nYour friend\n0\nFinished\nIt’s a tie\nBoth players have finished\nSit\nDown\nSit\nDown\nSit\nDown\n0 : 0\nSet 2 of 2\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "disabled": false,
+          "top": 720,
+          "bottom": 776,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 784,
+          "bottom": 828,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "prepare",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "just-right-prepare-390.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=just-right&scene=prepare",
+      "text": "딱 맞춰!\nMJ\n0\nYour turn\nYour friend\n0\nWatching\n3 seconds\nStart standing. On the cue, ask for sit\nRound 1 of 3\nDev simulation\nReady for 3 seconds\nSit\nDown\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [
+        {
+          "complete": true,
+          "width": 853,
+          "height": 1844
+        }
+      ],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Ready for 3 seconds",
+          "disabled": false,
+          "top": 668,
+          "bottom": 724,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Choose Sit",
+          "disabled": false,
+          "top": 732,
+          "bottom": 776,
+          "left": 123,
+          "right": 187
+        },
+        {
+          "label": "Choose Down",
+          "disabled": false,
+          "top": 732,
+          "bottom": 776,
+          "left": 203,
+          "right": 267
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 784,
+          "bottom": 828,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "complete",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "just-right-complete-390.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=just-right&scene=complete",
+      "text": "딱 맞춰!\nMJ\n1.5\nFinished\nYour friend\n1.5\nFinished\nIt’s a tie\nBoth players have finished\n1.5 : 1.5\nMJ · Round 3\n3.9–5.5 sec\nYour friend\n3.9–5.5 sec\nRound 3 of 3\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "disabled": false,
+          "top": 720,
+          "bottom": 776,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 784,
+          "bottom": 828,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "prepare",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "pawrange-prepare-390.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=pawrange&scene=prepare",
+      "text": "포오렌지\nMJ\n—\nYour turn\nYour friend\n—\nWatching\nShow what your dog is holding\nKeep the whole object and your dog’s face in view\nRound 1 of 3\nDev simulation\nVerify\nSkip this turn\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Verify",
+          "disabled": false,
+          "top": 668,
+          "bottom": 724,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Skip this turn without a record",
+          "disabled": false,
+          "top": 732,
+          "bottom": 776,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 784,
+          "bottom": 828,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "complete",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "pawrange-complete-390.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=pawrange&scene=complete",
+      "text": "포오렌지\nMJ\nL\nFinished\nYour friend\nM\nFinished\nYou won this game\nYour largest estimated object counts\nTennis ball\nYour friend · Estimated M\nRound 3 of 3\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "disabled": false,
+          "top": 720,
+          "bottom": 776,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 784,
+          "bottom": 828,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "one-more",
+      "scene": "prepare",
+      "width": 360,
+      "height": 640,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "one-more-prepare-360.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=one-more&scene=prepare",
+      "text": "하나 더!\nMJ\n0\nYour turn\nYour friend\n0\nWatching\nChoose your next move\nChoose a move to add and ready your next turn\nSet 1 of 2\nDev simulation\nSit\nAdd + ready\nDown\nAdd + ready\nStand\nAdd + ready\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [
+        {
+          "complete": true,
+          "width": 853,
+          "height": 1844
+        }
+      ],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 292,
+          "right": 336
+        },
+        {
+          "label": "Add Sit and get ready",
+          "disabled": false,
+          "top": 508,
+          "bottom": 572,
+          "left": 24,
+          "right": 122.65625
+        },
+        {
+          "label": "Add Down and get ready",
+          "disabled": false,
+          "top": 508,
+          "bottom": 572,
+          "left": 130.65625,
+          "right": 229.328125
+        },
+        {
+          "label": "Add Stand and get ready",
+          "disabled": false,
+          "top": 508,
+          "bottom": 572,
+          "left": 237.328125,
+          "right": 336
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 580,
+          "bottom": 624,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    },
+    {
+      "game": "one-more",
+      "scene": "complete",
+      "width": 360,
+      "height": 640,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "one-more-complete-360.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=one-more&scene=complete",
+      "text": "하나 더!\nMJ\n0\nFinished\nYour friend\n0\nFinished\nIt’s a tie\nBoth players have finished\nSit\nDown\nSit\nDown\nSit\nDown\n0 : 0\nSet 2 of 2\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "disabled": false,
+          "top": 516,
+          "bottom": 572,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 580,
+          "bottom": 624,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "prepare",
+      "width": 360,
+      "height": 640,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "just-right-prepare-360.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=just-right&scene=prepare",
+      "text": "딱 맞춰!\nMJ\n0\nYour turn\nYour friend\n0\nWatching\n3 seconds\nStart standing. On the cue, ask for sit\nRound 1 of 3\nDev simulation\nReady for 3 seconds\nSit\nDown\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [
+        {
+          "complete": true,
+          "width": 853,
+          "height": 1844
+        }
+      ],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 292,
+          "right": 336
+        },
+        {
+          "label": "Ready for 3 seconds",
+          "disabled": false,
+          "top": 464,
+          "bottom": 520,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Choose Sit",
+          "disabled": false,
+          "top": 528,
+          "bottom": 572,
+          "left": 108,
+          "right": 172
+        },
+        {
+          "label": "Choose Down",
+          "disabled": false,
+          "top": 528,
+          "bottom": 572,
+          "left": 188,
+          "right": 252
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 580,
+          "bottom": 624,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "complete",
+      "width": 360,
+      "height": 640,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "just-right-complete-360.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=just-right&scene=complete",
+      "text": "딱 맞춰!\nMJ\n1.5\nFinished\nYour friend\n1.5\nFinished\nIt’s a tie\nBoth players have finished\n1.5 : 1.5\nMJ · Round 3\n3.9–5.5 sec\nYour friend\n3.9–5.5 sec\nRound 3 of 3\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "disabled": false,
+          "top": 516,
+          "bottom": 572,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 580,
+          "bottom": 624,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "prepare",
+      "width": 360,
+      "height": 640,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "pawrange-prepare-360.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=pawrange&scene=prepare",
+      "text": "포오렌지\nMJ\n—\nYour turn\nYour friend\n—\nWatching\nShow what your dog is holding\nKeep the whole object and your dog’s face in view\nRound 1 of 3\nDev simulation\nVerify\nSkip this turn\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 292,
+          "right": 336
+        },
+        {
+          "label": "Verify",
+          "disabled": false,
+          "top": 464,
+          "bottom": 520,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Skip this turn without a record",
+          "disabled": false,
+          "top": 528,
+          "bottom": 572,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 580,
+          "bottom": 624,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "complete",
+      "width": 360,
+      "height": 640,
+      "safeArea": {
+        "top": 0,
+        "bottom": 0
+      },
+      "screenshot": "pawrange-complete-360.png",
+      "url": "http://127.0.0.1:18957/game/duel-live-review?game=pawrange&scene=complete",
+      "text": "포오렌지\nMJ\nL\nFinished\nYour friend\nM\nFinished\nYou won this game\nYour largest estimated object counts\nTennis ball\nYour friend · Estimated M\nRound 3 of 3\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "images": [],
+      "controls": [
+        {
+          "label": "Leave game",
+          "disabled": false,
+          "top": 8,
+          "bottom": 52,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "disabled": false,
+          "top": 516,
+          "bottom": 572,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Development controls",
+          "disabled": false,
+          "top": 580,
+          "bottom": 624,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    }
+  ]
+}

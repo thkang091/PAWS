@@ -1,0 +1,21 @@
+Analyze only the visible dog in this silent, continuous 20-second video.
+Return a chronological posture timeline over the full interval 00:00.000 to 00:20.000.
+Use these operational definitions:
+- sit: hindquarters resting on the ground, front legs supporting an upright chest.
+- down: chest/torso lowered to rest on the ground with forelegs extended or folded.
+- stand: torso supported above the ground on legs; include walking in this posture class.
+- unknown: transition between postures, occlusion, insufficient visible evidence, no dog,
+  or ambiguity between the definitions. Do not guess the hidden hind legs from the head alone.
+Use temporal visual evidence and body-ground relations. Distinguish camera motion from
+dog motion using the background. Do not interpret a change in image position alone as
+the dog walking. A turned head alone does not change body posture.
+For each segment give startMs/endMs in integer milliseconds relative to this clip,
+pose, dogMotion (stationary/moving/transitioning/unknown),
+cameraMotion (still/moving/unknown), a short visible-evidence description, and
+any visibility limitation. Use English for evidence text.
+Segments must be sorted, contiguous, non-overlapping, start at 0 and end at 20000.
+Do not smooth across an ambiguous transition. Use unknown intervals explicitly.
+Estimate boundaries only as precisely as the imagery supports; report overall
+boundaryUncertaintyMs. Sampling is requested at 8 FPS, but this does not establish
+125 ms timing accuracy. Do not invent joint coordinates or occluded body parts.
+Do not award game scores or infer emotion. No reference timeline is supplied.

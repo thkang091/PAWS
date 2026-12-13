@@ -4,6 +4,17 @@
     "appVersionSource": "local"
   },
   "build": {
+    "hold-native-validation": {
+      "withoutCredentials": true,
+      "environment": "development",
+      "ios": {
+        "config": "hold-native-validation.yml",
+        "image": "macos-tahoe-26.4-xcode-26.4"
+      },
+      "env": {
+        "EXPO_NO_DOTENV": "1"
+      }
+    },
     "development": {
       "developmentClient": true,
       "distribution": "internal",

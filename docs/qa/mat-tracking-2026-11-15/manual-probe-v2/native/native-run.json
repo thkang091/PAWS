@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "kind": "production-mat-tracker-native-replay",
+  "startedAt": "2026-11-15T20:26:13.765Z",
+  "compileStatus": "passed",
+  "trackerSource": "native/PawsTargetTracker.swift",
+  "trackerSha256": "51061d302ae6df8a0304422907b4f6c5e2a1e87000f7d08f852773544f077525",
+  "harnessSha256": "4b67545ba046a4f86effbbde6507929d4b910320bd630ad23de1b0dde47ef2e4",
+  "manifestSha256": "66b74f1530b696e9f38771c5f424a619798c2d972060da684828deedc5a9e12b",
+  "actualCamera": false,
+  "accuracyMeasured": false,
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "status": "replayed",
+      "videoSha256": "4f806427f3037b7a3eacc61b44da2f4d3a551a494a8f4a32a8683d848428b123",
+      "analysisFile": "front-outdoor-retreat.analysis.json",
+      "processExitCode": 0,
+      "processTimedOut": false
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "status": "replayed",
+      "videoSha256": "0de3e27d75da1457a87a953af0cc494c67c06c0616d9e1998e94368ffa3bc54b",
+      "analysisFile": "front-indoor-occlusion.analysis.json",
+      "processExitCode": 0,
+      "processTimedOut": false
+    }
+  ],
+  "iosTypecheck": {
+    "target": "arm64-apple-ios16.4",
+    "status": "passed",
+    "source": "native/PawsObjectTracker.swift",
+    "sourceSha256": "d16ba0913dff680d9450bf0758ed2b6c7154602f831af7141bc772608fc3eb09",
+    "processExitCode": 0
+  },
+  "completedAt": "2026-11-15T20:26:27.035Z",
+  "errorCount": 0
+}

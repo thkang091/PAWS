@@ -1,0 +1,53 @@
+{
+  "details": {
+    "text": "Solo\n20-second challenge\nLongest Sit / Down\nChoose a sit or down and try for your own best hold.\nLongest hold\nHow to play\n1\nChoose Sit or Down. Film your dog's full body from the side with all four paws visible.\n2\nReady… then Sit! or Down! The stopwatch starts with the cue.\n3\nEnd after your dog changes pose, or at the limit. Check the video to save the verified hold on this device.\nBring along\nA quiet spot and somewhere to prop your phone.\nSet up camera",
+    "radioCount": 0,
+    "width": 390,
+    "scrollWidth": 390
+  },
+  "cameraBefore": {
+    "title": "Record on your phone\nLongest Sit\nSit\nDown\nPosture checks need the updated PAWS iPhone app (iOS 17+).\nStart round",
+    "radios": [
+      {
+        "label": "Sit",
+        "checked": "true"
+      },
+      {
+        "label": "Down",
+        "checked": "false"
+      }
+    ]
+  },
+  "cameraDown": {
+    "text": "Record on your phone\nLongest Down\nSit\nDown\nPosture checks need the updated PAWS iPhone app (iOS 17+).\nStart round",
+    "radios": [
+      {
+        "label": "Sit",
+        "checked": "false"
+      },
+      {
+        "label": "Down",
+        "checked": "true"
+      }
+    ]
+  },
+  "ready": {
+    "title": "PAWS",
+    "url": "http://localhost:8082/game/hold-dev?stage=ready",
+    "text": "Longest Sit\nDevelopment fixture · no camera or record\nCancel\nReady…\n3",
+    "controls": [
+      {
+        "role": "button",
+        "label": "Close camera",
+        "text": "",
+        "disabled": null
+      },
+      {
+        "role": "button",
+        "label": "Cancel countdown",
+        "text": "Cancel",
+        "disabled": null
+      }
+    ]
+  }
+}

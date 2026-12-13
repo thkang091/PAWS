@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "kind": "frozen-real-frame-delayed-mat-taps",
+  "frozenAt": "2026-11-15T21:34:31.628623+00:00",
+  "reviewedBeforeLeanAutoOutput": true,
+  "reviewerKind": "agent",
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "videoSha256": "4f806427f3037b7a3eacc61b44da2f4d3a551a494a8f4a32a8683d848428b123",
+      "queries": [
+        {
+          "id": "front-outdoor-retreat-delayed-1000",
+          "timestampMs": 1000,
+          "delayMs": 200,
+          "tap": {
+            "x": 0.43472222222222223,
+            "y": 0.46953124999999996
+          },
+          "outputReference": {
+            "timestampMs": 1200,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.24166666666666667,
+                "y": 0.403125
+              },
+              {
+                "x": 0.7027777777777777,
+                "y": 0.421875
+              },
+              {
+                "x": 0.6777777777777778,
+                "y": 0.5375
+              },
+              {
+                "x": 0.09722222222222222,
+                "y": 0.5046875
+              }
+            ],
+            "reason": "All four top-surface platform corners visible at exact 1.2s.",
+            "cornerUncertaintyPixels": 5
+          }
+        },
+        {
+          "id": "front-outdoor-retreat-delayed100-1000",
+          "timestampMs": 1000,
+          "delayMs": 100,
+          "tap": {
+            "x": 0.43472222222222223,
+            "y": 0.46953124999999996
+          },
+          "outputReference": {
+            "timestampMs": 1100,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.24444444444444444,
+                "y": 0.40625
+              },
+              {
+                "x": 0.7055555555555556,
+                "y": 0.425
+              },
+              {
+                "x": 0.6777777777777778,
+                "y": 0.5390625
+              },
+              {
+                "x": 0.10277777777777777,
+                "y": 0.5078125
+              }
+            ],
+            "reason": "Actual 100ms-later source frame visually inspected; all four boundary corner locations visible.",
+            "cornerUncertaintyPixels": 5,
+            "frozenAt": "2026-11-15T21:34:31.628623+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "videoSha256": "0de3e27d75da1457a87a953af0cc494c67c06c0616d9e1998e94368ffa3bc54b",
+      "queries": [
+        {
+          "id": "front-indoor-occlusion-delayed-4000",
+          "timestampMs": 4000,
+          "delayMs": 200,
+          "tap": {
+            "x": 0.5798611111111112,
+            "y": 0.658984375
+          },
+          "outputReference": {
+            "timestampMs": 4200,
+            "visibility": "partial",
+            "corners": null,
+            "reason": "Hand/forearm obscures the front-right corner at exact 4.2s; no geometric error may be assigned.",
+            "cornerUncertaintyPixels": 5
+          }
+        },
+        {
+          "id": "front-indoor-occlusion-delayed-12000",
+          "timestampMs": 12000,
+          "delayMs": 200,
+          "tap": {
+            "x": 0.5902777777777778,
+            "y": 0.59609375
+          },
+          "outputReference": {
+            "timestampMs": 12200,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.46111111111111114,
+                "y": 0.4625
+              },
+              {
+                "x": 0.75,
+                "y": 0.4796875
+              },
+              {
+                "x": 0.7138888888888889,
+                "y": 0.75
+              },
+              {
+                "x": 0.30833333333333335,
+                "y": 0.7015625
+              }
+            ],
+            "reason": "All four top-surface/frame corners visible at exact 12.2s.",
+            "cornerUncertaintyPixels": 5
+          }
+        },
+        {
+          "id": "front-indoor-occlusion-delayed100-4000",
+          "timestampMs": 4000,
+          "delayMs": 100,
+          "tap": {
+            "x": 0.5798611111111112,
+            "y": 0.658984375
+          },
+          "outputReference": {
+            "timestampMs": 4100,
+            "visibility": "partial",
+            "corners": null,
+            "reason": "Actual 4.1s source frame: hand/forearm hides the front-right corner. No inferred corner or geometric error.",
+            "cornerUncertaintyPixels": 5,
+            "frozenAt": "2026-11-15T21:34:31.628623+00:00"
+          }
+        },
+        {
+          "id": "front-indoor-occlusion-delayed100-12000",
+          "timestampMs": 12000,
+          "delayMs": 100,
+          "tap": {
+            "x": 0.5902777777777778,
+            "y": 0.59609375
+          },
+          "outputReference": {
+            "timestampMs": 12100,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.475,
+                "y": 0.4609375
+              },
+              {
+                "x": 0.7638888888888888,
+                "y": 0.4796875
+              },
+              {
+                "x": 0.7333333333333333,
+                "y": 0.74375
+              },
+              {
+                "x": 0.32222222222222224,
+                "y": 0.6953125
+              }
+            ],
+            "reason": "Actual 100ms-later source frame visually inspected; all four boundary corner locations visible.",
+            "cornerUncertaintyPixels": 5,
+            "frozenAt": "2026-11-15T21:34:31.628623+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "front-flat-towel",
+      "videoSha256": "964f1a85cd3f241b49838288d13b9a7e2abd0bee9e86ce9dbb919785753033ba",
+      "queries": [
+        {
+          "id": "front-flat-towel-delayed-1000",
+          "timestampMs": 1000,
+          "delayMs": 200,
+          "tap": {
+            "x": 0.48671875,
+            "y": 0.43333333333333335
+          },
+          "outputReference": {
+            "timestampMs": 1200,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.2875,
+                "y": 0.4388888888888889
+              },
+              {
+                "x": 0.55,
+                "y": 0.2611111111111111
+              },
+              {
+                "x": 0.6671875,
+                "y": 0.3611111111111111
+              },
+              {
+                "x": 0.4484375,
+                "y": 0.6472222222222223
+              }
+            ],
+            "reason": "Four outer cloth corner locations visible at exact 1.2s, retaining rounded/folded corner uncertainty.",
+            "cornerUncertaintyPixels": 8
+          }
+        },
+        {
+          "id": "front-flat-towel-delayed100-1000",
+          "timestampMs": 1000,
+          "delayMs": 100,
+          "tap": {
+            "x": 0.48671875,
+            "y": 0.43333333333333335
+          },
+          "outputReference": {
+            "timestampMs": 1100,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.2875,
+                "y": 0.44166666666666665
+              },
+              {
+                "x": 0.5484375,
+                "y": 0.2638888888888889
+              },
+              {
+                "x": 0.665625,
+                "y": 0.3638888888888889
+              },
+              {
+                "x": 0.4484375,
+                "y": 0.65
+              }
+            ],
+            "reason": "Actual 100ms-later source frame visually inspected; all four boundary corner locations visible.",
+            "cornerUncertaintyPixels": 8,
+            "frozenAt": "2026-11-15T21:34:31.628623+00:00"
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Same development videos, not a new-source holdout.",
+    "Original four 200ms query objects are unchanged; four independently inspected 100ms queries are appended.",
+    "No interpolation. The hand-occluded indoor4.1s and4.2s references remain unscored.",
+    "Requested delay is100/200ms; actual decoded timestamps are recorded and may differ by a video frame."
+  ],
+  "extendsQuerySetSha256": "0926ed7dc4781d7d02af549db44fdfaf112416bff698ccab2b680f55dbe9c767"
+}

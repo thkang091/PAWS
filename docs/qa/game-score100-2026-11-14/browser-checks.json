@@ -1,0 +1,583 @@
+{
+  "kind": "synthetic display QA, not new model accuracy validation",
+  "base": "http://localhost:18942",
+  "startedAt": "2026-11-15T00:49:38.562Z",
+  "checks": [
+    {
+      "gameId": "longest-sit",
+      "status": "verified",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=longest-sit&status=verified",
+      "expectedPoints": 100,
+      "displayedScore": "100 / 100",
+      "scoreLabel": "100 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 296,
+        "width": 272,
+        "height": 279,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "screenshot": "longest-sit-verified-320.png",
+      "passed": true
+    },
+    {
+      "gameId": "longest-sit",
+      "status": "not_performed",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=longest-sit&status=not_performed",
+      "expectedPoints": 0,
+      "displayedScore": "0 / 100",
+      "scoreLabel": "0 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 296,
+        "width": 272,
+        "height": 208,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "screenshot": "longest-sit-not_performed-320.png",
+      "passed": true
+    },
+    {
+      "gameId": "longest-sit",
+      "status": "unclear",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=longest-sit&status=unclear",
+      "expectedPoints": null,
+      "displayedScore": null,
+      "scoreLabel": null,
+      "horizontalOverflow": false,
+      "panel": null,
+      "screenshot": "longest-sit-unclear-320.png",
+      "passed": true
+    },
+    {
+      "gameId": "trick-combo",
+      "status": "verified",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=trick-combo&status=verified",
+      "expectedPoints": 95,
+      "displayedScore": "95 / 100",
+      "scoreLabel": "95 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 296,
+        "width": 272,
+        "height": 279,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "screenshot": "trick-combo-verified-320.png",
+      "passed": true
+    },
+    {
+      "gameId": "trick-combo",
+      "status": "not_performed",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=trick-combo&status=not_performed",
+      "expectedPoints": 0,
+      "displayedScore": "0 / 100",
+      "scoreLabel": "0 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 296,
+        "width": 272,
+        "height": 208,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "trick-combo",
+      "status": "unclear",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=trick-combo&status=unclear",
+      "expectedPoints": null,
+      "displayedScore": null,
+      "scoreLabel": null,
+      "horizontalOverflow": false,
+      "panel": null,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "spot-sprint",
+      "status": "verified",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=spot-sprint&status=verified",
+      "expectedPoints": 100,
+      "displayedScore": "100 / 100",
+      "scoreLabel": "100 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 296,
+        "width": 272,
+        "height": 279,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "screenshot": "spot-sprint-verified-320.png",
+      "passed": true
+    },
+    {
+      "gameId": "spot-sprint",
+      "status": "not_performed",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=spot-sprint&status=not_performed",
+      "expectedPoints": 0,
+      "displayedScore": "0 / 100",
+      "scoreLabel": "0 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 296,
+        "width": 272,
+        "height": 208,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "spot-sprint",
+      "status": "unclear",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=spot-sprint&status=unclear",
+      "expectedPoints": null,
+      "displayedScore": null,
+      "scoreLabel": null,
+      "horizontalOverflow": false,
+      "panel": null,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "red-light-green-light",
+      "status": "verified",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=red-light-green-light&status=verified",
+      "expectedPoints": 92,
+      "displayedScore": "92 / 100",
+      "scoreLabel": "92 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 296,
+        "width": 272,
+        "height": 299,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "screenshot": "red-light-green-light-verified-320.png",
+      "passed": true
+    },
+    {
+      "gameId": "red-light-green-light",
+      "status": "not_performed",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=red-light-green-light&status=not_performed",
+      "expectedPoints": 0,
+      "displayedScore": "0 / 100",
+      "scoreLabel": "0 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 296,
+        "width": 272,
+        "height": 228,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "red-light-green-light",
+      "status": "unclear",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=red-light-green-light&status=unclear",
+      "expectedPoints": null,
+      "displayedScore": null,
+      "scoreLabel": null,
+      "horizontalOverflow": false,
+      "panel": null,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "one-more",
+      "status": "simulated_final",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=one-more",
+      "labels": [
+        "Simulated match score: 100 out of 100",
+        "Simulated match score: 80 out of 100"
+      ],
+      "horizontalOverflow": false,
+      "screenshot": "one-more-final-320.png",
+      "passed": true
+    },
+    {
+      "gameId": "pawrange",
+      "status": "simulated_final",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=pawrange",
+      "labels": [
+        "Simulated match score: 100 out of 100",
+        "Simulated match score: 66 out of 100"
+      ],
+      "horizontalOverflow": false,
+      "screenshot": "pawrange-final-320.png",
+      "passed": true
+    },
+    {
+      "gameId": "just-right",
+      "status": "simulated_final",
+      "width": 320,
+      "url": "http://localhost:18942/game/score-dev?gameId=just-right",
+      "labels": [
+        "Simulated match score: 100 out of 100",
+        "Simulated match score: 75 out of 100"
+      ],
+      "horizontalOverflow": false,
+      "screenshot": "just-right-final-320.png",
+      "passed": true
+    },
+    {
+      "gameId": "longest-sit",
+      "status": "preplay_rule",
+      "width": 320,
+      "url": "http://localhost:18942/game/play/longest-sit?mode=solo",
+      "horizontalOverflow": false,
+      "screenshot": "longest-sit-preplay-320.png",
+      "passed": true
+    },
+    {
+      "gameId": "trick-combo",
+      "status": "preplay_rule",
+      "width": 320,
+      "url": "http://localhost:18942/game/play/trick-combo?mode=solo",
+      "horizontalOverflow": false,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "spot-sprint",
+      "status": "preplay_rule",
+      "width": 320,
+      "url": "http://localhost:18942/game/play/spot-sprint?mode=solo",
+      "horizontalOverflow": false,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "red-light-green-light",
+      "status": "preplay_rule",
+      "width": 320,
+      "url": "http://localhost:18942/game/play/red-light-green-light?mode=solo",
+      "horizontalOverflow": false,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "longest-sit",
+      "status": "verified",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=longest-sit&status=verified",
+      "expectedPoints": 100,
+      "displayedScore": "100 / 100",
+      "scoreLabel": "100 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 366,
+        "width": 342,
+        "height": 243,
+        "scrollWidth": 342,
+        "clientWidth": 342
+      },
+      "screenshot": "longest-sit-verified-390.png",
+      "passed": true
+    },
+    {
+      "gameId": "longest-sit",
+      "status": "not_performed",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=longest-sit&status=not_performed",
+      "expectedPoints": 0,
+      "displayedScore": "0 / 100",
+      "scoreLabel": "0 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 366,
+        "width": 342,
+        "height": 188,
+        "scrollWidth": 342,
+        "clientWidth": 342
+      },
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "longest-sit",
+      "status": "unclear",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=longest-sit&status=unclear",
+      "expectedPoints": null,
+      "displayedScore": null,
+      "scoreLabel": null,
+      "horizontalOverflow": false,
+      "panel": null,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "trick-combo",
+      "status": "verified",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=trick-combo&status=verified",
+      "expectedPoints": 95,
+      "displayedScore": "95 / 100",
+      "scoreLabel": "95 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 366,
+        "width": 342,
+        "height": 243,
+        "scrollWidth": 342,
+        "clientWidth": 342
+      },
+      "screenshot": "trick-combo-verified-390.png",
+      "passed": true
+    },
+    {
+      "gameId": "trick-combo",
+      "status": "not_performed",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=trick-combo&status=not_performed",
+      "expectedPoints": 0,
+      "displayedScore": "0 / 100",
+      "scoreLabel": "0 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 366,
+        "width": 342,
+        "height": 188,
+        "scrollWidth": 342,
+        "clientWidth": 342
+      },
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "trick-combo",
+      "status": "unclear",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=trick-combo&status=unclear",
+      "expectedPoints": null,
+      "displayedScore": null,
+      "scoreLabel": null,
+      "horizontalOverflow": false,
+      "panel": null,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "spot-sprint",
+      "status": "verified",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=spot-sprint&status=verified",
+      "expectedPoints": 100,
+      "displayedScore": "100 / 100",
+      "scoreLabel": "100 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 366,
+        "width": 342,
+        "height": 243,
+        "scrollWidth": 342,
+        "clientWidth": 342
+      },
+      "screenshot": "spot-sprint-verified-390.png",
+      "passed": true
+    },
+    {
+      "gameId": "spot-sprint",
+      "status": "not_performed",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=spot-sprint&status=not_performed",
+      "expectedPoints": 0,
+      "displayedScore": "0 / 100",
+      "scoreLabel": "0 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 366,
+        "width": 342,
+        "height": 188,
+        "scrollWidth": 342,
+        "clientWidth": 342
+      },
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "spot-sprint",
+      "status": "unclear",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=spot-sprint&status=unclear",
+      "expectedPoints": null,
+      "displayedScore": null,
+      "scoreLabel": null,
+      "horizontalOverflow": false,
+      "panel": null,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "red-light-green-light",
+      "status": "verified",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=red-light-green-light&status=verified",
+      "expectedPoints": 92,
+      "displayedScore": "92 / 100",
+      "scoreLabel": "92 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 366,
+        "width": 342,
+        "height": 263,
+        "scrollWidth": 342,
+        "clientWidth": 342
+      },
+      "screenshot": "red-light-green-light-verified-390.png",
+      "passed": true
+    },
+    {
+      "gameId": "red-light-green-light",
+      "status": "not_performed",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=red-light-green-light&status=not_performed",
+      "expectedPoints": 0,
+      "displayedScore": "0 / 100",
+      "scoreLabel": "0 out of 100 points",
+      "horizontalOverflow": false,
+      "panel": {
+        "left": 24,
+        "right": 366,
+        "width": 342,
+        "height": 208,
+        "scrollWidth": 342,
+        "clientWidth": 342
+      },
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "red-light-green-light",
+      "status": "unclear",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=red-light-green-light&status=unclear",
+      "expectedPoints": null,
+      "displayedScore": null,
+      "scoreLabel": null,
+      "horizontalOverflow": false,
+      "panel": null,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "one-more",
+      "status": "simulated_final",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=one-more",
+      "labels": [
+        "Simulated match score: 100 out of 100",
+        "Simulated match score: 80 out of 100"
+      ],
+      "horizontalOverflow": false,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "pawrange",
+      "status": "simulated_final",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=pawrange",
+      "labels": [
+        "Simulated match score: 100 out of 100",
+        "Simulated match score: 66 out of 100"
+      ],
+      "horizontalOverflow": false,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "just-right",
+      "status": "simulated_final",
+      "width": 390,
+      "url": "http://localhost:18942/game/score-dev?gameId=just-right",
+      "labels": [
+        "Simulated match score: 100 out of 100",
+        "Simulated match score: 75 out of 100"
+      ],
+      "horizontalOverflow": false,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "longest-sit",
+      "status": "preplay_rule",
+      "width": 390,
+      "url": "http://localhost:18942/game/play/longest-sit?mode=solo",
+      "horizontalOverflow": false,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "trick-combo",
+      "status": "preplay_rule",
+      "width": 390,
+      "url": "http://localhost:18942/game/play/trick-combo?mode=solo",
+      "horizontalOverflow": false,
+      "screenshot": "trick-combo-preplay-390.png",
+      "passed": true
+    },
+    {
+      "gameId": "spot-sprint",
+      "status": "preplay_rule",
+      "width": 390,
+      "url": "http://localhost:18942/game/play/spot-sprint?mode=solo",
+      "horizontalOverflow": false,
+      "screenshot": null,
+      "passed": true
+    },
+    {
+      "gameId": "red-light-green-light",
+      "status": "preplay_rule",
+      "width": 390,
+      "url": "http://localhost:18942/game/play/red-light-green-light?mode=solo",
+      "horizontalOverflow": false,
+      "screenshot": null,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "finishedAt": "2026-11-15T00:50:54.539Z"
+}

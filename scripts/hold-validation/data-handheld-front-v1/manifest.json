@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "captureProtocol": "handheld-front-0-60-v1",
+  "name": "Handheld frontal phone exploratory corpus v1",
+  "createdAt": "2026-11-12T21:10:24.501879+00:00",
+  "frozenBeforeInference": true,
+  "independentSourceVideos": 1,
+  "independentDogsVerified": false,
+  "uniqueVideoSeconds": 20,
+  "note": "Two target-rule cases share the exact same20-second video and labels. Count one independent source/dog observation, not two independent videos. Device is creator-claimed iPhone; angles and handheld handling are visual estimates only. No calibrated acceptance cases.",
+  "cases": [
+    {
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-pdqJVH5QIds",
+      "videoPath": "../../../.hold-validation-media/handheld-front-v1/front-iphone-round.mp4",
+      "sha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/handheld-front-v1/front-iphone-round.mp4",
+        "sha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+        "source": "https://www.youtube.com/watch?v=pdqJVH5QIds",
+        "bytes": 1543134,
+        "durationWindowMs": 20000,
+        "width": 480,
+        "height": 360
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=pdqJVH5QIds",
+      "creator": "Fred Hassen",
+      "sourceTitle": "Daily dog training - iphone video",
+      "sourcePublishedDate": "2009-11-26",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Private evaluation only; publicly available creator video acquired for this user-authorized research. No public redistribution or model training."
+      },
+      "provenance": {
+        "localSource": ".hold-validation-media/handheld-front-v1/source-downloads/pdqJVH5QIds.mp4",
+        "localSourceSha256": "c0dad33630587d89005acf41f21d54c4939cf74d7e79296d97d760bfa3fa4852",
+        "originalRangeSeconds": [
+          131,
+          151
+        ],
+        "transformation": "One continuous20-second trim; audio removed; H.264 CRF18; unchanged480x360 dimensions; no spatial crop, viewpoint synthesis, camera stabilization, interpolation or speed change.",
+        "retrievedAt": "2026-11-12T21:10:24.501879+00:00",
+        "selectionBeforeInference": true,
+        "selectionBasis": "Capture contract and visible posture only; no baseline/candidate model results consulted."
+      },
+      "cueVideoMs": 0,
+      "endVideoMs": 20000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "capture": {
+        "protocol": "handheld-front-0-60-v1",
+        "view": "frontal",
+        "pitchDegrees": {
+          "min": 0,
+          "max": 30,
+          "method": "visual_estimate"
+        },
+        "yawDegrees": {
+          "min": -30,
+          "max": 30,
+          "method": "visual_estimate"
+        },
+        "cameraHandling": "handheld_observed",
+        "cameraMotion": "mixed",
+        "dogMotion": "mixed",
+        "deviceEvidence": {
+          "device": "iPhone",
+          "basis": "Creator video title: Daily dog training - iphone video; exact phone model and stabilization unknown.",
+          "cameraHolder": "Trainer/filmer viewpoint; exact legal ownership not verified.",
+          "mounting": "Natural hand-carried motion inferred from coherent curb/background motion, retreat and filmer shadow; no calibrated sensor metadata."
+        },
+        "review": {
+          "reviewer": "Codex validation agent; visual full-frame and 8fps posture review, no model output",
+          "reviewedAt": "2026-11-12T21:10:24.501879+00:00",
+          "independentOfModel": true,
+          "reviewedBeforeInference": true,
+          "evidence": [
+            "Original131–135s: dog faces filmer, front chest and paired forelegs visible; filmer backs away, curb/background scale and roll change while dog holds position.",
+            "Original135–151s: predominantly frontal body axis; head occasionally turns independently, preserved rather than selecting only perfect head-on frames.",
+            "Original133–135.75s and144.75–147.625s: seated dog remains at curb while whole background drifts/rolls, providing camera-motion-with-stationary-dog windows.",
+            "Original139.5–141.125s: lowered chest/extended forelegs and grounded hindquarters identify Down; curb partly hides distal paws.",
+            "Pitch0–30deg and body yaw-30–30deg are broad qualitative visual brackets, not calibrated measurements; no claim to cover20–60deg or modern phone quality.",
+            "Reviewed full20s clip with 8fps sheets candidates/front-round-review-1.jpg through-5.jpg; zooms were only for annotation, not evaluation inputs."
+          ]
+        },
+        "reviewedRangeMs": {
+          "start": 0,
+          "end": 20000
+        },
+        "stationaryDogCameraMotionWindowsMs": [
+          {
+            "start": 1875,
+            "end": 4750
+          },
+          {
+            "start": 13750,
+            "end": 16625
+          }
+        ]
+      },
+      "tags": [
+        "frontal",
+        "handheld-observed",
+        "iphone-creator-claimed",
+        "natural-camera-motion",
+        "camera-retreat",
+        "low-resolution",
+        "small-dog-in-frame",
+        "curb-partial-occlusion",
+        "single-source",
+        "exploratory-angles"
+      ],
+      "id": "front-iphone-round-sit",
+      "stance": "sit",
+      "analysisPath": "../../../docs/qa/handheld-front-2026-11-12/native/front-iphone-round-sit.analysis.json",
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex validation agent; one visual reviewer, not human/expert adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewedAt": "2026-11-12T21:10:24.501879+00:00",
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 1500,
+            "pose": "stand"
+          },
+          {
+            "startMs": 1500,
+            "endMs": 1875,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 1875,
+            "endMs": 4750,
+            "pose": "sit"
+          },
+          {
+            "startMs": 4750,
+            "endMs": 5125,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 5125,
+            "endMs": 7750,
+            "pose": "stand"
+          },
+          {
+            "startMs": 7750,
+            "endMs": 8500,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 8500,
+            "endMs": 10125,
+            "pose": "down"
+          },
+          {
+            "startMs": 10125,
+            "endMs": 10500,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 10500,
+            "endMs": 11500,
+            "pose": "sit"
+          },
+          {
+            "startMs": 11500,
+            "endMs": 11875,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 11875,
+            "endMs": 13250,
+            "pose": "stand"
+          },
+          {
+            "startMs": 13250,
+            "endMs": 13750,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 13750,
+            "endMs": 16625,
+            "pose": "sit"
+          },
+          {
+            "startMs": 16625,
+            "endMs": 17000,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 17000,
+            "endMs": 19375,
+            "pose": "stand"
+          },
+          {
+            "startMs": 19375,
+            "endMs": 19875,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 19875,
+            "endMs": 20000,
+            "pose": "down"
+          }
+        ],
+        "motionLabels": [
+          {
+            "startMs": 0,
+            "endMs": 1500,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 1500,
+            "endMs": 1875,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 1875,
+            "endMs": 4750,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 4750,
+            "endMs": 5125,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 5125,
+            "endMs": 7750,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 7750,
+            "endMs": 8500,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 8500,
+            "endMs": 10125,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 10125,
+            "endMs": 10500,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 10500,
+            "endMs": 11500,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 11500,
+            "endMs": 11875,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 11875,
+            "endMs": 13250,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 13250,
+            "endMs": 13750,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 13750,
+            "endMs": 16625,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 16625,
+            "endMs": 17000,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 17000,
+            "endMs": 19375,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 19375,
+            "endMs": 19875,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 19875,
+            "endMs": 20000,
+            "motion": "stationary"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 1875,
+          "endMs": 4750,
+          "censored": false,
+          "boundaryUncertaintyMs": 125
+        },
+        "cuePolicy": "Clip zero is the evaluation gate; original footage has no PAWS cue. Expected hold is first clearly visible eligible target interval; additional later holds are not the score target.",
+        "notes": "Frontal body posture identified from whole frame and temporal posture changes. Head turns are preserved. Unknown labels cover visibly changing/ambiguous pose boundaries. Small distant body and partial curb occlusion remain unmodified in evaluation video. All labels were frozen before any native extraction/model predictions for this source.",
+        "evidenceContactSheets": [
+          "candidates/front-round-review-1.jpg",
+          "candidates/front-round-review-2.jpg",
+          "candidates/front-round-review-3.jpg",
+          "candidates/front-round-review-4.jpg",
+          "candidates/front-round-review-5.jpg"
+        ]
+      }
+    },
+    {
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-pdqJVH5QIds",
+      "videoPath": "../../../.hold-validation-media/handheld-front-v1/front-iphone-round.mp4",
+      "sha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/handheld-front-v1/front-iphone-round.mp4",
+        "sha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+        "source": "https://www.youtube.com/watch?v=pdqJVH5QIds",
+        "bytes": 1543134,
+        "durationWindowMs": 20000,
+        "width": 480,
+        "height": 360
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=pdqJVH5QIds",
+      "creator": "Fred Hassen",
+      "sourceTitle": "Daily dog training - iphone video",
+      "sourcePublishedDate": "2009-11-26",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Private evaluation only; publicly available creator video acquired for this user-authorized research. No public redistribution or model training."
+      },
+      "provenance": {
+        "localSource": ".hold-validation-media/handheld-front-v1/source-downloads/pdqJVH5QIds.mp4",
+        "localSourceSha256": "c0dad33630587d89005acf41f21d54c4939cf74d7e79296d97d760bfa3fa4852",
+        "originalRangeSeconds": [
+          131,
+          151
+        ],
+        "transformation": "One continuous20-second trim; audio removed; H.264 CRF18; unchanged480x360 dimensions; no spatial crop, viewpoint synthesis, camera stabilization, interpolation or speed change.",
+        "retrievedAt": "2026-11-12T21:10:24.501879+00:00",
+        "selectionBeforeInference": true,
+        "selectionBasis": "Capture contract and visible posture only; no baseline/candidate model results consulted."
+      },
+      "cueVideoMs": 0,
+      "endVideoMs": 20000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "capture": {
+        "protocol": "handheld-front-0-60-v1",
+        "view": "frontal",
+        "pitchDegrees": {
+          "min": 0,
+          "max": 30,
+          "method": "visual_estimate"
+        },
+        "yawDegrees": {
+          "min": -30,
+          "max": 30,
+          "method": "visual_estimate"
+        },
+        "cameraHandling": "handheld_observed",
+        "cameraMotion": "mixed",
+        "dogMotion": "mixed",
+        "deviceEvidence": {
+          "device": "iPhone",
+          "basis": "Creator video title: Daily dog training - iphone video; exact phone model and stabilization unknown.",
+          "cameraHolder": "Trainer/filmer viewpoint; exact legal ownership not verified.",
+          "mounting": "Natural hand-carried motion inferred from coherent curb/background motion, retreat and filmer shadow; no calibrated sensor metadata."
+        },
+        "review": {
+          "reviewer": "Codex validation agent; visual full-frame and 8fps posture review, no model output",
+          "reviewedAt": "2026-11-12T21:10:24.501879+00:00",
+          "independentOfModel": true,
+          "reviewedBeforeInference": true,
+          "evidence": [
+            "Original131–135s: dog faces filmer, front chest and paired forelegs visible; filmer backs away, curb/background scale and roll change while dog holds position.",
+            "Original135–151s: predominantly frontal body axis; head occasionally turns independently, preserved rather than selecting only perfect head-on frames.",
+            "Original133–135.75s and144.75–147.625s: seated dog remains at curb while whole background drifts/rolls, providing camera-motion-with-stationary-dog windows.",
+            "Original139.5–141.125s: lowered chest/extended forelegs and grounded hindquarters identify Down; curb partly hides distal paws.",
+            "Pitch0–30deg and body yaw-30–30deg are broad qualitative visual brackets, not calibrated measurements; no claim to cover20–60deg or modern phone quality.",
+            "Reviewed full20s clip with 8fps sheets candidates/front-round-review-1.jpg through-5.jpg; zooms were only for annotation, not evaluation inputs."
+          ]
+        },
+        "reviewedRangeMs": {
+          "start": 0,
+          "end": 20000
+        },
+        "stationaryDogCameraMotionWindowsMs": [
+          {
+            "start": 1875,
+            "end": 4750
+          },
+          {
+            "start": 13750,
+            "end": 16625
+          }
+        ]
+      },
+      "tags": [
+        "frontal",
+        "handheld-observed",
+        "iphone-creator-claimed",
+        "natural-camera-motion",
+        "camera-retreat",
+        "low-resolution",
+        "small-dog-in-frame",
+        "curb-partial-occlusion",
+        "single-source",
+        "exploratory-angles"
+      ],
+      "id": "front-iphone-round-down",
+      "stance": "down",
+      "analysisPath": "../../../docs/qa/handheld-front-2026-11-12/native/front-iphone-round-down.analysis.json",
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex validation agent; one visual reviewer, not human/expert adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewedAt": "2026-11-12T21:10:24.501879+00:00",
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 1500,
+            "pose": "stand"
+          },
+          {
+            "startMs": 1500,
+            "endMs": 1875,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 1875,
+            "endMs": 4750,
+            "pose": "sit"
+          },
+          {
+            "startMs": 4750,
+            "endMs": 5125,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 5125,
+            "endMs": 7750,
+            "pose": "stand"
+          },
+          {
+            "startMs": 7750,
+            "endMs": 8500,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 8500,
+            "endMs": 10125,
+            "pose": "down"
+          },
+          {
+            "startMs": 10125,
+            "endMs": 10500,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 10500,
+            "endMs": 11500,
+            "pose": "sit"
+          },
+          {
+            "startMs": 11500,
+            "endMs": 11875,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 11875,
+            "endMs": 13250,
+            "pose": "stand"
+          },
+          {
+            "startMs": 13250,
+            "endMs": 13750,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 13750,
+            "endMs": 16625,
+            "pose": "sit"
+          },
+          {
+            "startMs": 16625,
+            "endMs": 17000,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 17000,
+            "endMs": 19375,
+            "pose": "stand"
+          },
+          {
+            "startMs": 19375,
+            "endMs": 19875,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 19875,
+            "endMs": 20000,
+            "pose": "down"
+          }
+        ],
+        "motionLabels": [
+          {
+            "startMs": 0,
+            "endMs": 1500,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 1500,
+            "endMs": 1875,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 1875,
+            "endMs": 4750,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 4750,
+            "endMs": 5125,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 5125,
+            "endMs": 7750,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 7750,
+            "endMs": 8500,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 8500,
+            "endMs": 10125,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 10125,
+            "endMs": 10500,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 10500,
+            "endMs": 11500,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 11500,
+            "endMs": 11875,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 11875,
+            "endMs": 13250,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 13250,
+            "endMs": 13750,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 13750,
+            "endMs": 16625,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 16625,
+            "endMs": 17000,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 17000,
+            "endMs": 19375,
+            "motion": "stationary"
+          },
+          {
+            "startMs": 19375,
+            "endMs": 19875,
+            "motion": "transitioning"
+          },
+          {
+            "startMs": 19875,
+            "endMs": 20000,
+            "motion": "stationary"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 8500,
+          "endMs": 10125,
+          "censored": false,
+          "boundaryUncertaintyMs": 125
+        },
+        "cuePolicy": "Clip zero is the evaluation gate; original footage has no PAWS cue. Expected hold is first clearly visible eligible target interval; additional later holds are not the score target.",
+        "notes": "Frontal body posture identified from whole frame and temporal posture changes. Head turns are preserved. Unknown labels cover visibly changing/ambiguous pose boundaries. Small distant body and partial curb occlusion remain unmodified in evaluation video. All labels were frozen before any native extraction/model predictions for this source.",
+        "evidenceContactSheets": [
+          "candidates/front-round-review-1.jpg",
+          "candidates/front-round-review-2.jpg",
+          "candidates/front-round-review-3.jpg",
+          "candidates/front-round-review-4.jpg",
+          "candidates/front-round-review-5.jpg"
+        ]
+      }
+    }
+  ]
+}

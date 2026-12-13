@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "stageAudit": "auto-probe-v1-stage-audit.json",
+  "stagePrepared": true,
+  "uploadAttempted": true,
+  "uploadReportedCompleteBySubmittingAgent": true,
+  "jobCreated": false,
+  "buildId": null,
+  "nativeCompileExecuted": false,
+  "iosTypecheckExecuted": false,
+  "autoInferenceExecuted": false,
+  "baselineInferenceExecuted": false,
+  "blocker": "EAS account monthly free iOS build quota exhausted; new job was not created.",
+  "evidenceSource": "Submitting root agent reported EAS CLI quota rejection after upload.",
+  "localChecksOnly": ["Frozen input hashes and schema", "Ten warmed-frame query specifications", "JavaScript and Python syntax", "Metric identity, translation and clockwise cyclic-rotation checks"],
+  "limitations": "Previous successful manual jobs validate their exact source hashes only, not this newer Auto candidate."
+}

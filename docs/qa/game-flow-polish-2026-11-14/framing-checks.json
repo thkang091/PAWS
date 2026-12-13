@@ -1,0 +1,1089 @@
+{
+  "passed": true,
+  "kind": "actual-app-web-development-fixtures",
+  "actualCamera": false,
+  "realDogTrackingMeasured": false,
+  "limitation": "Development rendering states only. Native iPhone detection and recording tracking were not physically exercised. No camera, upload, verification API or saved result was used.",
+  "checks": [
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "hold-searching",
+      "route": "/game/hold-dev?stage=searching",
+      "expectedBox": false,
+      "expectedStatus": "unknown",
+      "passed": true,
+      "scanner": {
+        "x": 54.59375,
+        "y": 230.953125,
+        "width": 280.796875,
+        "height": 280.796875,
+        "right": 335.390625,
+        "bottom": 511.75
+      },
+      "feedback": {
+        "x": 24,
+        "y": 612,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 696
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": null,
+      "labels": [
+        "Distance: Not confirmed",
+        "Visibility: Not confirmed",
+        "Position: Not confirmed"
+      ],
+      "text": "Distance\n—\nVisibility\n—\nPosition\n—\nBring your dog to the center",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "hold-detected",
+      "route": "/game/hold-dev?stage=detected",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 93.59375,
+        "y": 286.953125,
+        "width": 202.796875,
+        "height": 211,
+        "right": 296.390625,
+        "bottom": 497.953125
+      },
+      "feedback": {
+        "x": 24,
+        "y": 612,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 696
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "hold-countdown",
+      "route": "/game/hold-dev?stage=ready",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 93.59375,
+        "y": 286.953125,
+        "width": 202.796875,
+        "height": 211,
+        "right": 296.390625,
+        "bottom": 497.953125
+      },
+      "feedback": {
+        "x": 24,
+        "y": 672,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 756
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "hold-running",
+      "route": "/game/hold-dev?stage=holding",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 93.59375,
+        "y": 286.953125,
+        "width": 202.796875,
+        "height": 211,
+        "right": 296.390625,
+        "bottom": 497.953125
+      },
+      "feedback": {
+        "x": 24,
+        "y": 636,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 720
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "combo-searching",
+      "route": "/game/solo-dev?gameId=trick-combo&stage=setup",
+      "expectedBox": false,
+      "expectedStatus": "unknown",
+      "passed": true,
+      "scanner": {
+        "x": 54.59375,
+        "y": 230.953125,
+        "width": 280.796875,
+        "height": 280.796875,
+        "right": 335.390625,
+        "bottom": 511.75
+      },
+      "feedback": {
+        "x": 24,
+        "y": 546,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 630
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": null,
+      "labels": [
+        "Distance: Not confirmed",
+        "Visibility: Not confirmed",
+        "Position: Not confirmed"
+      ],
+      "text": "Distance\n—\nVisibility\n—\nPosition\n—\nBring your dog to the center",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "combo-running",
+      "route": "/game/solo-dev?gameId=trick-combo&stage=running",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 93.59375,
+        "y": 253.1875,
+        "width": 195,
+        "height": 236.3125,
+        "right": 288.59375,
+        "bottom": 489.5
+      },
+      "feedback": {
+        "x": 24,
+        "y": 580,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 664
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "spot-running",
+      "route": "/game/solo-dev?gameId=spot-sprint&stage=running",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 93.59375,
+        "y": 253.1875,
+        "width": 195,
+        "height": 236.3125,
+        "right": 288.59375,
+        "bottom": 489.5
+      },
+      "feedback": {
+        "x": 24,
+        "y": 600,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 684
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "red-green-running",
+      "route": "/game/solo-dev?gameId=red-light-green-light&stage=red",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 93.59375,
+        "y": 253.1875,
+        "width": 195,
+        "height": 236.3125,
+        "right": 288.59375,
+        "bottom": 489.5
+      },
+      "feedback": {
+        "x": 24,
+        "y": 600,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 684
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "hold-lost",
+      "route": "/game/hold-dev?stage=holding&framing=lost",
+      "expectedBox": false,
+      "expectedStatus": "unknown",
+      "passed": true,
+      "scanner": {
+        "x": 54.59375,
+        "y": 230.953125,
+        "width": 280.796875,
+        "height": 280.796875,
+        "right": 335.390625,
+        "bottom": 511.75
+      },
+      "feedback": {
+        "x": 24,
+        "y": 636,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 720
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": null,
+      "labels": [
+        "Distance: Not confirmed",
+        "Visibility: Not confirmed",
+        "Position: Not confirmed"
+      ],
+      "text": "Distance\n—\nVisibility\n—\nPosition\n—\nBring your dog back into view",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "hold-adjust",
+      "route": "/game/hold-dev?stage=holding&framing=adjust",
+      "expectedBox": true,
+      "expectedStatus": "adjust",
+      "passed": true,
+      "box": {
+        "x": 331.5,
+        "y": 354.46875,
+        "width": 39,
+        "height": 84.390625,
+        "right": 370.5,
+        "bottom": 438.859375
+      },
+      "feedback": {
+        "x": 24,
+        "y": 636,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 720
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Adjust",
+        "Visibility: Detected",
+        "Position: Adjust"
+      ],
+      "text": "Distance\nAdjust\nVisibility\nDetected\nPosition\nAdjust\nMove a little closer",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "hold-reacquiring",
+      "route": "/game/hold-dev?stage=holding&framing=reacquiring",
+      "expectedBox": true,
+      "expectedStatus": "unknown",
+      "passed": true,
+      "box": {
+        "x": 93.59375,
+        "y": 286.953125,
+        "width": 202.796875,
+        "height": 211,
+        "right": 296.390625,
+        "bottom": 497.953125
+      },
+      "feedback": {
+        "x": 24,
+        "y": 636,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 720
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": "dashed",
+      "labels": [
+        "Distance: Not confirmed",
+        "Visibility: Not confirmed",
+        "Position: Not confirmed"
+      ],
+      "text": "Distance\n—\nVisibility\n—\nPosition\n—\nFinding your dog again…",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "hold-unavailable",
+      "route": "/game/hold-dev?stage=unavailable",
+      "expectedBox": false,
+      "expectedStatus": "unknown",
+      "passed": true,
+      "scanner": {
+        "x": 54.59375,
+        "y": 230.953125,
+        "width": 280.796875,
+        "height": 280.796875,
+        "right": 335.390625,
+        "bottom": 511.75
+      },
+      "feedback": {
+        "x": 24,
+        "y": 612,
+        "width": 342,
+        "height": 84,
+        "right": 366,
+        "bottom": 696
+      },
+      "button": {
+        "x": 24,
+        "y": 772,
+        "width": 342,
+        "height": 56,
+        "right": 366,
+        "bottom": 828
+      },
+      "boxBorderStyle": null,
+      "labels": [
+        "Distance: Not confirmed",
+        "Visibility: Not confirmed",
+        "Position: Not confirmed"
+      ],
+      "text": "Distance\n—\nVisibility\n—\nPosition\n—\nTracking unavailable · frame manually",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "hold-searching",
+      "route": "/game/hold-dev?stage=searching",
+      "expectedBox": false,
+      "expectedStatus": "unknown",
+      "passed": true,
+      "scanner": {
+        "x": 44.796875,
+        "y": 173.40625,
+        "width": 230.390625,
+        "height": 186.75,
+        "right": 275.1875,
+        "bottom": 360.15625
+      },
+      "feedback": {
+        "x": 24,
+        "y": 443,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 527
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": null,
+      "labels": [
+        "Distance: Not confirmed",
+        "Visibility: Not confirmed",
+        "Position: Not confirmed"
+      ],
+      "text": "Distance\n—\nVisibility\n—\nPosition\n—\nBring your dog to the center",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "hold-detected",
+      "route": "/game/hold-dev?stage=detected",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 76.796875,
+        "y": 226.765625,
+        "width": 166.390625,
+        "height": 166.75,
+        "right": 243.1875,
+        "bottom": 393.515625
+      },
+      "feedback": {
+        "x": 24,
+        "y": 443,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 527
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "hold-countdown",
+      "route": "/game/hold-dev?stage=ready",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 76.796875,
+        "y": 226.765625,
+        "width": 166.390625,
+        "height": 166.75,
+        "right": 243.1875,
+        "bottom": 393.515625
+      },
+      "feedback": {
+        "x": 24,
+        "y": 499,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 583
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "hold-running",
+      "route": "/game/hold-dev?stage=holding",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 76.796875,
+        "y": 226.765625,
+        "width": 166.390625,
+        "height": 166.75,
+        "right": 243.1875,
+        "bottom": 393.515625
+      },
+      "feedback": {
+        "x": 24,
+        "y": 467,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 551
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "combo-searching",
+      "route": "/game/solo-dev?gameId=trick-combo&stage=setup",
+      "expectedBox": false,
+      "expectedStatus": "unknown",
+      "passed": true,
+      "scanner": {
+        "x": 44.796875,
+        "y": 173.40625,
+        "width": 230.390625,
+        "height": 186.75,
+        "right": 275.1875,
+        "bottom": 360.15625
+      },
+      "feedback": {
+        "x": 24,
+        "y": 377,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 461
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": null,
+      "labels": [
+        "Distance: Not confirmed",
+        "Visibility: Not confirmed",
+        "Position: Not confirmed"
+      ],
+      "text": "Distance\n—\nVisibility\n—\nPosition\n—\nBring your dog to the center",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "combo-running",
+      "route": "/game/solo-dev?gameId=trick-combo&stage=running",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 76.796875,
+        "y": 200.09375,
+        "width": 160,
+        "height": 186.75,
+        "right": 236.796875,
+        "bottom": 386.84375
+      },
+      "feedback": {
+        "x": 24,
+        "y": 415,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 499
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "spot-running",
+      "route": "/game/solo-dev?gameId=spot-sprint&stage=running",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 76.796875,
+        "y": 200.09375,
+        "width": 160,
+        "height": 186.75,
+        "right": 236.796875,
+        "bottom": 386.84375
+      },
+      "feedback": {
+        "x": 24,
+        "y": 435,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 519
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "red-green-running",
+      "route": "/game/solo-dev?gameId=red-light-green-light&stage=red",
+      "expectedBox": true,
+      "expectedStatus": "good",
+      "passed": true,
+      "box": {
+        "x": 76.796875,
+        "y": 200.09375,
+        "width": 160,
+        "height": 186.75,
+        "right": 236.796875,
+        "bottom": 386.84375
+      },
+      "feedback": {
+        "x": 24,
+        "y": 435,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 519
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Good",
+        "Visibility: Detected",
+        "Position: Good"
+      ],
+      "text": "Distance\nGood\nVisibility\nDetected\nPosition\nGood\nLooks good",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "hold-lost",
+      "route": "/game/hold-dev?stage=holding&framing=lost",
+      "expectedBox": false,
+      "expectedStatus": "unknown",
+      "passed": true,
+      "scanner": {
+        "x": 44.796875,
+        "y": 173.40625,
+        "width": 230.390625,
+        "height": 186.75,
+        "right": 275.1875,
+        "bottom": 360.15625
+      },
+      "feedback": {
+        "x": 24,
+        "y": 467,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 551
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": null,
+      "labels": [
+        "Distance: Not confirmed",
+        "Visibility: Not confirmed",
+        "Position: Not confirmed"
+      ],
+      "text": "Distance\n—\nVisibility\n—\nPosition\n—\nBring your dog back into view",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "hold-adjust",
+      "route": "/game/hold-dev?stage=holding&framing=adjust",
+      "expectedBox": true,
+      "expectedStatus": "adjust",
+      "passed": true,
+      "box": {
+        "x": 272,
+        "y": 280.125,
+        "width": 32,
+        "height": 66.6875,
+        "right": 304,
+        "bottom": 346.8125
+      },
+      "feedback": {
+        "x": 24,
+        "y": 467,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 551
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": "solid",
+      "labels": [
+        "Distance: Adjust",
+        "Visibility: Detected",
+        "Position: Adjust"
+      ],
+      "text": "Distance\nAdjust\nVisibility\nDetected\nPosition\nAdjust\nMove a little closer",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "hold-reacquiring",
+      "route": "/game/hold-dev?stage=holding&framing=reacquiring",
+      "expectedBox": true,
+      "expectedStatus": "unknown",
+      "passed": true,
+      "box": {
+        "x": 76.796875,
+        "y": 226.765625,
+        "width": 166.390625,
+        "height": 166.75,
+        "right": 243.1875,
+        "bottom": 393.515625
+      },
+      "feedback": {
+        "x": 24,
+        "y": 467,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 551
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": "dashed",
+      "labels": [
+        "Distance: Not confirmed",
+        "Visibility: Not confirmed",
+        "Position: Not confirmed"
+      ],
+      "text": "Distance\n—\nVisibility\n—\nPosition\n—\nFinding your dog again…",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    },
+    {
+      "viewport": {
+        "width": 320,
+        "height": 667
+      },
+      "scene": "hold-unavailable",
+      "route": "/game/hold-dev?stage=unavailable",
+      "expectedBox": false,
+      "expectedStatus": "unknown",
+      "passed": true,
+      "scanner": {
+        "x": 44.796875,
+        "y": 173.40625,
+        "width": 230.390625,
+        "height": 186.75,
+        "right": 275.1875,
+        "bottom": 360.15625
+      },
+      "feedback": {
+        "x": 24,
+        "y": 443,
+        "width": 272,
+        "height": 84,
+        "right": 296,
+        "bottom": 527
+      },
+      "button": {
+        "x": 24,
+        "y": 595,
+        "width": 272,
+        "height": 56,
+        "right": 296,
+        "bottom": 651
+      },
+      "boxBorderStyle": null,
+      "labels": [
+        "Distance: Not confirmed",
+        "Visibility: Not confirmed",
+        "Position: Not confirmed"
+      ],
+      "text": "Distance\n—\nVisibility\n—\nPosition\n—\nTracking unavailable · frame manually",
+      "horizontalOverflow": false,
+      "verticalOverflow": false,
+      "developmentFixture": true
+    }
+  ]
+}

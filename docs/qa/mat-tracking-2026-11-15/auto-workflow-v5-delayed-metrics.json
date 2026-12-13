@@ -1,0 +1,751 @@
+{
+  "version": 1,
+  "kind": "actual-delayed-mat-scan-transport",
+  "trackerSha256": "ac39182e0c57c96ab552b05fdb7c5cf0425f974447ad4b1665450d9028b34c0a",
+  "querySetSha256": "c630a9c062fbb5256ecfa10c9dba2bd85b09b42aeaa8f34fd4b6b253a298e58c",
+  "actualNativeInference": true,
+  "actualIPhoneCapture": false,
+  "acceptanceEstablished": false,
+  "limitations": [
+    "Same development videos, not a new-source holdout.",
+    "Original four 200ms query objects are unchanged; four independently inspected 100ms queries are appended.",
+    "No interpolation. The hand-occluded indoor4.1s and4.2s references remain unscored.",
+    "Requested delay is100/200ms; actual decoded timestamps are recorded and may differ by a video frame."
+  ],
+  "summary": {
+    "queryCount": 8,
+    "selectedCount": 1,
+    "nativeErrors": 0,
+    "correctLatestFrameResponses": 8,
+    "recordedTransportSelections": 1,
+    "wrongFrameOrUntransportedSelections": 0,
+    "geometricallyScoredSelections": 0,
+    "byRequestedDelayMs": {
+      "100": {
+        "queryCount": 4,
+        "selectedCount": 1,
+        "nativeErrors": 0,
+        "wrongFrameOrUntransportedSelections": 0,
+        "geometricallyScoredSelections": 0
+      },
+      "200": {
+        "queryCount": 4,
+        "selectedCount": 0,
+        "nativeErrors": 0,
+        "wrongFrameOrUntransportedSelections": 0,
+        "geometricallyScoredSelections": 0
+      }
+    }
+  },
+  "queries": [
+    {
+      "id": "front-outdoor-retreat-delayed-1000",
+      "caseId": "front-outdoor-retreat",
+      "tapTimestampMs": 1000,
+      "requestedDelayMs": 200,
+      "actualTapVideoMs": 1000,
+      "actualLatestVideoMs": 1200,
+      "tapFrameId": 7,
+      "latestFrameId": 9,
+      "tap": {
+        "x": 0.43472222222222223,
+        "y": 0.46953124999999996
+      },
+      "outputReference": {
+        "timestampMs": 1200,
+        "visibility": "visible",
+        "corners": [
+          {
+            "x": 0.24166666666666667,
+            "y": 0.403125
+          },
+          {
+            "x": 0.7027777777777777,
+            "y": 0.421875
+          },
+          {
+            "x": 0.6777777777777778,
+            "y": 0.5375
+          },
+          {
+            "x": 0.09722222222222222,
+            "y": 0.5046875
+          }
+        ],
+        "reason": "All four top-surface platform corners visible at exact 1.2s.",
+        "cornerUncertaintyPixels": 5
+      },
+      "outputReferenceExactTimestampMatched": true,
+      "liveError": null,
+      "returnedFrameId": 9,
+      "returnedTimestampMs": 1200,
+      "returnedLatestFrame": true,
+      "selectedCandidate": null,
+      "tapFrameBaselineCandidate": null,
+      "nativeTransportDiagnostic": {
+        "detectorRevision": 1,
+        "rawRectangleCount": 10,
+        "reason": "legacy-proposal-on-exact-live-frame",
+        "requestFrameId": 7,
+        "returnedCount": 0,
+        "returnedFrameId": 9,
+        "selected": false,
+        "tapFrameSelectedCorners": null,
+        "tapFrameSelectedIndex": null,
+        "transportDiagnostic": null,
+        "transported": true,
+        "validRectangleCount": 6
+      },
+      "nativeTransportRecorded": true,
+      "selectedBoundaryAtWrongFrameOrWithoutTransport": false,
+      "selectedErrorOnExactVisibleOutputReference": null,
+      "staticTapFrameBaselineErrorOnOutputReference": null,
+      "processingMs": 18.99645833333352
+    },
+    {
+      "id": "front-outdoor-retreat-delayed100-1000",
+      "caseId": "front-outdoor-retreat",
+      "tapTimestampMs": 1000,
+      "requestedDelayMs": 100,
+      "actualTapVideoMs": 1000,
+      "actualLatestVideoMs": 1100,
+      "tapFrameId": 7,
+      "latestFrameId": 8,
+      "tap": {
+        "x": 0.43472222222222223,
+        "y": 0.46953124999999996
+      },
+      "outputReference": {
+        "timestampMs": 1100,
+        "visibility": "visible",
+        "corners": [
+          {
+            "x": 0.24444444444444444,
+            "y": 0.40625
+          },
+          {
+            "x": 0.7055555555555556,
+            "y": 0.425
+          },
+          {
+            "x": 0.6777777777777778,
+            "y": 0.5390625
+          },
+          {
+            "x": 0.10277777777777777,
+            "y": 0.5078125
+          }
+        ],
+        "reason": "Actual 100ms-later source frame visually inspected; all four boundary corner locations visible.",
+        "cornerUncertaintyPixels": 5,
+        "frozenAt": "2026-11-15T21:34:31.628623+00:00"
+      },
+      "outputReferenceExactTimestampMatched": true,
+      "liveError": null,
+      "returnedFrameId": 8,
+      "returnedTimestampMs": 1100,
+      "returnedLatestFrame": true,
+      "selectedCandidate": null,
+      "tapFrameBaselineCandidate": null,
+      "nativeTransportDiagnostic": {
+        "detectorRevision": 1,
+        "rawRectangleCount": 10,
+        "reason": "legacy-proposal-on-exact-live-frame",
+        "requestFrameId": 7,
+        "returnedCount": 0,
+        "returnedFrameId": 8,
+        "selected": false,
+        "tapFrameSelectedCorners": null,
+        "tapFrameSelectedIndex": null,
+        "transportDiagnostic": null,
+        "transported": true,
+        "validRectangleCount": 6
+      },
+      "nativeTransportRecorded": true,
+      "selectedBoundaryAtWrongFrameOrWithoutTransport": false,
+      "selectedErrorOnExactVisibleOutputReference": null,
+      "staticTapFrameBaselineErrorOnOutputReference": null,
+      "processingMs": 8.968958333326782
+    },
+    {
+      "id": "front-indoor-occlusion-delayed-4000",
+      "caseId": "front-indoor-occlusion",
+      "tapTimestampMs": 4000,
+      "requestedDelayMs": 200,
+      "actualTapVideoMs": 4000,
+      "actualLatestVideoMs": 4200,
+      "tapFrameId": 7,
+      "latestFrameId": 9,
+      "tap": {
+        "x": 0.5798611111111112,
+        "y": 0.658984375
+      },
+      "outputReference": {
+        "timestampMs": 4200,
+        "visibility": "partial",
+        "corners": null,
+        "reason": "Hand/forearm obscures the front-right corner at exact 4.2s; no geometric error may be assigned.",
+        "cornerUncertaintyPixels": 5
+      },
+      "outputReferenceExactTimestampMatched": true,
+      "liveError": null,
+      "returnedFrameId": 9,
+      "returnedTimestampMs": 4200,
+      "returnedLatestFrame": true,
+      "selectedCandidate": null,
+      "tapFrameBaselineCandidate": {
+        "confidence": 1,
+        "corners": [
+          {
+            "x": 0.4874926805496216,
+            "y": 0.4744143486022949
+          },
+          {
+            "x": 0.8019513487815857,
+            "y": 0.5210032165050507
+          },
+          {
+            "x": 0.6968791484832764,
+            "y": 0.8630702346563339
+          },
+          {
+            "x": 0.25637346506118774,
+            "y": 0.7777062356472015
+          }
+        ]
+      },
+      "nativeTransportDiagnostic": {
+        "detectorRevision": 1,
+        "rawRectangleCount": 8,
+        "reason": "legacy-proposal-on-exact-live-frame",
+        "requestFrameId": 7,
+        "returnedCount": 0,
+        "returnedFrameId": 9,
+        "selected": false,
+        "tapFrameSelectedCorners": [
+          {
+            "x": 0.48713722825050354,
+            "y": 0.4746841788291931
+          },
+          {
+            "x": 0.8023505806922913,
+            "y": 0.5206913948059082
+          },
+          {
+            "x": 0.6965578198432922,
+            "y": 0.8624969571828842
+          },
+          {
+            "x": 0.2564011812210083,
+            "y": 0.7777967602014542
+          }
+        ],
+        "tapFrameSelectedIndex": 6,
+        "transportDiagnostic": {
+          "corners": [
+            {
+              "x": 0.48560913933648003,
+              "y": 0.47362303733825684
+            },
+            {
+              "x": 0.8166671752929687,
+              "y": 0.5213809490203858
+            },
+            {
+              "x": 0.7043377770317926,
+              "y": 0.8775469779968261
+            },
+            {
+              "x": 0.24951441023084853,
+              "y": 0.7824917554855346
+            }
+          ],
+          "frameId": 9,
+          "method": "mat-plane-registration",
+          "perimeter": {
+            "accepted": false,
+            "eligible": [
+              15,
+              11,
+              10,
+              16
+            ],
+            "fraction": 0.5961538461538461,
+            "matched": [
+              1,
+              7,
+              9,
+              14
+            ],
+            "supportedEdges": 3
+          },
+          "reason": "perimeter-disagreement",
+          "stage": "frame"
+        },
+        "transported": true,
+        "validRectangleCount": 7
+      },
+      "nativeTransportRecorded": true,
+      "selectedBoundaryAtWrongFrameOrWithoutTransport": false,
+      "selectedErrorOnExactVisibleOutputReference": null,
+      "staticTapFrameBaselineErrorOnOutputReference": null,
+      "processingMs": 99.28912499999853
+    },
+    {
+      "id": "front-indoor-occlusion-delayed-12000",
+      "caseId": "front-indoor-occlusion",
+      "tapTimestampMs": 12000,
+      "requestedDelayMs": 200,
+      "actualTapVideoMs": 12000,
+      "actualLatestVideoMs": 12200,
+      "tapFrameId": 7,
+      "latestFrameId": 9,
+      "tap": {
+        "x": 0.5902777777777778,
+        "y": 0.59609375
+      },
+      "outputReference": {
+        "timestampMs": 12200,
+        "visibility": "visible",
+        "corners": [
+          {
+            "x": 0.46111111111111114,
+            "y": 0.4625
+          },
+          {
+            "x": 0.75,
+            "y": 0.4796875
+          },
+          {
+            "x": 0.7138888888888889,
+            "y": 0.75
+          },
+          {
+            "x": 0.30833333333333335,
+            "y": 0.7015625
+          }
+        ],
+        "reason": "All four top-surface/frame corners visible at exact 12.2s.",
+        "cornerUncertaintyPixels": 5
+      },
+      "outputReferenceExactTimestampMatched": true,
+      "liveError": null,
+      "returnedFrameId": 9,
+      "returnedTimestampMs": 12200,
+      "returnedLatestFrame": true,
+      "selectedCandidate": null,
+      "tapFrameBaselineCandidate": {
+        "confidence": 1,
+        "corners": [
+          {
+            "x": 0.526109516620636,
+            "y": 0.4590224027633667
+          },
+          {
+            "x": 0.7956358790397644,
+            "y": 0.4356638789176941
+          },
+          {
+            "x": 0.7100770473480225,
+            "y": 0.7294039130210876
+          },
+          {
+            "x": 0.38512691855430603,
+            "y": 0.6823699772357941
+          }
+        ]
+      },
+      "nativeTransportDiagnostic": {
+        "detectorRevision": 1,
+        "rawRectangleCount": 12,
+        "reason": "legacy-proposal-on-exact-live-frame",
+        "requestFrameId": 7,
+        "returnedCount": 0,
+        "returnedFrameId": 9,
+        "selected": false,
+        "tapFrameSelectedCorners": null,
+        "tapFrameSelectedIndex": null,
+        "transportDiagnostic": null,
+        "transported": true,
+        "validRectangleCount": 11
+      },
+      "nativeTransportRecorded": true,
+      "selectedBoundaryAtWrongFrameOrWithoutTransport": false,
+      "selectedErrorOnExactVisibleOutputReference": null,
+      "staticTapFrameBaselineErrorOnOutputReference": {
+        "meanCornerErrorPixels": 24.906133476408666,
+        "maximumCornerErrorPixels": 32.61512749613211,
+        "meanCornerErrorDiagonalFraction": 0.033918088534994686,
+        "polygonIoU": 0.6654630123312694,
+        "clockwiseCyclicOffset": 0
+      },
+      "processingMs": 8.804083333330937
+    },
+    {
+      "id": "front-indoor-occlusion-delayed100-4000",
+      "caseId": "front-indoor-occlusion",
+      "tapTimestampMs": 4000,
+      "requestedDelayMs": 100,
+      "actualTapVideoMs": 4000,
+      "actualLatestVideoMs": 4066.6666666666665,
+      "tapFrameId": 7,
+      "latestFrameId": 8,
+      "tap": {
+        "x": 0.5798611111111112,
+        "y": 0.658984375
+      },
+      "outputReference": {
+        "timestampMs": 4100,
+        "visibility": "partial",
+        "corners": null,
+        "reason": "Actual 4.1s source frame: hand/forearm hides the front-right corner. No inferred corner or geometric error.",
+        "cornerUncertaintyPixels": 5,
+        "frozenAt": "2026-11-15T21:34:31.628623+00:00"
+      },
+      "outputReferenceExactTimestampMatched": false,
+      "liveError": null,
+      "returnedFrameId": 8,
+      "returnedTimestampMs": 4066.6666666666665,
+      "returnedLatestFrame": true,
+      "selectedCandidate": {
+        "confidence": 1,
+        "corners": [
+          {
+            "x": 0.4810665554470486,
+            "y": 0.47082996368408203
+          },
+          {
+            "x": 0.8018884446885851,
+            "y": 0.5172609806060791
+          },
+          {
+            "x": 0.6948282029893663,
+            "y": 0.8640079379081727
+          },
+          {
+            "x": 0.2505095375908746,
+            "y": 0.7773539781570434
+          }
+        ]
+      },
+      "tapFrameBaselineCandidate": {
+        "confidence": 1,
+        "corners": [
+          {
+            "x": 0.4874926805496216,
+            "y": 0.4744143486022949
+          },
+          {
+            "x": 0.8019513487815857,
+            "y": 0.5210032165050507
+          },
+          {
+            "x": 0.6968791484832764,
+            "y": 0.8630702346563339
+          },
+          {
+            "x": 0.25637346506118774,
+            "y": 0.7777062356472015
+          }
+        ]
+      },
+      "nativeTransportDiagnostic": {
+        "detectorRevision": 1,
+        "rawRectangleCount": 8,
+        "reason": "legacy-proposal-on-exact-live-frame",
+        "requestFrameId": 7,
+        "returnedCount": 1,
+        "returnedFrameId": 8,
+        "selected": true,
+        "tapFrameSelectedCorners": [
+          {
+            "x": 0.48713722825050354,
+            "y": 0.4746841788291931
+          },
+          {
+            "x": 0.8023505806922913,
+            "y": 0.5206913948059082
+          },
+          {
+            "x": 0.6965578198432922,
+            "y": 0.8624969571828842
+          },
+          {
+            "x": 0.2564011812210083,
+            "y": 0.7777967602014542
+          }
+        ],
+        "tapFrameSelectedIndex": 6,
+        "transportDiagnostic": {
+          "corners": [
+            {
+              "x": 0.4810665554470486,
+              "y": 0.47082996368408203
+            },
+            {
+              "x": 0.8018884446885851,
+              "y": 0.5172609806060791
+            },
+            {
+              "x": 0.6948282029893663,
+              "y": 0.8640079379081727
+            },
+            {
+              "x": 0.2505095375908746,
+              "y": 0.7773539781570434
+            }
+          ],
+          "frameId": 8,
+          "method": "mat-plane-registration",
+          "perimeter": {
+            "accepted": true,
+            "eligible": [
+              15,
+              15,
+              9,
+              16
+            ],
+            "fraction": 0.8909090909090909,
+            "matched": [
+              15,
+              12,
+              6,
+              16
+            ],
+            "supportedEdges": 3
+          },
+          "reason": "accepted",
+          "rectangleFailure": "Tracking of VNRectangleTracking_BottomRightTracker failed: confidence = 0.287359; threshold = 0.650000",
+          "stage": "frame"
+        },
+        "transported": true,
+        "validRectangleCount": 7
+      },
+      "nativeTransportRecorded": true,
+      "selectedBoundaryAtWrongFrameOrWithoutTransport": false,
+      "selectedErrorOnExactVisibleOutputReference": null,
+      "staticTapFrameBaselineErrorOnOutputReference": null,
+      "processingMs": 32.85612499999502
+    },
+    {
+      "id": "front-indoor-occlusion-delayed100-12000",
+      "caseId": "front-indoor-occlusion",
+      "tapTimestampMs": 12000,
+      "requestedDelayMs": 100,
+      "actualTapVideoMs": 12000,
+      "actualLatestVideoMs": 12100,
+      "tapFrameId": 7,
+      "latestFrameId": 8,
+      "tap": {
+        "x": 0.5902777777777778,
+        "y": 0.59609375
+      },
+      "outputReference": {
+        "timestampMs": 12100,
+        "visibility": "visible",
+        "corners": [
+          {
+            "x": 0.475,
+            "y": 0.4609375
+          },
+          {
+            "x": 0.7638888888888888,
+            "y": 0.4796875
+          },
+          {
+            "x": 0.7333333333333333,
+            "y": 0.74375
+          },
+          {
+            "x": 0.32222222222222224,
+            "y": 0.6953125
+          }
+        ],
+        "reason": "Actual 100ms-later source frame visually inspected; all four boundary corner locations visible.",
+        "cornerUncertaintyPixels": 5,
+        "frozenAt": "2026-11-15T21:34:31.628623+00:00"
+      },
+      "outputReferenceExactTimestampMatched": true,
+      "liveError": null,
+      "returnedFrameId": 8,
+      "returnedTimestampMs": 12100,
+      "returnedLatestFrame": true,
+      "selectedCandidate": null,
+      "tapFrameBaselineCandidate": {
+        "confidence": 1,
+        "corners": [
+          {
+            "x": 0.526109516620636,
+            "y": 0.4590224027633667
+          },
+          {
+            "x": 0.7956358790397644,
+            "y": 0.4356638789176941
+          },
+          {
+            "x": 0.7100770473480225,
+            "y": 0.7294039130210876
+          },
+          {
+            "x": 0.38512691855430603,
+            "y": 0.6823699772357941
+          }
+        ]
+      },
+      "nativeTransportDiagnostic": {
+        "detectorRevision": 1,
+        "rawRectangleCount": 12,
+        "reason": "legacy-proposal-on-exact-live-frame",
+        "requestFrameId": 7,
+        "returnedCount": 0,
+        "returnedFrameId": 8,
+        "selected": false,
+        "tapFrameSelectedCorners": null,
+        "tapFrameSelectedIndex": null,
+        "transportDiagnostic": null,
+        "transported": true,
+        "validRectangleCount": 11
+      },
+      "nativeTransportRecorded": true,
+      "selectedBoundaryAtWrongFrameOrWithoutTransport": false,
+      "selectedErrorOnExactVisibleOutputReference": null,
+      "staticTapFrameBaselineErrorOnOutputReference": {
+        "meanCornerErrorPixels": 21.345926070765543,
+        "maximumCornerErrorPixels": 30.404890676432323,
+        "meanCornerErrorDiagonalFraction": 0.02906966715710687,
+        "polygonIoU": 0.7204907943040032,
+        "clockwiseCyclicOffset": 0
+      },
+      "processingMs": 9.058750000008331
+    },
+    {
+      "id": "front-flat-towel-delayed-1000",
+      "caseId": "front-flat-towel",
+      "tapTimestampMs": 1000,
+      "requestedDelayMs": 200,
+      "actualTapVideoMs": 1000,
+      "actualLatestVideoMs": 1200,
+      "tapFrameId": 7,
+      "latestFrameId": 9,
+      "tap": {
+        "x": 0.48671875,
+        "y": 0.43333333333333335
+      },
+      "outputReference": {
+        "timestampMs": 1200,
+        "visibility": "visible",
+        "corners": [
+          {
+            "x": 0.2875,
+            "y": 0.4388888888888889
+          },
+          {
+            "x": 0.55,
+            "y": 0.2611111111111111
+          },
+          {
+            "x": 0.6671875,
+            "y": 0.3611111111111111
+          },
+          {
+            "x": 0.4484375,
+            "y": 0.6472222222222223
+          }
+        ],
+        "reason": "Four outer cloth corner locations visible at exact 1.2s, retaining rounded/folded corner uncertainty.",
+        "cornerUncertaintyPixels": 8
+      },
+      "outputReferenceExactTimestampMatched": true,
+      "liveError": null,
+      "returnedFrameId": 9,
+      "returnedTimestampMs": 1200,
+      "returnedLatestFrame": true,
+      "selectedCandidate": null,
+      "tapFrameBaselineCandidate": null,
+      "nativeTransportDiagnostic": {
+        "detectorRevision": 1,
+        "rawRectangleCount": 8,
+        "reason": "legacy-proposal-on-exact-live-frame",
+        "requestFrameId": 7,
+        "returnedCount": 0,
+        "returnedFrameId": 9,
+        "selected": false,
+        "tapFrameSelectedCorners": null,
+        "tapFrameSelectedIndex": null,
+        "transportDiagnostic": null,
+        "transported": true,
+        "validRectangleCount": 7
+      },
+      "nativeTransportRecorded": true,
+      "selectedBoundaryAtWrongFrameOrWithoutTransport": false,
+      "selectedErrorOnExactVisibleOutputReference": null,
+      "staticTapFrameBaselineErrorOnOutputReference": null,
+      "processingMs": 19.942749999998455
+    },
+    {
+      "id": "front-flat-towel-delayed100-1000",
+      "caseId": "front-flat-towel",
+      "tapTimestampMs": 1000,
+      "requestedDelayMs": 100,
+      "actualTapVideoMs": 1000,
+      "actualLatestVideoMs": 1100,
+      "tapFrameId": 7,
+      "latestFrameId": 8,
+      "tap": {
+        "x": 0.48671875,
+        "y": 0.43333333333333335
+      },
+      "outputReference": {
+        "timestampMs": 1100,
+        "visibility": "visible",
+        "corners": [
+          {
+            "x": 0.2875,
+            "y": 0.44166666666666665
+          },
+          {
+            "x": 0.5484375,
+            "y": 0.2638888888888889
+          },
+          {
+            "x": 0.665625,
+            "y": 0.3638888888888889
+          },
+          {
+            "x": 0.4484375,
+            "y": 0.65
+          }
+        ],
+        "reason": "Actual 100ms-later source frame visually inspected; all four boundary corner locations visible.",
+        "cornerUncertaintyPixels": 8,
+        "frozenAt": "2026-11-15T21:34:31.628623+00:00"
+      },
+      "outputReferenceExactTimestampMatched": true,
+      "liveError": null,
+      "returnedFrameId": 8,
+      "returnedTimestampMs": 1100,
+      "returnedLatestFrame": true,
+      "selectedCandidate": null,
+      "tapFrameBaselineCandidate": null,
+      "nativeTransportDiagnostic": {
+        "detectorRevision": 1,
+        "rawRectangleCount": 8,
+        "reason": "legacy-proposal-on-exact-live-frame",
+        "requestFrameId": 7,
+        "returnedCount": 0,
+        "returnedFrameId": 8,
+        "selected": false,
+        "tapFrameSelectedCorners": null,
+        "tapFrameSelectedIndex": null,
+        "transportDiagnostic": null,
+        "transported": true,
+        "validRectangleCount": 7
+      },
+      "nativeTransportRecorded": true,
+      "selectedBoundaryAtWrongFrameOrWithoutTransport": false,
+      "selectedErrorOnExactVisibleOutputReference": null,
+      "staticTapFrameBaselineErrorOnOutputReference": null,
+      "processingMs": 9.379916666674148
+    }
+  ]
+}

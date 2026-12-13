@@ -1,0 +1,1346 @@
+{
+  "source": "Actual attempt4 saved API evidence, no additional inference",
+  "independentVideos": 1,
+  "clearReferenceKind": "One Codex visual reviewer frozen before original native inference; not human expert adjudicated",
+  "evaluationKind": "Consumed exploratory diagnostic clip; no independent acceptance claim",
+  "rawPostureLabels": {
+    "clearReferenceFrames": 122,
+    "correct": 119,
+    "incorrect": 0,
+    "unknown": 3,
+    "correctRateIncludingAbstentions": 0.9754098360655737,
+    "classificationCoverage": 0.9754098360655737,
+    "accuracyAmongClassifiedOnly": 1.0,
+    "byPose": {
+      "sit": {
+        "support": 50,
+        "correct": 50,
+        "unknown": 0
+      },
+      "down": {
+        "support": 12,
+        "correct": 11,
+        "unknown": 1
+      },
+      "stand": {
+        "support": 60,
+        "correct": 58,
+        "unknown": 2
+      }
+    },
+    "ambiguousReference": {
+      "support": 28,
+      "modelUnknown": 16,
+      "modelAsserted": 12
+    },
+    "confusion": {
+      "sit": {
+        "sit": 50,
+        "down": 0,
+        "stand": 0,
+        "unknown": 0
+      },
+      "down": {
+        "sit": 0,
+        "down": 11,
+        "stand": 0,
+        "unknown": 1
+      },
+      "stand": {
+        "sit": 0,
+        "down": 0,
+        "stand": 58,
+        "unknown": 2
+      },
+      "unknown": {
+        "sit": 7,
+        "down": 3,
+        "stand": 2,
+        "unknown": 16
+      }
+    }
+  },
+  "singleDogGuardApplied": {
+    "clearReferenceFrames": 122,
+    "correct": 119,
+    "incorrect": 0,
+    "unknown": 3,
+    "correctRateIncludingAbstentions": 0.9754098360655737,
+    "classificationCoverage": 0.9754098360655737,
+    "accuracyAmongClassifiedOnly": 1.0,
+    "byPose": {
+      "sit": {
+        "support": 50,
+        "correct": 50,
+        "unknown": 0
+      },
+      "down": {
+        "support": 12,
+        "correct": 11,
+        "unknown": 1
+      },
+      "stand": {
+        "support": 60,
+        "correct": 58,
+        "unknown": 2
+      }
+    },
+    "ambiguousReference": {
+      "support": 28,
+      "modelUnknown": 16,
+      "modelAsserted": 12
+    },
+    "confusion": {
+      "sit": {
+        "sit": 50,
+        "down": 0,
+        "stand": 0,
+        "unknown": 0
+      },
+      "down": {
+        "sit": 0,
+        "down": 11,
+        "stand": 0,
+        "unknown": 1
+      },
+      "stand": {
+        "sit": 0,
+        "down": 0,
+        "stand": 58,
+        "unknown": 2
+      },
+      "unknown": {
+        "sit": 7,
+        "down": 3,
+        "stand": 2,
+        "unknown": 16
+      }
+    }
+  },
+  "guardNote": "Current v2 prompt counts plausible participating foreground dogs; single-dog guard remains unchanged. Raw posture agreement alone does not determine a score.",
+  "modelBoundaryUncertaintyMs": 125,
+  "assessment": {
+    "status": "verified",
+    "scoreMs": 2750,
+    "startMs": 1875,
+    "endMs": 4625,
+    "capped": false,
+    "metric": "hold_time",
+    "reasonCode": "posture_break",
+    "reason": "A stationary hold followed by a sustained posture change was observed.",
+    "completedTricks": 0,
+    "completedRedStops": 0,
+    "timingUncertaintyMs": 125
+  },
+  "actualSegmentCount": 17,
+  "dogCountValues": {
+    "1": 17
+  },
+  "inputSha256": {
+    "docs/qa/solo-gemini-integration-2026-11-14-attempt4/response.raw.json": "87ca9b1e26a2153070c635828f11879a2b4d2d2a24667702657b8ea24e32f5ff",
+    "scripts/hold-validation/data-handheld-front-v1/manifest.json": "70b50d03cee9b272f032fa091f8faf8e7a4e82e86467519ed55cf9ca03b9b17b",
+    "docs/qa/handheld-front-2026-11-12/unique-frame-diagnostics.json": "4f4127b12839041aae3dd99e1333bb44a30383f2c25649400a7782cabad09eb3"
+  },
+  "frames": [
+    {
+      "timestampMs": 0,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 133.33333333333334,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 266.6666666666667,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 400,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 533.3333333333334,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 666.6666666666666,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 800,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 933.3333333333334,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 1066.6666666666667,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 1200,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 1333.3333333333333,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 1466.6666666666665,
+      "reference": "stand",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 1600,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 1733.3333333333335,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 1866.6666666666667,
+      "reference": "unknown",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 2000,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 2133.3333333333335,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 2266.6666666666665,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 2400,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 2533.333333333333,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 2666.6666666666665,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "sit"
+    },
+    {
+      "timestampMs": 2800,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 2933.333333333333,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 3066.666666666667,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 3200,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "sit"
+    },
+    {
+      "timestampMs": 3333.3333333333335,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 3466.666666666667,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 3600,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 3733.3333333333335,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 3866.6666666666665,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 4000,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 4133.333333333334,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "sit"
+    },
+    {
+      "timestampMs": 4266.666666666667,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 4400,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 4533.333333333333,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 4666.666666666667,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "sit"
+    },
+    {
+      "timestampMs": 4800,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 4933.333333333334,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 5066.666666666666,
+      "reference": "unknown",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 5200,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 5333.333333333333,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 5466.666666666667,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 5600,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 5733.333333333333,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 5866.666666666666,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 6000,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 6133.333333333334,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 6266.666666666667,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 6400,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 6533.333333333333,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 6666.666666666667,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 6800,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 6933.333333333334,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 7066.666666666666,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 7200,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 7333.333333333333,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 7466.666666666667,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 7600,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 7733.333333333333,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 7866.666666666666,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 8000,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 8133.333333333333,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 8266.666666666668,
+      "reference": "unknown",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 8400,
+      "reference": "unknown",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 8533.333333333334,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 8666.666666666666,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 8800,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 8933.333333333334,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 9066.666666666666,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 9200,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 9333.333333333334,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 9466.666666666666,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 9600,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 9733.333333333332,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 9866.666666666668,
+      "reference": "down",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 10000,
+      "reference": "down",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 10133.333333333332,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 10266.666666666668,
+      "reference": "unknown",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 10400,
+      "reference": "unknown",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 10533.333333333334,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 10666.666666666666,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 10800,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 10933.333333333334,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 11066.666666666666,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 11200,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 11333.333333333334,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 11466.666666666666,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 11600,
+      "reference": "unknown",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 11733.333333333332,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 11866.666666666668,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 12000,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 12133.333333333332,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 12266.666666666668,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 12400,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 12533.333333333334,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 12666.666666666666,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 12800,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 12933.333333333334,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 13066.666666666666,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 13200,
+      "reference": "stand",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 13333.333333333334,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 13466.666666666666,
+      "reference": "unknown",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 13600,
+      "reference": "unknown",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 13733.333333333332,
+      "reference": "unknown",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 13866.666666666668,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 14000,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 14133.333333333332,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 14266.666666666668,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 14400,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 14533.333333333334,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 14666.666666666666,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 14800,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 14933.333333333334,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 15066.666666666666,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 15200,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 15333.333333333334,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 15466.666666666666,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 15600,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 15733.333333333332,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 15866.666666666668,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 16000,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 16133.333333333332,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 16266.666666666666,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 16400,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 16533.333333333336,
+      "reference": "sit",
+      "rawPosture": "sit",
+      "guardedPosture": "sit",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 16666.666666666668,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 16800,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 16933.333333333332,
+      "reference": "unknown",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 17066.666666666668,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 17200,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 17333.333333333332,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 17466.666666666664,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 17600,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 17733.333333333336,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 17866.666666666668,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 18000,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 18133.333333333332,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 18266.666666666664,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 18400,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 18533.333333333336,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 18666.666666666668,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 18800,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 18933.333333333332,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 19066.666666666668,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 19200,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 19333.333333333332,
+      "reference": "stand",
+      "rawPosture": "stand",
+      "guardedPosture": "stand",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 19466.666666666664,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 19600,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 19733.333333333336,
+      "reference": "unknown",
+      "rawPosture": "unknown",
+      "guardedPosture": "unknown",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    },
+    {
+      "timestampMs": 19866.666666666668,
+      "reference": "unknown",
+      "rawPosture": "down",
+      "guardedPosture": "down",
+      "dogCount": 1,
+      "applePosture": "unknown"
+    }
+  ]
+}

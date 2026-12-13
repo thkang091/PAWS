@@ -1,0 +1,556 @@
+{
+  "version": 1,
+  "captureProtocol": "mat-handheld-front-v1",
+  "createdAt": "2026-11-15T20:35:22.154559+00:00",
+  "independentSourceVideos": 2,
+  "independentDogsVerified": false,
+  "accuracyEstablished": false,
+  "limitations": [
+    "Two creator/source videos and two visually distinct dogs, without identity adjudication; not a general accuracy benchmark.",
+    "Existing platform cases are debugging/regression cases after earlier output inspection. Only the new flat-towel source has not been run through the tracker at label freeze.",
+    "Clean frontal platform probe is 2 seconds and flat-towel probe is 4 seconds, both shorter than a 20-second round.",
+    "Single-agent visual annotation, no human adjudication or calibrated camera angles. Rounded/folded towel corners have 8px uncertainty.",
+    "Indoor platform stress case includes partial visibility and possible beyond-60-degree views.",
+    "Native replay does not exercise iPhone live callbacks, manual selection timing, app flow or thermal performance."
+  ],
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "dataKind": "real-video",
+      "split": "exploratory-first-probe",
+      "evaluationTier": "frontal-handheld-exploratory",
+      "videoPath": "../../../.hold-validation-media/mat-handheld-v1/front-outdoor-retreat.mp4",
+      "sha256": "4f806427f3037b7a3eacc61b44da2f4d3a551a494a8f4a32a8683d848428b123",
+      "sourceGroup": "youtube-RXq7Mt3pJlM",
+      "targetFps": 10,
+      "width": 360,
+      "height": 640,
+      "targetKind": "low-training-platform",
+      "targetDefinition": "Outer top-surface/frame quadrilateral, excluding legs. Not a flat fabric blanket.",
+      "provenance": {
+        "sourceUrl": "https://www.youtube.com/watch?v=RXq7Mt3pJlM",
+        "title": "Teach Your Dog to Station on a Mat",
+        "creator": "Sarah Certified - Dog Training",
+        "publishedDate": "2022-12-20",
+        "originalSha256": "f8f9eca2c2f31cc40fc74ae6ca462b4c7ae618962c4731d9605df7130b28ae17",
+        "sourceRangeSeconds": [
+          11.5,
+          13.5
+        ],
+        "transformation": "Continuous time trim only; audio removed; H.264 CRF18, original360x640 and30fps. No spatial crop, stabilization, interpolation, synthetic frames or speed change.",
+        "license": "No redistribution license established. User-authorized private evaluation only; no public redistribution or model training."
+      },
+      "capture": {
+        "view": "front_oblique",
+        "cameraHandling": "handheld_observed",
+        "reviewedBeforeInference": true,
+        "reviewer": "Codex validation agent",
+        "reviewerKind": "agent",
+        "reviewedAt": "2026-11-15T20:15:35.697761+00:00",
+        "device": "Unconfirmed camera model; phone-like portrait video and visible natural camera movement. No sensor metadata.",
+        "pitchDegrees": {
+          "min": 30,
+          "max": 60,
+          "method": "visual_estimate"
+        },
+        "cameraMotion": "Retreat/translation with roll and scale change",
+        "scopeNote": "Exploratory, no calibrated angle claim."
+      },
+      "seed": {
+        "timestampMs": 0,
+        "corners": [
+          {
+            "x": 0.2222222222222222,
+            "y": 0.4359375
+          },
+          {
+            "x": 0.7611111111111111,
+            "y": 0.4578125
+          },
+          {
+            "x": 0.7416666666666667,
+            "y": 0.6234375
+          },
+          {
+            "x": 0.041666666666666664,
+            "y": 0.58125
+          }
+        ]
+      },
+      "groundTruth": {
+        "method": "Manual original-resolution visual corner annotation before tracker output",
+        "reviewerKind": "agent",
+        "independentOfTracker": true,
+        "frozenAt": "2026-11-15T20:15:35.697761+00:00",
+        "cornerUncertaintyPixels": 5,
+        "coordinateSpace": "upright-video-top-left-normalized",
+        "frames": [
+          {
+            "timestampMs": 0,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.2222222222222222,
+                "y": 0.4359375
+              },
+              {
+                "x": 0.7611111111111111,
+                "y": 0.4578125
+              },
+              {
+                "x": 0.7416666666666667,
+                "y": 0.6234375
+              },
+              {
+                "x": 0.041666666666666664,
+                "y": 0.58125
+              }
+            ],
+            "reason": "Four outer top-surface/frame corner locations visually reviewed."
+          },
+          {
+            "timestampMs": 500,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.25,
+                "y": 0.4171875
+              },
+              {
+                "x": 0.725,
+                "y": 0.440625
+              },
+              {
+                "x": 0.6833333333333333,
+                "y": 0.5578125
+              },
+              {
+                "x": 0.09166666666666666,
+                "y": 0.5265625
+              }
+            ],
+            "reason": "Four outer top-surface/frame corner locations visually reviewed."
+          },
+          {
+            "timestampMs": 1000,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.25555555555555554,
+                "y": 0.40625
+              },
+              {
+                "x": 0.7,
+                "y": 0.4296875
+              },
+              {
+                "x": 0.6722222222222223,
+                "y": 0.5359375
+              },
+              {
+                "x": 0.1111111111111111,
+                "y": 0.50625
+              }
+            ],
+            "reason": "Four outer top-surface/frame corner locations visually reviewed."
+          },
+          {
+            "timestampMs": 1500,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.21944444444444444,
+                "y": 0.3984375
+              },
+              {
+                "x": 0.6944444444444444,
+                "y": 0.4109375
+              },
+              {
+                "x": 0.6611111111111111,
+                "y": 0.5296875
+              },
+              {
+                "x": 0.07222222222222222,
+                "y": 0.5046875
+              }
+            ],
+            "reason": "Four outer top-surface/frame corner locations visually reviewed."
+          }
+        ],
+        "samplingNote": "Sparse reviewed timestamps only; do not interpolate unobserved corner labels or treat unlabelled frames as correct."
+      }
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "dataKind": "real-video",
+      "split": "exploratory-first-probe",
+      "evaluationTier": "occlusion-and-steep-angle-challenge",
+      "videoPath": "../../../.hold-validation-media/mat-handheld-v1/front-indoor-platform.mp4",
+      "sha256": "0de3e27d75da1457a87a953af0cc494c67c06c0616d9e1998e94368ffa3bc54b",
+      "sourceGroup": "youtube-RXq7Mt3pJlM",
+      "targetFps": 10,
+      "width": 360,
+      "height": 640,
+      "targetKind": "low-training-platform",
+      "targetDefinition": "Outer top-surface/frame quadrilateral, excluding legs. Not a flat fabric blanket.",
+      "provenance": {
+        "sourceUrl": "https://www.youtube.com/watch?v=RXq7Mt3pJlM",
+        "title": "Teach Your Dog to Station on a Mat",
+        "creator": "Sarah Certified - Dog Training",
+        "publishedDate": "2022-12-20",
+        "originalSha256": "f8f9eca2c2f31cc40fc74ae6ca462b4c7ae618962c4731d9605df7130b28ae17",
+        "sourceRangeSeconds": [
+          21,
+          41
+        ],
+        "transformation": "Continuous time trim only; audio removed; H.264 CRF18, original360x640 and30fps. No spatial crop, stabilization, interpolation, synthetic frames or speed change.",
+        "license": "No redistribution license established. User-authorized private evaluation only; no public redistribution or model training."
+      },
+      "capture": {
+        "view": "front_oblique",
+        "cameraHandling": "handheld_observed",
+        "reviewedBeforeInference": true,
+        "reviewer": "Codex validation agent",
+        "reviewerKind": "agent",
+        "reviewedAt": "2026-11-15T20:15:35.697761+00:00",
+        "device": "Unconfirmed camera model; phone-like portrait video and visible natural camera movement. No sensor metadata.",
+        "pitchDegrees": {
+          "min": 35,
+          "max": 75,
+          "method": "visual_estimate"
+        },
+        "cameraMotion": "Approach/retreat/roll, hand occlusion and partial target exit",
+        "scopeNote": "Stress case includes close downward views possibly beyond60degrees; not counted as0-60degree acceptance evidence."
+      },
+      "seed": {
+        "timestampMs": 4000,
+        "corners": [
+          {
+            "x": 0.49166666666666664,
+            "y": 0.4828125
+          },
+          {
+            "x": 0.8027777777777778,
+            "y": 0.5296875
+          },
+          {
+            "x": 0.7361111111111112,
+            "y": 0.8578125
+          },
+          {
+            "x": 0.28888888888888886,
+            "y": 0.765625
+          }
+        ]
+      },
+      "groundTruth": {
+        "method": "Manual original-resolution visual corner annotation before tracker output",
+        "reviewerKind": "agent",
+        "independentOfTracker": true,
+        "frozenAt": "2026-11-15T20:15:35.697761+00:00",
+        "cornerUncertaintyPixels": 5,
+        "coordinateSpace": "upright-video-top-left-normalized",
+        "frames": [
+          {
+            "timestampMs": 4000,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.49166666666666664,
+                "y": 0.4828125
+              },
+              {
+                "x": 0.8027777777777778,
+                "y": 0.5296875
+              },
+              {
+                "x": 0.7361111111111112,
+                "y": 0.8578125
+              },
+              {
+                "x": 0.28888888888888886,
+                "y": 0.765625
+              }
+            ],
+            "reason": "Four outer top-surface/frame corner locations visually reviewed."
+          },
+          {
+            "timestampMs": 5000,
+            "visibility": "partial",
+            "corners": null,
+            "reason": "Right target edge leaves the image; hand and dog occlude target."
+          },
+          {
+            "timestampMs": 6000,
+            "visibility": "partial",
+            "corners": null,
+            "reason": "Rear-left corner obscured by the dog; do not extrapolate hidden corners."
+          },
+          {
+            "timestampMs": 8000,
+            "visibility": "partial",
+            "corners": null,
+            "reason": "Rear-left corner partly obscured by the dog; insufficient independent four-corner reference."
+          },
+          {
+            "timestampMs": 10000,
+            "visibility": "partial",
+            "corners": null,
+            "reason": "Hand covers the front target boundary; corner reference withheld."
+          },
+          {
+            "timestampMs": 12000,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.49166666666666664,
+                "y": 0.4625
+              },
+              {
+                "x": 0.7777777777777778,
+                "y": 0.4828125
+              },
+              {
+                "x": 0.75,
+                "y": 0.746875
+              },
+              {
+                "x": 0.3416666666666667,
+                "y": 0.6921875
+              }
+            ],
+            "reason": "Four outer top-surface/frame corner locations visually reviewed."
+          },
+          {
+            "timestampMs": 14000,
+            "visibility": "partial",
+            "corners": null,
+            "reason": "Dog ear overlaps rear-left corner; four-corner reference withheld."
+          },
+          {
+            "timestampMs": 16000,
+            "visibility": "partial",
+            "corners": null,
+            "reason": "Right target corners leave the image; do not extrapolate."
+          },
+          {
+            "timestampMs": 18000,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.4305555555555556,
+                "y": 0.4390625
+              },
+              {
+                "x": 0.7138888888888889,
+                "y": 0.4484375
+              },
+              {
+                "x": 0.7111111111111111,
+                "y": 0.690625
+              },
+              {
+                "x": 0.325,
+                "y": 0.6625
+              }
+            ],
+            "reason": "Four outer top-surface/frame corner locations visually reviewed."
+          },
+          {
+            "timestampMs": 19000,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.44166666666666665,
+                "y": 0.45
+              },
+              {
+                "x": 0.7083333333333334,
+                "y": 0.4640625
+              },
+              {
+                "x": 0.7111111111111111,
+                "y": 0.70625
+              },
+              {
+                "x": 0.325,
+                "y": 0.678125
+              }
+            ],
+            "reason": "Four outer top-surface/frame corner locations visually reviewed."
+          }
+        ],
+        "samplingNote": "Sparse reviewed timestamps only; do not interpolate unobserved corner labels or treat unlabelled frames as correct."
+      }
+    },
+    {
+      "id": "front-flat-towel",
+      "dataKind": "real-video",
+      "split": "new-source-first-fallback-probe",
+      "evaluationTier": "frontal-handheld-flat-towel-exploratory",
+      "videoPath": "../../../.hold-validation-media/mat-handheld-v1/front-flat-towel.mp4",
+      "sha256": "964f1a85cd3f241b49838288d13b9a7e2abd0bee9e86ce9dbb919785753033ba",
+      "sourceGroup": "youtube-oiAZx27Tveg",
+      "targetFps": 10,
+      "width": 640,
+      "height": 360,
+      "targetKind": "flat-fabric-towel",
+      "targetDefinition": "Four visible outer cloth corners in clockwise order, with rounded/folded-edge uncertainty. A quadrilateral approximation to a non-rigid towel outline.",
+      "provenance": {
+        "sourceUrl": "https://www.youtube.com/watch?v=oiAZx27Tveg",
+        "title": "Boston Terrier Puppy - On Your Mat!",
+        "creator": "Poppy the Boston Terrier",
+        "publishedDate": "2022-09-18",
+        "originalSha256": "3837c6c66628366472657d1033493fee27dd22171958236539f5cf215f0b60d1",
+        "sourceRangeSeconds": [
+          3,
+          7
+        ],
+        "transformation": "Continuous time trim only; audio removed; H.264 CRF18, original 640x360 and 30fps. No spatial crop, stabilization, interpolation, synthetic frames or speed change.",
+        "license": "No redistribution license established. User-authorized private evaluation only; no public redistribution or model training."
+      },
+      "capture": {
+        "view": "frontal",
+        "cameraHandling": "handheld_observed",
+        "reviewedBeforeInference": true,
+        "reviewer": "Codex validation agent",
+        "reviewerKind": "agent",
+        "reviewedAt": "2026-11-15T20:35:22.154559+00:00",
+        "device": "Unconfirmed device model; landscape video with natural camera movement, no sensor metadata.",
+        "pitchDegrees": {
+          "min": 40,
+          "max": 60,
+          "method": "visual_estimate"
+        },
+        "cameraMotion": "Small natural lateral translation and tilt; about 20px cloth displacement in the first second. No artificial motion.",
+        "scopeNote": "Four-second exploratory new-source check only; not a 20-second acceptance case or calibrated-angle claim."
+      },
+      "seed": {
+        "timestampMs": 0,
+        "corners": [
+          {
+            "x": 0.3265625,
+            "y": 0.42777777777777776
+          },
+          {
+            "x": 0.5828125,
+            "y": 0.2611111111111111
+          },
+          {
+            "x": 0.7015625,
+            "y": 0.36666666666666664
+          },
+          {
+            "x": 0.4796875,
+            "y": 0.6444444444444445
+          }
+        ]
+      },
+      "groundTruth": {
+        "method": "Manual original-resolution visual corner annotation before any tracker output on this source",
+        "reviewerKind": "agent",
+        "independentOfTracker": true,
+        "frozenAt": "2026-11-15T20:35:22.154559+00:00",
+        "cornerUncertaintyPixels": 8,
+        "coordinateSpace": "upright-video-top-left-normalized",
+        "frames": [
+          {
+            "timestampMs": 0,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.3265625,
+                "y": 0.42777777777777776
+              },
+              {
+                "x": 0.5828125,
+                "y": 0.2611111111111111
+              },
+              {
+                "x": 0.7015625,
+                "y": 0.36666666666666664
+              },
+              {
+                "x": 0.4796875,
+                "y": 0.6444444444444445
+              }
+            ],
+            "reason": "Four cloth boundary corner locations visible; left corner is rounded and upper corner slightly folded. Approximate quadrilateral, not a perfect rigid rectangle."
+          },
+          {
+            "timestampMs": 1000,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.2875,
+                "y": 0.44722222222222224
+              },
+              {
+                "x": 0.546875,
+                "y": 0.26666666666666666
+              },
+              {
+                "x": 0.665625,
+                "y": 0.36666666666666664
+              },
+              {
+                "x": 0.446875,
+                "y": 0.6527777777777778
+              }
+            ],
+            "reason": "Four cloth boundary corner locations visible; left corner is rounded and upper corner slightly folded. Approximate quadrilateral, not a perfect rigid rectangle."
+          },
+          {
+            "timestampMs": 2000,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.3015625,
+                "y": 0.425
+              },
+              {
+                "x": 0.5609375,
+                "y": 0.25277777777777777
+              },
+              {
+                "x": 0.6796875,
+                "y": 0.35555555555555557
+              },
+              {
+                "x": 0.4578125,
+                "y": 0.6388888888888888
+              }
+            ],
+            "reason": "Four cloth boundary corner locations visible; left corner is rounded and upper corner slightly folded. Approximate quadrilateral, not a perfect rigid rectangle."
+          },
+          {
+            "timestampMs": 3000,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.3,
+                "y": 0.45555555555555555
+              },
+              {
+                "x": 0.5609375,
+                "y": 0.2861111111111111
+              },
+              {
+                "x": 0.6765625,
+                "y": 0.38333333333333336
+              },
+              {
+                "x": 0.4578125,
+                "y": 0.6694444444444444
+              }
+            ],
+            "reason": "Four cloth boundary corner locations visible; left corner is rounded and upper corner slightly folded. Approximate quadrilateral, not a perfect rigid rectangle."
+          }
+        ],
+        "samplingNote": "Sparse reviewed timestamps only. No interpolation or inference of hidden corners."
+      }
+    }
+  ],
+  "extendsManifestSha256": "66b74f1530b696e9f38771c5f424a619798c2d972060da684828deedc5a9e12b"
+}

@@ -1,0 +1,24 @@
+{
+  "typecheck": {
+    "command": "npm run typecheck",
+    "passed": true
+  },
+  "testRuns": [
+    {
+      "command": "npm test -- --runInBand soloPlayRecords soloPlayCaptureIntegration longestHoldCapture soloRoundCompletion soloTargetGeometry soloFramingGuide soloTrackingGeometry redGreenLight",
+      "suites": 7,
+      "tests": 191,
+      "passed": true,
+      "note": "The soloPlayCaptureIntegration filter matched no file; the actual integration suite was run separately below."
+    },
+    {
+      "command": "npm test -- --runInBand soloPlayIntegration",
+      "suites": 1,
+      "tests": 10,
+      "passed": true
+    }
+  ],
+  "totalSuites": 8,
+  "totalTests": 201,
+  "adapterLimit": "Native camera, video metadata, document filesystem and AsyncStorage are mocked in integration tests. No physical iPhone playback or persistence is claimed."
+}

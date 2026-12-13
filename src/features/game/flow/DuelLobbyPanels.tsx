@@ -1,15 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Platform, Share, StyleSheet, Text, TextInput, View } from "react-native";
-import { ArrowRightIcon, CheckIcon, CopySimpleIcon, QrCodeIcon, ShareNetworkIcon, StackIcon, VideoCameraIcon } from "phosphor-react-native";
+import { ArrowRightIcon, CheckIcon, CopySimpleIcon, QrCodeIcon, ShareNetworkIcon } from "phosphor-react-native";
 import QRCode from "react-native-qrcode-svg";
 
 import { PressScale } from "@/components/ui/PressScale";
 import { accent, bg, border, layout, radius, space, text, type } from "@/constants/design";
 import { GameButton, ui } from "./GameFlowUI";
 import { canChooseDuelGame, sanitizeRoomCode, type DuelRoomState } from "./duelRoomState";
-import { gameForMode } from "./gameFlow";
+import { AVAILABLE_DUEL_GAMES, type DuelGameId } from "../duel/duelFlow";
 
-const GAME = gameForMode("duel")!;
 const COPY_FALLBACK = "Touch and hold the code to copy.";
 
 export function RoomInvitePanel({ code, qrSize = 156, compact = false }: {
@@ -131,7 +130,7 @@ export function RoomInvitePanel({ code, qrSize = 156, compact = false }: {
 
 export function GameSelectionPanel({ state, onChoose, busy = false }: {
   state: DuelRoomState;
-  onChoose: () => void;
+  onChoose: (game: DuelGameId) => void;
   busy?: boolean;
 }) {
   const editable = !busy && canChooseDuelGame(state);
@@ -139,21 +138,17 @@ export function GameSelectionPanel({ state, onChoose, busy = false }: {
   const guest = state.room?.role === "guest";
 
   return <View style={styles.gamePanel} testID="duel-game-selection">
-    <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={ui.sectionTitle}>Choose a game</Text>
-    {guest && !selected ? <Text style={ui.caption}>Your host is choosing the game.</Text> : null}
-    <PressScale accessibilityRole="radio" accessibilityLabel={GAME.title}
-      accessibilityState={{ disabled: !editable, checked: selected }} aria-checked={selected}
-      disabled={!editable} onPress={onChoose} style={[styles.gameRow, selected && styles.gameRowSelected]}>
-      <View style={styles.gameIcon}><StackIcon size={21} color={text.primary} /></View>
+    {guest && !selected ? <Text style={ui.caption}>Your host is choosing</Text> : null}
+    {AVAILABLE_DUEL_GAMES.map(game => <PressScale key={game.id} accessibilityRole="button" accessibilityLabel={`${game.title}. ${game.subtitle}`}
+      accessibilityHint="Start this game for both players" accessibilityState={{ disabled: !editable, selected: state.selectedGame === game.id }}
+      disabled={!editable} onPress={() => onChoose(game.id)} style={[styles.gameRow, state.selectedGame === game.id && styles.gameRowSelected]}>
       <View style={styles.flex}>
-        <Text style={ui.cardName}>{GAME.title}</Text>
-        <Text style={ui.small}>{GAME.subtitle}</Text>
+        <Text style={ui.cardName}>{game.title}</Text>
+        <Text style={ui.caption}>{game.id === "one-more" ? "Repeat the sequence, then add a move" : game.id === "just-right" ? "Hold a pose for the shared target time" : "Verify what your dog is holding. Largest object wins"}</Text>
+        <Text style={ui.small}>{game.id === "one-more" ? "2 sets · Take turns" : game.id === "just-right" ? "3 rounds · A new target each round" : "3 turns each · Estimated object size"}</Text>
       </View>
-      {selected ? <CheckIcon size={20} color={text.primary} /> : editable ? <ArrowRightIcon size={19} color={text.primary} /> : null}
-    </PressScale>
-    {selected ? <View style={styles.videoNote}>
-      <VideoCameraIcon size={18} color={text.secondary} /><Text style={[ui.caption, styles.flex]}>Video review after play.</Text>
-    </View> : null}
+      {state.selectedGame === game.id ? <CheckIcon size={20} color={text.primary} /> : editable ? <ArrowRightIcon size={19} color={text.primary} /> : null}
+    </PressScale>)}
   </View>;
 }
 
@@ -205,11 +200,9 @@ const styles = StyleSheet.create({
   qrDetails: { alignItems: "center", marginTop: space.xs },
   scanFrame: { alignItems: "center", justifyContent: "center", backgroundColor: bg.canvas },
   flex: { flex: 1, minWidth: 0, gap: space.xs },
-  gamePanel: { gap: space.lg },
-  gameRow: { flexDirection: "row", alignItems: "center", gap: space.sm, minHeight: 76, padding: space.md, borderWidth: 1, borderColor: border.soft, borderRadius: radius.card },
+  gamePanel: { gap: space.sm },
+  gameRow: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 88, paddingHorizontal: space.lg, paddingVertical: space.md, borderWidth: 1, borderColor: border.soft, borderRadius: radius.card },
   gameRowSelected: { backgroundColor: accent.soft, borderColor: accent.deep },
-  gameIcon: { width: 38, height: 38, borderRadius: radius.pill, backgroundColor: accent.soft, alignItems: "center", justifyContent: "center" },
-  videoNote: { flexDirection: "row", alignItems: "center", gap: space.sm },
   joinPanel: { gap: space.xl },
   joinCard: { gap: space.lg, padding: space.xl, borderRadius: radius.card, borderWidth: 1, borderColor: border.soft, backgroundColor: bg.canvas },
   joinDivider: { flexDirection: "row", alignItems: "center", gap: space.lg },

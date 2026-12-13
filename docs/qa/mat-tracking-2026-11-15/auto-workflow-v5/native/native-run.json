@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "kind": "production-mat-tracker-native-replay",
+  "startedAt": "2026-11-15T21:38:11.803Z",
+  "compileStatus": "passed",
+  "trackerSource": "native/PawsTargetTracker.swift",
+  "trackerSha256": "ac39182e0c57c96ab552b05fdb7c5cf0425f974447ad4b1665450d9028b34c0a",
+  "harnessSha256": "4b67545ba046a4f86effbbde6507929d4b910320bd630ad23de1b0dde47ef2e4",
+  "manifestSha256": "73be6290a41981d6b16243ea4673a6d3d98948c0110a1694d1cddc2c1f5617e1",
+  "actualCamera": false,
+  "accuracyMeasured": false,
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "status": "replayed",
+      "videoSha256": "4f806427f3037b7a3eacc61b44da2f4d3a551a494a8f4a32a8683d848428b123",
+      "analysisFile": "front-outdoor-retreat.analysis.json",
+      "processExitCode": 0,
+      "processTimedOut": false
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "status": "replayed",
+      "videoSha256": "0de3e27d75da1457a87a953af0cc494c67c06c0616d9e1998e94368ffa3bc54b",
+      "analysisFile": "front-indoor-occlusion.analysis.json",
+      "processExitCode": 0,
+      "processTimedOut": false
+    },
+    {
+      "id": "front-flat-towel",
+      "status": "replayed",
+      "videoSha256": "964f1a85cd3f241b49838288d13b9a7e2abd0bee9e86ce9dbb919785753033ba",
+      "analysisFile": "front-flat-towel.analysis.json",
+      "processExitCode": 0,
+      "processTimedOut": false
+    }
+  ],
+  "iosTypecheck": {
+    "target": "arm64-apple-ios16.4",
+    "status": "passed",
+    "source": "native/PawsObjectTracker.swift",
+    "sourceSha256": "5d1a7dc7e8ed022cc9f6b1182bb1d4925dadb925199ffa34141db9db47ca2059",
+    "processExitCode": 0
+  },
+  "completedAt": "2026-11-15T21:38:28.803Z",
+  "errorCount": 0
+}

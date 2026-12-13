@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "kind": "actual-live-auto-comparison",
+  "actualNativeInference": true,
+  "actualIPhoneCapture": false,
+  "acceptanceEstablished": false,
+  "annotationAssistedTaps": true,
+  "trackerSha256": "ac39182e0c57c96ab552b05fdb7c5cf0425f974447ad4b1665450d9028b34c0a",
+  "manifestSha256": "73be6290a41981d6b16243ea4673a6d3d98948c0110a1694d1cddc2c1f5617e1",
+  "cornerMatching": "Best of four clockwise cyclic rotations; no reversed or arbitrary point matching. Manual tracking metrics retain fixed seed correspondence.",
+  "limitations": [
+    "Two creator/source videos and two visually distinct dogs, without identity adjudication; not a general accuracy benchmark.",
+    "Existing platform cases are debugging/regression cases after earlier output inspection. Only the new flat-towel source has not been run through the tracker at label freeze.",
+    "Clean frontal platform probe is 2 seconds and flat-towel probe is 4 seconds, both shorter than a 20-second round.",
+    "Single-agent visual annotation, no human adjudication or calibrated camera angles. Rounded/folded towel corners have 8px uncertainty.",
+    "Indoor platform stress case includes partial visibility and possible beyond-60-degree views.",
+    "Native replay does not exercise iPhone live callbacks, manual selection timing, app flow or thermal performance.",
+    "Centroid taps derived from references. No end-to-end user tap, device latency or mat semantic recognition claim."
+  ],
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "sourceGroup": "youtube-RXq7Mt3pJlM",
+      "referenceUncertaintyPixels": 5,
+      "summary": {
+        "live": {
+          "queryCount": 3,
+          "errorCount": 0,
+          "selectedCount": 0,
+          "scoredSelectionCount": 0,
+          "noSelectionCount": 3,
+          "meanSelectedCornerErrorPixels": null,
+          "meanSelectedPolygonIoU": null,
+          "medianMacOSProcessingMs": 7.299500000002013
+        },
+        "baseline": {
+          "queryCount": 3,
+          "errorCount": 0,
+          "selectedCount": 0,
+          "scoredSelectionCount": 0,
+          "noSelectionCount": 3,
+          "meanSelectedCornerErrorPixels": null,
+          "meanSelectedPolygonIoU": null,
+          "medianMacOSProcessingMs": 7.260374999994212
+        }
+      },
+      "queries": [
+        {
+          "id": "front-outdoor-retreat-500",
+          "timestampMs": 500,
+          "tap": {
+            "x": 0.43749999999999994,
+            "y": 0.485546875
+          },
+          "warmFrameCount": 6,
+          "live": {
+            "error": null,
+            "candidateCount": 9,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 500,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.24555058524272824,
+            "processingMs": 37.921916666668665
+          },
+          "baseline": {
+            "error": null,
+            "candidateCount": 8,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 500,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.0,
+            "processingMs": 16.966666666668573
+          }
+        },
+        {
+          "id": "front-outdoor-retreat-1000",
+          "timestampMs": 1000,
+          "tap": {
+            "x": 0.43472222222222223,
+            "y": 0.46953124999999996
+          },
+          "warmFrameCount": 8,
+          "live": {
+            "error": null,
+            "candidateCount": 6,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 1000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.3172469441884988,
+            "processingMs": 6.862375000004306
+          },
+          "baseline": {
+            "error": null,
+            "candidateCount": 3,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 1000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.11808045733897218,
+            "processingMs": 6.889125000000718
+          }
+        },
+        {
+          "id": "front-outdoor-retreat-1500",
+          "timestampMs": 1500,
+          "tap": {
+            "x": 0.41180555555555554,
+            "y": 0.46093749999999994
+          },
+          "warmFrameCount": 8,
+          "live": {
+            "error": null,
+            "candidateCount": 3,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 1500,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.0,
+            "processingMs": 7.299500000002013
+          },
+          "baseline": {
+            "error": null,
+            "candidateCount": 2,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 1500,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.0,
+            "processingMs": 7.260374999994212
+          }
+        }
+      ]
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "sourceGroup": "youtube-RXq7Mt3pJlM",
+      "referenceUncertaintyPixels": 5,
+      "summary": {
+        "live": {
+          "queryCount": 4,
+          "errorCount": 0,
+          "selectedCount": 1,
+          "scoredSelectionCount": 1,
+          "noSelectionCount": 3,
+          "meanSelectedCornerErrorPixels": 9.95375429980977,
+          "meanSelectedPolygonIoU": 0.8503093153520314,
+          "medianMacOSProcessingMs": 8.412625000001839
+        },
+        "baseline": {
+          "queryCount": 4,
+          "errorCount": 0,
+          "selectedCount": 3,
+          "scoredSelectionCount": 3,
+          "noSelectionCount": 1,
+          "meanSelectedCornerErrorPixels": 19.22553803156663,
+          "meanSelectedPolygonIoU": 0.7371578148767606,
+          "medianMacOSProcessingMs": 8.861854166667626
+        }
+      },
+      "queries": [
+        {
+          "id": "front-indoor-occlusion-4000",
+          "timestampMs": 4000,
+          "tap": {
+            "x": 0.5798611111111112,
+            "y": 0.658984375
+          },
+          "warmFrameCount": 8,
+          "live": {
+            "error": null,
+            "candidateCount": 7,
+            "selectedIndex": 6,
+            "selectedCandidate": {
+              "confidence": 1,
+              "corners": [
+                {
+                  "x": 0.48713722825050354,
+                  "y": 0.4746841788291931
+                },
+                {
+                  "x": 0.8023505806922913,
+                  "y": 0.5206913948059082
+                },
+                {
+                  "x": 0.6965578198432922,
+                  "y": 0.8624969571828842
+                },
+                {
+                  "x": 0.2564011812210083,
+                  "y": 0.7777967602014542
+                }
+              ]
+            },
+            "nativeTimestampMs": 4000,
+            "referenceFrameMatched": true,
+            "selectedError": {
+              "meanCornerErrorPixels": 9.95375429980977,
+              "maximumCornerErrorPixels": 14.551381540933034,
+              "meanCornerErrorDiagonalFraction": 0.013555388672285144,
+              "polygonIoU": 0.8503093153520314,
+              "clockwiseCyclicOffset": 0
+            },
+            "bestCandidateIoU": 0.8503093153520314,
+            "processingMs": 15.58008333333305
+          },
+          "baseline": {
+            "error": null,
+            "candidateCount": 9,
+            "selectedIndex": 8,
+            "selectedCandidate": {
+              "confidence": 1,
+              "corners": [
+                {
+                  "x": 0.4874926805496216,
+                  "y": 0.4744143486022949
+                },
+                {
+                  "x": 0.8019513487815857,
+                  "y": 0.5210032165050507
+                },
+                {
+                  "x": 0.6968791484832764,
+                  "y": 0.8630702346563339
+                },
+                {
+                  "x": 0.25637346506118774,
+                  "y": 0.7777062356472015
+                }
+              ]
+            },
+            "nativeTimestampMs": 4000,
+            "referenceFrameMatched": true,
+            "selectedError": {
+              "meanCornerErrorPixels": 9.923577140379427,
+              "maximumCornerErrorPixels": 14.51882663543195,
+              "meanCornerErrorDiagonalFraction": 0.01351429230675484,
+              "polygonIoU": 0.8500258085438313,
+              "clockwiseCyclicOffset": 0
+            },
+            "bestCandidateIoU": 0.8500258085438313,
+            "processingMs": 15.180624999999281
+          }
+        },
+        {
+          "id": "front-indoor-occlusion-12000",
+          "timestampMs": 12000,
+          "tap": {
+            "x": 0.5902777777777778,
+            "y": 0.59609375
+          },
+          "warmFrameCount": 8,
+          "live": {
+            "error": null,
+            "candidateCount": 11,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 12000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.0,
+            "processingMs": 6.6855833333363535
+          },
+          "baseline": {
+            "error": null,
+            "candidateCount": 12,
+            "selectedIndex": 11,
+            "selectedCandidate": {
+              "confidence": 1,
+              "corners": [
+                {
+                  "x": 0.526109516620636,
+                  "y": 0.4590224027633667
+                },
+                {
+                  "x": 0.7956358790397644,
+                  "y": 0.4356638789176941
+                },
+                {
+                  "x": 0.7100770473480225,
+                  "y": 0.7294039130210876
+                },
+                {
+                  "x": 0.38512691855430603,
+                  "y": 0.6823699772357941
+                }
+              ]
+            },
+            "nativeTimestampMs": 12000,
+            "referenceFrameMatched": true,
+            "selectedError": {
+              "meanCornerErrorPixels": 19.629929021474346,
+              "maximumCornerErrorPixels": 30.852369154950672,
+              "meanCornerErrorDiagonalFraction": 0.02673275926657544,
+              "polygonIoU": 0.7403461018673555,
+              "clockwiseCyclicOffset": 0
+            },
+            "bestCandidateIoU": 0.7403461018673555,
+            "processingMs": 7.0023333333324445
+          }
+        },
+        {
+          "id": "front-indoor-occlusion-18000",
+          "timestampMs": 18000,
+          "tap": {
+            "x": 0.545138888888889,
+            "y": 0.56015625
+          },
+          "warmFrameCount": 8,
+          "live": {
+            "error": null,
+            "candidateCount": 11,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 18000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.0,
+            "processingMs": 7.607458333332318
+          },
+          "baseline": {
+            "error": null,
+            "candidateCount": 9,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 18000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.0,
+            "processingMs": 7.609500000000935
+          }
+        },
+        {
+          "id": "front-indoor-occlusion-19000",
+          "timestampMs": 19000,
+          "tap": {
+            "x": 0.5465277777777778,
+            "y": 0.574609375
+          },
+          "warmFrameCount": 8,
+          "live": {
+            "error": null,
+            "candidateCount": 8,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 19000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.041442667424704656,
+            "processingMs": 9.21779166667136
+          },
+          "baseline": {
+            "error": null,
+            "candidateCount": 11,
+            "selectedIndex": 10,
+            "selectedCandidate": {
+              "confidence": 1,
+              "corners": [
+                {
+                  "x": 0.46099355816841125,
+                  "y": 0.41825705766677856
+                },
+                {
+                  "x": 0.5521288514137268,
+                  "y": 0.41628754138946533
+                },
+                {
+                  "x": 0.6677263975143433,
+                  "y": 0.7198688983917236
+                },
+                {
+                  "x": 0.321951299905777,
+                  "y": 0.692277580499649
+                }
+              ]
+            },
+            "nativeTimestampMs": 19000,
+            "referenceFrameMatched": true,
+            "selectedError": {
+              "meanCornerErrorPixels": 28.12310793284611,
+              "maximumCornerErrorPixels": 64.00866693184095,
+              "meanCornerErrorDiagonalFraction": 0.03829908265965941,
+              "polygonIoU": 0.6211015342190949,
+              "clockwiseCyclicOffset": 0
+            },
+            "bestCandidateIoU": 0.6211015342190949,
+            "processingMs": 10.114208333334318
+          }
+        }
+      ]
+    },
+    {
+      "id": "front-flat-towel",
+      "sourceGroup": "youtube-oiAZx27Tveg",
+      "referenceUncertaintyPixels": 8,
+      "summary": {
+        "live": {
+          "queryCount": 3,
+          "errorCount": 0,
+          "selectedCount": 0,
+          "scoredSelectionCount": 0,
+          "noSelectionCount": 3,
+          "meanSelectedCornerErrorPixels": null,
+          "meanSelectedPolygonIoU": null,
+          "medianMacOSProcessingMs": 9.499083333338376
+        },
+        "baseline": {
+          "queryCount": 3,
+          "errorCount": 0,
+          "selectedCount": 0,
+          "scoredSelectionCount": 0,
+          "noSelectionCount": 3,
+          "meanSelectedCornerErrorPixels": null,
+          "meanSelectedPolygonIoU": null,
+          "medianMacOSProcessingMs": 10.455666666665309
+        }
+      },
+      "queries": [
+        {
+          "id": "front-flat-towel-1000",
+          "timestampMs": 1000,
+          "tap": {
+            "x": 0.48671875,
+            "y": 0.43333333333333335
+          },
+          "warmFrameCount": 8,
+          "live": {
+            "error": null,
+            "candidateCount": 7,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 1000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.04106567293690174,
+            "processingMs": 16.057583333328296
+          },
+          "baseline": {
+            "error": null,
+            "candidateCount": 4,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 1000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.13112063254992026,
+            "processingMs": 14.844625000002054
+          }
+        },
+        {
+          "id": "front-flat-towel-2000",
+          "timestampMs": 2000,
+          "tap": {
+            "x": 0.5,
+            "y": 0.41805555555555557
+          },
+          "warmFrameCount": 8,
+          "live": {
+            "error": null,
+            "candidateCount": 3,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 2000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.0,
+            "processingMs": 9.499083333338376
+          },
+          "baseline": {
+            "error": null,
+            "candidateCount": 2,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 2000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.0,
+            "processingMs": 10.455666666665309
+          }
+        },
+        {
+          "id": "front-flat-towel-3000",
+          "timestampMs": 3000,
+          "tap": {
+            "x": 0.49882812499999996,
+            "y": 0.44861111111111107
+          },
+          "warmFrameCount": 8,
+          "live": {
+            "error": null,
+            "candidateCount": 7,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 3000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.0993664468806436,
+            "processingMs": 8.691958333329808
+          },
+          "baseline": {
+            "error": null,
+            "candidateCount": 6,
+            "selectedIndex": null,
+            "selectedCandidate": null,
+            "nativeTimestampMs": 3000,
+            "referenceFrameMatched": true,
+            "selectedError": null,
+            "bestCandidateIoU": 0.0993664468806436,
+            "processingMs": 8.959458333336556
+          }
+        }
+      ]
+    }
+  ]
+}

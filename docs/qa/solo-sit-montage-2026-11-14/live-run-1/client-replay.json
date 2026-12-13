@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "replayedAt": "2026-11-14T17:18:40.802Z",
+  "offlineOnly": true,
+  "providerCalls": 0,
+  "source": "Actual saved authenticated verify-solo-video HTTP response; no synthetic replacement",
+  "httpStatus": 200,
+  "receiptAccepted": true,
+  "evaluationPerformed": true,
+  "status": "accepted_actual_receipt",
+  "inputHashes": [
+    {
+      "path": "docs/qa/solo-sit-montage-2026-11-14/live-run-1/context.json",
+      "sha256": "d784a6a698e418e1f73274051ba6e008e469ca50e9da5da707dcb114ab76323e"
+    },
+    {
+      "path": "docs/qa/solo-sit-montage-2026-11-14/live-run-1/response.raw.json",
+      "sha256": "8a43a886110a08af5918801d936eee0a7f25872677ce5fc6090c10dc5a031781"
+    },
+    {
+      "path": "docs/qa/solo-sit-montage-2026-11-14/live-run-1/response-transport.json",
+      "sha256": "51a5e0f2ab6b2d25ccb6718f98c4710c91d69f64ea34922dc5ed78799c160844"
+    },
+    {
+      "path": "docs/qa/solo-sit-montage-2026-11-14/live-run-1/account-audit.json",
+      "sha256": "d99cbe0121b4fa0bde0a952cc4bb1d0759951ff439b5c198b3f265586e2e13ad"
+    },
+    {
+      "path": "src/features/dog-perception/videoReceipt.ts",
+      "sha256": "a079350e5a45a774b25373c417b6d21004a6dc66614aae0d0f52f95945d9e589"
+    },
+    {
+      "path": "src/features/dog-perception/video.ts",
+      "sha256": "a7dd95544cc292da4d0a6a4eb03e0d4c90c7f1015187e51c424703b9d447a900"
+    },
+    {
+      "path": "supabase/functions/_shared/solo-video.ts",
+      "sha256": "7564aa5da644056defbe24a495dd8723323011b42137941b7fc04b28f6b39b6a"
+    }
+  ],
+  "assessmentMatchesReceived": true,
+  "registeredAsAuthenticated": true,
+  "receiptFrozen": true,
+  "requestId": "f2dda58b-66f2-4a0e-9afc-a73c5b5df282",
+  "assessment": {
+    "status": "verified",
+    "scoreMs": 20000,
+    "startMs": 0,
+    "endMs": 20000,
+    "capped": true,
+    "metric": "hold_time",
+    "reasonCode": "cap_reached",
+    "reason": "Minimum uninterrupted stationary hold observed to the round limit.",
+    "completedTricks": 0,
+    "completedRedStops": 0,
+    "timingUncertaintyMs": 125
+  },
+  "model": "gemini-4-hydrogen",
+  "videoSha256": "708cefd892abba4851a4bb1175620e75be892ffca6444906cb0b5113d63e13ef",
+  "serverLatencyMs": 11883
+}

@@ -1,0 +1,202 @@
+{
+  "auditVersion": 2,
+  "auditedAtUtc": "2026-11-12T03:20:41.028011+00:00",
+  "artifact": "C:\\Users\\Minjae\\Desktop\\PAWS\\.expo\\build-7.ipa",
+  "artifactBytes": 39845908,
+  "artifactSha256": "d17681815dc98e064c1213c851c5b83e8a5d2394e17cd313d7c54dfa8541c805",
+  "expectedSha256Matches": true,
+  "previousArtifactSha256": "4840664a4d9e50c2c74e568addc1efbb3a9ed585c93dee9dafe11b01524cbae5",
+  "integrity": {
+    "zipCrcChecked": true,
+    "zipCrcPassed": true,
+    "zipMemberCount": 441,
+    "duplicateZipMembers": false,
+    "mainExecutableArm64Present": true,
+    "mainExecutableArchitectures": [
+      "arm64"
+    ],
+    "codeResourcesPresent": true,
+    "embeddedJavascriptBundlePresent": false
+  },
+  "infoPlist": {
+    "bundleIdentifier": "com.tminjae1124.paws",
+    "version": "1.0.0",
+    "buildNumber": "7",
+    "minimumOSVersion": "16.4",
+    "platform": "iphoneos",
+    "supportedPlatforms": [
+      "iPhoneOS"
+    ],
+    "deviceFamilies": [
+      1,
+      2
+    ],
+    "cameraUsagePresent": true,
+    "microphoneUsagePresent": true,
+    "pawsSchemePresent": true
+  },
+  "provisioning": {
+    "deviceCount": 1,
+    "previousDeviceCount": 1,
+    "previousBuildNumber": "6",
+    "sameDeviceSet": true,
+    "previousDevicesIncluded": true,
+    "sharedDeviceCount": 1,
+    "expiresAtUtc": "2027-07-15T04:07:02+00:00",
+    "expired": false,
+    "applicationIdentifierMatchesBundle": true,
+    "sameApplicationIdentifierAsPrevious": true,
+    "sameTeamAsPrevious": true,
+    "getTaskAllow": false
+  },
+  "developmentClient": {
+    "nativeLauncherEvidencePresent": true,
+    "previousNativeLauncherEvidencePresent": true,
+    "markers": {
+      "EXDevLauncherController": {
+        "present": true,
+        "binaries": [
+          "PAWS"
+        ]
+      },
+      "EXDevLauncher": {
+        "present": true,
+        "binaries": [
+          "PAWS"
+        ]
+      },
+      "ExpoDevLauncher": {
+        "present": true,
+        "binaries": [
+          "PAWS"
+        ]
+      },
+      "expo-dev-launcher": {
+        "present": true,
+        "binaries": [
+          "PAWS"
+        ]
+      }
+    }
+  },
+  "nativeMarkers": {
+    "PawsPoseModule": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "isHoldSupported": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "extractHoldFromVideo": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "pawsPoseVersion": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "getPawsRecordingTime": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "onPawsPoseUpdate": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "onPawsRecordingStarted": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "isTargetScanSupported": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "detectTargetFromVideo": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "pawsFixedPreviewOrientationVersion": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "HoldPoseExtractor": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": false
+    },
+    "apple-vision-animal-pose-v1": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": false
+    },
+    "TargetRectangleDetector": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": false
+    },
+    "apple-vision-rectangles-v1": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": false
+    },
+    "pawsFixedPreviewOrientation": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": false
+    }
+  },
+  "binaryCount": 18,
+  "limits": [
+    "Static inclusion and dependency audit only; not physical-device execution or runtime capability-value verification.",
+    "Provisioning metadata is parsed without emitting UDIDs, team IDs or certificates. CMS/codesign cryptographic validation is not performed on Windows.",
+    "Native marker presence does not verify camera orientation alignment, posture accuracy, scan accuracy or app stability.",
+    "A development client may load JavaScript from Metro; a missing embedded JS bundle alone is not a failure."
+  ],
+  "frameworks": {
+    "passed": true,
+    "summary": "com.tminjae1124.paws build 7: 18 binaries, 67 required @rpath references checked\nPASS: ExpoModulesJSI and all required @rpath libraries are embedded."
+  },
+  "passed": true,
+  "failures": []
+}

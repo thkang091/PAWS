@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "corpusVersion": "v2-reserve",
+  "createdAt": "2026-11-11T17:25:51.396879+00:00",
+  "purpose": "Withheld reserve: new sources and independent visual labels. Do not expose to classifier team before their next freeze. Do not combine with the initial v2 report denominator.",
+  "groundTruthPolicy": "Independent single-agent video-frame review at 8 fps, before model output. Stable boundary uncertainty +/-125ms, rise transition +/-250ms. No human adjudication. Classifier team must freeze before inspecting this heldout set.",
+  "limitations": [
+    "Only three short cases (one Sit, one Down, one walking negative); supplemental smoke validation, not sufficient alone for full regression or population accuracy.",
+    "Independent source IDs and visually distinct dogs; identity not registered.",
+    "Single agent review, no human adjudication.",
+    "No actual PAWS cue or live camera validation."
+  ],
+  "cases": [
+    {
+      "id": "reserve-down-brown",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-QF9e_A_8v0c",
+      "dogGroup": "brown-short-coated-dog",
+      "videoPath": "../../../.hold-validation-media/reserve-down-brown.mp4",
+      "sha256": "b70fb77857a14a79fd643197ea5ce58464102010de478b215dca0dfc757183b3",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/reserve-down-brown.mp4",
+        "sha256": "b70fb77857a14a79fd643197ea5ce58464102010de478b215dca0dfc757183b3",
+        "source": "https://www.youtube.com/watch?v=QF9e_A_8v0c",
+        "bytes": 412799,
+        "durationWindowMs": 3000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=QF9e_A_8v0c",
+      "creator": "Pupford",
+      "title": "Teach Dog to Go to Place or Mat",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-4-4/level-2.mp4",
+        "localSourceSha256": "c6d9811ecddb1c92066b39e0de139fe47b133757c0a3c220bf2892f4a375d764",
+        "localTrimSeconds": [
+          0,
+          3
+        ],
+        "originalRangeSeconds": [
+          232.4,
+          235.4
+        ],
+        "sourceTimingReference": "scripts/training-youtube-sources.json#4-4/02",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-reserve-results/reserve-down-brown.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 3000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "reserve",
+        "brown-short-coated-dog"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3000,
+            "pose": "down"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 3000,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/reserve-down-brown-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Single brown short-coated dog lies with chest/forearms and hindquarters down on the mat. Head turns; body remains lowered. Dog is relatively small in frame but full body is visible."
+      }
+    },
+    {
+      "id": "reserve-walking-white",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-OpACzloijlU",
+      "dogGroup": "small-white-long-coated-dog",
+      "videoPath": "../../../.hold-validation-media/reserve-walking-white.mp4",
+      "sha256": "2b785062f360922aa2691654e1812250f5a111ca4a50a97477efdc97e35262d8",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/reserve-walking-white.mp4",
+        "sha256": "2b785062f360922aa2691654e1812250f5a111ca4a50a97477efdc97e35262d8",
+        "source": "https://www.youtube.com/watch?v=OpACzloijlU",
+        "bytes": 585889,
+        "durationWindowMs": 1500
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=OpACzloijlU",
+      "creator": "Pupford",
+      "title": "Teach Lay Down & Introduce Your Dog to New Objects & Sounds [Week 2 Train Your Dog With Me Series]",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-3-5/level-1.mp4",
+        "localSourceSha256": "61d8d6125371ec6af2a611dea38a4168459e0b3015ee3725fca99a6de2da3780",
+        "localTrimSeconds": [
+          1.5,
+          3.0
+        ],
+        "originalRangeSeconds": [
+          59.5,
+          61.0
+        ],
+        "sourceTimingReference": "scripts/training-youtube-sources.json#3-5/01",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-reserve-results/reserve-walking-white.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 1500,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "reserve",
+        "small-white-long-coated-dog"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 1500,
+            "pose": "other"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/reserve-walking-white-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Small white dog takes steps while sniffing; hindquarters elevated. Long fur hides some individual limb joints, but locomotion is visible. No sustained Sit."
+      }
+    },
+    {
+      "id": "reserve-sit-platform",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-DwuDEzWIovA",
+      "dogGroup": "brown-white-platform-dog",
+      "videoPath": "../../../.hold-validation-media/reserve-sit-platform.mp4",
+      "sha256": "f709d27fe038b9c85bc4d257d77331658871d5245abab0c18332d3d8de3a5cca",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/reserve-sit-platform.mp4",
+        "sha256": "f709d27fe038b9c85bc4d257d77331658871d5245abab0c18332d3d8de3a5cca",
+        "source": "https://www.youtube.com/watch?v=DwuDEzWIovA",
+        "bytes": 324290,
+        "durationWindowMs": 1250
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=DwuDEzWIovA",
+      "creator": "Cooperative Care with Deb Jones",
+      "title": "Cooperative Care with Deb Jones - General Body Handling: Zen Klimb zen bowl foot and leg handling",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-3-2/level-2.mp4",
+        "localSourceSha256": "1c7e7be8982c9755a348c1b5f621fc30b1c4b4f052d633541d288a4ae995dfc8",
+        "localTrimSeconds": [
+          8,
+          9.25
+        ],
+        "originalRangeSeconds": [
+          40.233333,
+          41.483333
+        ],
+        "sourceTimingReference": "scripts/training-youtube-sources.json#3-2/03",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-reserve-results/reserve-sit-platform.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 1250,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "reserve",
+        "brown-white-platform-dog"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 1250,
+            "pose": "sit"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 1250,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/reserve-sit-platform-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Dog sits on blue platform with hindquarters grounded and both front paws supporting upright forequarters. Head turns during gentle handling. Near-frontal view and fluffy coat make far-side anatomy less visible. Trim is entirely within the second source of a preexisting montage; local source boundary was 143/30 seconds."
+      }
+    }
+  ]
+}

@@ -3,6 +3,8 @@ import { StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { CameraIcon } from "phosphor-react-native";
 import { scene, space, text } from "@/constants/design";
+import type { RecordingClock } from "./longestHoldCapture";
+import type { LiveTargetScanRequest, TargetScanResult } from "./soloTargetGeometry";
 
 export type SoloCameraSurfaceProps = {
   active: boolean;
@@ -11,13 +13,29 @@ export type SoloCameraSurfaceProps = {
   trackingEnabled?: boolean;
   trackingResetToken?: number;
   onTrackingUpdate?: (event: unknown) => void;
+  poseEnabled?: boolean;
+  onPoseUpdate?: (event: unknown) => void;
+  onRecordingStarted?: (event: unknown) => void;
+  fixedTarget?: boolean;
+  targetTrackingEnabled?: boolean;
+  targetSeed?: string | null;
+  onTargetTrackingUpdate?: (event: unknown) => void;
 };
 
+export const soloTargetTrackingAvailable = false;
+export const soloLiveTargetScanAvailable = false;
+
 export const soloTrackingAvailable = false;
+export const soloRecordingTrackingAvailable = false;
+export const soloHoldCameraAvailable = false;
+export const soloRoundCameraAvailable = false;
+export const soloFixedTargetCameraAvailable = false;
 
 export type SoloCameraHandle = {
   record: (options: { maxDuration: number }) => Promise<{ uri: string }>;
   stop: () => void;
+  markCue: () => Promise<RecordingClock>;
+  scanTarget: (request: LiveTargetScanRequest) => Promise<TargetScanResult>;
 };
 
 const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(function SoloCameraSurface({ active, onReadyChange }, ref) {
@@ -31,6 +49,8 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
   useImperativeHandle(ref, () => ({
     async record() { throw new Error("Recording is available in the PAWS phone app."); },
     stop() {},
+    async markCue() { throw new Error("The camera clock is available in the PAWS phone app."); },
+    async scanTarget() { throw new Error("The target scan is available in the PAWS phone app."); },
   }), []);
 
   return <LinearGradient colors={[scene.sageDeep, "#414C43", "#252D29"]} locations={[0, 0.5, 1]}

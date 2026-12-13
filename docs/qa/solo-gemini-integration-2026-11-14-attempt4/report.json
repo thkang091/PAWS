@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "runId": "dd91c089-b29c-45b1-a61f-0209a52c4d5f",
+  "startedAt": "2026-11-14T15:19:06.753Z",
+  "endpoint": "https://ytitmpodghiehzlmrhte.supabase.co/functions/v1/verify-solo-video",
+  "marker": "solo-gemini-2026-11-14",
+  "videoPath": ".hold-validation-media/handheld-front-v1/front-iphone-round.mp4",
+  "videoSha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+  "videoBytes": 1543134,
+  "clipProvenance": "Existing public exploratory frontal handheld clip; not app-captured or iPhone E2E validation.",
+  "plannedProviderCalls": 1,
+  "providerAttempts": 1,
+  "automaticRetries": false,
+  "expectedPromptVersion": "dog-video-v2",
+  "sharedContractSha256": "7564aa5da644056defbe24a495dd8723323011b42137941b7fc04b28f6b39b6a",
+  "checks": [
+    {
+      "name": "invalid JWT rejected before provider",
+      "ok": true,
+      "httpStatus": 401
+    },
+    {
+      "name": "marked anonymous account created",
+      "ok": true,
+      "userId": "54c7829c-5cd5-4638-8e80-1536592be2b6"
+    },
+    {
+      "name": "isolated test dog created",
+      "ok": true,
+      "dogId": "e213e293-989a-4018-b506-6173ba91887e"
+    },
+    {
+      "name": "authenticated wrong dog rejected before provider",
+      "ok": true,
+      "httpStatus": 403
+    },
+    {
+      "name": "actual video request returned HTTP 200",
+      "ok": true,
+      "httpStatus": 200,
+      "roundTripLatencyMs": 44546.900299999994
+    },
+    {
+      "name": "receipt bound to the exact account, dog, clip and context",
+      "ok": true,
+      "requestId": "20860599-230a-4882-a92c-b75d5f4189ed",
+      "assessment": {
+        "status": "verified",
+        "scoreMs": 2750,
+        "startMs": 1875,
+        "endMs": 4625,
+        "capped": false,
+        "metric": "hold_time",
+        "reasonCode": "posture_break",
+        "reason": "A stationary hold followed by a sustained posture change was observed.",
+        "completedTricks": 0,
+        "completedRedStops": 0,
+        "timingUncertaintyMs": 125
+      },
+      "serverLatencyMs": 44173,
+      "usage": {
+        "total_input_tokens": 13919,
+        "total_output_tokens": 2793,
+        "total_thought_tokens": 5258,
+        "total_cached_tokens": 0,
+        "total_tokens": 21970,
+        "total_tool_use_tokens": 0
+      }
+    }
+  ],
+  "outcome": "authenticated_real_provider_response_received",
+  "note": "HTTP 200 can legitimately contain unclear/not_performed; no model result was rerolled to obtain a pass.",
+  "endedAt": "2026-11-14T15:19:53.155Z"
+}

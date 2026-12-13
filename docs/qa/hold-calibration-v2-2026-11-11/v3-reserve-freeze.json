@@ -1,0 +1,35 @@
+{
+  "frozenAt": "2026-11-11T23:26:23.342Z",
+  "purpose": "Before the first model run/evaluation of the three independent reserve clips",
+  "developmentCorpus": "18 consumed original+v2 videos; regression, not independent accuracy",
+  "rulesVersion": "longest-hold-side-view-v3",
+  "unknownIntervalPolicy": "Never bridge. A fully observed first confirmed prefix may be saved as a capped minimum with visibility_lost; multi-dog, timeline gaps, or ambiguous movement reject.",
+  "files": [
+    {
+      "file": "src/features/game/flow/longestPoseClassifier.ts",
+      "sha256": "6fcd5578b66321c7a1106b2082df29512c105430a6bcdd0bd0c836e889562832"
+    },
+    {
+      "file": "src/features/game/flow/longestHoldVerification.ts",
+      "sha256": "a3bac4ea4741e749e0043d06638b678da67ea3db94c6ee0044864982e0be0751"
+    },
+    {
+      "file": "src/features/game/flow/longestHoldRecords.ts",
+      "sha256": "aa75cb92af6f9c52b273c3d8ea6de642921394b1b1ec79ad2e7c914497069a72"
+    },
+    {
+      "file": "src/features/game/flow/soloGameVerification.ts",
+      "sha256": "250f54a99edc09e76cc78e7b6906e4728fee7e4d0950935ffcb926be33e977d6"
+    },
+    {
+      "file": "src/features/game/flow/soloGameRecords.ts",
+      "sha256": "c640b9ea91508c26a0aec03a6bbb38b74c9acc84ffba2eefe219ac467751e427"
+    },
+    {
+      "file": "modules/paws-pose/ios/HoldPoseExtractor.swift",
+      "sha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b"
+    }
+  ],
+  "reserveManifestSha256": "06281add3ad130c4e88c4d2d012d50af246f229eda1f1034aab3eff6b24152f6",
+  "reserveNativeOutputsRead": false
+}

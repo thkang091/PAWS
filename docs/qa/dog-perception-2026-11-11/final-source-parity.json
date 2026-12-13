@@ -1,0 +1,31 @@
+{
+  "createdAt": "2026-11-12T06:22:45.269Z",
+  "purpose": "Post-result mechanical provider binding regression, not a new heldout evaluation",
+  "firstSnapshot": {
+    "path": "candidate-final-source.json",
+    "sha256": "ac6ec4232d252f364a33716077de46abbfedfd053322ffd0c1596bf62e54a523"
+  },
+  "finalSnapshot": {
+    "path": "candidate-production-final-source.json",
+    "sha256": "f2467b4b77ae020be1f11e9b3400a567f04ad8c7bab69f35a05bb870ad70e67f"
+  },
+  "changedLoadedFiles": [
+    {
+      "path": "src/features/dog-perception/provider.ts",
+      "beforeSha256": "d9073d47028b67d983fbd1a0474c8351b5c863829781fc7723261919301553ba",
+      "afterSha256": "55dc76f0e7c0208c0ffbd7812e7a8c3dedad44c443cd1496b65ab753db819cb8"
+    },
+    {
+      "path": "src/features/dog-perception/types.ts",
+      "beforeSha256": "c3617cf68708c4dce1e324f35be145cef263ca2f30ec94d30cd3962086c0f3b8",
+      "afterSha256": "35f390a531279b8ffa27a4a5385f6179245b68095aaf55ed703a8944c3397df6"
+    }
+  ],
+  "comparison": {
+    "first": "native-first/summary.json",
+    "final": "native-production-final/summary.json",
+    "allEightRunObjectsEqual": true,
+    "nativeInferenceRerun": false
+  },
+  "scope": "No classifier source or numeric parameters changed; the first prospective evidence is preserved."
+}

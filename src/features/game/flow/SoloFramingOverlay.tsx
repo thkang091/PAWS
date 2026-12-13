@@ -1,54 +1,71 @@
 import { StyleSheet, Text, View } from "react-native";
-import { CheckIcon, MinusIcon } from "phosphor-react-native";
-import { type as typography } from "@/constants/design";
+import { ArrowsClockwiseIcon } from "phosphor-react-native";
+import { PressScale } from "@/components/ui/PressScale";
 import type { SoloFramingSnapshot, SoloFramingStatus } from "./soloFramingGuide";
+import { soloCameraStyles } from "./soloCameraStyles";
 
-export function SoloFramingReticle({ snapshot, width, height }: {
-  snapshot: SoloFramingSnapshot; width: number; height: number;
-}) {
-  const tracking = snapshot.phase === "tracking" && snapshot.box !== undefined;
-  const box = tracking ? snapshot.box! : { x: 0.16, y: 0.34, width: 0.68, height: 0.32 };
-  const confident = tracking && snapshot.visibility === "good";
-  return <View style={StyleSheet.absoluteFill} pointerEvents="none" accessible={false}>
-    <View style={[styles.reticle, { left: box.x * width, top: box.y * height, width: box.width * width, height: box.height * height }]}>
-      {tracking ? <View style={[styles.trackedBox, confident ? styles.found : styles.uncertain]} /> : <>
-        <View style={[styles.corner, styles.topLeft]} /><View style={[styles.corner, styles.topRight]} />
-        <View style={[styles.corner, styles.bottomLeft]} /><View style={[styles.corner, styles.bottomRight]} />
-        <View style={styles.centerDot} />
-      </>}
+function FramingMetric({ label, status }: { label: string; status: SoloFramingStatus }) {
+  const value = status === "good" ? label === "Visibility" ? "Detected" : "Good" : status === "adjust" ? "Adjust" : "—";
+  return <View style={soloCameraStyles.framingMetric} accessible accessibilityLabel={`${label}: ${status === "unknown" ? "Not confirmed" : value}`}>
+    <Text style={soloCameraStyles.framingMetricLabel}>{label}</Text>
+    <View style={soloCameraStyles.framingMetricValueRow}>
+      <View style={[soloCameraStyles.framingMetricDot, status === "good" && soloCameraStyles.framingMetricDotGood,
+        status === "adjust" && soloCameraStyles.framingMetricDotAdjust]} />
+      <Text style={soloCameraStyles.framingMetricValue}>{value}</Text>
     </View>
   </View>;
 }
 
-export function SoloFramingStatusRow({ snapshot }: { snapshot: SoloFramingSnapshot }) {
-  return <View style={styles.statusRow}>
-    <FramingStatus label="Distance" status={snapshot.distance} />
-    <FramingStatus label="Visibility" status={snapshot.visibility} />
-    <FramingStatus label="Position" status={snapshot.position} />
+export function SoloFramingFeedback({ snapshot, onReset }: { snapshot: SoloFramingSnapshot; onReset?: () => void }) {
+  const hint = snapshot.phase === "unavailable" ? "Tracking unavailable · frame manually"
+    : snapshot.hint ?? (snapshot.phase === "tracking" && snapshot.visibility === "good" ? "Dog detected"
+      : snapshot.phase === "tracking" ? "Finding your dog again…" : "Place your dog inside the frame");
+  return <View style={soloCameraStyles.framingFeedback} testID="solo-framing-feedback">
+    <View style={soloCameraStyles.framingMetrics}>
+      <FramingMetric label="Distance" status={snapshot.distance} />
+      <FramingMetric label="Visibility" status={snapshot.visibility} />
+      <FramingMetric label="Position" status={snapshot.position} />
+    </View>
+    <View style={soloCameraStyles.framingHintRow}>
+      <View style={soloCameraStyles.hintSpacer} />
+      <Text style={soloCameraStyles.framingHint} accessibilityLiveRegion="polite">{hint}</Text>
+      {onReset && (snapshot.phase === "tracking" || snapshot.phase === "lost") ? <PressScale
+        accessibilityRole="button" accessibilityLabel="Recenter tracking" onPress={onReset} style={soloCameraStyles.resetTracking}>
+        <ArrowsClockwiseIcon size={17} color="#DEE6D8" />
+      </PressScale> : <View style={soloCameraStyles.hintSpacer} />}
+    </View>
   </View>;
 }
 
-function FramingStatus({ label, status }: { label: string; status: SoloFramingStatus }) {
-  const color = status === "good" ? "#D9EDB9" : status === "adjust" ? "#F1D993" : "#B7C1B9";
-  const summary = status === "good" ? "Looks good" : status === "adjust" ? "Adjustment suggested" : "Not checked";
-  return <View style={styles.status} accessible accessibilityLabel={`${label}: ${summary}`}>
-    {status === "good" ? <CheckIcon size={13} weight="bold" color={color} /> : <MinusIcon size={13} color={color} />}
-    <Text style={[styles.statusText, { color }]}>{label}</Text>
+export function SoloFramingReticle({ snapshot, width, height }: {
+  snapshot: SoloFramingSnapshot; width: number; height: number;
+}) {
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return null;
+  // Corner marks are a manual framing guide, never a detected dog. The real
+  // box stays through recording, with subdued styling during brief reacquisition.
+  const box = snapshot.phase === "tracking" ? snapshot.box : undefined;
+  const guideWidth = Math.min(width * 0.72, 360);
+  const compact = height < 740;
+  const guideHeight = Math.min(height * (compact ? 0.28 : 0.34), guideWidth);
+  return <View style={StyleSheet.absoluteFill} pointerEvents="none" accessible={false} testID="solo-framing-reticle">
+    {box ? <View style={[styles.reticle, { left: box.x * width, top: box.y * height, width: box.width * width, height: box.height * height }]}>
+      <View testID="solo-tracked-dog-box" style={[styles.trackedBox, snapshot.visibility !== "good" && styles.uncertain]} />
+    </View> : <View testID="solo-centering-reticle" style={[styles.reticle, {
+      left: (width - guideWidth) / 2, top: height * (compact ? 0.40 : 0.44) - guideHeight / 2, width: guideWidth, height: guideHeight,
+    }]}>
+      <View style={[styles.corner, styles.topLeft]} /><View style={[styles.corner, styles.topRight]} />
+      <View style={[styles.corner, styles.bottomLeft]} /><View style={[styles.corner, styles.bottomRight]} />
+    </View>}
   </View>;
 }
 
 const styles = StyleSheet.create({
   reticle: { position: "absolute" },
-  trackedBox: { ...StyleSheet.absoluteFill, borderWidth: 1.5, borderRadius: 12 },
-  found: { borderColor: "rgba(217,237,185,0.88)" },
-  uncertain: { borderColor: "rgba(255,255,255,0.4)", borderStyle: "dashed" },
-  corner: { position: "absolute", width: 26, height: 26, borderColor: "rgba(255,255,255,0.65)" },
-  topLeft: { top: 0, left: 0, borderTopWidth: 1.5, borderLeftWidth: 1.5, borderTopLeftRadius: 12 },
-  topRight: { top: 0, right: 0, borderTopWidth: 1.5, borderRightWidth: 1.5, borderTopRightRadius: 12 },
-  bottomLeft: { bottom: 0, left: 0, borderBottomWidth: 1.5, borderLeftWidth: 1.5, borderBottomLeftRadius: 12 },
-  bottomRight: { bottom: 0, right: 0, borderBottomWidth: 1.5, borderRightWidth: 1.5, borderBottomRightRadius: 12 },
-  centerDot: { position: "absolute", left: "50%", top: "50%", width: 4, height: 4, marginLeft: -2, marginTop: -2, borderRadius: 2, backgroundColor: "rgba(255,255,255,0.45)" },
-  statusRow: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 16, flexWrap: "wrap" },
-  status: { flexDirection: "row", gap: 4, alignItems: "center" },
-  statusText: { ...typography.caption, fontSize: 11, lineHeight: 16 },
+  corner: { position: "absolute", width: 30, height: 30, borderColor: "rgba(255,255,255,0.65)" },
+  topLeft: { top: 0, left: 0, borderTopWidth: 2, borderLeftWidth: 2, borderTopLeftRadius: 12 },
+  topRight: { top: 0, right: 0, borderTopWidth: 2, borderRightWidth: 2, borderTopRightRadius: 12 },
+  bottomLeft: { bottom: 0, left: 0, borderBottomWidth: 2, borderLeftWidth: 2, borderBottomLeftRadius: 12 },
+  bottomRight: { bottom: 0, right: 0, borderBottomWidth: 2, borderRightWidth: 2, borderBottomRightRadius: 12 },
+  trackedBox: { ...StyleSheet.absoluteFill, borderWidth: 2, borderRadius: 12, borderColor: "rgba(217,237,185,0.95)" },
+  uncertain: { borderColor: "rgba(255,255,255,0.35)", borderStyle: "dashed" },
 });

@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "checkedAt": "2026-11-12T05:35:01.6027567+00:00",
+  "purpose": "Source invariants after restoring the original native dog bounding-box tracker.",
+  "method": "SHA-256 of exact local file bytes compared with preserved baselines. This records the same 6+6 checks from the independent read-only audit and refreshes the hashes when writing this report.",
+  "groups": [
+    {
+      "name": "Existing Game main",
+      "baseline": "docs/qa/duel-playroom-2026-11-05/game-main-before-sha256.json",
+      "checks": [
+        {
+          "path": "app/(tabs)/game.tsx",
+          "expectedSha256": "0feaf466d0747abd91d2804bcb18afb5cee8d55b0c5ca2c0be6670a5cf63118a",
+          "actualSha256": "0feaf466d0747abd91d2804bcb18afb5cee8d55b0c5ca2c0be6670a5cf63118a",
+          "unchanged": true
+        },
+        {
+          "path": "app/(tabs)/_layout.tsx",
+          "expectedSha256": "5a825e9ecc7ef5758053f61eac92800ee36623287bf8fa09e6339a540579518c",
+          "actualSha256": "5a825e9ecc7ef5758053f61eac92800ee36623287bf8fa09e6339a540579518c",
+          "unchanged": true
+        },
+        {
+          "path": "src/features/game/components/ModeIllustration.tsx",
+          "expectedSha256": "bbc7b53564eedcb49f48190eb608072cb4ff7fd8031d5e5c4da73f741be53b10",
+          "actualSha256": "bbc7b53564eedcb49f48190eb608072cb4ff7fd8031d5e5c4da73f741be53b10",
+          "unchanged": true
+        },
+        {
+          "path": "src/features/game/components/modePaths.ts",
+          "expectedSha256": "f49e4840e1ebefb879163836eec313ef8581922a174c8b8853ac3287e32b0b90",
+          "actualSha256": "f49e4840e1ebefb879163836eec313ef8581922a174c8b8853ac3287e32b0b90",
+          "unchanged": true
+        },
+        {
+          "path": "src/features/home/components/navigation/PawsTabBar.tsx",
+          "expectedSha256": "648d731c9a26f59ae86cb27263b98782d02916fa344d1605cbf34f3ead7c7109",
+          "actualSha256": "648d731c9a26f59ae86cb27263b98782d02916fa344d1605cbf34f3ead7c7109",
+          "unchanged": true
+        },
+        {
+          "path": "src/constants/design.ts",
+          "expectedSha256": "d4a494c4ccb4a775c7f43ab212176754504405969a3f164e71e1fd250085e443",
+          "actualSha256": "d4a494c4ccb4a775c7f43ab212176754504405969a3f164e71e1fd250085e443",
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "name": "Frozen v3 posture and game verification, local record stores, and native extractor",
+      "baseline": "docs/qa/hold-calibration-v2-2026-11-11/v3-reserve-freeze.json",
+      "checks": [
+        {
+          "path": "src/features/game/flow/longestPoseClassifier.ts",
+          "expectedSha256": "6fcd5578b66321c7a1106b2082df29512c105430a6bcdd0bd0c836e889562832",
+          "actualSha256": "6fcd5578b66321c7a1106b2082df29512c105430a6bcdd0bd0c836e889562832",
+          "unchanged": true
+        },
+        {
+          "path": "src/features/game/flow/longestHoldVerification.ts",
+          "expectedSha256": "a3bac4ea4741e749e0043d06638b678da67ea3db94c6ee0044864982e0be0751",
+          "actualSha256": "a3bac4ea4741e749e0043d06638b678da67ea3db94c6ee0044864982e0be0751",
+          "unchanged": true
+        },
+        {
+          "path": "src/features/game/flow/longestHoldRecords.ts",
+          "expectedSha256": "aa75cb92af6f9c52b273c3d8ea6de642921394b1b1ec79ad2e7c914497069a72",
+          "actualSha256": "aa75cb92af6f9c52b273c3d8ea6de642921394b1b1ec79ad2e7c914497069a72",
+          "unchanged": true
+        },
+        {
+          "path": "src/features/game/flow/soloGameVerification.ts",
+          "expectedSha256": "250f54a99edc09e76cc78e7b6906e4728fee7e4d0950935ffcb926be33e977d6",
+          "actualSha256": "250f54a99edc09e76cc78e7b6906e4728fee7e4d0950935ffcb926be33e977d6",
+          "unchanged": true
+        },
+        {
+          "path": "src/features/game/flow/soloGameRecords.ts",
+          "expectedSha256": "c640b9ea91508c26a0aec03a6bbb38b74c9acc84ffba2eefe219ac467751e427",
+          "actualSha256": "c640b9ea91508c26a0aec03a6bbb38b74c9acc84ffba2eefe219ac467751e427",
+          "unchanged": true
+        },
+        {
+          "path": "modules/paws-pose/ios/HoldPoseExtractor.swift",
+          "expectedSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+          "actualSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+          "unchanged": true
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Source byte equality does not prove iPhone runtime behavior or camera/movie-clock alignment.",
+    "No model outputs, ground-truth labels, remote services, or GUI state were read for this report."
+  ],
+  "productionFilesModifiedByThisAudit": false,
+  "checkedFiles": 12,
+  "allUnchanged": true
+}

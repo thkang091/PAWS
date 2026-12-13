@@ -1,5 +1,7 @@
 import { cacheDirectory, deleteAsync } from "expo-file-system/legacy";
 import type { PlayGameId } from "./gameFlow";
+import type { HoldCaptureTiming } from "./longestHoldCapture";
+import { validateSoloGameConfig, type SoloGameConfig, type SoloVerifiedGameId } from "./soloGameVerification";
 
 export type SoloRecording = {
   id: string;
@@ -7,14 +9,72 @@ export type SoloRecording = {
   gameId: PlayGameId;
   target: string;
   durationSeconds: number;
+  solo?: HoldCaptureTiming & {
+    config: SoloGameConfig;
+    userId: string;
+    dogId: string;
+    recordedAt: string;
+    captureSource: "expo-camera-paws-v1";
+  };
+  hold?: HoldCaptureTiming & {
+    stance: "sit" | "down";
+    userId: string;
+    dogId: string;
+    recordedAt: string;
+    captureSource: "expo-camera-paws-v1";
+  };
 };
 
 let currentRecording: SoloRecording | null = null;
 let sequence = 0;
+const recentConfigs = new Map<SoloVerifiedGameId, SoloGameConfig>();
+const retainedRecordings = new Map<string, { recording: SoloRecording; readers: number }>();
+const videoReaders = new Map<string, number>();
+const deferredDeletes = new Set<string>();
+
+/** Keeps a submitted camera file alive across review navigation and new captures.
+ * Release only after every upload/copy using the file has settled. */
+export function retainSoloRecording(id: string, expectedUri?: string): () => void {
+  const previous = retainedRecordings.get(id);
+  const recording = previous?.recording ?? (currentRecording?.id === id ? currentRecording : null);
+  if (!recording) throw new Error("This recording is no longer available. Retake the round.");
+  if (expectedUri !== undefined && recording.uri !== expectedUri) throw new Error("The submitted video does not match this recording.");
+  retainedRecordings.set(id, { recording, readers: (previous?.readers ?? 0) + 1 });
+  videoReaders.set(recording.uri, (videoReaders.get(recording.uri) ?? 0) + 1);
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    const entry = retainedRecordings.get(id);
+    if (entry && entry.readers > 1) entry.readers--;
+    else retainedRecordings.delete(id);
+    const readers = (videoReaders.get(recording.uri) ?? 1) - 1;
+    if (readers > 0) videoReaders.set(recording.uri, readers);
+    else {
+      videoReaders.delete(recording.uri);
+      if (deferredDeletes.delete(recording.uri) && currentRecording?.uri !== recording.uri) deleteSoloVideo(recording.uri);
+    }
+  };
+}
+
+/** Session-only setup choices, never route-supplied evidence or a saved score. */
+export function rememberSoloGameConfig(config: SoloGameConfig): void {
+  if (!validateSoloGameConfig(config).valid) return;
+  recentConfigs.set(config.gameId, Object.freeze({ ...config,
+    tricks: config.tricks ? Object.freeze([...config.tricks]) : undefined,
+    targetFrameSize: config.targetFrameSize ? Object.freeze({ ...config.targetFrameSize }) : undefined,
+    targetPolygon: config.targetPolygon ? Object.freeze(config.targetPolygon.map(point => Object.freeze({ ...point }))) : undefined,
+  }));
+}
+
+export function getRememberedSoloGameConfig(gameId: SoloVerifiedGameId): SoloGameConfig | null {
+  return recentConfigs.get(gameId) ?? null;
+}
 
 // Only files created by Expo Camera in this app's cache may be removed here.
 // Route parameters never become file paths; review screens look up an opaque ID.
 export function deleteSoloVideo(uri: string): void {
+  if (videoReaders.has(uri)) { deferredDeletes.add(uri); return; }
   if (!cacheDirectory) return;
   try {
     const video = new URL(uri);

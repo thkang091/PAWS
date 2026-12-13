@@ -1,0 +1,691 @@
+{
+  "version": 1,
+  "corpusVersion": "v2",
+  "createdAt": "2026-11-11T17:22:35.631527+00:00",
+  "purpose": "Fresh source-heldout real video validation, labels frozen before v2 model outputs. Previous v1 results are exposed calibration/regression only.",
+  "groundTruthPolicy": "Independent single-agent video-frame review at 8 fps, before model output. Stable boundary uncertainty +/-125ms, rise transition +/-250ms. No human adjudication. Classifier team must freeze before inspecting this heldout set.",
+  "limitations": [
+    "Convenience corpus; no population accuracy claim.",
+    "Four positive examples show four visually distinct subjects; animal identity is inferred from appearance/source, not independently registered.",
+    "Two clips share Happy Hounds footage and two share the Labrador source; report source/dog groups and overlapping intervals.",
+    "No-dog is not represented in v2; v1 no-dog case is regression only.",
+    "No app cue, live camera timing, native UI or real device storage validation.",
+    "If any v2 result influences classifier or threshold changes, v2 becomes regression and a fresh heldout is required."
+  ],
+  "cases": [
+    {
+      "id": "v2-sit-handling",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-fEVVeKv5VCo",
+      "dogGroup": "black-tan-handling",
+      "videoPath": "../../../.hold-validation-media/v2-sit-handling.mp4",
+      "sha256": "803faadcd5a53fde5d537ad62e327a2782518aa8067df2e9b8542ddb3806622b",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/v2-sit-handling.mp4",
+        "sha256": "803faadcd5a53fde5d537ad62e327a2782518aa8067df2e9b8542ddb3806622b",
+        "source": "https://www.youtube.com/watch?v=fEVVeKv5VCo",
+        "bytes": 760986,
+        "durationWindowMs": 3000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=fEVVeKv5VCo",
+      "creator": "Benevolent Beasts | Toronto Dog Trainer",
+      "title": "Teach your dog to enjoy body handling",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-3-3/level-1.mp4",
+        "localSourceSha256": "13ff59d003129605c4a4a863247bd6b33f47c384c9d56b2e78084c159770f153",
+        "localTrimSeconds": [
+          0,
+          3
+        ],
+        "originalRangeSeconds": [
+          31.65,
+          34.65
+        ],
+        "sourceTimingReference": "scripts/training-youtube-sources.json#3-3/01",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-v2-results/v2-sit-handling.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 3000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "black-tan-handling",
+        "continuous"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3000,
+            "pose": "sit"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 3000,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/v2-sit-handling-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Hindquarters rest on a mat and front legs remain upright. The handler briefly touches the ear; head motion is not a posture break."
+      }
+    },
+    {
+      "id": "v2-sit-rise",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-4sDCPXcZkEM",
+      "dogGroup": "small-long-coated-black",
+      "videoPath": "../../../.hold-validation-media/v2-sit-rise.mp4",
+      "sha256": "c947f0bb6d862787af9b33d061549593bb44c4d0b0fdf44f782fd3ae416d0f61",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/v2-sit-rise.mp4",
+        "sha256": "c947f0bb6d862787af9b33d061549593bb44c4d0b0fdf44f782fd3ae416d0f61",
+        "source": "https://www.youtube.com/watch?v=4sDCPXcZkEM",
+        "bytes": 534494,
+        "durationWindowMs": 3750
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=4sDCPXcZkEM",
+      "creator": "Happy Hounds Dog Training",
+      "title": "How to Train Your Dog to DROP It: Step-by-Step Tutorial",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/drop-it/level-1.mp4",
+        "localSourceSha256": "6b6de8254ed8a38c0979a1cb01b343be0e7785189cc40c069833511f1a72c140",
+        "localTrimSeconds": [
+          0,
+          3.75
+        ],
+        "originalRangeSeconds": [
+          312.7,
+          316.45
+        ],
+        "sourceTimingReference": "docs/train-youtube-section1.md:1-3 level1",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-v2-results/v2-sit-rise.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 3750,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "small-long-coated-black",
+        "transition"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 250,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 1875,
+            "pose": "sit"
+          },
+          {
+            "startMs": 1875,
+            "endMs": 2125,
+            "pose": "unknown"
+          },
+          {
+            "startMs": 2125,
+            "endMs": 3750,
+            "pose": "other"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 2000,
+          "censored": false,
+          "boundaryUncertaintyMs": 250
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/v2-sit-rise-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Hindquarters grounded through 1875 ms; rise begins between 1875 and 2125 ms, followed by walking and sniffing with hips raised. Transition midpoint 2000 ms, uncertainty 250 ms."
+      }
+    },
+    {
+      "id": "v2-down-shepherd",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-PHmkK4QA8gI",
+      "dogGroup": "young-shepherd",
+      "videoPath": "../../../.hold-validation-media/v2-down-shepherd.mp4",
+      "sha256": "0dc5f1b38788177c5a93de61f2abbb19e7603adc58fac83fa80a58e5c30c9436",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/v2-down-shepherd.mp4",
+        "sha256": "0dc5f1b38788177c5a93de61f2abbb19e7603adc58fac83fa80a58e5c30c9436",
+        "source": "https://www.youtube.com/watch?v=PHmkK4QA8gI",
+        "bytes": 890678,
+        "durationWindowMs": 3000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=PHmkK4QA8gI",
+      "creator": "Zak George",
+      "title": "How to Train ANY Dog to Pay Attention in 2 Seconds",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-2-4/level-1.mp4",
+        "localSourceSha256": "7c1baa34efefbe1b322e1f334874aaa45194482f59cccd754b372b266054439d",
+        "localTrimSeconds": [
+          0,
+          3
+        ],
+        "originalRangeSeconds": [
+          87.067,
+          90.067
+        ],
+        "sourceTimingReference": "scripts/training-youtube-sources.json#2-4/C01",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-v2-results/v2-down-shepherd.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 3000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "young-shepherd",
+        "continuous"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3000,
+            "pose": "down"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 3000,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/v2-down-shepherd-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Chest and hindquarters rest on the rug, both front legs extended. Head turns without rising. Oblique overhead view; self-occluded far-side limbs."
+      }
+    },
+    {
+      "id": "v2-cropped-dog",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-pqIaS5cWauU",
+      "dogGroup": "sable-collie",
+      "videoPath": "../../../.hold-validation-media/v2-cropped-dog.mp4",
+      "sha256": "59295e3c1a3d141776c22de8d39e9e0c63e12046d0e556a7fc93dcad8e83f7c2",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/v2-cropped-dog.mp4",
+        "sha256": "59295e3c1a3d141776c22de8d39e9e0c63e12046d0e556a7fc93dcad8e83f7c2",
+        "source": "https://www.youtube.com/watch?v=pqIaS5cWauU",
+        "bytes": 370260,
+        "durationWindowMs": 3000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=pqIaS5cWauU",
+      "creator": "Kimberly Palermo",
+      "title": "LAT Neutral Object Steps",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-4-2/level-1.mp4",
+        "localSourceSha256": "61bc0a7eb6cbf1ee6859765a5bf0b3b6fb3e8a2e0064a42db9bb6cacfefc7ce4",
+        "localTrimSeconds": [
+          0,
+          3
+        ],
+        "originalRangeSeconds": [
+          59.8,
+          62.8
+        ],
+        "sourceTimingReference": "scripts/training-youtube-sources.json#4-2/C01",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-v2-results/v2-cropped-dog.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 3000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "sable-collie",
+        "continuous"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3000,
+            "pose": "unknown"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/v2-cropped-dog-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Head, forelegs and front torso are resting, but hindquarters extend beyond the left image boundary. Full target posture cannot be independently established. Visibility-negative, not a claim the animal did not perform Down."
+      }
+    },
+    {
+      "id": "v2-walking-small",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-4sDCPXcZkEM",
+      "dogGroup": "small-long-coated-black",
+      "videoPath": "../../../.hold-validation-media/v2-walking-small.mp4",
+      "sha256": "68b876364791a99ee8baec0ca9681748b91f5c6ab2df30e62bbdce2fd3e04380",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/v2-walking-small.mp4",
+        "sha256": "68b876364791a99ee8baec0ca9681748b91f5c6ab2df30e62bbdce2fd3e04380",
+        "source": "https://www.youtube.com/watch?v=4sDCPXcZkEM",
+        "bytes": 403348,
+        "durationWindowMs": 2450
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=4sDCPXcZkEM",
+      "creator": "Happy Hounds Dog Training",
+      "title": "How to Train Your Dog to DROP It: Step-by-Step Tutorial",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/drop-it/level-1.mp4",
+        "localSourceSha256": "6b6de8254ed8a38c0979a1cb01b343be0e7785189cc40c069833511f1a72c140",
+        "localTrimSeconds": [
+          2.25,
+          4.75
+        ],
+        "originalRangeSeconds": [
+          314.95,
+          317.45
+        ],
+        "sourceTimingReference": "docs/train-youtube-section1.md:1-3 level1",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-v2-results/v2-walking-small.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 2450,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "small-long-coated-black",
+        "continuous"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 2450,
+            "pose": "other"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/v2-walking-small-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Dog walks/sniffs with hips above paws, sternum off floor. Head lowered during sniffing must not be treated as Down. Overlaps the walking tail of v2-sit-rise; same source/dog group."
+      }
+    },
+    {
+      "id": "v2-side-lying",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-yr1olzgidMw",
+      "dogGroup": "brown-white-side-lying",
+      "videoPath": "../../../.hold-validation-media/v2-side-lying.mp4",
+      "sha256": "111a6a05eb096769cdf287bebf89fbd08dbaceb3e13440bcdc59795e203dee9c",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/v2-side-lying.mp4",
+        "sha256": "111a6a05eb096769cdf287bebf89fbd08dbaceb3e13440bcdc59795e203dee9c",
+        "source": "https://www.youtube.com/watch?v=yr1olzgidMw",
+        "bytes": 560636,
+        "durationWindowMs": 3000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=yr1olzgidMw",
+      "creator": "Kikopup",
+      "title": "Existing quiet-moments source",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/quiet-moments/level-1.mp4",
+        "localSourceSha256": "2dba0b1eb8cf65b9a0ee0f9b0a63a3f58540cd67cdf150506b48f81dbd040b60",
+        "localTrimSeconds": [
+          0,
+          3
+        ],
+        "originalRangeSeconds": [
+          75.9,
+          78.9
+        ],
+        "sourceTimingReference": "docs/train-youtube-section1.md:1-5 level1 example1",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-v2-results/v2-side-lying.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 3000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "brown-white-side-lying",
+        "continuous"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 3000,
+            "pose": "other"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/v2-side-lying-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Dog lies on one side with legs extended laterally and torso rolled. This is lateral recumbency, not the requested sternal Down posture. Camera looks downward; no generated imagery."
+      }
+    },
+    {
+      "id": "v2-multiple-dogs",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-gZvkyAFi7tc",
+      "dogGroup": "merle-and-background-dogs",
+      "videoPath": "../../../.hold-validation-media/v2-multiple-dogs.mp4",
+      "sha256": "b1c577926e36cbcaee3c2b0eef52562b8e3621152b3609925a7a119f6d834515",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/v2-multiple-dogs.mp4",
+        "sha256": "b1c577926e36cbcaee3c2b0eef52562b8e3621152b3609925a7a119f6d834515",
+        "source": "https://www.youtube.com/watch?v=gZvkyAFi7tc",
+        "bytes": 627471,
+        "durationWindowMs": 2000
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=gZvkyAFi7tc",
+      "creator": "Kikopup",
+      "title": "How to train DROP IT",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-6-1/level-1.mp4",
+        "localSourceSha256": "1c51541aa1b06b54bcc1c6deffbbf81647d98f56c002515d3e9eb6a3834f7856",
+        "localTrimSeconds": [
+          0,
+          2
+        ],
+        "originalRangeSeconds": [
+          33.3,
+          35.3
+        ],
+        "sourceTimingReference": "scripts/training-youtube-sources.json#6-1/01",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-v2-results/v2-multiple-dogs.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 2000,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "merle-and-background-dogs",
+        "continuous"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 2000,
+            "pose": "unknown"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/v2-multiple-dogs-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Merle dog plays in foreground while additional dogs lie on the raised seat at upper-left throughout. Not a single-dog round. The foreground dog also walks/crouches; do not infer a scored Sit."
+      }
+    },
+    {
+      "id": "v2-walking-lab",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-gRW1PVHeQhY",
+      "dogGroup": "yellow-labrador",
+      "videoPath": "../../../.hold-validation-media/v2-walking-lab.mp4",
+      "sha256": "9794a93612d08b13e7dda6ee8be57a8e0c1c9fb572b0aae4df242f1f669c310d",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/v2-walking-lab.mp4",
+        "sha256": "9794a93612d08b13e7dda6ee8be57a8e0c1c9fb572b0aae4df242f1f669c310d",
+        "source": "https://www.youtube.com/watch?v=gRW1PVHeQhY",
+        "bytes": 869686,
+        "durationWindowMs": 2500
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=gRW1PVHeQhY",
+      "creator": "Zak George",
+      "title": "4 Annoying Dog Habits you can Stop with a Simple Crate Pad",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-4-4/level-1.mp4",
+        "localSourceSha256": "261efed905d8f0754ae5d5205ab7141030e0ac4785ce7b437248462b6c850660",
+        "localTrimSeconds": [
+          1.5,
+          4.0
+        ],
+        "originalRangeSeconds": [
+          243.3,
+          245.8
+        ],
+        "sourceTimingReference": "scripts/training-youtube-sources.json#4-4/01",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-v2-results/v2-walking-lab.analysis.json",
+      "stance": "sit",
+      "cueVideoMs": 0,
+      "endVideoMs": 2500,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "negative",
+        "yellow-labrador",
+        "continuous"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 2500,
+            "pose": "other"
+          }
+        ],
+        "expectedHold": {
+          "eligible": false
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/v2-walking-lab-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Dog stands, then steps forward onto mat; hips remain raised. No sustained Sit. Continuous interval after an earlier source edit; no cut within selected interval."
+      }
+    },
+    {
+      "id": "v2-down-lab",
+      "dataKind": "real-video",
+      "split": "heldout",
+      "sourceGroup": "youtube-gRW1PVHeQhY",
+      "dogGroup": "yellow-labrador",
+      "videoPath": "../../../.hold-validation-media/v2-down-lab.mp4",
+      "sha256": "0a94ab63740734a58317ab39dc3bde5c16b83bf69c8db761e4940cac3ed7e902",
+      "targetFps": 8,
+      "video": {
+        "path": "../../../.hold-validation-media/v2-down-lab.mp4",
+        "sha256": "0a94ab63740734a58317ab39dc3bde5c16b83bf69c8db761e4940cac3ed7e902",
+        "source": "https://www.youtube.com/watch?v=gRW1PVHeQhY",
+        "bytes": 1010020,
+        "durationWindowMs": 2250
+      },
+      "sourceUrl": "https://www.youtube.com/watch?v=gRW1PVHeQhY",
+      "creator": "Zak George",
+      "title": "4 Annoying Dog Habits you can Stop with a Simple Crate Pad",
+      "license": {
+        "name": "No redistribution license established",
+        "redistributionAllowed": false,
+        "useScope": "Previously acquired local footage. Private verification only; no model training or public redistribution. Attribution is not permission."
+      },
+      "provenance": {
+        "localSource": "assets/training/section-4-4/level-1.mp4",
+        "localSourceSha256": "261efed905d8f0754ae5d5205ab7141030e0ac4785ce7b437248462b6c850660",
+        "localTrimSeconds": [
+          5,
+          7.25
+        ],
+        "originalRangeSeconds": [
+          246.8,
+          249.05
+        ],
+        "sourceTimingReference": "scripts/training-youtube-sources.json#4-4/01",
+        "transformation": "Continuous trim, audio removed, H.264 CRF20, original dimensions. No AI-generated imagery, interpolation, intentional speed change or spatial crop."
+      },
+      "analysisPath": "../../../.expo/hold-validation-v2-results/v2-down-lab.analysis.json",
+      "stance": "down",
+      "cueVideoMs": 0,
+      "endVideoMs": 2250,
+      "capped": false,
+      "allowTruncatedHold": true,
+      "tags": [
+        "positive",
+        "yellow-labrador",
+        "continuous"
+      ],
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewerKind": "agent",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "independentOfModel": true,
+        "reviewedBeforeModelOutput": true,
+        "reviewSampleIntervalMs": 125,
+        "boundaryUncertaintyMs": 125,
+        "labels": [
+          {
+            "startMs": 0,
+            "endMs": 2250,
+            "pose": "down"
+          }
+        ],
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 2250,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        },
+        "evidenceContactSheet": "../../../.expo/hold-validation-v2-inspect/v2-down-lab-8fps.jpg",
+        "cuePolicy": "Clip zero is an evaluation gate, not an observed PAWS cue.",
+        "notes": "Chest/forearms and hindquarters rest on the mat throughout. Head and tail move while body remains lowered. Far limbs overlap in side-oblique view; mat is compressible."
+      }
+    }
+  ]
+}

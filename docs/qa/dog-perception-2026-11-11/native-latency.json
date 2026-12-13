@@ -1,0 +1,37 @@
+{
+  "baseline": {
+    "caseCount": 25,
+    "totalElapsedMs": 56838.892041666695,
+    "medianClipElapsedMs": 2266.72679166667,
+    "meanClipElapsedMs": 2273.5556816666676,
+    "maxClipElapsedMs": 4463.8847083333385,
+    "frames": 531,
+    "poseFrames": 407,
+    "throughputFramesPerSecond": 9.342194770628915,
+    "msPerSampledFrame": 107.04122795040809,
+    "wallElapsedMs": 57628,
+    "platform": "macOS",
+    "osVersion": "Version 26.4.1 (Build 25E253)",
+    "poseRevision": 1,
+    "animalRevision": 2,
+    "notes": "One sequential stored-video macOS run per variant. Includes decode, model initialization, Vision inference; not iPhone/live FPS or replicated benchmark."
+  },
+  "candidate": {
+    "caseCount": 25,
+    "totalElapsedMs": 79424.72041666666,
+    "medianClipElapsedMs": 3117.5960833333247,
+    "meanClipElapsedMs": 3176.9888166666665,
+    "maxClipElapsedMs": 6755.755541666659,
+    "frames": 531,
+    "poseFrames": 294,
+    "throughputFramesPerSecond": 6.685575941776608,
+    "msPerSampledFrame": 149.57574466415568,
+    "wallElapsedMs": 80162,
+    "platform": "macOS",
+    "osVersion": "Version 26.4.1 (Build 25E253)",
+    "poseRevision": 1,
+    "animalRevision": 2,
+    "notes": "One sequential stored-video macOS run per variant. Includes decode, model initialization, Vision inference; not iPhone/live FPS or replicated benchmark."
+  },
+  "candidateVsBaselineElapsedRatio": 1.3973657396144008
+}

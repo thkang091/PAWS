@@ -1,0 +1,363 @@
+{
+  "createdAt": "2026-11-14T08:19:30.666632+00:00",
+  "diagnosticOnly": true,
+  "independentSourceVideos": 1,
+  "durationMs": 20000,
+  "frameCount": 150,
+  "reference": {
+    "kind": "Single-agent visual reference frozen before first native inference; not human/expert adjudicated",
+    "reviewer": "Codex validation agent; one visual reviewer, not human/expert adjudicated",
+    "boundaryUncertaintyMs": 125,
+    "evaluationStatus": "Previously consumed exploratory diagnostic clip; not a new independent holdout",
+    "capturePitchDegrees": {
+      "min": 0,
+      "max": 30,
+      "method": "visual_estimate"
+    },
+    "cameraHandling": "handheld_observed"
+  },
+  "comparisonPolicy": {
+    "intervals": "Half-open [startMs, endMs); no smoothing or filling of unknown intervals",
+    "frameSampling": "Exactly the existing 150 Apple timestamps; approximately 7.5 FPS",
+    "lastTimestampMs": 19866.666666666668,
+    "finalReferenceDownIntervalAbsentFromFrameSamples": {
+      "startMs": 19875,
+      "endMs": 20000
+    },
+    "durationMetric": "Exact intersections of the two supplied timelines; not additional model observations"
+  },
+  "geminiBoundaryUncertaintyMsSelfReported": 250,
+  "geminiFrames": {
+    "unit": "frames",
+    "clearReference": {
+      "support": 122,
+      "correct": 114,
+      "incorrect": 0,
+      "unknown": 8,
+      "correctRateIncludingAbstentions": 0.9344262295081968,
+      "classificationCoverage": 0.9344262295081968,
+      "accuracyAmongClassifiedOnly": 1.0
+    },
+    "ambiguousReference": {
+      "support": 28,
+      "modelClassified": 8,
+      "modelUnknown": 20,
+      "assertionRate": 0.2857142857142857,
+      "interpretation": "Assertions on an ambiguous reference are not counted as proven errors."
+    },
+    "byPose": {
+      "sit": {
+        "support": 50,
+        "correct": 49,
+        "unknown": 1,
+        "incorrect": 0,
+        "recallIncludingAbstentions": 0.98
+      },
+      "down": {
+        "support": 12,
+        "correct": 11,
+        "unknown": 1,
+        "incorrect": 0,
+        "recallIncludingAbstentions": 0.9166666666666666
+      },
+      "stand": {
+        "support": 60,
+        "correct": 54,
+        "unknown": 6,
+        "incorrect": 0,
+        "recallIncludingAbstentions": 0.9
+      }
+    },
+    "confusionMatrix": {
+      "rows": "reference",
+      "columns": "prediction",
+      "values": {
+        "sit": {
+          "sit": 49,
+          "down": 0,
+          "stand": 0,
+          "unknown": 1
+        },
+        "down": {
+          "sit": 0,
+          "down": 11,
+          "stand": 0,
+          "unknown": 1
+        },
+        "stand": {
+          "sit": 0,
+          "down": 0,
+          "stand": 54,
+          "unknown": 6
+        },
+        "unknown": {
+          "sit": 5,
+          "down": 2,
+          "stand": 1,
+          "unknown": 20
+        }
+      }
+    }
+  },
+  "appleFrames": {
+    "unit": "frames",
+    "clearReference": {
+      "support": 122,
+      "correct": 4,
+      "incorrect": 0,
+      "unknown": 118,
+      "correctRateIncludingAbstentions": 0.03278688524590164,
+      "classificationCoverage": 0.03278688524590164,
+      "accuracyAmongClassifiedOnly": 1.0
+    },
+    "ambiguousReference": {
+      "support": 28,
+      "modelClassified": 0,
+      "modelUnknown": 28,
+      "assertionRate": 0.0,
+      "interpretation": "Assertions on an ambiguous reference are not counted as proven errors."
+    },
+    "byPose": {
+      "sit": {
+        "support": 50,
+        "correct": 4,
+        "unknown": 46,
+        "incorrect": 0,
+        "recallIncludingAbstentions": 0.08
+      },
+      "down": {
+        "support": 12,
+        "correct": 0,
+        "unknown": 12,
+        "incorrect": 0,
+        "recallIncludingAbstentions": 0.0
+      },
+      "stand": {
+        "support": 60,
+        "correct": 0,
+        "unknown": 60,
+        "incorrect": 0,
+        "recallIncludingAbstentions": 0.0
+      }
+    },
+    "confusionMatrix": {
+      "rows": "reference",
+      "columns": "prediction",
+      "values": {
+        "sit": {
+          "sit": 4,
+          "down": 0,
+          "stand": 0,
+          "unknown": 46
+        },
+        "down": {
+          "sit": 0,
+          "down": 0,
+          "stand": 0,
+          "unknown": 12
+        },
+        "stand": {
+          "sit": 0,
+          "down": 0,
+          "stand": 0,
+          "unknown": 60
+        },
+        "unknown": {
+          "sit": 0,
+          "down": 0,
+          "stand": 0,
+          "unknown": 28
+        }
+      }
+    }
+  },
+  "geminiDuration": {
+    "unit": "milliseconds",
+    "clearReference": {
+      "support": 16375,
+      "correct": 15250,
+      "incorrect": 0,
+      "unknown": 1125,
+      "correctRateIncludingAbstentions": 0.9312977099236641,
+      "classificationCoverage": 0.9312977099236641,
+      "accuracyAmongClassifiedOnly": 1.0
+    },
+    "ambiguousReference": {
+      "support": 3625,
+      "modelClassified": 1000,
+      "modelUnknown": 2625,
+      "assertionRate": 0.27586206896551724,
+      "interpretation": "Assertions on an ambiguous reference are not counted as proven errors."
+    },
+    "byPose": {
+      "sit": {
+        "support": 6750,
+        "correct": 6625,
+        "unknown": 125,
+        "incorrect": 0,
+        "recallIncludingAbstentions": 0.9814814814814815
+      },
+      "down": {
+        "support": 1750,
+        "correct": 1500,
+        "unknown": 250,
+        "incorrect": 0,
+        "recallIncludingAbstentions": 0.8571428571428571
+      },
+      "stand": {
+        "support": 7875,
+        "correct": 7125,
+        "unknown": 750,
+        "incorrect": 0,
+        "recallIncludingAbstentions": 0.9047619047619048
+      }
+    },
+    "confusionMatrix": {
+      "rows": "reference",
+      "columns": "prediction",
+      "values": {
+        "sit": {
+          "sit": 6625,
+          "down": 0,
+          "stand": 0,
+          "unknown": 125
+        },
+        "down": {
+          "sit": 0,
+          "down": 1500,
+          "stand": 0,
+          "unknown": 250
+        },
+        "stand": {
+          "sit": 0,
+          "down": 0,
+          "stand": 7125,
+          "unknown": 750
+        },
+        "unknown": {
+          "sit": 625,
+          "down": 250,
+          "stand": 125,
+          "unknown": 2625
+        }
+      }
+    }
+  },
+  "firstHoldIntervals": {
+    "diagnosticOnly": true,
+    "minimumPredictedDurationMs": 600,
+    "selection": "First contiguous interval of the target pose lasting at least 600 ms. Adjacent same-pose segments merge; unknown segments always break continuity.",
+    "errorSign": "Prediction minus reference; negative means earlier/shorter.",
+    "interpretation": "This interval comparison does not execute production hold verification or award/save any game score. If no overlap exists, signed errors describe a mismatched interval rather than matched boundary accuracy.",
+    "targets": {
+      "sit": {
+        "reference": {
+          "eligible": true,
+          "startMs": 1875,
+          "endMs": 4750,
+          "censored": false,
+          "boundaryUncertaintyMs": 125,
+          "durationMs": 2875
+        },
+        "predicted": {
+          "startMs": 1750,
+          "endMs": 4625,
+          "pose": "sit",
+          "sourceSegmentIndices": [
+            2
+          ],
+          "durationMs": 2875
+        },
+        "signedErrorsMs": {
+          "start": -125,
+          "end": -125,
+          "duration": 0
+        },
+        "overlapMs": 2750,
+        "intersectionOverUnion": 0.9166666666666666,
+        "overlapsFirstReferenceHold": true
+      },
+      "down": {
+        "reference": {
+          "eligible": true,
+          "startMs": 8500,
+          "endMs": 10125,
+          "censored": false,
+          "boundaryUncertaintyMs": 125,
+          "durationMs": 1625
+        },
+        "predicted": {
+          "startMs": 8375,
+          "endMs": 9875,
+          "pose": "down",
+          "sourceSegmentIndices": [
+            6
+          ],
+          "durationMs": 1500
+        },
+        "signedErrorsMs": {
+          "start": -125,
+          "end": -250,
+          "duration": -125
+        },
+        "overlapMs": 1375,
+        "intersectionOverUnion": 0.7857142857142857,
+        "overlapsFirstReferenceHold": true
+      }
+    }
+  },
+  "selfCheck": {
+    "passed": true,
+    "exactReferenceCorrectFrames": 122,
+    "invalidTimelineCasesRejected": [
+      "gap",
+      "overlap",
+      "zero_duration",
+      "out_of_bounds",
+      "invalid_pose",
+      "invalid_motion",
+      "invalid_camera",
+      "noninteger_boundary"
+    ]
+  },
+  "inputHashes": [
+    {
+      "path": "docs/qa/gemini-handheld-front-2026-11-14/prediction.json",
+      "sha256": "f748b04f9c30edd9d7c9a24ac404780ed1a9ffc14f939786249edbeeb49f2853"
+    },
+    {
+      "path": "scripts/hold-validation/data-handheld-front-v1/manifest.json",
+      "sha256": "70b50d03cee9b272f032fa091f8faf8e7a4e82e86467519ed55cf9ca03b9b17b"
+    },
+    {
+      "path": "docs/qa/handheld-front-2026-11-12/unique-frame-diagnostics.json",
+      "sha256": "4f4127b12839041aae3dd99e1333bb44a30383f2c25649400a7782cabad09eb3"
+    },
+    {
+      "path": "scripts/hold-validation/evaluate-gemini-review.py",
+      "sha256": "c1c970eb60d5bd73c1ac8c1d4ab12e0d98d5899185d6d4e5716a0becff404af4"
+    },
+    {
+      "path": "docs/qa/gemini-handheld-front-2026-11-14/preflight.json",
+      "sha256": "e823d813546589b45e285169cc9e51cfa49423ffd8b9286043dcda9320835586"
+    },
+    {
+      "path": "docs/qa/gemini-handheld-front-2026-11-14/request.json",
+      "sha256": "c349ff767b0eb294dd990ac4b1a799e29785f0a121f0920202139bec9276a553"
+    },
+    {
+      "path": "docs/qa/gemini-handheld-front-2026-11-14/response.raw.json",
+      "sha256": "b3b35a09a017363ad6f6c8f5f06848b3905b0e1b2ff9b711ae36c98880f960e9"
+    },
+    {
+      "path": "docs/qa/gemini-handheld-front-2026-11-14/execution.json",
+      "sha256": "d8c1c4ee3e142fb521111a55756fbfe9a58459dbcbf001cac71dd5e9bad855e6"
+    }
+  ],
+  "limitations": [
+    "One distant, low-resolution frontal handheld source; no proof for the full 0–60 degree capture range.",
+    "Model-reported timing uncertainty and evidence are not independently measured calibration.",
+    "No dog-motion or camera-motion accuracy metric is asserted by this posture-only comparison.",
+    "No game scores, production provider changes, or acceptance claims are produced."
+  ]
+}

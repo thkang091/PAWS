@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "kind": "production-live-mat-scan-native-replay",
+  "startedAt": "2026-11-15T21:38:32.763Z",
+  "compileStatus": "passed",
+  "trackerSha256": "ac39182e0c57c96ab552b05fdb7c5cf0425f974447ad4b1665450d9028b34c0a",
+  "harnessSha256": "bb6f2f827270de209cdae946aa63e6e24eadcbc1352c6d87b4af0d9f6db99dc9",
+  "baselineSourceSha256": "8986c443bfd5fa42730ab4a9a5055084b444ce9e7fc58097759e7bb577d7bb92",
+  "manifestSha256": "73be6290a41981d6b16243ea4673a6d3d98948c0110a1694d1cddc2c1f5617e1",
+  "querySetSha256": null,
+  "queryMode": "positive-centroid-taps",
+  "actualCamera": false,
+  "annotationAssistedTaps": true,
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "status": "scanned",
+      "queryCount": 3,
+      "videoSha256": "4f806427f3037b7a3eacc61b44da2f4d3a551a494a8f4a32a8683d848428b123",
+      "analysisFile": "front-outdoor-retreat.auto.json",
+      "processExitCode": 0
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "status": "scanned",
+      "queryCount": 4,
+      "videoSha256": "0de3e27d75da1457a87a953af0cc494c67c06c0616d9e1998e94368ffa3bc54b",
+      "analysisFile": "front-indoor-occlusion.auto.json",
+      "processExitCode": 0
+    },
+    {
+      "id": "front-flat-towel",
+      "status": "scanned",
+      "queryCount": 3,
+      "videoSha256": "964f1a85cd3f241b49838288d13b9a7e2abd0bee9e86ce9dbb919785753033ba",
+      "analysisFile": "front-flat-towel.auto.json",
+      "processExitCode": 0
+    }
+  ],
+  "completedAt": "2026-11-15T21:38:36.189Z",
+  "errorCount": 0
+}

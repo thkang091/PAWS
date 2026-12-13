@@ -78,6 +78,9 @@
     "check:expo-env": "node scripts/check-expo-env.mjs",
     "validate:supabase": "node scripts/live-supabase-validation.mjs",
     "test": "jest",
+    "test:dog-capture-contract": "jest --runInBand holdCaptureContract holdValidationEvaluator",
+    "validate:dog-capture": "node scripts/hold-validation/evaluate.cjs --manifest scripts/hold-validation/data-handheld-front-v1/manifest.json",
+    "validate:dog-native-inputs": "node scripts/hold-validation/native/run.mjs scripts/hold-validation/data-handheld-front-v1/manifest.json artifacts/hold-validation/handheld-front --validate-only",
     "postinstall": "patch-package"
   },
   "private": true

@@ -1,0 +1,23 @@
+{
+  "actualApp": true,
+  "isolatedPostgres": true,
+  "syntheticUsers": true,
+  "syntheticCaptureMetadata": true,
+  "nativeCameraTested": false,
+  "checks": [
+    "Lobby only offers three active games",
+    "one-more setup renders with no horizontal overflow",
+    "one-more active-round screen rendered with explicit synthetic recording metadata",
+    "one-more unscored recap rendered",
+    "one-more both Continue required before next round",
+    "just-right setup renders with no horizontal overflow",
+    "just-right active-round screen rendered with explicit synthetic recording metadata",
+    "just-right unscored recap rendered",
+    "just-right both Continue required before next round",
+    "pawrange setup renders with no horizontal overflow",
+    "pawrange active-round screen rendered with explicit synthetic recording metadata",
+    "pawrange unscored recap rendered",
+    "pawrange both Continue required before next round",
+    "Paused direct route blocks camera and header returns stably to reset room"
+  ]
+}

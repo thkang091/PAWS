@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "kind": "frozen-real-frame-negative-mat-taps",
+  "frozenAt": "2026-11-15T21:13:21.087932+00:00",
+  "reviewerKind": "agent",
+  "reviewedBeforeContourAutoOutput": true,
+  "limits": [
+    "Four manually chosen negative taps on three existing real frames; two source videos, not an independent population benchmark.",
+    "Existing positive ten queries and corner labels are untouched.",
+    "Expected no mat selection at the tap; other mats may be visible elsewhere in the image."
+  ],
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "videoSha256": "4f806427f3037b7a3eacc61b44da2f4d3a551a494a8f4a32a8683d848428b123",
+      "queries": [
+        {
+          "id": "front-outdoor-retreat-negative-1",
+          "timestampMs": 500,
+          "tap": {
+            "x": 0.8333333333333334,
+            "y": 0.78125
+          },
+          "expectedSelection": "none",
+          "reason": "Visible grass/dirt below and right of the platform; no mat at this point."
+        }
+      ]
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "videoSha256": "0de3e27d75da1457a87a953af0cc494c67c06c0616d9e1998e94368ffa3bc54b",
+      "queries": [
+        {
+          "id": "front-indoor-occlusion-negative-1",
+          "timestampMs": 4000,
+          "tap": {
+            "x": 0.1388888888888889,
+            "y": 0.4296875
+          },
+          "expectedSelection": "none",
+          "reason": "Visible bare indoor floor left and above the foreground platform; not the distant green platform."
+        }
+      ]
+    },
+    {
+      "id": "front-flat-towel",
+      "videoSha256": "964f1a85cd3f241b49838288d13b9a7e2abd0bee9e86ce9dbb919785753033ba",
+      "queries": [
+        {
+          "id": "front-flat-towel-negative-1",
+          "timestampMs": 1000,
+          "tap": {
+            "x": 0.15625,
+            "y": 0.7777777777777778
+          },
+          "expectedSelection": "none",
+          "reason": "Visible wood floor below-left of the towel."
+        },
+        {
+          "id": "front-flat-towel-negative-2",
+          "timestampMs": 1000,
+          "tap": {
+            "x": 0.859375,
+            "y": 0.3611111111111111
+          },
+          "expectedSelection": "none",
+          "reason": "Visible bare wooden floor to the right of the towel, away from the radiator."
+        }
+      ]
+    }
+  ]
+}

@@ -67,6 +67,7 @@ export function GameSessionScreen() {
   const restart = () => { setElapsed(0); setComboCue(0); setCountdown(3); setPhase("countdown"); };
   const review = () => router.replace({ pathname: "/game/review", params: { ...routeParams, elapsed: String(Math.max(0.1, Math.min(limit, elapsed))) } });
   const isCombo = game.id === "trick-combo";
+  const remaining = Math.max(0, Math.ceil(limit - elapsed));
 
   return <GameScreen label={game.title} progress={{ current: 2, total: 4 }} backLabel="Close" onBack={() => setLeaving(true)}
     footer={phase === "interrupted" ? <GameButton label="Restart round" onPress={restart} />
@@ -88,7 +89,7 @@ export function GameSessionScreen() {
     <View style={styles.cueArea}>
       <Text style={styles.overline}>{phase === "finished" ? "Elapsed time" : game.cues.length > 1 ? "Command " + (cueIndex + 1) + " / " + game.cues.length : "Your cue"}</Text>
       {phase !== "finished" ? <Text accessibilityLiveRegion="polite" style={styles.command}>{phase === "countdown" ? "Wait for the cue" : phase === "interrupted" ? "Start again" : game.cues[cueIndex]}</Text> : null}
-      <Text style={styles.timer} accessibilityLabel={"Round time " + formatGameTime(elapsed)}>{formatGameTime(elapsed)}</Text>
+      <Text style={styles.timer} accessibilityLabel={(phase === "finished" ? "Elapsed time " : "Time remaining ") + formatGameTime(phase === "finished" ? elapsed : remaining)}>{formatGameTime(phase === "finished" ? elapsed : remaining)}</Text>
       <Text style={styles.cameraBody}>{game.id === "paws-says" && phase === "running"
         ? "Next cue in " + (PREVIEW_CUE_SECONDS - Math.floor(elapsed) % PREVIEW_CUE_SECONDS) + "s"
         : phase === "finished" ? "AI timing will be confirmed after video review." : "Stop when your dog needs a break."}</Text>

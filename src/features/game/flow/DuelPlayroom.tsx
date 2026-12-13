@@ -15,16 +15,16 @@ import { PlayroomSheet } from "./PlayroomSheet";
 import { DuelQrScanner } from "./DuelQrScanner";
 import { useDuelRoom } from "./useDuelRoom";
 import { normalizeDuelCode } from "./duelRoomApi";
-import { gameForMode, parsePlayLocation, type PlayLocation } from "./gameFlow";
-import { areDuelPlayersReady, canReadyDuel, canStartDuel, type DuelRoomState } from "./duelRoomState";
+import { parsePlayLocation, type PlayLocation } from "./gameFlow";
+import { areDuelPlayersReady, canReadyDuel, type DuelRoomState } from "./duelRoomState";
+import { isDuelGameId, isDuelGamePaused } from "../duel/duelFlow";
 
 type Sheet = "leave" | null;
-const GAME = gameForMode("duel")!;
 // Preserve the accepted lower action position, independently of development tools.
 const ACTION_BOTTOM_CLEARANCE = 100;
 
 export function DuelPlayroom() {
-  const params = useLocalSearchParams<{ action?: string; location?: string }>();
+  const params = useLocalSearchParams<{ action?: string; location?: string; returnFromMatch?: string; resetPending?: string }>();
   const isFocused = useIsFocused();
   const dog = useCurrentDog();
   const { width, height, fontScale } = useWindowDimensions();
@@ -50,7 +50,11 @@ export function DuelPlayroom() {
   const [matchUnavailable, setMatchUnavailable] = useState(false);
   const [returningToRoom, setReturningToRoom] = useState(false);
   const launched = useRef(false);
+  const choosing = useRef(false);
+  const returnFlight = useRef(false);
+  const returnAttempted = useRef<string | null>(null);
   const initialCreate = useRef(false);
+  const returnRequested = !!params.returnFromMatch && (!room.snapshot || params.returnFromMatch === room.snapshot.room.id);
   const busy = room.busy || room.restoring;
   const changingRoom = room.operation === "create" || room.operation === "join";
   const usableHeight = height - insets.top - insets.bottom;
@@ -108,12 +112,25 @@ export function DuelPlayroom() {
 
   // Only returning from the game resets the start latch; inline lobby UI changes do not.
   const returnToRoom = useCallback(async () => {
+    if (returnFlight.current) return;
+    returnFlight.current = true;
     setReturningToRoom(true);
-    if (await room.resetRound()) setReturningToRoom(false);
+    try {
+      if (await room.resetRound()) {
+        launched.current = false;
+        setReturningToRoom(false);
+        router.setParams({ returnFromMatch: undefined, resetPending: undefined });
+      }
+    } finally { returnFlight.current = false; }
   }, [room.resetRound]);
   useFocusEffect(useCallback(() => {
     if (launched.current) void returnToRoom();
   }, [returnToRoom]));
+  useEffect(() => {
+    if (!isFocused || !returnRequested || busy || returnAttempted.current === params.returnFromMatch) return;
+    returnAttempted.current = params.returnFromMatch ?? null;
+    void returnToRoom();
+  }, [isFocused, returnRequested, busy, params.returnFromMatch, returnToRoom]);
   useFocusEffect(useCallback(() => {
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => { back(); return true; });
     return () => subscription.remove();
@@ -147,10 +164,14 @@ export function DuelPlayroom() {
   };
   useEffect(() => {
     if (!state.starting) { launched.current = false; setReturningToRoom(false); return; }
-    if (!isFocused || launched.current || sheet) return;
+    if (!isFocused || launched.current || sheet || returnRequested || returningToRoom) return;
     launched.current = true;
-    router.push({ pathname: "/game/play/[gameId]", params: { gameId: GAME.id, mode: "duel", location: "together" } });
-  }, [state.starting, isFocused, sheet]);
+    if (room.snapshot && isDuelGameId(state.selectedGame) && !isDuelGamePaused(state.selectedGame)) {
+      router.push({ pathname: "/game/duel-match", params: { roomId: room.snapshot.room.id } });
+    } else {
+      void returnToRoom();
+    }
+  }, [state.starting, state.selectedGame, room.snapshot?.room.id, isFocused, sheet, returnRequested, returningToRoom, returnToRoom]);
 
   useEffect(() => {
     if (params.action !== "create" || state.location !== "together" || busy || dog.isLoading || initialCreate.current) return;
@@ -180,8 +201,8 @@ export function DuelPlayroom() {
             if (measured > 0) setParticipantHeight(measured);
           }} testID="duel-participant-header">
           <View testID="duel-entry-heading">
-            <GameHeading title={state.room ? choosingGame ? "Game lobby" : "Your room" : "Play together"}
-              description={state.room ? choosingGame ? "You’re both ready. Pick a game." : "Invite a friend. Play together." : "Side by side. Or find a match."} />
+            <GameHeading title={returnRequested && !state.room ? "Returning to your room" : state.room ? choosingGame ? "Pick a game" : state.friend ? "Ready to play?" : "Invite your friend" : "Play together"}
+              description={returnRequested && !state.room ? "Reconnect to keep playing together" : state.room ? choosingGame ? state.room.role === "host" ? "Choose a challenge. You’ll take turns" : "Your host is choosing the challenge" : state.friend ? "Both tap ready to choose your game" : "Share the code or scan the QR" : remote ? "Find a partner to play with" : "Create a room or join with a code"} />
           </View>
           <View style={[styles.players, { paddingTop: Math.min(48, Math.max(16, (usableHeight - 600) * 0.18)) }]}>
             <ParticipantSpot name={selfName} subtitle={selfName === "Your dog" ? "You" : "Your dog"}
@@ -206,7 +227,12 @@ export function DuelPlayroom() {
           {joining ? <JoinGamePanel code={code} error={error} busy={busy} onScan={() => { setFormError(""); room.clearError(); setScanning(true); }}
             onCodeChange={value => { setCode(value); setFormError(""); room.clearError(); }} onSubmit={() => void join()} />
             : state.room ? choosingGame ? <GameSelectionPanel state={state}
-              busy={busy || state.starting} onChoose={() => void room.select()} /> : <>
+              busy={busy || state.starting} onChoose={game => {
+                if (choosing.current) return;
+                choosing.current = true;
+                void (async () => { if (await room.select(game)) await room.start(); })()
+                  .finally(() => { choosing.current = false; });
+              }} /> : <>
               {!remote ? <View onLayout={event => {
                 // Keep the stacked measurement stable when switching to the compact row.
                 if (!compactInvite) setInviteChromeHeight(Math.round(event.nativeEvent.layout.height - qrSize));
@@ -234,9 +260,12 @@ export function DuelPlayroom() {
           {joining ?
             <GameButton label={room.operation === "join" ? "Joining game…" : "Join game"} disabled={busy || dog.isLoading}
               onPress={() => void join()} icon={<ArrowRightIcon size={20} color={text.primary} />} />
-          : state.room ? returningToRoom ? <GameButton label={busy ? "Returning to room…" : "Return to room"}
-              disabled={busy} onPress={() => void returnToRoom()} />
-            : <ReadyActionBar state={state} busy={busy} onReady={ready => void room.ready(ready)} onStart={() => void room.start()}
+          : state.room || returnRequested ? returningToRoom || returnRequested ? <>
+              {!busy ? <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>Reconnect to finish returning to the room.</Text> : null}
+              <GameButton label={busy ? "Returning to room…" : "Retry return to room"}
+                disabled={busy} onPress={() => void returnToRoom()} />
+            </>
+            : <ReadyActionBar state={state} busy={busy} onReady={ready => void room.ready(ready)}
               onRetry={() => void room.retry()} />
             : remote ? <>
               <GameButton label="Find a match" onPress={findMatch} icon={<MagnifyingGlassIcon size={20} color={text.primary} />} />
@@ -297,12 +326,13 @@ function LocationControl({ value, onChange }: { value: PlayLocation; onChange: (
   </View>;
 }
 
-function ReadyActionBar({ state, busy, onReady, onStart, onRetry }: {
-  state: DuelRoomState; busy: boolean; onReady: (ready: boolean) => void; onStart: () => void; onRetry: () => void;
+function ReadyActionBar({ state, busy, onReady, onRetry }: {
+  state: DuelRoomState; busy: boolean; onReady: (ready: boolean) => void; onRetry: () => void;
 }) {
   if (state.connection === "reconnecting") return <GameButton label="Try again" disabled={busy} onPress={onRetry} />;
-  if (areDuelPlayersReady(state)) return <GameButton label={state.starting ? "Starting…" : state.room?.role === "guest" ? "Waiting for host" : "Start"}
-    disabled={busy || !canStartDuel(state)} onPress={onStart} icon={<ArrowRightIcon size={20} color={text.primary} />} />;
+  if (areDuelPlayersReady(state)) return <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>
+    {state.starting ? "Opening game…" : state.room?.role === "guest" ? "Your host is choosing a game" : "Tap a game to play together"}
+  </Text>;
   return <GameButton label={state.selfReady ? "Ready" : "I’m ready"} secondary={state.selfReady}
     disabled={busy || !canReadyDuel(state)} onPress={() => onReady(!state.selfReady)}
     icon={state.selfReady ? <CheckIcon size={20} color={text.primary} /> : <ArrowRightIcon size={20} color={text.primary} />} />;

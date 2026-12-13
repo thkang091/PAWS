@@ -1,0 +1,1082 @@
+{
+  "passed": true,
+  "source": "Production app screens with real game reducer and simulated observations; no phone or Gemini test",
+  "checks": [
+    {
+      "game": "one-more",
+      "scene": "prepare",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "one-more-prepare-390.png",
+      "text": "하나 더!\nMJ\n0\nYour turn\nYour friend\n0\nWatching\nChoose your next move\nChoose a move to add and ready your next turn\nSet 1 of 2\nDev simulation\n1\nChoose\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Choose move 1",
+          "top": 670,
+          "bottom": 758,
+          "left": 115,
+          "right": 275
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "one-more",
+      "scene": "playing",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "one-more-playing-390.png",
+      "text": "하나 더!\nMJ\n0\nYour turn\nYour friend\n0\nReady for next turn\nRepeat, then add your move\nKeep each pose until its check appears\n1\nSit\nSet 1 of 2\nDev simulation\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "one-more",
+      "scene": "handoff",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "one-more-handoff-390.png",
+      "text": "하나 더!\nMJ\n0\nWatching\nYour friend\n0\nTheir turn\nYour friend is starting\nStart after the countdown\n1\nSit\n2\nDown\n2\nSet 1 of 2\nDev simulation\n3\nChoose\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Choose move 3",
+          "top": 670,
+          "bottom": 758,
+          "left": 115,
+          "right": 275
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "one-more",
+      "scene": "second",
+      "viewer": "friend",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "one-more-second-390.png",
+      "text": "하나 더!\nYour friend\n0\nYour turn\nMJ\n0\nWatching\nRepeat, then add your move\nKeep each pose until its check appears\n1\nSit\n2\nDown\nSet 1 of 2\nDev simulation\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "one-more",
+      "scene": "next",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "one-more-next-390.png",
+      "text": "하나 더!\nMJ\n0\nYour turn\nYour friend\n0\nWatching\nRepeat, then add your move\nKeep each pose until its check appears\n1\nSit\n2\nDown\n3\nSit\nSet 1 of 2\nDev simulation\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "one-more",
+      "scene": "complete",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "one-more-complete-390.png",
+      "text": "하나 더!\nMJ\n0\nFinished\nYour friend\n0\nFinished\nIt’s a tie\nBoth players have finished\nSit\nDown\nSit\nDown\nSit\nDown\n0 : 0\nSet 2 of 2\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "top": 702,
+          "bottom": 758,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "prepare",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "just-right-prepare-390.png",
+      "text": "딱 맞춰!\nMJ\n0\nYour turn\nYour friend\n0\nWatching\n3 seconds\nStart standing. On the cue, ask for sit\nRound 1 of 3\nDev simulation\nReady for 3 seconds\nSit\nDown\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Ready for 3 seconds",
+          "top": 650,
+          "bottom": 706,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Choose Sit",
+          "top": 714,
+          "bottom": 758,
+          "left": 123,
+          "right": 187
+        },
+        {
+          "label": "Choose Down",
+          "top": 714,
+          "bottom": 758,
+          "left": 203,
+          "right": 267
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "playing",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "just-right-playing-390.png",
+      "text": "딱 맞춰!\nMJ\n0\nYour turn\nYour friend\n0\nReady for next turn\nHold, then release\nCount to 3 in your head, then release\nRound 1 of 3\nDev simulation\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "handoff",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "just-right-handoff-390.png",
+      "text": "딱 맞춰!\nMJ\n0\nWatching\nYour friend\n0\nTheir turn\nYour friend is starting\nThe timing comparison comes after both turns\n2\nRound 1 of 3\nDev simulation\nReady for 3 seconds\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Ready for 3 seconds",
+          "top": 702,
+          "bottom": 758,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "second",
+      "viewer": "friend",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "just-right-second-390.png",
+      "text": "딱 맞춰!\nYour friend\n0\nYour turn\nMJ\n0\nWatching\nHold, then release\nCount to 3 in your head, then release\nRound 1 of 3\nDev simulation\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "next",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "just-right-next-390.png",
+      "text": "딱 맞춰!\nMJ\n0.5\nWatching\nYour friend\n0.5\nTheir turn\nWatch Your friend\nThe timing comparison comes after both turns\nRound 2 of 3\nDev simulation\nReady for 4 seconds\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Ready for 4 seconds",
+          "top": 702,
+          "bottom": 758,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "complete",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "just-right-complete-390.png",
+      "text": "딱 맞춰!\nMJ\n1.5\nFinished\nYour friend\n1.5\nFinished\nIt’s a tie\nBoth players have finished\n1.5 : 1.5\nMJ · Round 3\n3.9–5.5 sec\nYour friend\n3.9–5.5 sec\nRound 3 of 3\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "top": 702,
+          "bottom": 758,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "prepare",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "pawrange-prepare-390.png",
+      "text": "포오렌지\nMJ\n—\nYour turn\nYour friend\n—\nWatching\nShow what your dog is holding\nKeep the whole object and your dog’s face in view\nRound 1 of 3\nDev simulation\nVerify\nSkip this turn\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Verify",
+          "top": 650,
+          "bottom": 706,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Skip this turn without a record",
+          "top": 714,
+          "bottom": 758,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "playing",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "pawrange-playing-390.png",
+      "text": "포오렌지\nMJ\n—\nYour turn\nYour friend\n—\nWatching\nChecking your object\nKeep the mouth and object visible until capture finishes\nRound 1 of 3\nDev simulation\nChecking…\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Checking…",
+          "top": 702,
+          "bottom": 758,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "handoff",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "pawrange-handoff-390.png",
+      "text": "포오렌지\nMJ\nL\nWatching\nYour friend\n—\nTheir turn\nYour friend’s turn\nYour camera is ready for your next turn\nSoft fabric toy\nMJ · Estimated L\nRound 1 of 3\nDev simulation\nYou’re up next\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "second",
+      "viewer": "friend",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "pawrange-second-390.png",
+      "text": "포오렌지\nYour friend\n—\nYour turn\nMJ\nL\nWatching\nShow what your dog is holding\nKeep the whole object and your dog’s face in view\nSoft fabric toy\nMJ · Estimated L\nRound 1 of 3\nDev simulation\nVerify\nSkip this turn\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Verify",
+          "top": 650,
+          "bottom": 706,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Skip this turn without a record",
+          "top": 714,
+          "bottom": 758,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "next",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "pawrange-next-390.png",
+      "text": "포오렌지\nMJ\nL\nYour turn\nYour friend\nM\nWatching\nShow what your dog is holding\nKeep the whole object and your dog’s face in view\nTennis ball\nYour friend · Estimated M\nRound 2 of 3\nDev simulation\nVerify\nSkip this turn\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 322,
+          "right": 366
+        },
+        {
+          "label": "Verify",
+          "top": 650,
+          "bottom": 706,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Skip this turn without a record",
+          "top": 714,
+          "bottom": 758,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "complete",
+      "viewer": "host",
+      "width": 390,
+      "height": 844,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "pawrange-complete-390.png",
+      "text": "포오렌지\nMJ\nL\nFinished\nYour friend\nM\nFinished\nYou won this game\nYour largest estimated object counts\nTennis ball\nYour friend · Estimated M\nRound 3 of 3\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "top": 702,
+          "bottom": 758,
+          "left": 24,
+          "right": 366
+        },
+        {
+          "label": "Development controls",
+          "top": 766,
+          "bottom": 810,
+          "left": 24,
+          "right": 366
+        }
+      ]
+    },
+    {
+      "game": "one-more",
+      "scene": "prepare",
+      "viewer": "host",
+      "width": 360,
+      "height": 740,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "one-more-prepare-360.png",
+      "text": "하나 더!\nMJ\n0\nYour turn\nYour friend\n0\nWatching\nChoose your next move\nChoose a move to add and ready your next turn\nSet 1 of 2\nDev simulation\n1\nChoose\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 292,
+          "right": 336
+        },
+        {
+          "label": "Choose move 1",
+          "top": 566,
+          "bottom": 654,
+          "left": 100,
+          "right": 260
+        },
+        {
+          "label": "Development controls",
+          "top": 662,
+          "bottom": 706,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    },
+    {
+      "game": "one-more",
+      "scene": "complete",
+      "viewer": "host",
+      "width": 360,
+      "height": 740,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "one-more-complete-360.png",
+      "text": "하나 더!\nMJ\n0\nFinished\nYour friend\n0\nFinished\nIt’s a tie\nBoth players have finished\nSit\nDown\nSit\nDown\nSit\nDown\n0 : 0\nSet 2 of 2\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "top": 598,
+          "bottom": 654,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Development controls",
+          "top": 662,
+          "bottom": 706,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "prepare",
+      "viewer": "host",
+      "width": 360,
+      "height": 740,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "just-right-prepare-360.png",
+      "text": "딱 맞춰!\nMJ\n0\nYour turn\nYour friend\n0\nWatching\n3 seconds\nStart standing. On the cue, ask for sit\nRound 1 of 3\nDev simulation\nReady for 3 seconds\nSit\nDown\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 292,
+          "right": 336
+        },
+        {
+          "label": "Ready for 3 seconds",
+          "top": 546,
+          "bottom": 602,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Choose Sit",
+          "top": 610,
+          "bottom": 654,
+          "left": 108,
+          "right": 172
+        },
+        {
+          "label": "Choose Down",
+          "top": 610,
+          "bottom": 654,
+          "left": 188,
+          "right": 252
+        },
+        {
+          "label": "Development controls",
+          "top": 662,
+          "bottom": 706,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    },
+    {
+      "game": "just-right",
+      "scene": "complete",
+      "viewer": "host",
+      "width": 360,
+      "height": 740,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "just-right-complete-360.png",
+      "text": "딱 맞춰!\nMJ\n1.5\nFinished\nYour friend\n1.5\nFinished\nIt’s a tie\nBoth players have finished\n1.5 : 1.5\nMJ · Round 3\n3.9–5.5 sec\nYour friend\n3.9–5.5 sec\nRound 3 of 3\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "top": 598,
+          "bottom": 654,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Development controls",
+          "top": 662,
+          "bottom": 706,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "prepare",
+      "viewer": "host",
+      "width": 360,
+      "height": 740,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "pawrange-prepare-360.png",
+      "text": "포오렌지\nMJ\n—\nYour turn\nYour friend\n—\nWatching\nShow what your dog is holding\nKeep the whole object and your dog’s face in view\nRound 1 of 3\nDev simulation\nVerify\nSkip this turn\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Switch camera",
+          "top": 55,
+          "bottom": 99,
+          "left": 292,
+          "right": 336
+        },
+        {
+          "label": "Verify",
+          "top": 546,
+          "bottom": 602,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Skip this turn without a record",
+          "top": 610,
+          "bottom": 654,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Development controls",
+          "top": 662,
+          "bottom": 706,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    },
+    {
+      "game": "pawrange",
+      "scene": "complete",
+      "viewer": "host",
+      "width": 360,
+      "height": 740,
+      "safeArea": {
+        "top": 47,
+        "bottom": 34,
+        "simulated": true
+      },
+      "screenshot": "pawrange-complete-360.png",
+      "text": "포오렌지\nMJ\nL\nFinished\nYour friend\nM\nFinished\nYou won this game\nYour largest estimated object counts\nTennis ball\nYour friend · Estimated M\nRound 3 of 3\nDev simulation\nBack to room\nDev controls",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Leave game",
+          "top": 55,
+          "bottom": 99,
+          "left": 24,
+          "right": 68
+        },
+        {
+          "label": "Back to room",
+          "top": 598,
+          "bottom": 654,
+          "left": 24,
+          "right": 336
+        },
+        {
+          "label": "Development controls",
+          "top": 662,
+          "bottom": 706,
+          "left": 24,
+          "right": 336
+        }
+      ]
+    }
+  ]
+}

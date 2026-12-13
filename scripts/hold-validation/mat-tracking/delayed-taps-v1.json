@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "kind": "frozen-real-frame-delayed-mat-taps",
+  "frozenAt": "2026-11-15T21:26:20.129069+00:00",
+  "reviewedBeforeLeanAutoOutput": true,
+  "reviewerKind": "agent",
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "videoSha256": "4f806427f3037b7a3eacc61b44da2f4d3a551a494a8f4a32a8683d848428b123",
+      "queries": [
+        {
+          "id": "front-outdoor-retreat-delayed-1000",
+          "timestampMs": 1000,
+          "delayMs": 200,
+          "tap": {
+            "x": 0.43472222222222223,
+            "y": 0.46953124999999996
+          },
+          "outputReference": {
+            "timestampMs": 1200,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.24166666666666667,
+                "y": 0.403125
+              },
+              {
+                "x": 0.7027777777777777,
+                "y": 0.421875
+              },
+              {
+                "x": 0.6777777777777778,
+                "y": 0.5375
+              },
+              {
+                "x": 0.09722222222222222,
+                "y": 0.5046875
+              }
+            ],
+            "reason": "All four top-surface platform corners visible at exact 1.2s.",
+            "cornerUncertaintyPixels": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "videoSha256": "0de3e27d75da1457a87a953af0cc494c67c06c0616d9e1998e94368ffa3bc54b",
+      "queries": [
+        {
+          "id": "front-indoor-occlusion-delayed-4000",
+          "timestampMs": 4000,
+          "delayMs": 200,
+          "tap": {
+            "x": 0.5798611111111112,
+            "y": 0.658984375
+          },
+          "outputReference": {
+            "timestampMs": 4200,
+            "visibility": "partial",
+            "corners": null,
+            "reason": "Hand/forearm obscures the front-right corner at exact 4.2s; no geometric error may be assigned.",
+            "cornerUncertaintyPixels": 5
+          }
+        },
+        {
+          "id": "front-indoor-occlusion-delayed-12000",
+          "timestampMs": 12000,
+          "delayMs": 200,
+          "tap": {
+            "x": 0.5902777777777778,
+            "y": 0.59609375
+          },
+          "outputReference": {
+            "timestampMs": 12200,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.46111111111111114,
+                "y": 0.4625
+              },
+              {
+                "x": 0.75,
+                "y": 0.4796875
+              },
+              {
+                "x": 0.7138888888888889,
+                "y": 0.75
+              },
+              {
+                "x": 0.30833333333333335,
+                "y": 0.7015625
+              }
+            ],
+            "reason": "All four top-surface/frame corners visible at exact 12.2s.",
+            "cornerUncertaintyPixels": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "front-flat-towel",
+      "videoSha256": "964f1a85cd3f241b49838288d13b9a7e2abd0bee9e86ce9dbb919785753033ba",
+      "queries": [
+        {
+          "id": "front-flat-towel-delayed-1000",
+          "timestampMs": 1000,
+          "delayMs": 200,
+          "tap": {
+            "x": 0.48671875,
+            "y": 0.43333333333333335
+          },
+          "outputReference": {
+            "timestampMs": 1200,
+            "visibility": "visible",
+            "corners": [
+              {
+                "x": 0.2875,
+                "y": 0.4388888888888889
+              },
+              {
+                "x": 0.55,
+                "y": 0.2611111111111111
+              },
+              {
+                "x": 0.6671875,
+                "y": 0.3611111111111111
+              },
+              {
+                "x": 0.4484375,
+                "y": 0.6472222222222223
+              }
+            ],
+            "reason": "Four outer cloth corner locations visible at exact 1.2s, retaining rounded/folded corner uncertainty.",
+            "cornerUncertaintyPixels": 8
+          }
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Same existing development videos, not a new-source holdout.",
+    "Four exact output frames visually inspected independently of the lean Auto result. No corner interpolation.",
+    "One hand-occluded output reference is partial and must remain geometrically unscored.",
+    "Two future real frames are buffered before scan; detection still receives the original tap frame and tap."
+  ]
+}

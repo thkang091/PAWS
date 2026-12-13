@@ -1,29 +1,44 @@
 diff --git a/node_modules/expo-camera/ios/CameraViewModule.swift b/node_modules/expo-camera/ios/CameraViewModule.swift
-index 03c82a4..33954d0 100644
 --- a/node_modules/expo-camera/ios/CameraViewModule.swift
 +++ b/node_modules/expo-camera/ios/CameraViewModule.swift
-@@ -4,7 +4,7 @@ import AVFoundation
+@@ -4,7 +4,7 @@
  import ExpoModulesCore
  import VisionKit
  
 -let cameraEvents = ["onCameraReady", "onMountError", "onPictureSaved", "onBarcodeScanned", "onResponsiveOrientationChanged", "onAvailableLensesChanged"]
-+let cameraEvents = ["onCameraReady", "onMountError", "onPictureSaved", "onBarcodeScanned", "onResponsiveOrientationChanged", "onAvailableLensesChanged", "onPawsTrackingUpdate"]
++let cameraEvents = ["onCameraReady", "onMountError", "onPictureSaved", "onBarcodeScanned", "onResponsiveOrientationChanged", "onAvailableLensesChanged", "onPawsTrackingUpdate", "onPawsPoseUpdate", "onPawsRecordingStarted", "onPawsTargetUpdate"]
  
  struct ScannerContext {
    var controller: Any?
-@@ -38,6 +38,8 @@ public final class CameraViewModule: Module, ScannerResultHandler {
+@@ -38,6 +38,23 @@
        if #available(iOS 18.0, *) { true } else { false }
      }
  
 +    Property("pawsTrackingVersion") { 1 }
++    Property("pawsTargetTrackingVersion") { 1 }
++    // Exact-frame legacy proposals; JS retains the existing video fallback.
++    // This capability is synchronization support, not semantic mat accuracy.
++    Property("pawsTargetScanVersion") { 1 }
++    Property("pawsFocusVersion") { 1 }
++    Property("pawsRecordingVersion") { 1 }
++    Property("pawsFixedRecordingOrientationVersion") { 1 }
++    Property("pawsRecordingTrackingVersion") { 1 }
++    // PAWS pose recordings use the preview's coordinate orientation, including
++    // when the app interface is portrait-locked but the device is rotated.
++    Property("pawsFixedPreviewOrientationVersion") { 1 }
++    Property("pawsPoseVersion") {
++      if #available(iOS 17.0, *) { return 1 }
++      return 0
++    }
 +
      AsyncFunction("scanFromURLAsync") { (url: URL, _: [BarcodeType], promise: Promise) in
        guard let imageLoader = appContext?.imageLoader else {
          throw ImageLoaderNotFound()
-@@ -73,6 +75,14 @@ public final class CameraViewModule: Module, ScannerResultHandler {
+@@ -72,6 +89,34 @@
+     // swiftlint:disable:next closure_body_length
      View(CameraView.self) {
        Events(cameraEvents)
- 
++
 +      Prop("pawsTrackingEnabled") { (view, enabled: Bool?) in
 +        view.pawsTrackingEnabled = enabled ?? false
 +      }
@@ -32,14 +47,51 @@ index 03c82a4..33954d0 100644
 +        view.pawsTrackingResetToken = token ?? 0
 +      }
 +
++      Prop("pawsTargetTrackingEnabled") { (view, enabled: Bool?) in
++        view.pawsTargetTrackingEnabled = enabled ?? false
++      }
++
++      Prop("pawsTargetSeed") { (view, seed: String?) in
++        view.pawsTargetSeed = seed
++      }
++
++      Prop("pawsPoseEnabled") { (view, enabled: Bool?) in
++        view.pawsPoseEnabled = enabled ?? false
++      }
++
++      Prop("pawsFixedRecordingOrientation") { (view, enabled: Bool?) in
++        view.pawsFixedRecordingOrientation = enabled ?? false
++      }
++
++      Prop("pawsTrackingDuringRecording") { (view, enabled: Bool?) in
++        view.pawsTrackingDuringRecording = enabled ?? false
++      }
+ 
        Prop("facing") { (view, type: CameraType?) in
          if let type, view.presetCamera != type.toPosition() {
-           view.presetCamera = type.toPosition()
+@@ -278,6 +323,18 @@
+             promise.reject(error)
+           }
+         }
++      }
++
++      AsyncFunction("getPawsRecordingTime") { view -> [String: Any] in
++        return await view.getPawsRecordingTime()
++      }
++
++      AsyncFunction("getPawsFocusStatus") { view -> [String: Any] in
++        return await view.getPawsFocusStatus()
++      }
++
++      AsyncFunction("scanPawsTarget") { (view, requestId: String, frameId: Int, tapX: Double, tapY: Double) -> [String: Any] in
++        return try await view.scanPawsTarget(requestId: requestId, frameId: frameId, tapX: tapX, tapY: tapY)
+       }
+ 
+       AsyncFunction("record") { (view, options: CameraRecordingOptions, promise: Promise) in
 diff --git a/node_modules/expo-camera/ios/Current/CameraSessionManager.swift b/node_modules/expo-camera/ios/Current/CameraSessionManager.swift
-index eb8305b..3b195a3 100644
 --- a/node_modules/expo-camera/ios/Current/CameraSessionManager.swift
 +++ b/node_modules/expo-camera/ios/Current/CameraSessionManager.swift
-@@ -22,6 +22,7 @@ protocol CameraSessionManagerDelegate: AnyObject {
+@@ -22,6 +22,7 @@
  
    func emitAvailableLenses()
    func changePreviewOrientation()
@@ -47,7 +99,68 @@ index eb8305b..3b195a3 100644
  }
  
  class CameraSessionManager: NSObject, DeviceDiscoveryDelegate {
-@@ -396,6 +397,7 @@ class CameraSessionManager: NSObject, DeviceDiscoveryDelegate {
+@@ -110,6 +111,9 @@
+     }
+     if delegate.active {
+       if !self.session.isRunning {
++        // A fresh device can retain a focus mode different from the view's
++        // cached prop, even when the prop is already the default value.
++        self.setFocusMode()
+         self.session.startRunning()
+       }
+     } else {
+@@ -206,6 +210,32 @@
+     }
+   }
+ 
++  // Read only, called on sessionQueue. Never expose a device unique identifier.
++  func pawsFocusStatus() -> [String: Any] {
++    func modeName(_ mode: AVCaptureDevice.FocusMode) -> String {
++      switch mode {
++      case .locked: return "locked"
++      case .autoFocus: return "autoFocus"
++      case .continuousAutoFocus: return "continuousAutoFocus"
++      @unknown default: return "unknown"
++      }
++    }
++
++    let requestedMode = delegate.map { modeName($0.autoFocus) } ?? "unknown"
++    guard let device = captureDeviceInput?.device else {
++      return ["version": 1, "available": false, "requestedMode": requestedMode,
++              "actualMode": NSNull(), "isAdjustingFocus": false,
++              "lensPosition": NSNull(), "deviceType": NSNull(),
++              "supportsContinuous": false]
++    }
++    return ["version": 1, "available": true, "requestedMode": requestedMode,
++            "actualMode": modeName(device.focusMode),
++            "isAdjustingFocus": device.isAdjustingFocus,
++            "lensPosition": Double(device.lensPosition),
++            "deviceType": device.deviceType.rawValue,
++            "supportsContinuous": device.isFocusModeSupported(.continuousAutoFocus)]
++  }
++
+   func updateZoom() {
+     guard let device = captureDeviceInput?.device, let delegate else {
+       return
+@@ -305,6 +335,7 @@
+       for await error in errors where error.code == .mediaServicesWereReset {
+         delegate.sessionQueue.async {
+           if !self.session.isRunning {
++            self.setFocusMode()
+             self.session.startRunning()
+           }
+           self.updateSessionAudioIsMuted()
+@@ -343,6 +374,9 @@
+       if session.canAddInput(deviceInput) {
+         session.addInput(deviceInput)
+         captureDeviceInput = deviceInput
++        // Apply to this actual device, including when a matching cached prop
++        // caused CameraViewModule to skip its property setter.
++        setFocusMode()
+         updateZoom()
+       }
+     } catch {
+@@ -396,6 +430,7 @@
      delegate.barcodeScanner?.maybeStartBarcodeScanning()
      updateCameraIsActive()
      DispatchQueue.main.async { [weak delegate] in
@@ -56,29 +169,30 @@ index eb8305b..3b195a3 100644
      }
      enableTorch()
 diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_modules/expo-camera/ios/Current/CameraView.swift
-index 17470a9..e9aea84 100644
 --- a/node_modules/expo-camera/ios/Current/CameraView.swift
 +++ b/node_modules/expo-camera/ios/Current/CameraView.swift
-@@ -17,6 +17,8 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -17,6 +17,9 @@
    internal var permissionsManager: EXPermissionsInterface?
  
    internal var barcodeScanner: BarcodeScanner?
 +  private var pawsTracker: PawsObjectTracker?
++  private var pawsPoseTracker: PawsPoseTracker?
 +  private var pawsRecordingRequested = false
    internal lazy var previewLayer = AVCaptureVideoPreviewLayer(session: self.session)
  
    internal var physicalOrientation: UIDeviceOrientation = .unknown
-@@ -52,11 +54,28 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -52,8 +55,61 @@
          guard let self else {
            return
          }
 +        if isScanningBarcodes { pawsTracker?.setEnabled(false) }
          barcodeScanner?.setIsEnabled(isScanningBarcodes)
+-      }
 +        refreshPawsTracking()
-       }
-     }
-   }
- 
++      }
++    }
++  }
++
 +  var pawsTrackingEnabled = false {
 +    didSet {
 +      guard pawsTrackingEnabled != oldValue else { return }
@@ -94,19 +208,52 @@ index 17470a9..e9aea84 100644
 +    }
 +  }
 +
-   internal var videoBitrate: Int?
-   var videoStabilizationMode: VideoStabilizationMode = .auto
++  var pawsTargetTrackingEnabled = false {
++    didSet {
++      guard pawsTargetTrackingEnabled != oldValue else { return }
++      refreshPawsTracking()
++    }
++  }
++
++  var pawsTargetSeed: String? {
++    didSet {
++      guard pawsTargetSeed != oldValue else { return }
++      let seed = pawsTargetSeed
++      sessionQueue.async { [weak self] in self?.pawsTracker?.setTargetSeed(seed) }
++    }
++  }
++
++  // Optional framing only. Keep an already attached data output while recording;
++  // neither detection success nor an inference frame is a recording prerequisite.
++  var pawsTrackingDuringRecording = false {
++    didSet {
++      guard pawsTrackingDuringRecording != oldValue else { return }
++      refreshPawsTracking()
++    }
++  }
++
++  // Fixed target corners use the preview coordinate system without pose analysis.
++  var pawsFixedRecordingOrientation = false
++
++  // Opt-in only for the Longest Sit/Down capture path. Other modes keep their
++  // existing setup-only tracking and remove analysis when recording begins.
++  var pawsPoseEnabled = false {
++    didSet {
++      guard pawsPoseEnabled != oldValue else { return }
++      refreshPawsTracking()
+     }
+   }
  
-@@ -64,6 +83,8 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -64,6 +120,8 @@
      didSet {
        sessionQueue.async {
          self.sessionManager.updateDevice()
-+        self.pawsTracker?.reset()
++        self.pawsTracker?.reset(resetTarget: true)
 +        self.refreshPawsTracking()
        }
      }
    }
-@@ -112,6 +133,7 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -112,6 +170,7 @@
      didSet {
        sessionQueue.async {
          self.sessionManager.updateCameraIsActive()
@@ -114,34 +261,50 @@ index 17470a9..e9aea84 100644
        }
      }
    }
-@@ -120,6 +142,8 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -120,6 +179,8 @@
      didSet {
        sessionQueue.async {
          self.sessionManager.updateDevice()
-+        self.pawsTracker?.reset()
++        self.pawsTracker?.reset(resetTarget: true)
 +        self.refreshPawsTracking()
        }
      }
    }
-@@ -143,6 +167,7 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -143,6 +204,10 @@
    let onBarcodeScanned = EventDispatcher()
    let onResponsiveOrientationChanged = EventDispatcher()
    let onAvailableLensesChanged = EventDispatcher()
 +  let onPawsTrackingUpdate = EventDispatcher()
++  let onPawsTargetUpdate = EventDispatcher()
++  let onPawsPoseUpdate = EventDispatcher()
++  let onPawsRecordingStarted = EventDispatcher()
  
    internal var deviceOrientation: UIInterfaceOrientation {
      UIApplication.shared.connectedScenes.compactMap {
-@@ -162,6 +187,9 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -162,6 +227,16 @@
  
      setupPreview()
      barcodeScanner = createBarcodeScanner()
-+    pawsTracker = PawsObjectTracker(session: session) { [weak self] event in
++    pawsTracker = PawsObjectTracker(session: session, onUpdate: { [weak self] event in
 +      self?.onPawsTrackingUpdate(event)
++    }, onTargetUpdate: { [weak self] event in
++      self?.onPawsTargetUpdate(event)
++    })
++    pawsPoseTracker = PawsPoseTracker(session: session, recordingClock: { [weak self] in
++      self?.pawsRecordingClock() ?? [:]
++    }) { [weak self] event in
++      self?.onPawsPoseUpdate(event)
 +    }
      UIDevice.current.beginGeneratingDeviceOrientationNotifications()
      NotificationCenter.default.addObserver(
        self,
-@@ -190,6 +218,7 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -185,11 +260,13 @@
+       }
+       if !session.isRunning && isSessionPaused {
+         isSessionPaused = false
++        sessionManager.setFocusMode()
+         session.startRunning()
+         if torchEnabled {
            sessionManager.enableTorch()
          }
        }
@@ -149,42 +312,48 @@ index 17470a9..e9aea84 100644
      }
    }
  
-@@ -200,6 +229,7 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -200,6 +277,8 @@
        }
        if session.isRunning && !isSessionPaused {
          isSessionPaused = true
 +        pawsTracker?.setEnabled(false)
++        pawsPoseTracker?.setEnabled(false)
          session.stopRunning()
        }
      }
-@@ -273,6 +303,15 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -273,6 +352,18 @@
    }
  
    func record(options: CameraRecordingOptions, promise: Promise) async {
-+    // Remove analysis before native recording starts, even if the React prop
-+    // update disabling setup tracking is still in flight.
++    // Preserve existing consumers' setup-only behavior. New callers may retain
++    // the framing output without requesting the independent pose stream.
 +    await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
 +      sessionQueue.async {
 +        self.pawsRecordingRequested = true
-+        self.pawsTracker?.setEnabled(false)
++        if (!self.pawsTrackingDuringRecording && !self.pawsTargetTrackingEnabled) || self.pawsPoseEnabled {
++          self.pawsTracker?.setEnabled(false)
++        }
++        if !self.pawsPoseEnabled { self.pawsPoseTracker?.setEnabled(false) }
 +        continuation.resume()
 +      }
 +    }
      guard let videoFileOutput = sessionManager.currentVideoFileOutput else {
        promise.reject(CameraOutputNotReadyException())
        return
-@@ -303,6 +342,7 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -303,6 +394,8 @@
    public override func removeFromSuperview() {
      super.removeFromSuperview()
      sessionQueue.async { [weak self] in
 +      self?.pawsTracker?.setEnabled(false)
++      self?.pawsPoseTracker?.setEnabled(false)
        self?.sessionManager.stopSession()
      }
      motionManager.stopAccelerometerUpdates()
-@@ -335,6 +375,23 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
+@@ -335,7 +428,80 @@
          physicalOrientation = ExpoCameraUtils.physicalOrientation(for: deviceOrientation)
          previewLayer.connection?.videoOrientation = videoOrientation
        }
+-    }
 +      refreshPawsTracking()
 +    }
 +  }
@@ -198,38 +367,163 @@ index 17470a9..e9aea84 100644
 +      let mirrored = self.previewLayer.connection?.isVideoMirrored ?? (self.presetCamera == .front)
 +      self.sessionQueue.async { [weak self] in
 +        guard let self else { return }
-+        let enabled = self.pawsTrackingEnabled && self.active && !self.isSessionPaused &&
-+          !self.isScanningBarcodes && !self.pawsRecordingRequested
-+        self.pawsTracker?.setEnabled(enabled, orientation: orientation, mirrored: mirrored)
++        let available = !self.pawsPoseEnabled && self.active && !self.isSessionPaused && !self.isScanningBarcodes
++        let dogEnabled = self.pawsTrackingEnabled && available && (!self.pawsRecordingRequested || self.pawsTrackingDuringRecording)
++        let targetEnabled = self.pawsTargetTrackingEnabled && available
++        self.pawsTracker?.setEnabled(dogEnabled || targetEnabled, dogEnabled: dogEnabled, targetEnabled: targetEnabled,
++          orientation: orientation, mirrored: mirrored)
++        let poseEnabled = self.pawsPoseEnabled && self.active && !self.isSessionPaused && !self.isScanningBarcodes
++        self.pawsPoseTracker?.setEnabled(poseEnabled, orientation: orientation, mirrored: mirrored)
 +      }
-     }
++    }
++  }
++
++  @MainActor
++  func pawsFixedPreviewOrientation() throws -> AVCaptureVideoOrientation? {
++    // Pose and plain target recordings opt in independently. Other consumers
++    // retain their existing recording orientation behavior.
++    guard pawsPoseEnabled || pawsFixedRecordingOrientation else { return nil }
++    guard let connection = previewLayer.connection, connection.isVideoOrientationSupported else {
++      throw NSError(domain: "PawsCameraOrientation", code: 1,
++                    userInfo: [NSLocalizedDescriptionKey: "The camera preview orientation is unavailable."])
++    }
++    return connection.videoOrientation
++  }
++
++  func pawsRecordingClock() -> [String: Any] {
++    let output = sessionManager.currentVideoFileOutput
++    let duration = output.map { CMTimeGetSeconds($0.recordedDuration) * 1000 } ?? 0
++    return ["recording": output?.isRecording == true,
++            "videoElapsedMs": duration.isFinite ? max(0, duration) : 0,
++            "hostTimestampMs": CMTimeGetSeconds(CMClockGetTime(CMClockGetHostTimeClock())) * 1000,
++            "timing": "movie-output-duration"]
++  }
++
++  func getPawsRecordingTime() async -> [String: Any] {
++    await withCheckedContinuation { continuation in
++      sessionQueue.async { [weak self] in
++        continuation.resume(returning: self?.pawsRecordingClock() ?? ["recording": false, "videoElapsedMs": 0])
++      }
++    }
++  }
++
++  func getPawsFocusStatus() async -> [String: Any] {
++    await withCheckedContinuation { continuation in
++      sessionQueue.async {
++        continuation.resume(returning: self.sessionManager.pawsFocusStatus())
++      }
++    }
++  }
++
++  func scanPawsTarget(requestId: String, frameId: Int, tapX: Double, tapY: Double) async throws -> [String: Any] {
++    guard let pawsTracker else {
++      throw NSError(domain: "PawsTargetScan", code: 1,
++        userInfo: [NSLocalizedDescriptionKey: "Live mat scanning is unavailable. Set the corners manually."])
++    }
++    return try await pawsTracker.scanTarget(requestId: requestId, frameId: frameId, tap: PawsTargetPoint(x: tapX, y: tapY))
++  }
++
++  func pawsDidStartRecording() {
++    var event = pawsRecordingClock()
++    // A delegate notification is not the first encoded frame's timestamp.
++    event["timing"] = "recording-start-callback"
++    DispatchQueue.main.async { [weak self] in self?.onPawsRecordingStarted(event) }
    }
  
+   private func createBarcodeScanner() -> BarcodeScanner {
+diff --git a/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift b/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift
+--- a/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift
++++ b/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift
+@@ -9,6 +9,8 @@
+   var appContext: AppContext? { get }
+   var videoBitrate: Int? { get }
+   var videoStabilizationMode: VideoStabilizationMode { get }
++  @MainActor func pawsFixedPreviewOrientation() throws -> AVCaptureVideoOrientation?
++  func pawsDidStartRecording()
+ }
+ 
+ class CameraVideoRecording: NSObject, AVCaptureFileOutputRecordingDelegate {
+@@ -29,9 +31,26 @@
+     }
+ 
+     if let connection = videoFileOutput.connection(with: .video) {
+-      let orientation = await delegate?.responsiveWhenOrientationLocked == true ?
+-        delegate?.physicalOrientation ?? .unknown : UIDevice.current.orientation
+-      connection.videoOrientation = ExpoCameraUtils.videoOrientation(for: orientation)
++      do {
++        if let previewOrientation = try await delegate?.pawsFixedPreviewOrientation() {
++          guard connection.isVideoOrientationSupported else {
++            promise.reject(CameraRecordingFailedException())
++            return
++          }
++          // The pose output and preview use interface orientation. Reading the
++          // physical UIDevice orientation here would rotate the saved coordinates
++          // independently (180 degrees even preserves the aspect ratio).
++          connection.videoOrientation = previewOrientation
++        } else {
++          let orientation = await delegate?.responsiveWhenOrientationLocked == true ?
++            delegate?.physicalOrientation ?? .unknown : UIDevice.current.orientation
++          connection.videoOrientation = ExpoCameraUtils.videoOrientation(for: orientation)
++        }
++      } catch {
++        // Never fall back to a different coordinate system for a PAWS recording.
++        promise.reject(CameraRecordingFailedException())
++        return
++      }
+       await setVideoOptions(options: options, for: connection, videoFileOutput: videoFileOutput, promise: promise)
+ 
+       if connection.isVideoOrientationSupported && delegate?.mirror == true {
+@@ -108,6 +127,14 @@
+ 
+   func fileOutput(
+     _ output: AVCaptureFileOutput,
++    didStartRecordingTo fileURL: URL,
++    from connections: [AVCaptureConnection]
++  ) {
++    delegate?.pawsDidStartRecording()
++  }
++
++  func fileOutput(
++    _ output: AVCaptureFileOutput,
+     didFinishRecordingTo outputFileURL: URL,
+     from connections: [AVCaptureConnection],
+     error: Error?
 diff --git a/node_modules/expo-camera/ios/Current/PawsObjectTracker.swift b/node_modules/expo-camera/ios/Current/PawsObjectTracker.swift
 new file mode 100644
-index 0000000..84f33a4
 --- /dev/null
 +++ b/node_modules/expo-camera/ios/Current/PawsObjectTracker.swift
-@@ -0,0 +1,227 @@
+@@ -0,0 +1,393 @@
 +import AVFoundation
 +import Vision
 +
-+/// PAWS setup-only framing aid. It never decides whether recording is allowed.
++/// PAWS framing and target tracking share this one capture output.
 +/// All capture-session changes run on the camera's sessionQueue; Vision work is
 +/// serial and off the main thread. Only boxes, never images, cross into JS.
 +final class PawsObjectTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
 +  private let session: AVCaptureSession
 +  private let analysisQueue = DispatchQueue(label: "app.paws.camera.tracking", qos: .userInitiated)
 +  private let onUpdate: ([String: Any]) -> Void
++  private let onTargetUpdate: ([String: Any]) -> Void
 +  private let stateLock = NSLock()
 +  private var enabled = false
 +  private var generation = 0
++  private var dogEnabled = true
++  private var dogGeneration = 0
++  private var targetEnabled = false
++  private var targetGeneration = 0
++  private var seedGeneration = 0
++  private var scanPending = false
 +  private var output: AVCaptureVideoDataOutput?
 +  private var outputOrientation: AVCaptureVideoOrientation = .portrait
 +  private var outputMirrored = false
 +
 +  // These fields are confined to analysisQueue.
 +  private var analysisGeneration = -1
++  private var analysisDogGeneration = -1
++  private var analysisTargetGeneration = -1
++  private let targetTracker = PawsTargetTracker()
++  private var targetFrameId = 0
++  private var lastTargetFrameTime = -Double.infinity
 +  private var sequence = VNSequenceRequestHandler()
 +  private var trackingRequest: VNTrackObjectRequest?
 +  private var lastBox: CGRect?
@@ -238,24 +532,36 @@ index 0000000..84f33a4
 +  private var missingDogChecks = 0
 +  private var hasTracked = false
 +
-+  init(session: AVCaptureSession, onUpdate: @escaping ([String: Any]) -> Void) {
++  init(session: AVCaptureSession, onUpdate: @escaping ([String: Any]) -> Void,
++       onTargetUpdate: @escaping ([String: Any]) -> Void) {
 +    self.session = session
 +    self.onUpdate = onUpdate
++    self.onTargetUpdate = onTargetUpdate
 +    super.init()
 +  }
 +
 +  /// Call only on the camera's sessionQueue.
-+  func setEnabled(_ value: Bool, orientation: AVCaptureVideoOrientation = .portrait, mirrored: Bool = false) {
-+    if value == enabled && (!value || (output != nil && orientation == outputOrientation && mirrored == outputMirrored)) {
-+      return
-+    }
++  func setEnabled(_ value: Bool, dogEnabled: Bool = true, targetEnabled: Bool = false,
++                  orientation: AVCaptureVideoOrientation = .portrait, mirrored: Bool = false) {
 +    stateLock.lock()
++    let streamChanged = value != enabled || value && (output == nil || orientation != outputOrientation || mirrored != outputMirrored)
++    let targetStopped = self.targetEnabled && !(value && targetEnabled)
++    if self.dogEnabled != (value && dogEnabled) { dogGeneration += 1 }
++    if streamChanged || self.targetEnabled != (value && targetEnabled) { targetGeneration += 1 }
++    self.dogEnabled = value && dogEnabled
++    self.targetEnabled = value && targetEnabled
 +    enabled = value
-+    generation += 1
++    if streamChanged { generation += 1 }
 +    let token = generation
 +    stateLock.unlock()
++    if targetStopped { analysisQueue.async { [weak self] in self?.targetTracker.reset() } }
++    // Turning only one consumer on/off must not interrupt a movie recording.
++    guard streamChanged else { return }
 +    removeOutput()
-+    guard value else { return }
++    guard value else {
++      analysisQueue.async { [weak self] in self?.targetTracker.reset() }
++      return
++    }
 +
 +    let dataOutput = AVCaptureVideoDataOutput()
 +    dataOutput.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
@@ -268,7 +574,9 @@ index 0000000..84f33a4
 +      return
 +    }
 +    session.addOutput(dataOutput)
++    stateLock.lock()
 +    output = dataOutput
++    stateLock.unlock()
 +    outputOrientation = orientation
 +    outputMirrored = mirrored
 +    if let connection = dataOutput.connection(with: .video), connection.isVideoOrientationSupported,
@@ -289,29 +597,140 @@ index 0000000..84f33a4
 +    }
 +  }
 +
-+  /// Call only on the camera's sessionQueue. Keep the same camera/recording setup.
-+  func reset() {
++  /// Dog reacquisition preserves the selected mat. Only a camera/lens change
++  /// invalidates both consumers' image identity.
++  func reset(resetTarget: Bool = false) {
 +    stateLock.lock()
 +    generation += 1
++    if resetTarget { targetGeneration += 1 }
++    dogGeneration += 1
 +    let token = generation
 +    let isEnabled = enabled
 +    stateLock.unlock()
 +    if isEnabled { emit(state: "searching", token: token) }
 +  }
 +
++  /// Seed commands and frames are serialized; stale main-thread events from a
++  /// previous seed are invalidated before any Vision replay starts.
++  func setTargetSeed(_ json: String?) {
++    stateLock.lock()
++    seedGeneration += 1
++    let command = seedGeneration
++    let targetToken = targetGeneration
++    stateLock.unlock()
++    analysisQueue.async { [weak self] in
++      guard let self, let settings = self.currentSettings(), settings.targetEnabled,
++            settings.targetGeneration == targetToken, settings.seedGeneration == command else { return }
++      self.prepareTarget(for: targetToken)
++      guard let json else { self.targetTracker.setSeed(nil, hostTimeMs: self.hostTime() * 1000); return }
++      guard json.utf8.count <= 4096, let data = json.data(using: .utf8),
++            let seed = try? JSONDecoder().decode(PawsTargetSeed.self, from: data) else { return }
++      self.targetTracker.setSeed(seed, hostTimeMs: self.hostTime() * 1000)
++    }
++  }
++
++  func scanTarget(requestId: String, frameId: Int, tap: PawsTargetPoint) async throws -> [String: Any] {
++    let unavailable = NSError(domain: "PawsTargetScan", code: 1,
++      userInfo: [NSLocalizedDescriptionKey: "The live camera frame is unavailable. Tap the mat again."])
++    return try await withCheckedThrowingContinuation { continuation in
++      guard let settings = currentSettings(), settings.targetEnabled else {
++        continuation.resume(throwing: unavailable); return
++      }
++      stateLock.lock()
++      if scanPending { stateLock.unlock(); continuation.resume(throwing: unavailable); return }
++      scanPending = true
++      stateLock.unlock()
++      let finish: (Result<[String: Any], Error>, PawsTargetUpdate?) -> Void = { [weak self] result, metadata in
++        DispatchQueue.main.async {
++          guard let self else { continuation.resume(throwing: unavailable); return }
++          self.stateLock.lock(); self.scanPending = false; self.stateLock.unlock()
++          guard let current = self.currentSettings(), current.targetEnabled,
++                current.generation == settings.generation, current.targetGeneration == settings.targetGeneration,
++                current.seedGeneration == settings.seedGeneration else {
++            continuation.resume(throwing: unavailable); return
++          }
++          switch result {
++          case .failure(let error): continuation.resume(throwing: error)
++          case .success(let value):
++            guard let metadata else { continuation.resume(throwing: unavailable); return }
++            let age = self.hostTime() - metadata.hostTimeMs / 1000
++            guard age.isFinite, (0...0.75).contains(age) else { continuation.resume(throwing: unavailable); return }
++            // Dispatch exact returned-frame metadata before resolving the scan.
++            // JS can then seed the suggestion without assigning it a different ID.
++            self.onTargetUpdate(metadata.dictionary)
++            continuation.resume(returning: value)
++          }
++        }
++      }
++      analysisQueue.async { [weak self] in
++        guard let self, let current = self.currentSettings(), current.targetEnabled,
++              current.generation == settings.generation, current.targetGeneration == settings.targetGeneration,
++              current.seedGeneration == settings.seedGeneration else {
++          finish(.failure(unavailable), nil); return
++        }
++        do {
++          let result = try self.targetTracker.scan(requestId: requestId, frameId: frameId, tap: tap,
++            hostTimeMs: self.hostTime() * 1000)
++          guard let metadata = self.targetTracker.latestUpdate else { finish(.failure(unavailable), nil); return }
++          let age = self.hostTime() - metadata.hostTimeMs / 1000
++          guard age.isFinite, (0...0.75).contains(age) else { finish(.failure(unavailable), nil); return }
++          finish(.success(result), metadata)
++        } catch { finish(.failure(error), nil) }
++      }
++    }
++  }
++
++  private struct Settings {
++    let generation: Int
++    let dogEnabled: Bool
++    let dogGeneration: Int
++    let targetEnabled: Bool
++    let targetGeneration: Int
++    let seedGeneration: Int
++  }
++
++  private func currentSettings(output candidate: AVCaptureOutput? = nil) -> Settings? {
++    stateLock.lock(); defer { stateLock.unlock() }
++    if let candidate, output !== candidate { return nil }
++    return enabled ? Settings(generation: generation, dogEnabled: dogEnabled, dogGeneration: dogGeneration,
++      targetEnabled: targetEnabled, targetGeneration: targetGeneration, seedGeneration: seedGeneration) : nil
++  }
++
++  private func prepareTarget(for token: Int) {
++    if analysisTargetGeneration == token { return }
++    analysisTargetGeneration = token
++    lastTargetFrameTime = -Double.infinity
++    targetTracker.reset()
++  }
++
++  private func hostTime() -> Double {
++    CMTimeGetSeconds(CMClockGetTime(CMClockGetHostTimeClock()))
++  }
++
++  private func targetCaptureTime(_ sampleBuffer: CMSampleBuffer) -> Double? {
++    // AVCapture timestamps belong to the session clock, not the delegate queue.
++    // Converting PTS keeps a delayed dog-analysis callback from making an old
++    // image look newly captured. Seed freshness uses this same host clock.
++    guard let clock = session.synchronizationClock else { return nil }
++    let timestamp = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
++    guard timestamp.isNumeric else { return nil }
++    let converted = CMSyncConvertTime(timestamp, from: clock, to: CMClockGetHostTimeClock())
++    guard converted.isNumeric else { return nil }
++    let captured = CMTimeGetSeconds(converted)
++    let age = hostTime() - captured
++    guard captured.isFinite, captured >= 0, age.isFinite, (0...0.75).contains(age) else { return nil }
++    return captured
++  }
++
 +  private func removeOutput() {
 +    guard let output else { return }
++    stateLock.lock()
++    self.output = nil
++    stateLock.unlock()
 +    output.setSampleBufferDelegate(nil, queue: nil)
 +    session.beginConfiguration()
 +    if session.outputs.contains(output) { session.removeOutput(output) }
 +    session.commitConfiguration()
-+    self.output = nil
-+  }
-+
-+  private func currentToken() -> Int? {
-+    stateLock.lock()
-+    defer { stateLock.unlock() }
-+    return enabled ? generation : nil
 +  }
 +
 +  private func resetAnalysis(for token: Int) {
@@ -326,9 +745,26 @@ index 0000000..84f33a4
 +  }
 +
 +  func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
-+    guard let token = currentToken(), let image = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
-+    if analysisGeneration != token { resetAnalysis(for: token) }
++    guard let settings = currentSettings(output: output), let image = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
++    let token = settings.generation
 +    let time = ProcessInfo.processInfo.systemUptime
++    // Fan out before all dog guards/early returns, including "no dog found".
++    if settings.targetEnabled {
++      prepareTarget(for: settings.targetGeneration)
++      if let captured = targetCaptureTime(sampleBuffer), captured - lastTargetFrameTime >= 0.1 {
++        lastTargetFrameTime = captured
++        targetFrameId += 1
++        let event = targetTracker.process(pixelBuffer: image,
++          orientation: connection.isVideoMirrored ? .upMirrored : .up,
++          frameId: targetFrameId, hostTimeMs: captured * 1000)
++        emitTarget(event, settings: settings)
++      }
++    }
++    guard settings.dogEnabled else { return }
++    if analysisGeneration != token || analysisDogGeneration != settings.dogGeneration {
++      resetAnalysis(for: token)
++      analysisDogGeneration = settings.dogGeneration
++    }
 +    let interval = trackingRequest == nil ? 0.4 : 0.125
 +    guard time - lastFrameTime >= interval else { return }
 +    lastFrameTime = time
@@ -433,8 +869,1088 @@ index 0000000..84f33a4
 +      body["box"] = ["x": box.minX, "y": 1 - box.maxY, "width": box.width, "height": box.height]
 +    }
 +    DispatchQueue.main.async { [weak self] in
-+      guard let self, self.currentToken() == token else { return }
++      guard let self, let current = self.currentSettings(), current.generation == token, current.dogEnabled else { return }
 +      self.onUpdate(body)
 +    }
++  }
++
++  private func emitTarget(_ event: PawsTargetUpdate, settings: Settings) {
++    DispatchQueue.main.async { [weak self] in
++      guard let self, let current = self.currentSettings(), current.targetEnabled,
++            current.generation == settings.generation, current.targetGeneration == settings.targetGeneration,
++            current.seedGeneration == settings.seedGeneration else { return }
++      // Vision/main-thread backpressure must not extend a frame's freshness.
++      let age = self.hostTime() - event.hostTimeMs / 1000
++      guard age.isFinite, (0...0.75).contains(age) else { return }
++      self.onTargetUpdate(event.dictionary)
++    }
++  }
++}
+diff --git a/node_modules/expo-camera/ios/Current/PawsPoseTracker.swift b/node_modules/expo-camera/ios/Current/PawsPoseTracker.swift
+new file mode 100644
+--- /dev/null
++++ b/node_modules/expo-camera/ios/Current/PawsPoseTracker.swift
+@@ -0,0 +1,142 @@
++import AVFoundation
++import Vision
++
++/// Optional raw dog-pose observations for in-round feedback. No posture scores
++/// or verified results are produced here. Video review remains authoritative.
++final class PawsPoseTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
++  private let session: AVCaptureSession
++  private let recordingClock: () -> [String: Any]
++  private let onUpdate: ([String: Any]) -> Void
++  private let queue = DispatchQueue(label: "app.paws.camera.pose", qos: .userInitiated)
++  private let lock = NSLock()
++  private var enabled = false
++  private var generation = 0
++  private var output: AVCaptureVideoDataOutput?
++  private var outputOrientation: AVCaptureVideoOrientation = .portrait
++  private var outputMirrored = false
++  // Confined to the serial analysis queue.
++  private var lastPTS = -Double.infinity
++  private var lastGeneration = -1
++
++  init(session: AVCaptureSession, recordingClock: @escaping () -> [String: Any], onUpdate: @escaping ([String: Any]) -> Void) {
++    self.session = session
++    self.recordingClock = recordingClock
++    self.onUpdate = onUpdate
++    super.init()
++  }
++
++  // Called only on the capture session queue. Do not reconfigure the session
++  // merely because movie recording begins; the opt-in stream is already there.
++  func setEnabled(_ value: Bool, orientation: AVCaptureVideoOrientation = .portrait, mirrored: Bool = false) {
++    if value == enabled && (!value || (output != nil && orientation == outputOrientation && mirrored == outputMirrored)) { return }
++    lock.lock()
++    enabled = value
++    generation += 1
++    let token = generation
++    lock.unlock()
++    removeOutput()
++    guard value else { return }
++    guard #available(iOS 17.0, *) else { emitUnavailable(token: token); return }
++    let data = AVCaptureVideoDataOutput()
++    data.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
++    data.alwaysDiscardsLateVideoFrames = true
++    data.setSampleBufferDelegate(self, queue: queue)
++    session.beginConfiguration()
++    guard session.canAddOutput(data) else { session.commitConfiguration(); emitUnavailable(token: token); return }
++    session.addOutput(data)
++    output = data
++    outputOrientation = orientation
++    outputMirrored = mirrored
++    guard let connection = data.connection(with: .video), connection.isVideoOrientationSupported,
++          !mirrored || connection.isVideoMirroringSupported else {
++      session.commitConfiguration()
++      removeOutput()
++      emitUnavailable(token: token)
++      return
++    }
++    connection.videoOrientation = orientation
++    if connection.isVideoMirroringSupported {
++      connection.automaticallyAdjustsVideoMirroring = false
++      connection.isVideoMirrored = mirrored
++    }
++    session.commitConfiguration()
++  }
++
++  private func removeOutput() {
++    guard let output else { return }
++    output.setSampleBufferDelegate(nil, queue: nil)
++    session.beginConfiguration()
++    if session.outputs.contains(output) { session.removeOutput(output) }
++    session.commitConfiguration()
++    self.output = nil
++  }
++
++  private func currentToken() -> Int? {
++    lock.lock(); defer { lock.unlock() }
++    return enabled ? generation : nil
++  }
++
++  private func emitUnavailable(token: Int) {
++    emit(["state": "unknown", "availability": "unavailable", "animalCount": 0,
++          "timestampMs": 0, "frameTimestampMs": 0, "frameWidth": 0, "frameHeight": 0,
++          "keypoints": [String: Any]()], token: token)
++  }
++
++  func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
++    guard #available(iOS 17.0, *), let token = currentToken(), let pixels = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
++    let pts = CMTimeGetSeconds(CMSampleBufferGetPresentationTimeStamp(sampleBuffer)) * 1000
++    guard pts.isFinite else { return }
++    if lastGeneration != token { lastGeneration = token; lastPTS = -Double.infinity }
++    guard pts - lastPTS >= 125 else { return }
++    lastPTS = pts
++    let width = CVPixelBufferGetWidth(pixels), height = CVPixelBufferGetHeight(pixels)
++    // Read before inference. These are separate clocks: native sample PTS and
++    // current movie-output duration. They must not be presented as identical.
++    let clock = recordingClock()
++    var event: [String: Any] = ["timestampMs": pts, "frameTimestampMs": pts,
++      "hostTimestampMs": clock["hostTimestampMs"] ?? 0,
++      "videoElapsedMs": clock["videoElapsedMs"] ?? 0, "recording": clock["recording"] ?? false,
++      "frameWidth": width, "frameHeight": height, "state": "unknown", "animalCount": 0,
++      "keypoints": [String: Any](), "timing": "capture-pts-and-movie-duration"]
++    do {
++      let poseRequest = VNDetectAnimalBodyPoseRequest()
++      let animalRequest = VNRecognizeAnimalsRequest()
++      try VNImageRequestHandler(cvPixelBuffer: pixels, orientation: .up).perform([poseRequest, animalRequest])
++      let poses = poseRequest.results ?? [], animals = animalRequest.results ?? []
++      let count = max(poses.count, animals.count)
++      event["animalCount"] = count
++      let dogs = animals.filter { $0.labels.contains { $0.identifier.lowercased() == "dog" && $0.confidence >= 0.6 } }
++      if count == 1, poses.count == 1, dogs.count == 1, let pose = poses.first {
++        var points: [String: Any] = [:]
++        for (name, joint) in Self.joints {
++          guard let point = try? pose.recognizedPoint(joint), point.x.isFinite, point.y.isFinite else { continue }
++          points[name] = ["x": point.x, "y": 1 - point.y, "confidence": point.confidence]
++        }
++        event["state"] = "pose"
++        event["keypoints"] = points
++      }
++    } catch {
++      event["availability"] = "unavailable"
++    }
++    emit(event, token: token)
++  }
++
++  private func emit(_ event: [String: Any], token: Int) {
++    DispatchQueue.main.async { [weak self] in
++      guard let self, self.currentToken() == token else { return }
++      self.onUpdate(event)
++    }
++  }
++
++  @available(iOS 17.0, *)
++  private static let joints: [(String, VNAnimalBodyPoseObservation.JointName)] = [
++    ("nose", .nose), ("neck", .neck), ("leftEye", .leftEye), ("rightEye", .rightEye),
++    ("leftFrontElbow", .leftFrontElbow), ("rightFrontElbow", .rightFrontElbow),
++    ("leftFrontKnee", .leftFrontKnee), ("rightFrontKnee", .rightFrontKnee),
++    ("leftFrontPaw", .leftFrontPaw), ("rightFrontPaw", .rightFrontPaw),
++    ("leftBackElbow", .leftBackElbow), ("rightBackElbow", .rightBackElbow),
++    ("leftBackKnee", .leftBackKnee), ("rightBackKnee", .rightBackKnee),
++    ("leftBackPaw", .leftBackPaw), ("rightBackPaw", .rightBackPaw),
++    ("tailTop", .tailTop), ("tailMiddle", .tailMiddle), ("tailBottom", .tailBottom)
++  ]
++}
+diff --git a/node_modules/expo-camera/src/CameraView.tsx b/node_modules/expo-camera/src/CameraView.tsx
+--- a/node_modules/expo-camera/src/CameraView.tsx
++++ b/node_modules/expo-camera/src/CameraView.tsx
+@@ -12,6 +12,8 @@
+   ScanningResult,
+   VideoCodec,
+   AvailableLenses,
++  PawsTargetUpdate,
++  PawsTargetScanOptions,
+ } from './Camera.types';
+ import ExpoCamera from './ExpoCamera';
+ import CameraManager from './ExpoCameraManager';
+@@ -263,6 +265,23 @@
+   async recordAsync(options?: CameraRecordingOptions) {
+     const recordingOptions = ensureRecordingOptions(options);
+     return this._cameraRef.current?.record(recordingOptions);
++  }
++
++  /** PAWS: the native movie output's duration; not a first-frame timestamp. */
++  async getPawsRecordingTime() {
++    if (!this._cameraRef.current?.getPawsRecordingTime) throw new Error('Recording clock is unavailable.');
++    return this._cameraRef.current.getPawsRecordingTime();
++  }
++
++  /** PAWS: inspect the actual device focus state without changing it. */
++  async getPawsFocusStatus() {
++    if (!this._cameraRef.current?.getPawsFocusStatus) throw new Error('Focus diagnostics are unavailable.');
++    return this._cameraRef.current.getPawsFocusStatus();
++  }
++
++  async scanPawsTarget(options: PawsTargetScanOptions) {
++    if (!this._cameraRef.current?.scanPawsTarget) throw new Error('Live mat scanning is unavailable. Set the corners manually.');
++    return this._cameraRef.current.scanPawsTarget(options.requestId, options.frameId, options.tap.x, options.tap.y);
+   }
+ 
+   /**
+@@ -332,6 +351,10 @@
+       }
+     };
+ 
++  _onPawsTargetUpdate = ({ nativeEvent }: { nativeEvent: PawsTargetUpdate }) => {
++    this.props.onPawsTargetUpdate?.(nativeEvent);
++  };
++
+   render() {
+     const nativeProps = ensureNativeProps(this.props);
+     const onBarcodeScanned = this.props.onBarcodeScanned
+@@ -351,6 +374,7 @@
+         {...nativeProps}
+         ref={this._cameraRef}
+         onCameraReady={this._onCameraReady}
++        onPawsTargetUpdate={this._onPawsTargetUpdate}
+         onMountError={this._onMountError}
+         onBarcodeScanned={onBarcodeScanned}
+         onAvailableLensesChanged={this._onAvailableLensesChanged}
+diff --git a/node_modules/expo-camera/src/Camera.types.ts b/node_modules/expo-camera/src/Camera.types.ts
+--- a/node_modules/expo-camera/src/Camera.types.ts
++++ b/node_modules/expo-camera/src/Camera.types.ts
+@@ -344,7 +344,42 @@
+ export type ScanningResult = Omit<BarcodeScanningResult, 'bounds' | 'cornerPoints'>;
+ 
+ // @needsAudit
++export type PawsTargetUpdate = {
++  version: 1;
++  seedId: string | null;
++  frameId: number;
++  hostTimeMs: number;
++  frameWidth: number;
++  frameHeight: number;
++  phase: 'idle' | 'tracking' | 'lost';
++  corners: { x: number; y: number }[] | null;
++  confidence: number;
++};
++
++export type PawsTargetScanOptions = { requestId: string; frameId: number; tap: { x: number; y: number } };
++export type PawsTargetScanResult = {
++  version: 2;
++  source: 'apple-vision-live-rectangles-v2';
++  requestId: string;
++  frameId: number;
++  hostTimeMs: number;
++  timestampMs: number;
++  frameWidth: number;
++  frameHeight: number;
++  candidates: { corners: { x: number; y: number }[]; confidence: number }[];
++  selectedIndex: number | null;
++};
++
+ export type CameraViewProps = ViewProps & {
++  /** PAWS iOS: reuse the framing output to track a manually seeded mat quad. */
++  pawsTargetTrackingEnabled?: boolean;
++  /** JSON {id, frameId, corners}; null clears the current selection. */
++  pawsTargetSeed?: string | null;
++  onPawsTargetUpdate?: (event: PawsTargetUpdate) => void;
++  /** PAWS iOS: align saved video with preview independently of pose analysis. */
++  pawsFixedRecordingOrientation?: boolean;
++  /** PAWS iOS: retain optional bounding-box framing while recording. */
++  pawsTrackingDuringRecording?: boolean;
+   /**
+    * Camera facing. Use one of `CameraType`. When `front`, use the front-facing camera.
+    * When `back`, use the back-facing camera.
+@@ -494,6 +529,20 @@
+ /**
+  * @hidden
+  */
++export type PawsFocusMode = 'locked' | 'autoFocus' | 'continuousAutoFocus' | 'unknown';
++
++/** Read-only device focus diagnostics; available on PAWS iOS camera version 1. */
++export type PawsFocusStatus = {
++  version: 1;
++  available: boolean;
++  requestedMode: PawsFocusMode;
++  actualMode: PawsFocusMode | null;
++  isAdjustingFocus: boolean;
++  lensPosition: number | null;
++  deviceType: string | null;
++  supportsContinuous: boolean;
++};
++
+ export interface CameraViewRef {
+   readonly takePicture: (options: CameraPictureOptions) => Promise<CameraCapturedPicture>;
+   readonly takePictureRef?: (options: CameraPictureOptions) => Promise<PictureRef>;
+@@ -502,6 +551,9 @@
+   readonly record: (options?: CameraRecordingOptions) => Promise<{ uri: string }>;
+   readonly toggleRecording: () => Promise<void>;
+   readonly stopRecording: () => Promise<void>;
++  readonly getPawsRecordingTime?: () => Promise<{ recording: boolean; videoElapsedMs: number; hostTimestampMs: number; timing: string }>;
++  readonly getPawsFocusStatus?: () => Promise<PawsFocusStatus>;
++  readonly scanPawsTarget?: (requestId: string, frameId: number, tapX: number, tapY: number) => Promise<PawsTargetScanResult>;
+   readonly launchModernScanner: () => Promise<void>;
+   readonly resumePreview: () => Promise<void>;
+   readonly pausePreview: () => Promise<void>;
+@@ -511,6 +563,11 @@
+  * @hidden
+  */
+ export type CameraNativeProps = {
++  pawsTargetTrackingEnabled?: boolean;
++  pawsTargetSeed?: string | null;
++  onPawsTargetUpdate?: (event: { nativeEvent: PawsTargetUpdate }) => void;
++  pawsFixedRecordingOrientation?: boolean;
++  pawsTrackingDuringRecording?: boolean;
+   pointerEvents?: any;
+   style?: any;
+   ref?: Ref<CameraViewRef>;
+@@ -643,6 +700,12 @@
+ 
+   readonly isModernBarcodeScannerAvailable: boolean;
+   readonly toggleRecordingAsyncAvailable: boolean;
++  readonly pawsFocusVersion?: number;
++  readonly pawsTargetTrackingVersion?: number;
++  readonly pawsTargetScanVersion?: number;
++  readonly pawsRecordingVersion?: number;
++  readonly pawsFixedRecordingOrientationVersion?: number;
++  readonly pawsRecordingTrackingVersion?: number;
+   readonly isAvailableAsync: () => Promise<boolean>;
+   readonly launchScanner: (options?: ScanningOptions) => Promise<void>;
+   readonly dismissScanner: () => Promise<void>;
+diff --git a/node_modules/expo-camera/build/CameraView.js b/node_modules/expo-camera/build/CameraView.js
+--- a/node_modules/expo-camera/build/CameraView.js
++++ b/node_modules/expo-camera/build/CameraView.js
+@@ -172,6 +172,20 @@
+         const recordingOptions = ensureRecordingOptions(options);
+         return this._cameraRef.current?.record(recordingOptions);
+     }
++
++    async getPawsRecordingTime() {
++        if (!this._cameraRef.current?.getPawsRecordingTime) throw new Error('Recording clock is unavailable.');
++        return this._cameraRef.current.getPawsRecordingTime();
++    }
++    /** PAWS: inspect the actual device focus state without changing it. */
++    async getPawsFocusStatus() {
++        if (!this._cameraRef.current?.getPawsFocusStatus) throw new Error('Focus diagnostics are unavailable.');
++        return this._cameraRef.current.getPawsFocusStatus();
++    }
++    async scanPawsTarget(options) {
++        if (!this._cameraRef.current?.scanPawsTarget) throw new Error('Live mat scanning is unavailable. Set the corners manually.');
++        return this._cameraRef.current.scanPawsTarget(options.requestId, options.frameId, options.tap.x, options.tap.y);
++    }
+     /**
+      * Pauses or resumes the video recording. Only has an effect if there is an active recording. On `iOS`, this method only supported on `iOS` 18.
+      *
+@@ -222,6 +236,9 @@
+             this._lastEventsTimes[type] = new Date();
+             this._lastEvents[type] = JSON.stringify(nativeEvent);
+         }
++    };
++    _onPawsTargetUpdate = ({ nativeEvent }) => {
++        this.props.onPawsTargetUpdate?.(nativeEvent);
+     };
+     render() {
+         const nativeProps = ensureNativeProps(this.props);
+@@ -233,7 +250,7 @@
+             console.warn('The <CameraView> component does not support children. This may lead to inconsistent behaviour or crashes. If you want to render content on top of the Camera, consider using absolute positioning.');
+             loggedRenderingChildrenWarning = true;
+         }
+-        return (_jsx(ExpoCamera, { ...nativeProps, ref: this._cameraRef, onCameraReady: this._onCameraReady, onMountError: this._onMountError, onBarcodeScanned: onBarcodeScanned, onAvailableLensesChanged: this._onAvailableLensesChanged, onPictureSaved: _onPictureSaved, onResponsiveOrientationChanged: this._onResponsiveOrientationChanged }));
+-    }
+-}
+-//# sourceMappingURL=CameraView.js.map
+\ No newline at end of file
++        return (_jsx(ExpoCamera, { ...nativeProps, ref: this._cameraRef, onCameraReady: this._onCameraReady, onPawsTargetUpdate: this._onPawsTargetUpdate, onMountError: this._onMountError, onBarcodeScanned: onBarcodeScanned, onAvailableLensesChanged: this._onAvailableLensesChanged, onPictureSaved: _onPictureSaved, onResponsiveOrientationChanged: this._onResponsiveOrientationChanged }));
++    }
++}
++//# sourceMappingURL=CameraView.js.map
+diff --git a/node_modules/expo-camera/build/CameraView.d.ts b/node_modules/expo-camera/build/CameraView.d.ts
+--- a/node_modules/expo-camera/build/CameraView.d.ts
++++ b/node_modules/expo-camera/build/CameraView.d.ts
+@@ -153,7 +153,11 @@
+      * @platform ios
+      */
+     stopRecording(): void;
++    getPawsRecordingTime(): Promise<{ recording: boolean; videoElapsedMs: number; hostTimestampMs: number; timing: string }>;
++    getPawsFocusStatus(): Promise<import('./Camera.types').PawsFocusStatus>;
++    scanPawsTarget(options: import('./Camera.types').PawsTargetScanOptions): Promise<import('./Camera.types').PawsTargetScanResult>;
+     _onCameraReady: () => void;
++    _onPawsTargetUpdate: ({ nativeEvent }: { nativeEvent: import('./Camera.types').PawsTargetUpdate }) => void;
+     _onAvailableLensesChanged: ({ nativeEvent }: {
+         nativeEvent: AvailableLenses;
+     }) => void;
+@@ -172,4 +176,4 @@
+     }) => void;
+     render(): import("react/jsx-runtime").JSX.Element;
+ }
+-//# sourceMappingURL=CameraView.d.ts.map
+\ No newline at end of file
++//# sourceMappingURL=CameraView.d.ts.map
+diff --git a/node_modules/expo-camera/build/Camera.types.d.ts b/node_modules/expo-camera/build/Camera.types.d.ts
+--- a/node_modules/expo-camera/build/Camera.types.d.ts
++++ b/node_modules/expo-camera/build/Camera.types.d.ts
+@@ -309,7 +309,38 @@
+     extra?: AndroidBarcode;
+ };
+ export type ScanningResult = Omit<BarcodeScanningResult, 'bounds' | 'cornerPoints'>;
++export type PawsTargetUpdate = {
++    version: 1;
++    seedId: string | null;
++    frameId: number;
++    hostTimeMs: number;
++    frameWidth: number;
++    frameHeight: number;
++    phase: 'idle' | 'tracking' | 'lost';
++    corners: { x: number; y: number }[] | null;
++    confidence: number;
++};
++export type PawsTargetScanOptions = { requestId: string; frameId: number; tap: { x: number; y: number } };
++export type PawsTargetScanResult = {
++    version: 2;
++    source: 'apple-vision-live-rectangles-v2';
++    requestId: string;
++    frameId: number;
++    hostTimeMs: number;
++    timestampMs: number;
++    frameWidth: number;
++    frameHeight: number;
++    candidates: { corners: { x: number; y: number }[]; confidence: number }[];
++    selectedIndex: number | null;
++};
+ export type CameraViewProps = ViewProps & {
++    pawsTargetTrackingEnabled?: boolean;
++    pawsTargetSeed?: string | null;
++    onPawsTargetUpdate?: (event: PawsTargetUpdate) => void;
++    /** PAWS iOS: align saved video with preview independently of pose analysis. */
++    pawsFixedRecordingOrientation?: boolean;
++    /** PAWS iOS: retain optional bounding-box framing while recording. */
++    pawsTrackingDuringRecording?: boolean;
+     /**
+      * Camera facing. Use one of `CameraType`. When `front`, use the front-facing camera.
+      * When `back`, use the back-facing camera.
+@@ -458,6 +489,18 @@
+ /**
+  * @hidden
+  */
++export type PawsFocusMode = 'locked' | 'autoFocus' | 'continuousAutoFocus' | 'unknown';
++/** Read-only device focus diagnostics; available on PAWS iOS camera version 1. */
++export type PawsFocusStatus = {
++    version: 1;
++    available: boolean;
++    requestedMode: PawsFocusMode;
++    actualMode: PawsFocusMode | null;
++    isAdjustingFocus: boolean;
++    lensPosition: number | null;
++    deviceType: string | null;
++    supportsContinuous: boolean;
++};
+ export interface CameraViewRef {
+     readonly takePicture: (options: CameraPictureOptions) => Promise<CameraCapturedPicture>;
+     readonly takePictureRef?: (options: CameraPictureOptions) => Promise<PictureRef>;
+@@ -468,6 +511,9 @@
+     }>;
+     readonly toggleRecording: () => Promise<void>;
+     readonly stopRecording: () => Promise<void>;
++    readonly getPawsRecordingTime?: () => Promise<{ recording: boolean; videoElapsedMs: number; hostTimestampMs: number; timing: string }>;
++    readonly getPawsFocusStatus?: () => Promise<PawsFocusStatus>;
++    readonly scanPawsTarget?: (requestId: string, frameId: number, tapX: number, tapY: number) => Promise<PawsTargetScanResult>;
+     readonly launchModernScanner: () => Promise<void>;
+     readonly resumePreview: () => Promise<void>;
+     readonly pausePreview: () => Promise<void>;
+@@ -476,6 +522,11 @@
+  * @hidden
+  */
+ export type CameraNativeProps = {
++    pawsTargetTrackingEnabled?: boolean;
++    pawsTargetSeed?: string | null;
++    onPawsTargetUpdate?: (event: { nativeEvent: PawsTargetUpdate }) => void;
++    pawsFixedRecordingOrientation?: boolean;
++    pawsTrackingDuringRecording?: boolean;
+     pointerEvents?: any;
+     style?: any;
+     ref?: Ref<CameraViewRef>;
+@@ -581,6 +632,12 @@
+     Picture: typeof PictureRef;
+     readonly isModernBarcodeScannerAvailable: boolean;
+     readonly toggleRecordingAsyncAvailable: boolean;
++    readonly pawsFocusVersion?: number;
++    readonly pawsTargetTrackingVersion?: number;
++    readonly pawsTargetScanVersion?: number;
++    readonly pawsRecordingVersion?: number;
++    readonly pawsFixedRecordingOrientationVersion?: number;
++    readonly pawsRecordingTrackingVersion?: number;
+     readonly isAvailableAsync: () => Promise<boolean>;
+     readonly launchScanner: (options?: ScanningOptions) => Promise<void>;
+     readonly dismissScanner: () => Promise<void>;
+@@ -593,4 +650,4 @@
+     readonly Type: Record<keyof CameraType, CameraNativeProps['facing']>;
+     readonly FlashMode: Record<keyof FlashMode, CameraNativeProps['flashMode']>;
+ }
+-//# sourceMappingURL=Camera.types.d.ts.map
+\ No newline at end of file
++//# sourceMappingURL=Camera.types.d.ts.map
+diff --git a/node_modules/expo-camera/ios/Current/PawsTargetTracker.swift b/node_modules/expo-camera/ios/Current/PawsTargetTracker.swift
+new file mode 100644
+--- /dev/null
++++ b/node_modules/expo-camera/ios/Current/PawsTargetTracker.swift
+@@ -0,0 +1,587 @@
++import Foundation
++import Vision
++import CoreImage
++import CoreVideo
++import ImageIO
++import simd
++
++struct PawsTargetPoint: Codable {
++  let x: Double
++  let y: Double
++}
++
++struct PawsTargetSeed: Codable {
++  let id: String
++  let frameId: Int
++  /// Clockwise, beginning at top-left, in upright unmirrored normalized coordinates.
++  let corners: [PawsTargetPoint]
++}
++
++struct PawsTargetUpdate {
++  let seedId: String?
++  let frameId: Int
++  let hostTimeMs: Double
++  let frameWidth: Int
++  let frameHeight: Int
++  let phase: String
++  let corners: [PawsTargetPoint]?
++  let confidence: Float
++
++  var dictionary: [String: Any] {
++    ["version": 1, "seedId": seedId as Any? ?? NSNull(), "frameId": frameId,
++     "hostTimeMs": hostTimeMs, "frameWidth": frameWidth, "frameHeight": frameHeight,
++     "phase": phase, "corners": corners.map { $0.map { ["x": $0.x, "y": $0.y] } } as Any? ?? NSNull(),
++     "confidence": confidence]
++  }
++}
++
++/// Serial, camera-independent Vision engine, also used by the macOS replay harness.
++/// It tracks the selected quadrilateral, never an axis-aligned dog box or a new tile.
++final class PawsTargetTracker {
++  /// Bounded, replay-only diagnostics. No images or diagnostics cross the app bridge.
++  private(set) var lastDiagnostic: [String: Any]?
++  private(set) var lastScanDiagnostic: [String: Any]?
++  private struct Frame {
++    let image: CVPixelBuffer
++    let id: Int
++    let time: Double
++    let width: Int
++    let height: Int
++  }
++  private let context = CIContext(options: [.cacheIntermediates: false])
++  private let colorSpace = CGColorSpaceCreateDeviceRGB()
++  private var frames: [Frame] = []
++  private var sequence = VNSequenceRequestHandler()
++  private var request: VNTrackRectangleRequest?
++  private var previousFrame: Frame?
++  private var registrationOnly = false
++  private var anchorFrame: Frame?
++  private var anchorCorners: [PawsTargetPoint]?
++  private var anchorTransform = matrix_identity_float3x3
++  private var lastAnchorCheck = -Double.infinity
++  private var seedId: String?
++  private var phase = "idle"
++  private var corners: [PawsTargetPoint]?
++  private var confidence: Float = 0
++  private var lastProcessedId = -1
++  private let freshnessMs = 750.0
++
++  var latestUpdate: PawsTargetUpdate? {
++    guard let frame = frames.last else { return nil }
++    return update(frameId: frame.id, time: frame.time, width: frame.width, height: frame.height)
++  }
++
++  private struct RectangleCandidate {
++    let corners: [PawsTargetPoint]
++    let confidence: Float
++  }
++
++  /// The legacy proposal heuristic, now synchronized with the actual tapped
++  /// frame. This is rectangle assistance, not semantic recognition of a mat.
++  /// Only the chosen identity may advance; a failed advance never selects a tile.
++  func scan(requestId: String, frameId: Int, tap: PawsTargetPoint, hostTimeMs: Double) throws -> [String: Any] {
++    lastScanDiagnostic = nil
++    func unavailable(_ message: String) -> NSError {
++      NSError(domain: "PawsTargetScan", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
++    }
++    guard !requestId.isEmpty, requestId.utf8.count <= 200, tap.x.isFinite, tap.y.isFinite,
++          (0...1).contains(tap.x), (0...1).contains(tap.y), hostTimeMs.isFinite,
++          let seedIndex = frames.firstIndex(where: { $0.id == frameId }), let latest = frames.last,
++          hostTimeMs >= frames[seedIndex].time, hostTimeMs - frames[seedIndex].time <= freshnessMs else {
++      throw unavailable("The camera frame expired. Tap the mat again.")
++    }
++    let tappedFrame = frames[seedIndex]
++    let started = ProcessInfo.processInfo.systemUptime
++    let remainingMs = freshnessMs - (hostTimeMs - tappedFrame.time)
++    func checkDeadline() throws {
++      if (ProcessInfo.processInfo.systemUptime - started) * 1000 >= remainingMs {
++        lastScanDiagnostic = ["reason": "processing-deadline", "requestFrameId": frameId]
++        throw unavailable("The camera frame expired during analysis. Tap the mat again.")
++      }
++    }
++    try checkDeadline()
++    guard let image = scanImage(tappedFrame.image) else { throw unavailable("The camera frame could not be read.") }
++    let detection = VNDetectRectanglesRequest()
++    detection.revision = VNDetectRectanglesRequestRevision1
++    detection.maximumObservations = 12
++    detection.minimumConfidence = 0.55
++    detection.minimumAspectRatio = 0.15
++    detection.maximumAspectRatio = 1
++    detection.minimumSize = 0.06
++    detection.quadratureTolerance = 35
++    try VNImageRequestHandler(cgImage: image, orientation: .up).perform([detection])
++    try checkDeadline()
++    // Intentionally identical to TargetRectangleDetector's filters and ordering.
++    let candidates: [RectangleCandidate] = (detection.results ?? []).compactMap { observation in
++      let quad = [observation.topLeft, observation.topRight, observation.bottomRight, observation.bottomLeft]
++        .map { PawsTargetPoint(x: Double($0.x), y: Double(1 - $0.y)) }
++      guard quad.allSatisfy({ $0.x.isFinite && $0.y.isFinite && (0...1).contains($0.x) && (0...1).contains($0.y) }),
++            Self.area(quad) >= 0.0025,
++            (0..<4).allSatisfy({ hypot(quad[$0].x - quad[($0 + 1) % 4].x,
++              quad[$0].y - quad[($0 + 1) % 4].y) >= 0.02 }) else { return nil }
++      return RectangleCandidate(corners: quad, confidence: observation.confidence)
++    }.sorted { Self.area($0.corners) < Self.area($1.corners) }
++    let chosen = candidates.firstIndex { Self.containsScanTap(tap, in: $0.corners) }
++    var resolved = candidates
++    var selected = chosen
++    var transportDiagnostic: [String: Any]?
++    if tappedFrame.id != latest.id {
++      // All returned geometry must belong to latest.id. Unselected old-frame
++      // candidates are omitted rather than falsely retagged as current.
++      resolved = []; selected = nil
++      if let chosen {
++        try checkDeadline()
++        let transport = PawsTargetTracker()
++        _ = transport.process(pixelBuffer: tappedFrame.image, frameId: tappedFrame.id, hostTimeMs: tappedFrame.time)
++        transport.setSeed(PawsTargetSeed(id: requestId, frameId: tappedFrame.id,
++          corners: candidates[chosen].corners), hostTimeMs: latest.time)
++        for frame in frames[(seedIndex + 1)...] {
++          try checkDeadline()
++          if transport.phase != "tracking" { break }
++          _ = transport.process(pixelBuffer: frame.image, frameId: frame.id, hostTimeMs: frame.time)
++        }
++        transportDiagnostic = transport.lastDiagnostic
++        if transport.phase == "tracking", let moved = transport.corners {
++          resolved = [RectangleCandidate(corners: moved, confidence: candidates[chosen].confidence)]
++          selected = 0
++        }
++      }
++    }
++    try checkDeadline()
++    lastScanDiagnostic = ["reason": "legacy-proposal-on-exact-live-frame", "detectorRevision": 1,
++      "requestFrameId": frameId, "returnedFrameId": latest.id,
++      "rawRectangleCount": detection.results?.count ?? 0, "validRectangleCount": candidates.count,
++      "tapFrameSelectedIndex": chosen as Any? ?? NSNull(),
++      "tapFrameSelectedCorners": chosen.map { candidates[$0].corners.map { ["x": $0.x, "y": $0.y] } } as Any? ?? NSNull(),
++      "transported": tappedFrame.id != latest.id, "transportDiagnostic": transportDiagnostic as Any? ?? NSNull(),
++      "returnedCount": resolved.count, "selected": selected != nil]
++    return ["version": 2, "source": "apple-vision-live-rectangles-v2", "requestId": requestId,
++      "frameId": latest.id, "hostTimeMs": latest.time, "timestampMs": latest.time,
++      "frameWidth": latest.width, "frameHeight": latest.height,
++      "candidates": resolved.map { ["corners": $0.corners.map { ["x": $0.x, "y": $0.y] },
++        "confidence": Double($0.confidence)] as [String: Any] },
++      "selectedIndex": selected as Any? ?? NSNull()]
++  }
++
++  /// A bounded immutable CGImage of the owned BGRA copy. No extra Core Image
++  /// render/color conversion and no retention of the camera's capture pool.
++  private func scanImage(_ buffer: CVPixelBuffer) -> CGImage? {
++    CVPixelBufferLockBaseAddress(buffer, .readOnly)
++    defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
++    guard let base = CVPixelBufferGetBaseAddress(buffer) else { return nil }
++    let width = CVPixelBufferGetWidth(buffer), height = CVPixelBufferGetHeight(buffer)
++    let rowBytes = CVPixelBufferGetBytesPerRow(buffer)
++    let data = Data(bytes: base, count: rowBytes * height)
++    guard let provider = CGDataProvider(data: data as CFData) else { return nil }
++    return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
++      bytesPerRow: rowBytes, space: colorSpace,
++      bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue),
++      provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
++  }
++
++  private static func containsScanTap(_ point: PawsTargetPoint, in quad: [PawsTargetPoint]) -> Bool {
++    let turns = (0..<4).map { index in
++      let a = quad[index], b = quad[(index + 1) % 4]
++      return (b.x - a.x) * (point.y - a.y) - (b.y - a.y) * (point.x - a.x)
++    }
++    return turns.allSatisfy { $0 >= -0.000001 } || turns.allSatisfy { $0 <= 0.000001 }
++  }
++
++  func reset() {
++    lastDiagnostic = nil
++    lastScanDiagnostic = nil
++    frames.removeAll(keepingCapacity: true)
++    sequence = VNSequenceRequestHandler()
++    request = nil
++    previousFrame = nil
++    registrationOnly = false
++    anchorFrame = nil
++    anchorCorners = nil
++    anchorTransform = matrix_identity_float3x3
++    lastAnchorCheck = -Double.infinity
++    seedId = nil
++    phase = "idle"
++    corners = nil
++    confidence = 0
++    lastProcessedId = -1
++  }
++
++  func setSeed(_ seed: PawsTargetSeed?, hostTimeMs: Double) {
++    guard let seed else {
++      lastDiagnostic = nil
++      request = nil; seedId = nil; phase = "idle"; corners = nil; confidence = 0
++      previousFrame = nil; anchorFrame = nil; anchorCorners = nil; registrationOnly = false
++      sequence = VNSequenceRequestHandler()
++      return
++    }
++    // A failed selection never silently reacquires a similar rectangle.
++    guard seed.id != seedId else { return }
++    seedId = seed.id
++    lose()
++    lastDiagnostic = ["stage": "seed", "frameId": seed.frameId, "reason": "invalid-seed",
++      "corners": seed.corners.map { ["x": $0.x, "y": $0.y] }]
++    guard !seed.id.isEmpty, seed.id.utf8.count <= 200, hostTimeMs.isFinite, Self.valid(seed.corners) else { return }
++    guard let index = frames.firstIndex(where: { $0.id == seed.frameId }) else {
++      lastDiagnostic?["reason"] = "seed-frame-missing"; return
++    }
++    guard hostTimeMs >= frames[index].time, hostTimeMs - frames[index].time <= freshnessMs else {
++      lastDiagnostic?["reason"] = "seed-frame-stale"; return
++    }
++    let points = seed.corners.map { CGPoint(x: $0.x, y: 1 - $0.y) }
++    let observation: VNRectangleObservation
++    if #available(iOS 17.0, macOS 14.0, *) {
++      observation = VNRectangleObservation(requestRevision: VNDetectRectanglesRequestRevision1,
++        topLeft: points[0], topRight: points[1], bottomRight: points[2], bottomLeft: points[3])
++    } else {
++      observation = VNRectangleObservation(requestRevision: VNDetectRectanglesRequestRevision1,
++        topLeft: points[0], bottomLeft: points[3], bottomRight: points[2], topRight: points[1])
++    }
++    let next = VNTrackRectangleRequest(rectangleObservation: observation)
++    next.trackingLevel = .accurate
++    request = next
++    sequence = VNSequenceRequestHandler()
++    corners = seed.corners
++    phase = "tracking"
++    confidence = 1
++    // Initialize on the exact displayed sample, then replay the bounded recent tail.
++    // This avoids treating the old manual corners as a new position in a later frame.
++    for frame in frames[index...] {
++      advance(frame, stage: "seed-replay")
++      if phase == "lost" { break }
++    }
++  }
++
++  func process(pixelBuffer: CVPixelBuffer, orientation: CGImagePropertyOrientation = .up,
++               frameId: Int, hostTimeMs: Double) -> PawsTargetUpdate {
++    let rotated = orientation == .left || orientation == .leftMirrored || orientation == .right || orientation == .rightMirrored
++    let width = rotated ? CVPixelBufferGetHeight(pixelBuffer) : CVPixelBufferGetWidth(pixelBuffer)
++    let height = rotated ? CVPixelBufferGetWidth(pixelBuffer) : CVPixelBufferGetHeight(pixelBuffer)
++    guard frameId > lastProcessedId, hostTimeMs.isFinite,
++          frames.last.map({ hostTimeMs > $0.time }) ?? true else {
++      lastDiagnostic = ["stage": "frame", "frameId": frameId, "reason": "invalid-frame-order-or-time"]
++      lose()
++      return update(frameId: frameId, time: hostTimeMs, width: width, height: height)
++    }
++    lastProcessedId = frameId
++    // Own a downscaled copy, not a retained AVCapture pool buffer. At 10 Hz the
++    // history is <=8 frames / 750 ms / 13.2 MB (worst-case 640-square BGRA).
++    // Plane mode may also retain one fixed drift-check anchor (<=1.64 MB).
++    guard let image = copy(pixelBuffer, orientation: orientation) else {
++      lastDiagnostic = ["stage": "frame", "frameId": frameId, "reason": "frame-copy-failed"]
++      lose()
++      return update(frameId: frameId, time: hostTimeMs, width: width, height: height)
++    }
++    if let previous = frames.last, previous.width != width || previous.height != height || hostTimeMs - previous.time > freshnessMs {
++      lastDiagnostic = ["stage": "frame", "frameId": frameId, "reason": "frame-size-or-time-gap"]
++      lose()
++      frames.removeAll(keepingCapacity: true)
++    }
++    let frame = Frame(image: image, id: frameId, time: hostTimeMs, width: width, height: height)
++    frames.append(frame)
++    frames.removeAll { hostTimeMs - $0.time > freshnessMs }
++    if frames.count > 8 { frames.removeFirst(frames.count - 8) }
++    if phase == "tracking" { advance(frame) }
++    return update(frameId: frameId, time: hostTimeMs, width: width, height: height)
++  }
++
++  private func advance(_ frame: Frame, stage: String = "frame") {
++    guard let previous = corners else { lose(); return }
++    if registrationOnly { register(frame, previous: previous, stage: stage); return }
++    guard let request else { lose(); return }
++    do {
++      try sequence.perform([request], on: frame.image, orientation: .up)
++      guard let observation = request.results?.first as? VNRectangleObservation else {
++        lastDiagnostic = ["stage": stage, "frameId": frame.id, "reason": "missing-rectangle-observation"]
++        registrationFallback(frame, previous: previous, stage: stage); return
++      }
++      let next = [observation.topLeft, observation.topRight, observation.bottomRight, observation.bottomLeft]
++        .map { PawsTargetPoint(x: Double($0.x), y: Double(1 - $0.y)) }
++      lastDiagnostic = ["stage": stage, "frameId": frame.id, "reason": "observed",
++        "confidence": Self.diagnosticNumber(Double(observation.confidence)),
++        "corners": next.map { ["x": Self.diagnosticNumber($0.x), "y": Self.diagnosticNumber($0.y)] },
++        "previousCorners": previous.map { ["x": $0.x, "y": $0.y] },
++        "areaRatio": Self.diagnosticNumber(Self.area(next) / max(0.0001, Self.area(previous))),
++        "maxCornerJump": Self.diagnosticNumber(zip(next, previous).map { hypot($0.x - $1.x, $0.y - $1.y) }.max() ?? 0)]
++      guard observation.confidence.isFinite, observation.confidence >= 0.55 else {
++        lastDiagnostic?["reason"] = "low-confidence"
++        registrationFallback(frame, previous: previous, stage: stage); return
++      }
++      guard Self.plausible(next, previous: previous) else {
++        lastDiagnostic?["reason"] = "invalid-or-jumping-geometry"
++        registrationFallback(frame, previous: previous, stage: stage); return
++      }
++      lastDiagnostic?["reason"] = "accepted"
++      request.inputObservation = observation
++      corners = next
++      confidence = observation.confidence
++      previousFrame = frame
++    } catch {
++      lastDiagnostic = ["stage": stage, "frameId": frame.id, "reason": "vision-error", "error": error.localizedDescription]
++      registrationFallback(frame, previous: previous, stage: stage)
++    }
++  }
++
++  private func registrationFallback(_ frame: Frame, previous: [PawsTargetPoint], stage: String) {
++    request = nil
++    registrationOnly = true
++    // A manual seed is the reference, not an unverified rectangle detector guess.
++    // If Vision cannot initialize its corner trackers, initialize the plane here.
++    guard previousFrame != nil else {
++      previousFrame = frame
++      confidence = 1
++      lastDiagnostic?["reason"] = "manual-plane-initialized"
++      return
++    }
++    register(frame, previous: previous, stage: stage)
++  }
++
++  private func register(_ frame: Frame, previous: [PawsTargetPoint], stage: String) {
++    guard let reference = previousFrame else { lose(); return }
++    let rectangleFailure = lastDiagnostic?["error"] as? String
++    lastDiagnostic = ["stage": stage, "frameId": frame.id, "method": "mat-plane-registration",
++      "reason": "registration-started"]
++    if let rectangleFailure { lastDiagnostic?["rectangleFailure"] = rectangleFailure }
++    do {
++      let width = CVPixelBufferGetWidth(reference.image), height = CVPixelBufferGetHeight(reference.image)
++      let imageBounds = CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height))
++      let points = previous.map { CGPoint(x: $0.x * Double(width), y: (1 - $0.y) * Double(height)) }
++      let minX = points.map(\.x).min()!, maxX = points.map(\.x).max()!
++      let minY = points.map(\.y).min()!, maxY = points.map(\.y).max()!
++      let margin = max(12, max(maxX - minX, maxY - minY) * 0.12)
++      let crop = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
++        .insetBy(dx: -margin, dy: -margin).integral.intersection(imageBounds)
++      guard crop.width >= 24, crop.height >= 24 else { rejectRegistration("crop-too-small"); return }
++      let translation = CGAffineTransform(translationX: -crop.minX, y: -crop.minY)
++      let floating = CIImage(cvPixelBuffer: reference.image).cropped(to: crop).transformed(by: translation)
++      let current = CIImage(cvPixelBuffer: frame.image).cropped(to: crop).transformed(by: translation)
++      let alignment = VNHomographicImageRegistrationRequest(targetedCIImage: floating, options: [:])
++      try VNImageRequestHandler(ciImage: current, options: [:]).perform([alignment])
++      guard let observation = alignment.results?.first else { rejectRegistration("missing-homography"); return }
++      // Apple's registration transform maps floating -> reference in CI pixels.
++      // Here floating is the previous frame; the handler's reference is current.
++      let moveToCrop = simd_float3x3(columns: (SIMD3(1, 0, 0), SIMD3(0, 1, 0),
++        SIMD3(-Float(crop.minX), -Float(crop.minY), 1)))
++      let moveFromCrop = simd_float3x3(columns: (SIMD3(1, 0, 0), SIMD3(0, 1, 0),
++        SIMD3(Float(crop.minX), Float(crop.minY), 1)))
++      let transform = moveFromCrop * observation.warpTransform * moveToCrop
++      guard let next = transformed(previous, width: width, height: height, by: transform),
++            Self.plausible(next, previous: previous) else { rejectRegistration("homography-geometry"); return }
++      let agreement = perimeterAgreement(reference.image, frame.image, corners: previous, transform: transform)
++      lastDiagnostic?["perimeter"] = agreement.dictionary
++      lastDiagnostic?["corners"] = next.map { ["x": $0.x, "y": $0.y] }
++      guard agreement.accepted else { rejectRegistration("perimeter-disagreement"); return }
++      // The surrounding floor need not share a raised platform's plane. A good
++      // global registration is insufficient: the mat's own edges must agree.
++      if anchorFrame == nil {
++        anchorFrame = reference; anchorCorners = previous
++        anchorTransform = matrix_identity_float3x3; lastAnchorCheck = reference.time
++      }
++      let composed = transform * anchorTransform
++      if frame.time - lastAnchorCheck >= 750, let anchorFrame, let anchorCorners {
++        let anchorAgreement = perimeterAgreement(anchorFrame.image, frame.image, corners: anchorCorners, transform: composed)
++        lastDiagnostic?["anchorPerimeter"] = anchorAgreement.dictionary
++        guard anchorAgreement.accepted else { rejectRegistration("anchor-drift"); return }
++        lastAnchorCheck = frame.time
++      }
++      anchorTransform = composed
++      corners = next
++      confidence = Float(min(0.95, agreement.fraction))
++      previousFrame = frame
++      lastDiagnostic?["reason"] = "accepted"
++    } catch {
++      lastDiagnostic?["error"] = error.localizedDescription
++      rejectRegistration("homography-error")
++    }
++  }
++
++  private func rejectRegistration(_ reason: String) {
++    lastDiagnostic?["reason"] = reason
++    lose()
++  }
++
++  private func transformed(_ corners: [PawsTargetPoint], width: Int, height: Int,
++                           by transform: simd_float3x3) -> [PawsTargetPoint]? {
++    var result: [PawsTargetPoint] = []
++    for point in corners {
++      guard let moved = project(CGPoint(x: point.x * Double(width), y: (1 - point.y) * Double(height)), by: transform) else { return nil }
++      result.append(PawsTargetPoint(x: Double(moved.x) / Double(width), y: 1 - Double(moved.y) / Double(height)))
++    }
++    return result
++  }
++
++  private func project(_ point: CGPoint, by transform: simd_float3x3) -> CGPoint? {
++    let moved = transform * SIMD3<Float>(Float(point.x), Float(point.y), 1)
++    guard moved.x.isFinite, moved.y.isFinite, moved.z.isFinite, moved.z > 0.00001 else { return nil }
++    let x = Double(moved.x / moved.z), y = Double(moved.y / moved.z)
++    guard x.isFinite, y.isFinite else { return nil }
++    return CGPoint(x: x, y: y)
++  }
++
++  private struct PerimeterAgreement {
++    let eligible: [Int]
++    let matched: [Int]
++    let supportedEdges: Int
++    let fraction: Double
++    var accepted: Bool { eligible.reduce(0, +) >= 16 && supportedEdges >= 3 && fraction >= 0.6 }
++    var dictionary: [String: Any] { ["eligible": eligible, "matched": matched,
++      "supportedEdges": supportedEdges, "fraction": fraction, "accepted": accepted] }
++  }
++
++  /// Read only a few small profiles, not full-image buffers. Reference contrast
++  /// defines the denominator; occluded/failed current samples remain failures.
++  private func perimeterAgreement(_ reference: CVPixelBuffer, _ current: CVPixelBuffer,
++                                  corners: [PawsTargetPoint], transform: simd_float3x3) -> PerimeterAgreement {
++    CVPixelBufferLockBaseAddress(reference, .readOnly)
++    CVPixelBufferLockBaseAddress(current, .readOnly)
++    defer {
++      CVPixelBufferUnlockBaseAddress(reference, .readOnly)
++      CVPixelBufferUnlockBaseAddress(current, .readOnly)
++    }
++    guard let old = GrayPixels(reference), let new = GrayPixels(current) else {
++      return PerimeterAgreement(eligible: [0, 0, 0, 0], matched: [0, 0, 0, 0], supportedEdges: 0, fraction: 0)
++    }
++    let points = corners.map { CGPoint(x: $0.x * Double(old.width), y: (1 - $0.y) * Double(old.height)) }
++    var eligible = [0, 0, 0, 0], matched = [0, 0, 0, 0], supported = 0
++    for edge in 0..<4 {
++      let a = points[edge], b = points[(edge + 1) % 4]
++      let length = hypot(b.x - a.x, b.y - a.y)
++      let tangent = CGPoint(x: (b.x - a.x) / length, y: (b.y - a.y) / length)
++      let normal = CGPoint(x: -tangent.y, y: tangent.x)
++      var matchedLocations: [Double] = []
++      for index in 0..<16 {
++        let t = (Double(index) + 0.5) / 16
++        let center = CGPoint(x: a.x + (b.x - a.x) * CGFloat(t), y: a.y + (b.y - a.y) * CGFloat(t))
++        var locations: [CGPoint] = [], original: [Double] = []
++        for across in [-4.0, -2.0, 0.0, 2.0, 4.0] {
++          for along in [-3.0, 0.0, 3.0] {
++            let point = CGPoint(x: center.x + normal.x * CGFloat(across) + tangent.x * CGFloat(along),
++              y: center.y + normal.y * CGFloat(across) + tangent.y * CGFloat(along))
++            locations.append(point)
++            if let value = old.sample(point) { original.append(value) }
++          }
++        }
++        guard original.count == locations.count else { continue }
++        let oldMean = original.reduce(0, +) / Double(original.count)
++        let centered = original.map { $0 - oldMean }
++        let oldEnergy = centered.reduce(0) { $0 + $1 * $1 }
++        guard sqrt(oldEnergy / Double(original.count)) >= 10 else { continue }
++        eligible[edge] += 1
++        guard let currentCenter = project(center, by: transform),
++              let currentNormal = project(CGPoint(x: center.x + normal.x, y: center.y + normal.y), by: transform) else { continue }
++        let scale = hypot(currentNormal.x - currentCenter.x, currentNormal.y - currentCenter.y)
++        guard scale.isFinite, scale > 0.25, scale < 4 else { continue }
++        let residualNormal = CGPoint(x: (currentNormal.x - currentCenter.x) / scale, y: (currentNormal.y - currentCenter.y) / scale)
++        let projected = locations.compactMap { project($0, by: transform) }
++        guard projected.count == locations.count else { continue }
++        var supportedHere = false
++        for shift in [-2.0, -1.0, 0.0, 1.0, 2.0] {
++          let values = projected.compactMap { new.sample(CGPoint(x: $0.x + residualNormal.x * CGFloat(shift), y: $0.y + residualNormal.y * CGFloat(shift))) }
++          guard values.count == original.count else { continue }
++          let mean = values.reduce(0, +) / Double(values.count)
++          let normalized = values.map { $0 - mean }
++          let energy = normalized.reduce(0) { $0 + $1 * $1 }
++          guard sqrt(energy / Double(values.count)) >= 8 else { continue }
++          let correlation = zip(centered, normalized).reduce(0.0) { $0 + $1.0 * $1.1 } / sqrt(oldEnergy * energy)
++          let residual = zip(centered, normalized).reduce(0.0) { $0 + abs($1.0 - $1.1) } /
++            (Double(values.count) * max(10, sqrt(max(oldEnergy, energy) / Double(values.count))))
++          if correlation >= 0.7 && residual <= 0.8 { supportedHere = true; break }
++        }
++        if supportedHere { matched[edge] += 1; matchedLocations.append(t) }
++      }
++      let spread = (matchedLocations.max() ?? 0) - (matchedLocations.min() ?? 0)
++      if eligible[edge] >= 4 && matched[edge] >= 3 && Double(matched[edge]) / Double(eligible[edge]) >= 0.5 && spread >= 0.35 { supported += 1 }
++    }
++    return PerimeterAgreement(eligible: eligible, matched: matched, supportedEdges: supported,
++      fraction: Double(matched.reduce(0, +)) / Double(max(1, eligible.reduce(0, +))))
++  }
++
++  private struct GrayPixels {
++    let base: UnsafePointer<UInt8>
++    let width: Int
++    let height: Int
++    let stride: Int
++    init?(_ image: CVPixelBuffer) {
++      guard let address = CVPixelBufferGetBaseAddress(image) else { return nil }
++      base = UnsafePointer(address.assumingMemoryBound(to: UInt8.self))
++      width = CVPixelBufferGetWidth(image); height = CVPixelBufferGetHeight(image)
++      stride = CVPixelBufferGetBytesPerRow(image)
++    }
++    func sample(_ point: CGPoint) -> Double? {
++      let x = Double(point.x), y = Double(height - 1) - Double(point.y)
++      guard x.isFinite, y.isFinite, x >= 0, y >= 0, x < Double(width - 1), y < Double(height - 1) else { return nil }
++      let ix = Int(x), iy = Int(y), dx = x - Double(ix), dy = y - Double(iy)
++      func gray(_ x: Int, _ y: Int) -> Double {
++        let offset = y * stride + x * 4
++        return 0.114 * Double(base[offset]) + 0.587 * Double(base[offset + 1]) + 0.299 * Double(base[offset + 2])
++      }
++      return (gray(ix, iy) * (1 - dx) + gray(ix + 1, iy) * dx) * (1 - dy) +
++        (gray(ix, iy + 1) * (1 - dx) + gray(ix + 1, iy + 1) * dx) * dy
++    }
++  }
++
++  private func lose() {
++    request = nil
++    previousFrame = nil
++    anchorFrame = nil
++    anchorCorners = nil
++    anchorTransform = matrix_identity_float3x3
++    lastAnchorCheck = -Double.infinity
++    registrationOnly = false
++    phase = seedId == nil ? "idle" : "lost"
++    corners = nil
++    confidence = 0
++    sequence = VNSequenceRequestHandler()
++  }
++
++  private static func diagnosticNumber(_ value: Double) -> Any {
++    value.isFinite ? value as Any : NSNull()
++  }
++
++  private func update(frameId: Int, time: Double, width: Int, height: Int) -> PawsTargetUpdate {
++    PawsTargetUpdate(seedId: seedId, frameId: frameId, hostTimeMs: time,
++      frameWidth: width, frameHeight: height, phase: phase, corners: corners, confidence: confidence)
++  }
++
++  private func copy(_ buffer: CVPixelBuffer, orientation: CGImagePropertyOrientation) -> CVPixelBuffer? {
++    let upright = CIImage(cvPixelBuffer: buffer).oriented(orientation)
++    let extent = upright.extent
++    guard extent.width > 0, extent.height > 0 else { return nil }
++    let scale = min(1, 640 / max(extent.width, extent.height))
++    let width = max(1, Int((extent.width * scale).rounded()))
++    let height = max(1, Int((extent.height * scale).rounded()))
++    var output: CVPixelBuffer?
++    let attributes: [CFString: Any] = [kCVPixelBufferIOSurfacePropertiesKey: [:],
++      kCVPixelBufferCGImageCompatibilityKey: true, kCVPixelBufferCGBitmapContextCompatibilityKey: true]
++    guard CVPixelBufferCreate(kCFAllocatorDefault, width, height, kCVPixelFormatType_32BGRA,
++      attributes as CFDictionary, &output) == kCVReturnSuccess, let output else { return nil }
++    let image = upright.transformed(by: CGAffineTransform(translationX: -extent.minX, y: -extent.minY))
++      .transformed(by: CGAffineTransform(scaleX: CGFloat(width) / extent.width, y: CGFloat(height) / extent.height))
++    context.render(image, to: output, bounds: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)), colorSpace: colorSpace)
++    return output
++  }
++
++  private static func area(_ points: [PawsTargetPoint]) -> Double {
++    abs((0..<4).reduce(0.0) { value, i in
++      value + points[i].x * points[(i + 1) % 4].y - points[(i + 1) % 4].x * points[i].y
++    }) / 2
++  }
++
++  private static func valid(_ points: [PawsTargetPoint]) -> Bool {
++    guard points.count == 4, points.allSatisfy({ $0.x.isFinite && $0.y.isFinite &&
++      (0...1).contains($0.x) && (0...1).contains($0.y) }), area(points) >= 0.0025 else { return false }
++    // Strictly convex clockwise quad in top-left-origin image coordinates.
++    for i in 0..<4 {
++      let a = points[i], b = points[(i + 1) % 4], c = points[(i + 2) % 4]
++      guard hypot(b.x - a.x, b.y - a.y) >= 0.02,
++        (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x) > 0.000001 else { return false }
++    }
++    return true
++  }
++
++  private static func plausible(_ next: [PawsTargetPoint], previous: [PawsTargetPoint]) -> Bool {
++    guard valid(next) else { return false }
++    let ratio = area(next) / max(0.0001, area(previous))
++    guard (0.65...1.55).contains(ratio) else { return false }
++    return zip(next, previous).allSatisfy { hypot($0.x - $1.x, $0.y - $1.y) <= 0.15 }
 +  }
 +}

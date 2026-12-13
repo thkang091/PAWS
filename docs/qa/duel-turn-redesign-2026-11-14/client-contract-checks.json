@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-14",
+  "command": "npx jest --runInBand --runTestsByPath src/__tests__/duelRoomApi.test.ts src/__tests__/duelRoomState.test.ts src/__tests__/duelRoomController.test.ts src/__tests__/duelFlow.test.ts src/__tests__/duelCapture.test.ts src/__tests__/duelTurn.test.ts --json --outputFile=docs/qa/duel-turn-redesign-2026-11-14/jest-final.json",
+  "testSuitesPassed": 6,
+  "testsPassed": 166,
+  "testsFailed": 0,
+  "newTurnTestsPassed": 57,
+  "scope": "Existing Duel room/flow/capture contracts plus pure turn helpers, development judgment adapter, snapshot parser, response ordering and RPC transport boundary",
+  "typecheck": { "command": "npx tsc --noEmit", "exitCode": 0 },
+  "nativeCameraTested": false,
+  "twoPhysicalDevicesTested": false,
+  "backendAuthorizationTestedByThisSuite": false
+}

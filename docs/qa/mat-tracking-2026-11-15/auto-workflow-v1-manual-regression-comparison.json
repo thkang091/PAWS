@@ -1,0 +1,27 @@
+{
+  "fieldsCompared": [
+    "frameId",
+    "actualVideoMs",
+    "phase",
+    "corners",
+    "confidence"
+  ],
+  "excludesPlatformProcessingTime": true,
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "frameCount": 20,
+      "phaseCornerConfidenceAndVideoTimesExactlyEqual": true
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "frameCount": 160,
+      "phaseCornerConfidenceAndVideoTimesExactlyEqual": true
+    },
+    {
+      "id": "front-flat-towel",
+      "frameCount": 40,
+      "phaseCornerConfidenceAndVideoTimesExactlyEqual": true
+    }
+  ]
+}

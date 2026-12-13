@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "runId": "0743b4a5-4ac2-42c6-9275-23947102acb1",
+  "startedAt": "2026-11-14T17:18:01.000Z",
+  "endpoint": "https://ytitmpodghiehzlmrhte.supabase.co/functions/v1/verify-solo-video",
+  "marker": "solo-gemini-2026-11-14",
+  "videoPath": ".hold-validation-media/sit-montage-v1/sit-loop-20s.mp4",
+  "videoSha256": "708cefd892abba4851a4bb1175620e75be892ffca6444906cb0b5113d63e13ef",
+  "videoBytes": 1792998,
+  "fixtureId": "sit-loop-20s",
+  "clipProvenance": "User-requested edited real-video montage: the same 2.5-second sitting interval repeats eight times. This is a score-path test, not evidence of a genuine continuous 20-second hold or iPhone E2E accuracy.",
+  "fixtureManifestPath": "docs/qa/solo-sit-montage-2026-11-14/fixture.json",
+  "fixtureManifestSha256": "29db5606080da978f0cc39b7669bcbe040023f437a36c77a1defaf55918896b8",
+  "editingProvenance": {
+    "kind": "edited-real-video-montage",
+    "sourceVideoSha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+    "sourceRangeMs": {
+      "start": 2000,
+      "end": 4500
+    },
+    "repeatCount": 8,
+    "transforms": [
+      "Source frames from 2.000 to 4.500 seconds (75 frames at 30 FPS)",
+      "Repeat the same 2.5-second segment eight times; seven hard loop cuts",
+      "H.264 CRF18 re-encode; original 480x360 full frame and 30 FPS retained",
+      "No audio, crop, stabilization, synthetic frames, freeze frames, slow motion or interpolation"
+    ],
+    "note": "User-requested edited high-score diagnostic. Only 2.5 seconds of unique source footage; NOT a real uninterrupted 20-second dog hold or independent accuracy benchmark."
+  },
+  "plannedProviderCalls": 1,
+  "providerAttempts": 0,
+  "automaticRetries": false,
+  "expectedPromptVersion": "dog-video-v2",
+  "sharedContractSha256": "7564aa5da644056defbe24a495dd8723323011b42137941b7fc04b28f6b39b6a",
+  "checks": []
+}

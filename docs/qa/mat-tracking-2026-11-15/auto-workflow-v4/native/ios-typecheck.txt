@@ -1,0 +1,31 @@
+/Users/expo/workingdir/build/native/PawsObjectTracker.swift:150:21: warning: capture of 'self' with non-Sendable type 'PawsObjectTracker?' in a '@Sendable' closure [#SendableClosureCaptures]
+  5 | /// All capture-session changes run on the camera's sessionQueue; Vision work is
+  6 | /// serial and off the main thread. Only boxes, never images, cross into JS.
+  7 | final class PawsObjectTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
+    |             `- note: class 'PawsObjectTracker' does not conform to the 'Sendable' protocol
+  8 |   private let session: AVCaptureSession
+  9 |   private let analysisQueue = DispatchQueue(label: "app.paws.camera.tracking", qos: .userInitiated)
+    :
+148 |       let finish: (Result<[String: Any], Error>, PawsTargetUpdate?) -> Void = { [weak self] result, metadata in
+149 |         DispatchQueue.main.async {
+150 |           guard let self else { continuation.resume(throwing: unavailable); return }
+    |                     `- warning: capture of 'self' with non-Sendable type 'PawsObjectTracker?' in a '@Sendable' closure [#SendableClosureCaptures]
+151 |           self.stateLock.lock(); self.scanPending = false; self.stateLock.unlock()
+152 |           guard let current = self.currentSettings(), current.targetEnabled,
+
+/Users/expo/workingdir/build/native/PawsObjectTracker.swift:171:19: warning: capture of 'self' with non-Sendable type 'PawsObjectTracker?' in a '@Sendable' closure [#SendableClosureCaptures]
+  5 | /// All capture-session changes run on the camera's sessionQueue; Vision work is
+  6 | /// serial and off the main thread. Only boxes, never images, cross into JS.
+  7 | final class PawsObjectTracker: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
+    |             `- note: class 'PawsObjectTracker' does not conform to the 'Sendable' protocol
+  8 |   private let session: AVCaptureSession
+  9 |   private let analysisQueue = DispatchQueue(label: "app.paws.camera.tracking", qos: .userInitiated)
+    :
+169 |       }
+170 |       analysisQueue.async { [weak self] in
+171 |         guard let self, let current = self.currentSettings(), current.targetEnabled,
+    |                   `- warning: capture of 'self' with non-Sendable type 'PawsObjectTracker?' in a '@Sendable' closure [#SendableClosureCaptures]
+172 |               current.generation == settings.generation, current.targetGeneration == settings.targetGeneration,
+173 |               current.seedGeneration == settings.seedGeneration else {
+
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>

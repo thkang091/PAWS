@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "stageAudit": "auto-workflow-v2-stage-audit.json",
+  "executionKind": "manually-triggered-eas-custom-workflow",
+  "workflowId": "01a1e107-dba7-7659-9218-9d0c7ed621a2",
+  "workflowUrl": "https://expo.dev/accounts/tminjae1124/projects/paws/workflows/01a1e107-dba7-7659-9218-9d0c7ed621a2",
+  "status": "SUCCESS",
+  "nativeResultsReviewed": true,
+  "noAppBuild": true,
+  "noAppSigning": true,
+  "noAppDeployment": true,
+  "uploadedFilesChangedSinceWorkflow1": [
+    "native/PawsTargetTracker.swift"
+  ],
+  "manifestQueriesHarnessAndBaselineUnchanged": true,
+  "note": "Same ten frozen queries and manual regression cases. Production core adds focused detection proposals; results are not yet claimed.",
+  "nativeCompilePassed": true,
+  "ios16_4TypecheckPassed": true,
+  "autoQueriesExecuted": 10,
+  "automaticQualityImprovementEstablished": false,
+  "introducesFalseSmallBoundarySelections": true
+}

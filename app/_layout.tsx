@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { CheckInLock } from "@/features/care/components/CheckInLock";
 import { AppProvider } from "@/providers/AppProvider";
+import { SoloSubmissionNotice } from "@/features/game/flow/SoloSubmissionNotice";
 import { useAuth } from "@/providers/AuthProvider";
 import { initNotifications } from "@/services/notificationService";
 
@@ -100,6 +101,7 @@ export default function RootLayout() {
         <RootNavigator />
         {/* The evening check-in covers every screen once it is due, until it is answered. */}
         <CheckInLock />
+        <SoloSubmissionNotice />
       </AppProvider>
     </GestureHandlerRootView>
   );

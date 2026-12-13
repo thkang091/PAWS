@@ -34,9 +34,56 @@ public class PawsPoseModule: Module {
     public func definition() -> ModuleDefinition {
         Name("PawsPose")
 
+        AsyncFunction("isTargetScanSupported") { () -> Bool in true }
+
+        AsyncFunction("detectTargetFromVideo") { (options: [String: Any], promise: Promise) in
+            guard let uri = options["videoUri"] as? String,
+                  let tap = options["tap"] as? [String: Any],
+                  let x = tap["x"] as? Double, let y = tap["y"] as? Double,
+                  let viewport = options["viewport"] as? [String: Any],
+                  let width = viewport["width"] as? Double, let height = viewport["height"] as? Double else {
+                promise.reject("INVALID_TARGET_SCAN", "A camera scan, tap and preview dimensions are required.")
+                return
+            }
+            let mirrored = (options["mirrored"] as? Bool) ?? false
+            DispatchQueue.global(qos: .userInitiated).async {
+                do {
+                    promise.resolve(try TargetRectangleDetector.detect(videoURI: uri, tapX: x, tapY: y,
+                        viewportWidth: width, viewportHeight: height, mirrored: mirrored))
+                } catch {
+                    promise.reject("TARGET_SCAN_FAILED", error.localizedDescription)
+                }
+            }
+        }
+
         // Check if on-device extraction is supported.
         AsyncFunction("isSupported") { () -> Bool in
             return CoreMLPoseExtractor.isSupported()
+        }
+
+        AsyncFunction("isHoldSupported") { () -> Bool in
+            if #available(iOS 17.0, *) { return true }
+            return false
+        }
+
+        AsyncFunction("extractHoldFromVideo") { (options: [String: Any], promise: Promise) in
+            guard let uri = options["videoUri"] as? String else {
+                promise.reject("INVALID_ARGS", "A local recording is required.")
+                return
+            }
+            guard #available(iOS 17.0, *) else {
+                promise.reject("HOLD_UNAVAILABLE", "Posture verification requires iOS 17 or later.")
+                return
+            }
+            let fps = (options["targetFps"] as? Double) ?? 8
+            DispatchQueue.global(qos: .userInitiated).async {
+                do {
+                    let result = try HoldPoseExtractor.extract(videoURI: uri, targetFPS: fps)
+                    promise.resolve(result)
+                } catch {
+                    promise.reject("HOLD_EXTRACTION_FAILED", "The recording could not be checked: \(error.localizedDescription)")
+                }
+            }
         }
 
         // Main extraction entry point.

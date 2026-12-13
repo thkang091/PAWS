@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "kind": "sparse-manual-corner-comparison",
+  "actualNativeInference": true,
+  "actualIPhoneCapture": false,
+  "acceptanceEstablished": false,
+  "trackerSha256": "d89b73375053bc15748b671bfdda934ada32049cdb5dfdf32dbcc9fd25851a94",
+  "manifestSha256": "66b74f1530b696e9f38771c5f424a619798c2d972060da684828deedc5a9e12b",
+  "limitations": [
+    "One creator/source and one visually apparent dog; not a general accuracy benchmark.",
+    "Training platforms rather than flat fabric mats. The clean frontal retreat probe is only2seconds.",
+    "Single-agent visual annotation, no human adjudication or calibrated camera angles.",
+    "Indoor stress case includes partial visibility and possible beyond60degree views.",
+    "Native replay does not exercise iPhone live callbacks, manual selection timing, app flow or thermal performance.",
+    "Seed frame excluded. Lost frames excluded from geometric error and retained in coverage. Sparse references are not interpolated."
+  ],
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "evaluationTier": "frontal-handheld-exploratory",
+      "sourceGroup": "youtube-RXq7Mt3pJlM",
+      "seedExcluded": true,
+      "referenceUncertaintyPixels": 5,
+      "visibleReferenceCount": 3,
+      "trackedVisibleReferenceCount": 3,
+      "visibleReferenceCoverage": 1.0,
+      "nativeFramesAfterSeed": 19,
+      "nativeTrackingFrames": 16,
+      "meanCornerErrorPixelsOnTrackedReferences": 5.050753406399966,
+      "staticBaselineMeanErrorPixelsOnAllVisibleReferences": 38.71744512661237,
+      "staticBaselineMeanErrorPixelsOnSameTrackedReferences": 38.71744512661237,
+      "meanPolygonIoUOnTrackedReferences": 0.8940113699069314,
+      "medianProcessingMsOnMacOS": 6.047458333334532,
+      "firstLostVideoMs": 1700,
+      "references": [
+        {
+          "timestampMs": 500,
+          "referenceVisibility": "visible",
+          "referenceReason": "Four outer top-surface/frame corner locations visually reviewed.",
+          "nativeTimestampMs": 500,
+          "nativePhase": "tracking",
+          "trackingAvailable": true,
+          "confidence": 0.8839011788368225,
+          "trackerError": {
+            "meanCornerErrorPixels": 4.933490514904181,
+            "maximumCornerErrorPixels": 8.364735853073533,
+            "meanCornerErrorDiagonalFraction": 0.006718608820978875,
+            "polygonIoU": 0.9081449547662156
+          },
+          "staticScreenBaselineError": {
+            "meanCornerErrorPixels": 29.74116263838603,
+            "maximumCornerErrorPixels": 46.95742752749555,
+            "meanCornerErrorDiagonalFraction": 0.040502609064468564,
+            "polygonIoU": 0.49251733734679504
+          }
+        },
+        {
+          "timestampMs": 1000,
+          "referenceVisibility": "visible",
+          "referenceReason": "Four outer top-surface/frame corner locations visually reviewed.",
+          "nativeTimestampMs": 1000,
+          "nativePhase": "tracking",
+          "trackingAvailable": true,
+          "confidence": 0.9257934093475342,
+          "trackerError": {
+            "meanCornerErrorPixels": 5.507447511763182,
+            "maximumCornerErrorPixels": 7.697279559102787,
+            "meanCornerErrorDiagonalFraction": 0.007500244567578527,
+            "polygonIoU": 0.8765637443564486
+          },
+          "staticScreenBaselineError": {
+            "meanCornerErrorPixels": 41.58619369953379,
+            "maximumCornerErrorPixels": 61.32699242584786,
+            "meanCornerErrorDiagonalFraction": 0.05663360798536985,
+            "polygonIoU": 0.34937850928749997
+          }
+        },
+        {
+          "timestampMs": 1500,
+          "referenceVisibility": "visible",
+          "referenceReason": "Four outer top-surface/frame corner locations visually reviewed.",
+          "nativeTimestampMs": 1500,
+          "nativePhase": "tracking",
+          "trackingAvailable": true,
+          "confidence": 0.9588629007339478,
+          "trackerError": {
+            "meanCornerErrorPixels": 4.7113221925325375,
+            "maximumCornerErrorPixels": 7.441779830107191,
+            "meanCornerErrorDiagonalFraction": 0.0064160518289427424,
+            "polygonIoU": 0.8973254105981302
+          },
+          "staticScreenBaselineError": {
+            "meanCornerErrorPixels": 44.824979041917295,
+            "maximumCornerErrorPixels": 66.64082832618455,
+            "meanCornerErrorDiagonalFraction": 0.061044304976649574,
+            "polygonIoU": 0.3011944928913996
+          }
+        }
+      ]
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "evaluationTier": "occlusion-and-steep-angle-challenge",
+      "sourceGroup": "youtube-RXq7Mt3pJlM",
+      "seedExcluded": true,
+      "referenceUncertaintyPixels": 5,
+      "visibleReferenceCount": 3,
+      "trackedVisibleReferenceCount": 0,
+      "visibleReferenceCoverage": 0.0,
+      "nativeFramesAfterSeed": 159,
+      "nativeTrackingFrames": 0,
+      "meanCornerErrorPixelsOnTrackedReferences": null,
+      "staticBaselineMeanErrorPixelsOnAllVisibleReferences": 56.175469934393384,
+      "staticBaselineMeanErrorPixelsOnSameTrackedReferences": null,
+      "meanPolygonIoUOnTrackedReferences": null,
+      "medianProcessingMsOnMacOS": 1.9046250000016585,
+      "firstLostVideoMs": 4066.6666666666665,
+      "references": [
+        {
+          "timestampMs": 5000,
+          "referenceVisibility": "partial",
+          "referenceReason": "Right target edge leaves the image; hand and dog occlude target.",
+          "nativeTimestampMs": 5000,
+          "nativePhase": "lost",
+          "trackingAvailable": false,
+          "confidence": 0,
+          "trackerError": null,
+          "staticScreenBaselineError": null
+        },
+        {
+          "timestampMs": 6000,
+          "referenceVisibility": "partial",
+          "referenceReason": "Rear-left corner obscured by the dog; do not extrapolate hidden corners.",
+          "nativeTimestampMs": 6000,
+          "nativePhase": "lost",
+          "trackingAvailable": false,
+          "confidence": 0,
+          "trackerError": null,
+          "staticScreenBaselineError": null
+        },
+        {
+          "timestampMs": 8000,
+          "referenceVisibility": "partial",
+          "referenceReason": "Rear-left corner partly obscured by the dog; insufficient independent four-corner reference.",
+          "nativeTimestampMs": 8000,
+          "nativePhase": "lost",
+          "trackingAvailable": false,
+          "confidence": 0,
+          "trackerError": null,
+          "staticScreenBaselineError": null
+        },
+        {
+          "timestampMs": 10000,
+          "referenceVisibility": "partial",
+          "referenceReason": "Hand covers the front target boundary; corner reference withheld.",
+          "nativeTimestampMs": 10000,
+          "nativePhase": "lost",
+          "trackingAvailable": false,
+          "confidence": 0,
+          "trackerError": null,
+          "staticScreenBaselineError": null
+        },
+        {
+          "timestampMs": 12000,
+          "referenceVisibility": "visible",
+          "referenceReason": "Four outer top-surface/frame corner locations visually reviewed.",
+          "nativeTimestampMs": 12000,
+          "nativePhase": "lost",
+          "trackingAvailable": false,
+          "confidence": 0,
+          "trackerError": null,
+          "staticScreenBaselineError": {
+            "meanCornerErrorPixels": 41.54798138659374,
+            "maximumCornerErrorPixels": 71.175838597097,
+            "meanCornerErrorDiagonalFraction": 0.05658156905228315,
+            "polygonIoU": 0.5790662875487531
+          }
+        },
+        {
+          "timestampMs": 14000,
+          "referenceVisibility": "partial",
+          "referenceReason": "Dog ear overlaps rear-left corner; four-corner reference withheld.",
+          "nativeTimestampMs": 14000,
+          "nativePhase": "lost",
+          "trackingAvailable": false,
+          "confidence": 0,
+          "trackerError": null,
+          "staticScreenBaselineError": null
+        },
+        {
+          "timestampMs": 16000,
+          "referenceVisibility": "partial",
+          "referenceReason": "Right target corners leave the image; do not extrapolate.",
+          "nativeTimestampMs": 16000,
+          "nativePhase": "lost",
+          "trackingAvailable": false,
+          "confidence": 0,
+          "trackerError": null,
+          "staticScreenBaselineError": null
+        },
+        {
+          "timestampMs": 18000,
+          "referenceVisibility": "visible",
+          "referenceReason": "Four outer top-surface/frame corner locations visually reviewed.",
+          "nativeTimestampMs": 18000,
+          "nativePhase": "lost",
+          "trackingAvailable": false,
+          "confidence": 0,
+          "trackerError": null,
+          "staticScreenBaselineError": {
+            "meanCornerErrorPixels": 67.82807387979054,
+            "maximumCornerErrorPixels": 107.37783756436889,
+            "meanCornerErrorDiagonalFraction": 0.09237076550609695,
+            "polygonIoU": 0.35009015993986103
+          }
+        },
+        {
+          "timestampMs": 19000,
+          "referenceVisibility": "visible",
+          "referenceReason": "Four outer top-surface/frame corner locations visually reviewed.",
+          "nativeTimestampMs": 19000,
+          "nativePhase": "lost",
+          "trackingAvailable": false,
+          "confidence": 0,
+          "trackerError": null,
+          "staticScreenBaselineError": {
+            "meanCornerErrorPixels": 59.15035453679587,
+            "maximumCornerErrorPixels": 97.41663102366039,
+            "meanCornerErrorDiagonalFraction": 0.08055312816643027,
+            "polygonIoU": 0.4006163494505081
+          }
+        }
+      ]
+    }
+  ]
+}

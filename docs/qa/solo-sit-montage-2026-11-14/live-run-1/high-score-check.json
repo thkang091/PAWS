@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-11-14T17:19:36.252825+00:00",
+  "status": "passed",
+  "source": "Actual saved deployed endpoint response; no synthetic replacement or new inference",
+  "providerAttempts": 1,
+  "automaticRetries": false,
+  "expectedBeforeInference": {
+    "recordedBeforeInference": true,
+    "gameId": "longest-sit",
+    "stance": "sit",
+    "cueVideoMs": 0,
+    "idealVisibleEvidence": "one same dog, stationary sit throughout 0..20000; camera motion does not count as dog motion",
+    "idealRuleResult": {
+      "status": "verified",
+      "scoreMs": 20000,
+      "reasonCode": "cap_reached",
+      "capped": true
+    },
+    "highScoreCriterion": {
+      "status": "verified",
+      "minimumScoreMs": 19000,
+      "maximumScoreMs": 20000
+    },
+    "limitations": "Loop cuts may introduce ambiguity; preserve the actual returned result and do not change the scoring rules or prompt to obtain a high score. Positive result does not prove a genuine continuous hold."
+  },
+  "actualAssessment": {
+    "status": "verified",
+    "scoreMs": 20000,
+    "startMs": 0,
+    "endMs": 20000,
+    "capped": true,
+    "metric": "hold_time",
+    "reasonCode": "cap_reached",
+    "reason": "Minimum uninterrupted stationary hold observed to the round limit.",
+    "completedTricks": 0,
+    "completedRedStops": 0,
+    "timingUncertaintyMs": 125
+  },
+  "highScoreCriterionPassed": true,
+  "idealRuleResultMatched": true,
+  "productionClientReceiptAccepted": true,
+  "productionClientRecomputedAssessmentMatched": true,
+  "providerRecognizedLoop": true,
+  "segmentCount": 1,
+  "videoSha256": "708cefd892abba4851a4bb1175620e75be892ffca6444906cb0b5113d63e13ef",
+  "serverLatencyMs": 11883,
+  "promptVersion": "dog-video-v2",
+  "rulesVersion": "solo-gemini-v1",
+  "limitation": "This edited 2.5-second source repeated eight times tests the score path. It does not establish a genuine continuous 20-second dog hold, edited-video rejection, or real-device E2E accuracy.",
+  "inputSha256": {
+    "docs/qa/solo-sit-montage-2026-11-14/fixture.json": "29db5606080da978f0cc39b7669bcbe040023f437a36c77a1defaf55918896b8",
+    "docs/qa/solo-sit-montage-2026-11-14/pre-inference-expectation.json": "615b74e3d5f36ebc31a83bc0bd3a5754a6d2d43af9de7facccfdd55b34e99550",
+    "docs/qa/solo-sit-montage-2026-11-14/live-run-1/response.raw.json": "8a43a886110a08af5918801d936eee0a7f25872677ce5fc6090c10dc5a031781",
+    "docs/qa/solo-sit-montage-2026-11-14/live-run-1/client-replay.json": "ddc6d41eddf5b13d70bf42c9e502a0e438e3a04b30020a642459fa8f5f7c515a",
+    "docs/qa/solo-sit-montage-2026-11-14/live-run-1/attempt-started.json": "5a8031f4f1348cececb632818237c20d9acfb08b5cae7ba542a90c084a9bfbec"
+  }
+}

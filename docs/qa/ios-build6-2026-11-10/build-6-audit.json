@@ -1,0 +1,113 @@
+{
+  "artifact": "C:\\Users\\Minjae\\Desktop\\PAWS\\.expo\\build-6.ipa",
+  "infoPlist": {
+    "bundleIdentifier": "com.tminjae1124.paws",
+    "version": "1.0.0",
+    "buildNumber": "6",
+    "minimumOSVersion": "16.4",
+    "platform": "iphoneos",
+    "supportedPlatforms": [
+      "iPhoneOS"
+    ],
+    "deviceFamilies": [
+      1,
+      2
+    ],
+    "cameraUsagePresent": true,
+    "microphoneUsagePresent": true,
+    "pawsSchemePresent": true
+  },
+  "provisioning": {
+    "deviceCount": 1,
+    "previousDeviceCount": 1,
+    "previousBuildNumber": "5",
+    "sameDeviceSet": true,
+    "previousDevicesIncluded": true,
+    "sharedDeviceCount": 1,
+    "expiresAtUtc": "2027-07-15T04:07:02+00:00",
+    "expired": false,
+    "applicationIdentifierMatchesBundle": true,
+    "sameApplicationIdentifierAsPrevious": true,
+    "getTaskAllow": false
+  },
+  "nativeMarkers": {
+    "PawsPoseModule": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "isHoldSupported": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "extractHoldFromVideo": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "pawsPoseVersion": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "getPawsRecordingTime": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "onPawsPoseUpdate": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "onPawsRecordingStarted": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": true
+    },
+    "HoldPoseExtractor": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": false
+    },
+    "apple-vision-animal-pose-v1": {
+      "present": true,
+      "binaries": [
+        "PAWS"
+      ],
+      "required": false
+    }
+  },
+  "binaryCount": 18,
+  "limits": [
+    "Static inclusion and framework-dependency audit only; not physical-device execution.",
+    "Provisioning metadata parsed without emitting UDIDs; CMS/codesign cryptographic validation is not performed on Windows."
+  ],
+  "frameworks": {
+    "passed": true,
+    "summary": "com.tminjae1124.paws build 6: 18 binaries, 67 required @rpath references checked\nPASS: ExpoModulesJSI and all required @rpath libraries are embedded."
+  },
+  "passed": true,
+  "failures": [],
+  "buildId": "28b9b23b-130e-4ca8-b732-8a19d13ce703",
+  "buildStatus": "FINISHED",
+  "artifactSha256": "4840664a4d9e50c2c74e568addc1efbb3a9ed585c93dee9dafe11b01524cbae5",
+  "artifactBytes": 39826611
+}

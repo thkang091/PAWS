@@ -41,7 +41,7 @@ import Vision
 
 // MARK: - Extraction unavailability reason
 
-enum ExtractionUnavailableReason: String {
+enum ExtractionUnavailableReason: String, Error {
     case iosVersionTooLow = "ios_version_too_low"
     case videoUnreadable   = "video_unreadable"
     case noFramesExtracted = "no_frames_extracted"
@@ -280,17 +280,19 @@ final class CoreMLPoseExtractor {
 
         var result: [String: PoseKeypointData] = [:]
 
-        // Iterate all recognised joints.
-        let allJoints = observation.availableJointNames
-
-        for jointName in allJoints {
+        // Preserve the legacy server schema, using typed Vision keys rather than
+        // assuming its opaque raw values equal the Swift property names.
+        let joints: [(String, VNAnimalBodyPoseObservation.JointName)] = [
+            ("nose", .neck), ("left_front_paw", .leftFrontPaw), ("right_front_paw", .rightFrontPaw),
+            ("left_hind_paw", .leftBackPaw), ("right_hind_paw", .rightBackPaw),
+            ("left_shoulder", .leftFrontElbow), ("right_shoulder", .rightFrontElbow),
+            ("left_hip", .leftBackElbow), ("right_hip", .rightBackElbow), ("tail_base", .tailBottom)
+        ]
+        for (serverKey, jointName) in joints {
             guard
                 let point = try? observation.recognizedPoint(jointName),
                 point.confidence > 0.01
             else { continue }
-
-            let visionKey = jointName.rawValue
-            guard let serverKey = JointMapping.visionToServer[visionKey] else { continue }
 
             // Vision normalises to [0,1] with origin at bottom-left.
             // Flip y so origin is top-left to match server convention.

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "replayedAt": "2026-11-14T14:40:28.164Z",
+  "offlineOnly": true,
+  "providerCalls": 0,
+  "source": "Actual saved authenticated verify-solo-video HTTP response; no synthetic replacement",
+  "httpStatus": 503,
+  "receiptAccepted": false,
+  "evaluationPerformed": false,
+  "status": "rejected_actual_error_response",
+  "inputHashes": [
+    {
+      "path": "docs/qa/solo-gemini-integration-2026-11-14/context.json",
+      "sha256": "163ad44c5aaeb6070e8614b495073aff8a4d769bdb229b4a5516c23d0a784acc"
+    },
+    {
+      "path": "docs/qa/solo-gemini-integration-2026-11-14/response.raw.json",
+      "sha256": "b6dcffefcc89cc86264def5071f74e7b75f45e193f4f343c026f0c77044e5911"
+    },
+    {
+      "path": "docs/qa/solo-gemini-integration-2026-11-14/response-transport.json",
+      "sha256": "33dfe9c38cb06bb6fdb549cb02ccf1e04670e7370a7fbaa5909f82b26e91e92b"
+    },
+    {
+      "path": "docs/qa/solo-gemini-integration-2026-11-14/account-audit.json",
+      "sha256": "4106e1ce66fd4a622109a7ce8a873011d3d298e9b182abac0d483be5ac215add"
+    },
+    {
+      "path": "src/features/dog-perception/videoReceipt.ts",
+      "sha256": "f0d63f90217ef0f9d329aac33b0821e056a8e69959546730a04e583bbb92c980"
+    },
+    {
+      "path": "src/features/dog-perception/video.ts",
+      "sha256": "a7dd95544cc292da4d0a6a4eb03e0d4c90c7f1015187e51c424703b9d447a900"
+    },
+    {
+      "path": "supabase/functions/_shared/solo-video.ts",
+      "sha256": "4d72da1d8d6dab426af2ac98123854ec583f2f35de6a2ce162e66e16ab3e657c"
+    }
+  ],
+  "error": "The video verification response was incomplete. No score was saved.",
+  "actualServerError": {
+    "code": "provider_unavailable",
+    "message": "The video service could not analyze this recording. Try again later."
+  },
+  "requestId": "7ae795d3-16c5-4077-8113-1435f319f5fe"
+}

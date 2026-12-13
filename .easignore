@@ -5,6 +5,11 @@ node_modules/
 
 # Expo
 .expo/
+# Ordinary app builds do not upload the private video-test corpus.
+.hold-validation-media/
+artifacts/hold-validation/
+/scripts/hold-validation/
+/.eas/
 dist/
 dist-check/
 web-build/
@@ -53,7 +58,13 @@ supabase/.temp/
 .git/
 /docs/
 /paws-dog-ai/
-/supabase/
+# The app imports this pure shared contract; no server handler or secret is uploaded.
+/supabase/*
+!/supabase/functions/
+/supabase/functions/*
+!/supabase/functions/_shared/
+/supabase/functions/_shared/*
+!/supabase/functions/_shared/solo-video.ts
 /src/__tests__/
 *.log
 client_*.plist

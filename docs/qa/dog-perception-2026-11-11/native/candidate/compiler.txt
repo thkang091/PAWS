@@ -1,0 +1,25 @@
+/Users/expo/workingdir/build/scripts/hold-validation/native/HoldPoseExtractorDogCrop.swift:35:49: warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+ 33 |         guard let url, url.isFileURL, FileManager.default.fileExists(atPath: url.path) else { throw ExtractionError.invalidVideo }
+ 34 |         let asset = AVURLAsset(url: url)
+ 35 |         let durationMs = CMTimeGetSeconds(asset.duration) * 1000
+    |                                                 `- warning: 'duration' was deprecated in macOS 13.0: Use load(.duration) instead [#DeprecatedDeclaration]
+ 36 |         guard durationMs.isFinite, durationMs > 0, durationMs <= 180_000,
+ 37 |               let track = asset.tracks(withMediaType: .video).first else { throw ExtractionError.invalidVideo }
+
+/Users/expo/workingdir/build/scripts/hold-validation/native/HoldPoseExtractorDogCrop.swift:37:33: warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+ 35 |         let durationMs = CMTimeGetSeconds(asset.duration) * 1000
+ 36 |         guard durationMs.isFinite, durationMs > 0, durationMs <= 180_000,
+ 37 |               let track = asset.tracks(withMediaType: .video).first else { throw ExtractionError.invalidVideo }
+    |                                 `- warning: 'tracks(withMediaType:)' was deprecated in macOS 13.0: Use loadTracks(withMediaType:) instead [#DeprecatedDeclaration]
+ 38 |         let transform = track.preferredTransform
+ 39 |         let reader = try AVAssetReader(asset: asset)
+
+/Users/expo/workingdir/build/scripts/hold-validation/native/HoldPoseExtractorDogCrop.swift:38:31: warning: 'preferredTransform' was deprecated in macOS 13.0: Use load(.preferredTransform) instead [#DeprecatedDeclaration]
+ 36 |         guard durationMs.isFinite, durationMs > 0, durationMs <= 180_000,
+ 37 |               let track = asset.tracks(withMediaType: .video).first else { throw ExtractionError.invalidVideo }
+ 38 |         let transform = track.preferredTransform
+    |                               `- warning: 'preferredTransform' was deprecated in macOS 13.0: Use load(.preferredTransform) instead [#DeprecatedDeclaration]
+ 39 |         let reader = try AVAssetReader(asset: asset)
+ 40 |         let output = AVAssetReaderTrackOutput(track: track, outputSettings: [
+
+[#DeprecatedDeclaration]: <https://docs.swift.org/compiler/documentation/diagnostics/deprecated-declaration>

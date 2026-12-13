@@ -1,0 +1,246 @@
+{
+  "buildId": "40728728-eea5-4bce-8f76-c00bd5741a7a",
+  "trackerSha256": "372ddb7145491739fe0b06a7409ebf49a019aa89966612fe1fa31b75fbb71a28",
+  "iosTypecheck": {
+    "target": "arm64-apple-ios16.4",
+    "status": "passed",
+    "source": "native/PawsObjectTracker.swift",
+    "sourceSha256": "d16ba0913dff680d9450bf0758ed2b6c7154602f831af7141bc772608fc3eb09",
+    "processExitCode": 0
+  },
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "seedDiagnostic": {
+        "areaRatio": 0.9777549996728673,
+        "confidence": 1,
+        "corners": [
+          {
+            "x": 0.2222222222222222,
+            "y": 0.4359375000000001
+          },
+          {
+            "x": 0.7611111111111111,
+            "y": 0.45781249999999996
+          },
+          {
+            "x": 0.7416666666666667,
+            "y": 0.6234375
+          },
+          {
+            "x": 0.06527777777777778,
+            "y": 0.58125
+          }
+        ],
+        "frameId": 0,
+        "maxCornerJump": 0.023611111111111117,
+        "previousCorners": [
+          {
+            "x": 0.2222222222222222,
+            "y": 0.4359375
+          },
+          {
+            "x": 0.7611111111111111,
+            "y": 0.4578125
+          },
+          {
+            "x": 0.7416666666666667,
+            "y": 0.6234375
+          },
+          {
+            "x": 0.041666666666666664,
+            "y": 0.58125
+          }
+        ],
+        "reason": "accepted",
+        "stage": "seed-replay"
+      },
+      "firstLost": {
+        "actualVideoMs": 1700,
+        "phase": "lost",
+        "diagnostic": {
+          "corners": [
+            {
+              "x": 0.189891963534885,
+              "y": 0.4018130779266358
+            },
+            {
+              "x": 0.6855882856580946,
+              "y": 0.4252195358276367
+            },
+            {
+              "x": 0.6581694708930121,
+              "y": 0.5553237915039062
+            },
+            {
+              "x": 0.05121319558885362,
+              "y": 0.5151992321014405
+            }
+          ],
+          "frameId": 17,
+          "method": "mat-plane-registration",
+          "perimeter": {
+            "accepted": false,
+            "eligible": [
+              13,
+              16,
+              16,
+              9
+            ],
+            "fraction": 0.3888888888888889,
+            "matched": [
+              11,
+              0,
+              4,
+              6
+            ],
+            "supportedEdges": 2
+          },
+          "reason": "perimeter-disagreement",
+          "rectangleFailure": "Tracking of VNRectangleTracking_BottomLeftTracker failed: confidence = 0.601855; threshold = 0.650000",
+          "stage": "frame"
+        }
+      }
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "seedDiagnostic": {
+        "areaRatio": 1.0000000000000002,
+        "confidence": 1,
+        "corners": [
+          {
+            "x": 0.4916666666666666,
+            "y": 0.4828125
+          },
+          {
+            "x": 0.8027777777777778,
+            "y": 0.5296875
+          },
+          {
+            "x": 0.7361111111111112,
+            "y": 0.8578125
+          },
+          {
+            "x": 0.28888888888888886,
+            "y": 0.765625
+          }
+        ],
+        "frameId": 0,
+        "maxCornerJump": 5.551115123125783e-17,
+        "previousCorners": [
+          {
+            "x": 0.49166666666666664,
+            "y": 0.4828125
+          },
+          {
+            "x": 0.8027777777777778,
+            "y": 0.5296875
+          },
+          {
+            "x": 0.7361111111111112,
+            "y": 0.8578125
+          },
+          {
+            "x": 0.28888888888888886,
+            "y": 0.765625
+          }
+        ],
+        "reason": "accepted",
+        "stage": "seed-replay"
+      },
+      "firstLost": {
+        "actualVideoMs": 4300,
+        "phase": "lost",
+        "diagnostic": {
+          "corners": [
+            {
+              "x": 0.4939950307210286,
+              "y": 0.47539014816284175
+            },
+            {
+              "x": 0.824975331624349,
+              "y": 0.5187762260437012
+            },
+            {
+              "x": 0.7797080993652343,
+              "y": 0.8606684088706971
+            },
+            {
+              "x": 0.3060297436184353,
+              "y": 0.7740515232086181
+            }
+          ],
+          "frameId": 3,
+          "method": "mat-plane-registration",
+          "perimeter": {
+            "accepted": false,
+            "eligible": [
+              15,
+              14,
+              9,
+              15
+            ],
+            "fraction": 0.39622641509433965,
+            "matched": [
+              3,
+              5,
+              4,
+              9
+            ],
+            "supportedEdges": 1
+          },
+          "reason": "perimeter-disagreement",
+          "stage": "frame"
+        }
+      }
+    },
+    {
+      "id": "front-flat-towel",
+      "seedDiagnostic": {
+        "areaRatio": 1,
+        "confidence": 1,
+        "corners": [
+          {
+            "x": 0.3265625,
+            "y": 0.4277777777777778
+          },
+          {
+            "x": 0.5828125,
+            "y": 0.26111111111111107
+          },
+          {
+            "x": 0.7015624999999999,
+            "y": 0.3666666666666667
+          },
+          {
+            "x": 0.4796875,
+            "y": 0.6444444444444445
+          }
+        ],
+        "frameId": 0,
+        "maxCornerJump": 1.2412670766236366e-16,
+        "previousCorners": [
+          {
+            "x": 0.3265625,
+            "y": 0.42777777777777776
+          },
+          {
+            "x": 0.5828125,
+            "y": 0.2611111111111111
+          },
+          {
+            "x": 0.7015625,
+            "y": 0.36666666666666664
+          },
+          {
+            "x": 0.4796875,
+            "y": 0.6444444444444445
+          }
+        ],
+        "reason": "accepted",
+        "stage": "seed-replay"
+      },
+      "firstLost": null
+    }
+  ]
+}

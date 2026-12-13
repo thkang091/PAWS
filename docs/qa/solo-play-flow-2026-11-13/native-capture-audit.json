@@ -1,0 +1,102 @@
+{
+  "auditVersion": 1,
+  "auditedAtUtc": "2026-11-13T09:55:52.935390+00:00",
+  "scope": "Read-only source contract and patch replay audit for four Solo recording modes. No physical-device execution.",
+  "sourceChecksPassed": true,
+  "sourceChecks": {
+    "allFourGameScreensDisablePose": true,
+    "clockCapabilityDoesNotRequirePawsPoseModule": true,
+    "recordingStartEventIsOutsidePoseProps": true,
+    "plainRecordingHasNoPosePreparation": true,
+    "fixedTargetCapabilityIsIndependent": true,
+    "nativePreviewAlignmentCanBeRequestedWithoutPose": true,
+    "trackingDuringRecordingRequiresExplicitNativeOptIn": true,
+    "trackingFailureCannotGateRecord": true,
+    "noDogSearchFramesCarryDimensions": true,
+    "scanStartedEventCannotAdvanceSetupRound": true,
+    "scanFileDeletedAfterNativeReadSettles": true,
+    "trackedBoxHasNoDogTextLabel": true,
+    "ipaHelperRequiresRecordingAndFocusMarkers": true,
+    "framingOutputRetainedThroughFinalization": true,
+    "framingOutputRetainedDuringTargetScan": true,
+    "targetScanSuppressesDisplayUpdatesWithoutRemovingOutput": true,
+    "archiveRequiresNewPlaybackAndSettingsComponents": true,
+    "ipaComparisonUsesBuild8": true
+  },
+  "patchReplay": {
+    "passed": true,
+    "patchEntries": 11,
+    "cleanBaselineMatchesInstalledSources": true,
+    "command": "node .expo/verify-longest-camera-patch.cjs"
+  },
+  "ipaHelper": {
+    "syntaxParsed": true,
+    "newRequiredMarkers": [
+      "pawsRecordingVersion",
+      "pawsFixedRecordingOrientationVersion",
+      "pawsRecordingTrackingVersion"
+    ],
+    "retainedFocusMarkers": [
+      "pawsFocusVersion",
+      "getPawsFocusStatus"
+    ],
+    "artifactInspectedInThisAudit": false
+  },
+  "physicalDeviceTested": false,
+  "nativeCompilationVerifiedInThisAudit": false,
+  "reviewObservations": [
+    {
+      "severity": "resolved",
+      "description": "Root retained tracking through finishing and removed the scanBusy native-prop cutoff. scanJob still ignores display updates. Source rechecked; no physical-device session-transition test performed."
+    },
+    {
+      "severity": "limit",
+      "description": "Build 8 supports plain Sit/Down and Combo recording clocks. Pose-free target orientation and continuous recording-time boxes require the new native capabilities."
+    },
+    {
+      "severity": "limit",
+      "description": "Box detection remains optional Vision framing assistance. It does not verify game success, advance a trick, or award a score."
+    },
+    {
+      "severity": "limit",
+      "description": "Same-aspect physical camera movement cannot be detected by dimensions alone; target selection requires the user to keep the phone fixed."
+    }
+  ],
+  "archiveRequiredSourceReview": {
+    "missingAtInitialRead": [
+      "src/features/game/flow/SoloPlayVideo.tsx",
+      "src/features/game/flow/SoloPlaySettings.tsx"
+    ],
+    "reportedToRoot": true,
+    "archiveInspectedInThisAudit": false,
+    "resolved": true,
+    "currentRequiredIncludesVideoAndSettings": true
+  },
+  "reproduction": [
+    "node .expo/verify-longest-camera-patch.cjs",
+    "python -c \"import ast,pathlib; ast.parse(pathlib.Path('.expo/ios-build9/verify-ipa.py').read_text())\""
+  ],
+  "sha256": {
+    "patches/expo-camera+56.0.8.patch": "0428cc94542bca2d81b22d1a2239ec15eee03067cb6d5a3b10461405065f7d62",
+    "src/features/game/flow/SoloCameraSurface.tsx": "cba3b275e16d12218670a4eb64b30e0694b481e2c7e2d3d38123258843c78e57",
+    "src/features/game/flow/SoloCameraSurface.web.tsx": "4dce4ac15327ce92ed4abc175b066fc839f2f1f2d3a92e91ed31fe31b400fd95",
+    "src/features/game/flow/LongestHoldCameraScreen.tsx": "25de6796190e3e2be17b605c3b1c809d953ccb87baa57694b308ec109df92a1c",
+    "src/features/game/flow/SoloVerifiedCameraScreen.tsx": "b9ba63e61b3cdf1c36c83f5576b9bb919d28d9286c90625383b88e1d4ef10dfb",
+    "src/features/game/flow/SoloFramingOverlay.tsx": "fa506f6581415166d0cefa318657f96f50f087f8d684de50c00d88f08abbb1c4",
+    "src/features/game/flow/SoloTargetSelector.tsx": "6fbaf5b82e8df26572ba734224d8eed2572e426c9a6ad5ee9f21b4d75167d7a1",
+    "src/features/game/flow/useSoloFramingGuide.ts": "3d2a23357752f5885f3e6c3c0e30fbd7622355d8edb0a8641e990aa349d29db6",
+    "modules/paws-pose/ios/HoldPoseExtractor.swift": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+    ".expo/ios-build9/verify-ipa.py": "067fd98c68f3ff743b59d3a86288285eda32f411cfab77869e13c91cee8b68c0",
+    ".expo/ios-build9/archive-audit.cjs": "ee9ad44887e96562848ca72259fd5def6098aa9d40bb2a62209a9bead50ecfee"
+  },
+  "reviewPlaybackReadOnly": {
+    "blockersFound": false,
+    "checked": [
+      "record identity keys reset playback state",
+      "actual player duration and cue-plus-20-second save eligibility",
+      "owner/focus/app-state generation cancellation",
+      "transient source cleanup waits for a pending copy to settle"
+    ],
+    "physicalPlaybackTested": false
+  }
+}

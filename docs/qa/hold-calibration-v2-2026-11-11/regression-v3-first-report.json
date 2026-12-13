@@ -1,0 +1,4572 @@
+{
+  "version": 1,
+  "production": {
+    "rulesVersion": "longest-hold-side-view-v3",
+    "method": "On-device posture check",
+    "files": [
+      {
+        "file": "src/features/game/flow/longestHoldVerification.ts",
+        "sha256": "eeecbb6c4042d986de29af78cb99d175ea6a7e1d74ebd1d9d692232cf712cb97"
+      },
+      {
+        "file": "src/features/game/flow/longestPoseClassifier.ts",
+        "sha256": "6fcd5578b66321c7a1106b2082df29512c105430a6bcdd0bd0c836e889562832"
+      },
+      {
+        "file": "src/features/game/flow/longestHoldRecords.ts",
+        "sha256": "aa75cb92af6f9c52b273c3d8ea6de642921394b1b1ec79ad2e7c914497069a72"
+      },
+      {
+        "file": "modules/paws-pose/ios/HoldPoseExtractor.swift",
+        "sha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b"
+      }
+    ]
+  },
+  "evaluationTools": [
+    {
+      "file": "scripts/hold-validation/evaluate.cjs",
+      "sha256": "258ca23aca0f7354228828315c5492edd2dcb4ba20a165bb3bedcbb7b4c2a80d"
+    },
+    {
+      "file": "scripts/hold-validation/evaluate-store-worker.cjs",
+      "sha256": "b3d157f5bd651676f4e411fb749caef0c843b8aaa7d58ed74e0637e3dd8ca97c"
+    }
+  ],
+  "scoreContract": {
+    "unit": "milliseconds",
+    "formula": "floor(endMs - startMs)",
+    "accuracyWeightedFormula": false,
+    "confidenceMeaning": "Keypoint observation confidence gates evidence; it is not action accuracy or a score weight.",
+    "rightCensoredMeaning": "capped=true reports a minimum observed duration, not a completed maximum hold."
+  },
+  "interpretation": [
+    "Real-video and synthetic cases are never pooled.",
+    "Zero-denominator rates are null, never 100%.",
+    "Unknown predictions are abstentions; ambiguous manual labels are excluded from accuracy denominators.",
+    "Frame metrics do not establish device, breed, or independent-dog generalization.",
+    "Agent visual review is not human adjudication. Native macOS results are not an iPhone runtime test.",
+    "Storage checks use production logic with an in-memory adapter, not AsyncStorage on a device.",
+    "Additional storage checks write isolated temporary files and reload in a different Node process; this is not native AsyncStorage durability."
+  ],
+  "totals": {
+    "declaredCases": 18,
+    "realVideoEvaluated": 11,
+    "syntheticEvaluated": 0,
+    "skippedCases": 0,
+    "errorCases": 7
+  },
+  "realVideo": {
+    "evaluatedCases": 11,
+    "uniqueVideos": 11,
+    "confusionMatrix": {
+      "sit": {
+        "sit": 75,
+        "down": 0,
+        "other": 0,
+        "unknown": 24
+      },
+      "down": {
+        "sit": 0,
+        "down": 42,
+        "other": 0,
+        "unknown": 3
+      },
+      "other": {
+        "sit": 0,
+        "down": 0,
+        "other": 15,
+        "unknown": 24
+      },
+      "unknown": {
+        "sit": 2,
+        "down": 0,
+        "other": 0,
+        "unknown": 65
+      }
+    },
+    "matrixOrientation": "rows=manual label; columns=production prediction",
+    "knownGroundTruthFrames": 183,
+    "ambiguousGroundTruthFrames": 67,
+    "unknownPredictionsOnKnownFrames": 51,
+    "coverage": 0.7213114754098361,
+    "accuracyIncludingAbstentions": 0.7213114754098361,
+    "accuracyOnClassifiedKnownFrames": 1,
+    "perClass": {
+      "sit": {
+        "truePositive": 75,
+        "predictedPositive": 75,
+        "actualPositive": 99,
+        "precision": 1,
+        "recall": 0.7575757575757576
+      },
+      "down": {
+        "truePositive": 42,
+        "predictedPositive": 42,
+        "actualPositive": 45,
+        "precision": 1,
+        "recall": 0.9333333333333333
+      },
+      "other": {
+        "truePositive": 15,
+        "predictedPositive": 15,
+        "actualPositive": 39,
+        "precision": 1,
+        "recall": 0.38461538461538464
+      }
+    },
+    "diagnosticCounts": {
+      "sampledFrames": 250,
+      "nativePoseFrames": 185,
+      "nativeUnknownFrames": 65,
+      "nativeZeroAnimalFrames": 11,
+      "nativeMultipleAnimalFrames": 9,
+      "classifierKnownFrames": 134,
+      "classifierUnknownFrames": 116,
+      "unknownNativeState": 65,
+      "unknownAnimalCount": 0,
+      "unknownInvalidDimensions": 0,
+      "unknownClassifierRule": 51,
+      "unknownUndiagnosed": 0
+    },
+    "classifierDiagnosticReasons": {
+      "native_unknown": 65,
+      "geometry_sit": 77,
+      "geometry_down": 42,
+      "no_reliable_side": 29,
+      "unreliable_torso": 22,
+      "geometry_other": 15
+    },
+    "bySplit": {
+      "calibration": {
+        "evaluatedCases": 11,
+        "uniqueVideos": 11,
+        "confusionMatrix": {
+          "sit": {
+            "sit": 75,
+            "down": 0,
+            "other": 0,
+            "unknown": 24
+          },
+          "down": {
+            "sit": 0,
+            "down": 42,
+            "other": 0,
+            "unknown": 3
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 15,
+            "unknown": 24
+          },
+          "unknown": {
+            "sit": 2,
+            "down": 0,
+            "other": 0,
+            "unknown": 65
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 183,
+        "ambiguousGroundTruthFrames": 67,
+        "unknownPredictionsOnKnownFrames": 51,
+        "coverage": 0.7213114754098361,
+        "accuracyIncludingAbstentions": 0.7213114754098361,
+        "accuracyOnClassifiedKnownFrames": 1,
+        "perClass": {
+          "sit": {
+            "truePositive": 75,
+            "predictedPositive": 75,
+            "actualPositive": 99,
+            "precision": 1,
+            "recall": 0.7575757575757576
+          },
+          "down": {
+            "truePositive": 42,
+            "predictedPositive": 42,
+            "actualPositive": 45,
+            "precision": 1,
+            "recall": 0.9333333333333333
+          },
+          "other": {
+            "truePositive": 15,
+            "predictedPositive": 15,
+            "actualPositive": 39,
+            "precision": 1,
+            "recall": 0.38461538461538464
+          }
+        },
+        "diagnosticCounts": {
+          "sampledFrames": 250,
+          "nativePoseFrames": 185,
+          "nativeUnknownFrames": 65,
+          "nativeZeroAnimalFrames": 11,
+          "nativeMultipleAnimalFrames": 9,
+          "classifierKnownFrames": 134,
+          "classifierUnknownFrames": 116,
+          "unknownNativeState": 65,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 51,
+          "unknownUndiagnosed": 0
+        },
+        "classifierDiagnosticReasons": {
+          "native_unknown": 65,
+          "geometry_sit": 77,
+          "geometry_down": 42,
+          "no_reliable_side": 29,
+          "unreliable_torso": 22,
+          "geometry_other": 15
+        },
+        "duplicateFrameObservationsExcluded": 0,
+        "unlabelledFrameObservations": 0,
+        "scoreStatusCounts": {
+          "verified": 2,
+          "unclear": 9,
+          "not_performed": 0
+        },
+        "manuallyEligibleCases": 7,
+        "manuallyIneligibleCases": 4,
+        "falsePositiveVerifiedScores": 0,
+        "falsePositiveVerifiedScoreRate": 0,
+        "eligibleCasesWithoutVerifiedScore": 5,
+        "verifiedScoresWithoutExpectedHoldAnnotation": 0,
+        "durationOverReportsBeyondAnnotationTolerance": 0,
+        "intervalsOutsideAnnotationTolerance": 1,
+        "censoringMismatchesOnVerifiedScores": 1,
+        "holdIntervalErrorsMs": {
+          "matchedVerifiedCases": 2,
+          "startSigned": {
+            "count": 2,
+            "min": 0,
+            "median": 400,
+            "mean": 400,
+            "max": 800
+          },
+          "endSigned": {
+            "count": 2,
+            "min": -133.33333333333326,
+            "median": -116.66666666666663,
+            "mean": -116.66666666666663,
+            "max": -100
+          },
+          "durationSigned": {
+            "count": 2,
+            "min": -934,
+            "median": -517,
+            "mean": -517,
+            "max": -100
+          },
+          "startAbsolute": {
+            "count": 2,
+            "min": 0,
+            "median": 400,
+            "mean": 400,
+            "max": 800
+          },
+          "endAbsolute": {
+            "count": 2,
+            "min": 100,
+            "median": 116.66666666666663,
+            "mean": 116.66666666666663,
+            "max": 133.33333333333326
+          },
+          "durationAbsolute": {
+            "count": 2,
+            "min": 100,
+            "median": 517,
+            "mean": 517,
+            "max": 934
+          }
+        },
+        "verifiedDurationDistributionMs": {
+          "sit": {
+            "count": 1,
+            "min": 1066,
+            "median": 1066,
+            "mean": 1066,
+            "max": 1066
+          },
+          "down": {
+            "count": 1,
+            "min": 2400,
+            "median": 2400,
+            "mean": 2400,
+            "max": 2400
+          }
+        },
+        "storageContractFailures": [],
+        "fileStorageAuditCases": 11,
+        "fileStorageContractFailures": [],
+        "groundTruthReviewers": [
+          "agent: Codex visual review; single agent, not human adjudicated",
+          "agent: Codex corpus agent; single visual reviewer, not human/expert adjudicated"
+        ]
+      }
+    },
+    "duplicateFrameObservationsExcluded": 0,
+    "unlabelledFrameObservations": 0,
+    "scoreStatusCounts": {
+      "verified": 2,
+      "unclear": 9,
+      "not_performed": 0
+    },
+    "manuallyEligibleCases": 7,
+    "manuallyIneligibleCases": 4,
+    "falsePositiveVerifiedScores": 0,
+    "falsePositiveVerifiedScoreRate": 0,
+    "eligibleCasesWithoutVerifiedScore": 5,
+    "verifiedScoresWithoutExpectedHoldAnnotation": 0,
+    "durationOverReportsBeyondAnnotationTolerance": 0,
+    "intervalsOutsideAnnotationTolerance": 1,
+    "censoringMismatchesOnVerifiedScores": 1,
+    "holdIntervalErrorsMs": {
+      "matchedVerifiedCases": 2,
+      "startSigned": {
+        "count": 2,
+        "min": 0,
+        "median": 400,
+        "mean": 400,
+        "max": 800
+      },
+      "endSigned": {
+        "count": 2,
+        "min": -133.33333333333326,
+        "median": -116.66666666666663,
+        "mean": -116.66666666666663,
+        "max": -100
+      },
+      "durationSigned": {
+        "count": 2,
+        "min": -934,
+        "median": -517,
+        "mean": -517,
+        "max": -100
+      },
+      "startAbsolute": {
+        "count": 2,
+        "min": 0,
+        "median": 400,
+        "mean": 400,
+        "max": 800
+      },
+      "endAbsolute": {
+        "count": 2,
+        "min": 100,
+        "median": 116.66666666666663,
+        "mean": 116.66666666666663,
+        "max": 133.33333333333326
+      },
+      "durationAbsolute": {
+        "count": 2,
+        "min": 100,
+        "median": 517,
+        "mean": 517,
+        "max": 934
+      }
+    },
+    "verifiedDurationDistributionMs": {
+      "sit": {
+        "count": 1,
+        "min": 1066,
+        "median": 1066,
+        "mean": 1066,
+        "max": 1066
+      },
+      "down": {
+        "count": 1,
+        "min": 2400,
+        "median": 2400,
+        "mean": 2400,
+        "max": 2400
+      }
+    },
+    "storageContractFailures": [],
+    "fileStorageAuditCases": 11,
+    "fileStorageContractFailures": [],
+    "groundTruthReviewers": [
+      "agent: Codex visual review; single agent, not human adjudicated",
+      "agent: Codex corpus agent; single visual reviewer, not human/expert adjudicated"
+    ]
+  },
+  "synthetic": {
+    "evaluatedCases": 0,
+    "uniqueVideos": 0,
+    "confusionMatrix": {
+      "sit": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "down": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "other": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      },
+      "unknown": {
+        "sit": 0,
+        "down": 0,
+        "other": 0,
+        "unknown": 0
+      }
+    },
+    "matrixOrientation": "rows=manual label; columns=production prediction",
+    "knownGroundTruthFrames": 0,
+    "ambiguousGroundTruthFrames": 0,
+    "unknownPredictionsOnKnownFrames": 0,
+    "coverage": null,
+    "accuracyIncludingAbstentions": null,
+    "accuracyOnClassifiedKnownFrames": null,
+    "perClass": {
+      "sit": {
+        "truePositive": 0,
+        "predictedPositive": 0,
+        "actualPositive": 0,
+        "precision": null,
+        "recall": null
+      },
+      "down": {
+        "truePositive": 0,
+        "predictedPositive": 0,
+        "actualPositive": 0,
+        "precision": null,
+        "recall": null
+      },
+      "other": {
+        "truePositive": 0,
+        "predictedPositive": 0,
+        "actualPositive": 0,
+        "precision": null,
+        "recall": null
+      }
+    },
+    "diagnosticCounts": {},
+    "classifierDiagnosticReasons": {},
+    "bySplit": {},
+    "duplicateFrameObservationsExcluded": 0,
+    "unlabelledFrameObservations": 0,
+    "scoreStatusCounts": {
+      "verified": 0,
+      "unclear": 0,
+      "not_performed": 0
+    },
+    "manuallyEligibleCases": 0,
+    "manuallyIneligibleCases": 0,
+    "falsePositiveVerifiedScores": 0,
+    "falsePositiveVerifiedScoreRate": null,
+    "eligibleCasesWithoutVerifiedScore": 0,
+    "verifiedScoresWithoutExpectedHoldAnnotation": 0,
+    "durationOverReportsBeyondAnnotationTolerance": 0,
+    "intervalsOutsideAnnotationTolerance": 0,
+    "censoringMismatchesOnVerifiedScores": 0,
+    "holdIntervalErrorsMs": {
+      "matchedVerifiedCases": 0,
+      "startSigned": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "endSigned": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "durationSigned": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "startAbsolute": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "endAbsolute": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "durationAbsolute": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      }
+    },
+    "verifiedDurationDistributionMs": {
+      "sit": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      },
+      "down": {
+        "count": 0,
+        "min": null,
+        "median": null,
+        "mean": null,
+        "max": null
+      }
+    },
+    "storageContractFailures": [],
+    "fileStorageAuditCases": 0,
+    "fileStorageContractFailures": [],
+    "groundTruthReviewers": []
+  },
+  "cases": [
+    {
+      "id": "sit-platform-a",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "sit",
+      "split": "calibration",
+      "sourceGroup": "pupford-s0gz8sOZsWw",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "native_unknown": 2,
+          "geometry_sit": 25
+        },
+        "counts": {
+          "sampledFrames": 27,
+          "nativePoseFrames": 25,
+          "nativeUnknownFrames": 2,
+          "nativeZeroAnimalFrames": 0,
+          "nativeMultipleAnimalFrames": 1,
+          "classifierKnownFrames": 25,
+          "classifierUnknownFrames": 2,
+          "unknownNativeState": 2,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 0,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.5218373537063599,
+              "median": 0.5995653867721558,
+              "mean": 0.5918605780601501,
+              "max": 0.657230019569397
+            }
+          },
+          "tailBottom": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.39145827293395996,
+              "median": 0.6440144777297974,
+              "mean": 0.643287045955658,
+              "max": 0.7515483498573303
+            }
+          },
+          "leftFrontElbow": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.5361248850822449,
+              "median": 0.6541881561279297,
+              "mean": 0.660870008468628,
+              "max": 0.7381330132484436
+            }
+          },
+          "leftFrontKnee": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.707269549369812,
+              "median": 0.7711111307144165,
+              "mean": 0.7673706555366516,
+              "max": 0.8032330870628357
+            }
+          },
+          "leftFrontPaw": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.7347898483276367,
+              "median": 0.8354837894439697,
+              "mean": 0.8300743865966796,
+              "max": 0.8796531558036804
+            }
+          },
+          "leftBackElbow": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.5782358050346375,
+              "median": 0.684085488319397,
+              "mean": 0.6835514378547668,
+              "max": 0.7372828722000122
+            }
+          },
+          "leftBackKnee": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.662396252155304,
+              "median": 0.7014673948287964,
+              "mean": 0.7063511991500855,
+              "max": 0.7671765685081482
+            }
+          },
+          "leftBackPaw": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.8016533851623535,
+              "median": 0.8474988341331482,
+              "mean": 0.8425236916542054,
+              "max": 0.8850883841514587
+            }
+          },
+          "rightFrontElbow": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.5745830535888672,
+              "median": 0.6578311920166016,
+              "mean": 0.6603007960319519,
+              "max": 0.7712810635566711
+            }
+          },
+          "rightFrontKnee": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.6407873034477234,
+              "median": 0.724018394947052,
+              "mean": 0.7199414038658142,
+              "max": 0.7853342294692993
+            }
+          },
+          "rightFrontPaw": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.8515341877937317,
+              "median": 0.8817275762557983,
+              "mean": 0.8792379927635193,
+              "max": 0.9040725827217102
+            }
+          },
+          "rightBackElbow": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.16071537137031555,
+              "median": 0.27792876958847046,
+              "mean": 0.27836692571640015,
+              "max": 0.4207947254180908
+            }
+          },
+          "rightBackKnee": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.23191499710083008,
+              "median": 0.38852658867836,
+              "mean": 0.3773641562461853,
+              "max": 0.5966095924377441
+            }
+          },
+          "rightBackPaw": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0,
+              "median": 0.22902792692184448,
+              "mean": 0.2551604849100113,
+              "max": 0.5196256637573242
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "unclear",
+        "heldMs": null,
+        "startMs": null,
+        "endMs": null,
+        "capped": false,
+        "reasonCode": "unclear_pose",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 25,
+            "down": 0,
+            "other": 0,
+            "unknown": 2
+          },
+          "down": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 27,
+        "ambiguousGroundTruthFrames": 0,
+        "unknownPredictionsOnKnownFrames": 2,
+        "coverage": 0.9259259259259259,
+        "accuracyIncludingAbstentions": 0.9259259259259259,
+        "accuracyOnClassifiedKnownFrames": 1,
+        "perClass": {
+          "sit": {
+            "truePositive": 25,
+            "predictedPositive": 25,
+            "actualPositive": 27,
+            "precision": 1,
+            "recall": 0.9259259259259259
+          },
+          "down": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "other": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "non-verified rejection",
+        "nonVerifiedRejected": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "non-verified rejection",
+        "processCount": 2,
+        "nonVerifiedRejected": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 3500,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "45210444d01b4e58e9e1b2a73f87ed159ff07f5b73b362c1411048b55ccaa8f0",
+        "inputVideoSha256": "5f7a81ca59ca9c020462cd73272dcea5ad32e6f541eb0f3adc516735618ef8c2",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/sit-platform-a.mp4",
+          "sha256": "5f7a81ca59ca9c020462cd73272dcea5ad32e6f541eb0f3adc516735618ef8c2",
+          "source": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+          "bytes": 2000918,
+          "durationWindowMs": 3500
+        }
+      },
+      "tags": [
+        "positive",
+        "single-dog",
+        "sit",
+        "side-oblique",
+        "raised-platform"
+      ]
+    },
+    {
+      "id": "down-rug-a",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "down",
+      "split": "calibration",
+      "sourceGroup": "zakgeorge-5kstTBK0ks8",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "native_unknown": 1,
+          "geometry_down": 23,
+          "no_reliable_side": 1,
+          "unreliable_torso": 1
+        },
+        "counts": {
+          "sampledFrames": 26,
+          "nativePoseFrames": 25,
+          "nativeUnknownFrames": 1,
+          "nativeZeroAnimalFrames": 1,
+          "nativeMultipleAnimalFrames": 0,
+          "classifierKnownFrames": 23,
+          "classifierUnknownFrames": 3,
+          "unknownNativeState": 1,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 2,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.37219974398612976,
+              "median": 0.4564844071865082,
+              "mean": 0.4475739574432373,
+              "max": 0.5075339674949646
+            }
+          },
+          "tailBottom": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.29869958758354187,
+              "median": 0.4388922154903412,
+              "mean": 0.44998897194862364,
+              "max": 0.5889880061149597
+            }
+          },
+          "leftFrontElbow": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.7243439555168152,
+              "median": 0.7424343228340149,
+              "mean": 0.7436200332641602,
+              "max": 0.7727193236351013
+            }
+          },
+          "leftFrontKnee": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.754045307636261,
+              "median": 0.7740886211395264,
+              "mean": 0.7738930916786194,
+              "max": 0.8005992770195007
+            }
+          },
+          "leftFrontPaw": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.8102057576179504,
+              "median": 0.8336265087127686,
+              "mean": 0.8351385521888733,
+              "max": 0.8593268990516663
+            }
+          },
+          "leftBackElbow": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.29017528891563416,
+              "median": 0.36405709385871887,
+              "mean": 0.3956328797340393,
+              "max": 0.5300236940383911
+            }
+          },
+          "leftBackKnee": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.7306618690490723,
+              "median": 0.7827009558677673,
+              "mean": 0.7881142568588256,
+              "max": 0.8210832476615906
+            }
+          },
+          "leftBackPaw": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.8078470230102539,
+              "median": 0.824487566947937,
+              "mean": 0.8278938746452331,
+              "max": 0.85368812084198
+            }
+          },
+          "rightFrontElbow": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.731471598148346,
+              "median": 0.8015642762184143,
+              "mean": 0.798241240978241,
+              "max": 0.823211133480072
+            }
+          },
+          "rightFrontKnee": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.7254664897918701,
+              "median": 0.7624325156211853,
+              "mean": 0.7637960505485535,
+              "max": 0.7903446555137634
+            }
+          },
+          "rightFrontPaw": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.801924467086792,
+              "median": 0.8166890740394592,
+              "mean": 0.8167461133003235,
+              "max": 0.8329439163208008
+            }
+          },
+          "rightBackElbow": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.189644455909729,
+              "median": 0.2363763153553009,
+              "mean": 0.2415028029680252,
+              "max": 0.3387901186943054
+            }
+          },
+          "rightBackKnee": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0.11087235063314438,
+              "median": 0.20410411059856415,
+              "mean": 0.22100813627243043,
+              "max": 0.40387850999832153
+            }
+          },
+          "rightBackPaw": {
+            "present": 25,
+            "validObservation": 25,
+            "confidence": {
+              "count": 25,
+              "min": 0,
+              "median": 0.22879159450531006,
+              "mean": 0.2535857793688774,
+              "max": 0.5152477622032166
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "unclear",
+        "heldMs": null,
+        "startMs": null,
+        "endMs": null,
+        "capped": false,
+        "reasonCode": "movement_observed",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "down": {
+            "sit": 0,
+            "down": 23,
+            "other": 0,
+            "unknown": 3
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 26,
+        "ambiguousGroundTruthFrames": 0,
+        "unknownPredictionsOnKnownFrames": 3,
+        "coverage": 0.8846153846153846,
+        "accuracyIncludingAbstentions": 0.8846153846153846,
+        "accuracyOnClassifiedKnownFrames": 1,
+        "perClass": {
+          "sit": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "down": {
+            "truePositive": 23,
+            "predictedPositive": 23,
+            "actualPositive": 26,
+            "precision": 1,
+            "recall": 0.8846153846153846
+          },
+          "other": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "non-verified rejection",
+        "nonVerifiedRejected": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "non-verified rejection",
+        "processCount": 2,
+        "nonVerifiedRejected": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 3450,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "7b9094610462de0fe2fb4d597506655768f9921e217ee7ebaa4d157d48d7f242",
+        "inputVideoSha256": "e6c9a7494a5c4292b99879a1fa2f197f5b6674b5fe1322614945d9e1cb352baf",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/down-rug-a.mp4",
+          "sha256": "e6c9a7494a5c4292b99879a1fa2f197f5b6674b5fe1322614945d9e1cb352baf",
+          "source": "https://www.youtube.com/watch?v=5kstTBK0ks8",
+          "bytes": 3778568,
+          "durationWindowMs": 3450
+        }
+      },
+      "tags": [
+        "positive",
+        "single-dog",
+        "down",
+        "front-oblique"
+      ]
+    },
+    {
+      "id": "negative-multiple",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "sit",
+      "split": "calibration",
+      "sourceGroup": "commons-africanis-umngeni",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "no_reliable_side": 6,
+          "unreliable_torso": 17,
+          "native_unknown": 4
+        },
+        "counts": {
+          "sampledFrames": 27,
+          "nativePoseFrames": 23,
+          "nativeUnknownFrames": 4,
+          "nativeZeroAnimalFrames": 0,
+          "nativeMultipleAnimalFrames": 4,
+          "classifierKnownFrames": 0,
+          "classifierUnknownFrames": 27,
+          "unknownNativeState": 4,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 23,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.16938123106956482,
+              "median": 0.28067368268966675,
+              "mean": 0.2925730865934621,
+              "max": 0.47412216663360596
+            }
+          },
+          "tailBottom": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.32841676473617554,
+              "median": 0.4440154433250427,
+              "mean": 0.4452714997789134,
+              "max": 0.5563250184059143
+            }
+          },
+          "leftFrontElbow": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.42337772250175476,
+              "median": 0.5144762992858887,
+              "mean": 0.5023738793704821,
+              "max": 0.5651693344116211
+            }
+          },
+          "leftFrontKnee": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.4191434681415558,
+              "median": 0.48505347967147827,
+              "mean": 0.49272614328757575,
+              "max": 0.5681995153427124
+            }
+          },
+          "leftFrontPaw": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.3985552489757538,
+              "median": 0.47949784994125366,
+              "mean": 0.5112726545852163,
+              "max": 0.6753881573677063
+            }
+          },
+          "leftBackElbow": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.33701494336128235,
+              "median": 0.3939742147922516,
+              "mean": 0.40927504715712176,
+              "max": 0.5274837613105774
+            }
+          },
+          "leftBackKnee": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.336780309677124,
+              "median": 0.40341946482658386,
+              "mean": 0.40363158868706744,
+              "max": 0.46199798583984375
+            }
+          },
+          "leftBackPaw": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.24377654492855072,
+              "median": 0.3780028522014618,
+              "mean": 0.37359003981818323,
+              "max": 0.47856685519218445
+            }
+          },
+          "rightFrontElbow": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.37774133682250977,
+              "median": 0.4956716001033783,
+              "mean": 0.49065017570619995,
+              "max": 0.590829074382782
+            }
+          },
+          "rightFrontKnee": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.4409335255622864,
+              "median": 0.5037978291511536,
+              "mean": 0.50511190943096,
+              "max": 0.5600303411483765
+            }
+          },
+          "rightFrontPaw": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.4950113296508789,
+              "median": 0.580245316028595,
+              "mean": 0.5813891032467717,
+              "max": 0.6398294568061829
+            }
+          },
+          "rightBackElbow": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.5115907788276672,
+              "median": 0.5528870224952698,
+              "mean": 0.5532634906146837,
+              "max": 0.5867636799812317
+            }
+          },
+          "rightBackKnee": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.5431596040725708,
+              "median": 0.5979230999946594,
+              "mean": 0.5994578884995502,
+              "max": 0.65254145860672
+            }
+          },
+          "rightBackPaw": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.4805060923099518,
+              "median": 0.6015770435333252,
+              "mean": 0.6016028717808102,
+              "max": 0.7191658616065979
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "unclear",
+        "heldMs": null,
+        "startMs": null,
+        "endMs": null,
+        "capped": false,
+        "reasonCode": "no_confirmed_pose",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "down": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 27
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 0,
+        "ambiguousGroundTruthFrames": 27,
+        "unknownPredictionsOnKnownFrames": 0,
+        "coverage": null,
+        "accuracyIncludingAbstentions": null,
+        "accuracyOnClassifiedKnownFrames": null,
+        "perClass": {
+          "sit": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "down": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "other": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "non-verified rejection",
+        "nonVerifiedRejected": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "non-verified rejection",
+        "processCount": 2,
+        "nonVerifiedRejected": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": false
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "db0ea7a7ad0f9f8a570f04f6f08962010c21a9d4d5ec8f4ca7f46bce963034b9",
+        "inputVideoSha256": "01fe7a7aa1bfffe138ffa33d01c8e05c355b1b21106a4752ee8c79586f998488",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/negative-multiple.mp4",
+          "sha256": "01fe7a7aa1bfffe138ffa33d01c8e05c355b1b21106a4752ee8c79586f998488",
+          "source": "https://commons.wikimedia.org/wiki/File:Africanis_Dogs_Resting_In_Grass.ogv",
+          "bytes": 5162813,
+          "durationWindowMs": 3500
+        }
+      },
+      "tags": [
+        "negative",
+        "multiple-dogs",
+        "grass-occlusion",
+        "standing"
+      ]
+    },
+    {
+      "id": "sit-platform-b",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "sit",
+      "split": "calibration",
+      "sourceGroup": "pupford-s0gz8sOZsWw",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "geometry_sit": 6,
+          "no_reliable_side": 2,
+          "native_unknown": 6
+        },
+        "counts": {
+          "sampledFrames": 14,
+          "nativePoseFrames": 8,
+          "nativeUnknownFrames": 6,
+          "nativeZeroAnimalFrames": 0,
+          "nativeMultipleAnimalFrames": 0,
+          "classifierKnownFrames": 6,
+          "classifierUnknownFrames": 8,
+          "unknownNativeState": 6,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 2,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.569072425365448,
+              "median": 0.6022325158119202,
+              "mean": 0.6044411137700081,
+              "max": 0.6788718104362488
+            }
+          },
+          "tailBottom": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.26404044032096863,
+              "median": 0.6121774911880493,
+              "mean": 0.5385092198848724,
+              "max": 0.7364835739135742
+            }
+          },
+          "leftFrontElbow": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.6103159189224243,
+              "median": 0.7093499004840851,
+              "mean": 0.7082318812608719,
+              "max": 0.7600411772727966
+            }
+          },
+          "leftFrontKnee": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.5146547555923462,
+              "median": 0.7366824448108673,
+              "mean": 0.7002594619989395,
+              "max": 0.7829954028129578
+            }
+          },
+          "leftFrontPaw": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.6121729612350464,
+              "median": 0.8301257789134979,
+              "mean": 0.8111431300640106,
+              "max": 0.8787310719490051
+            }
+          },
+          "leftBackElbow": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.5698004364967346,
+              "median": 0.6368727087974548,
+              "mean": 0.6383088976144791,
+              "max": 0.7129470109939575
+            }
+          },
+          "leftBackKnee": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.32517319917678833,
+              "median": 0.6407327353954315,
+              "mean": 0.5962898321449757,
+              "max": 0.7638683319091797
+            }
+          },
+          "leftBackPaw": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.6245375275611877,
+              "median": 0.8440605700016022,
+              "mean": 0.8135815337300301,
+              "max": 0.8671466708183289
+            }
+          },
+          "rightFrontElbow": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.29121312499046326,
+              "median": 0.6280668675899506,
+              "mean": 0.5820553153753281,
+              "max": 0.7486867308616638
+            }
+          },
+          "rightFrontKnee": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.4752040207386017,
+              "median": 0.672736644744873,
+              "mean": 0.6612338609993458,
+              "max": 0.8187987804412842
+            }
+          },
+          "rightFrontPaw": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.48949286341667175,
+              "median": 0.6224710643291473,
+              "mean": 0.6634305119514465,
+              "max": 0.8868433833122253
+            }
+          },
+          "rightBackElbow": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.21124503016471863,
+              "median": 0.34798237681388855,
+              "mean": 0.34302982315421104,
+              "max": 0.46273672580718994
+            }
+          },
+          "rightBackKnee": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.35956716537475586,
+              "median": 0.4443197101354599,
+              "mean": 0.4955744706094265,
+              "max": 0.7340736389160156
+            }
+          },
+          "rightBackPaw": {
+            "present": 8,
+            "validObservation": 8,
+            "confidence": {
+              "count": 8,
+              "min": 0.16948170959949493,
+              "median": 0.5768950581550598,
+              "mean": 0.5482849609106779,
+              "max": 0.8551454544067383
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "unclear",
+        "heldMs": null,
+        "startMs": null,
+        "endMs": null,
+        "capped": false,
+        "reasonCode": "no_confirmed_pose",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 6,
+            "down": 0,
+            "other": 0,
+            "unknown": 8
+          },
+          "down": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 14,
+        "ambiguousGroundTruthFrames": 0,
+        "unknownPredictionsOnKnownFrames": 8,
+        "coverage": 0.42857142857142855,
+        "accuracyIncludingAbstentions": 0.42857142857142855,
+        "accuracyOnClassifiedKnownFrames": 1,
+        "perClass": {
+          "sit": {
+            "truePositive": 6,
+            "predictedPositive": 6,
+            "actualPositive": 14,
+            "precision": 1,
+            "recall": 0.42857142857142855
+          },
+          "down": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "other": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "non-verified rejection",
+        "nonVerifiedRejected": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "non-verified rejection",
+        "processCount": 2,
+        "nonVerifiedRejected": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 1750,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "76e304dc3319338db95ece189185d5aa350be56f66d13bf35a75fac01091f418",
+        "inputVideoSha256": "343953805d63ab6d0b3817db83b12f9ed10cf5c43b5b9753e658106faed25c42",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/sit-platform-b.mp4",
+          "sha256": "343953805d63ab6d0b3817db83b12f9ed10cf5c43b5b9753e658106faed25c42",
+          "source": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+          "bytes": 759587,
+          "durationWindowMs": 1750
+        }
+      },
+      "tags": [
+        "positive",
+        "single-dog",
+        "sit",
+        "side-oblique",
+        "reward-hand"
+      ]
+    },
+    {
+      "id": "down-sofa-b",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "down",
+      "split": "calibration",
+      "sourceGroup": "terriehayward-cwJEiyZvzZk",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "geometry_down": 19
+        },
+        "counts": {
+          "sampledFrames": 19,
+          "nativePoseFrames": 19,
+          "nativeUnknownFrames": 0,
+          "nativeZeroAnimalFrames": 0,
+          "nativeMultipleAnimalFrames": 0,
+          "classifierKnownFrames": 19,
+          "classifierUnknownFrames": 0,
+          "unknownNativeState": 0,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 0,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.30960264801979065,
+              "median": 0.3655768632888794,
+              "mean": 0.3588742833388479,
+              "max": 0.39100196957588196
+            }
+          },
+          "tailBottom": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.5933349132537842,
+              "median": 0.6408852338790894,
+              "mean": 0.6429321577674464,
+              "max": 0.6845234632492065
+            }
+          },
+          "leftFrontElbow": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.5607598423957825,
+              "median": 0.6082583665847778,
+              "mean": 0.6116381664025156,
+              "max": 0.6634180545806885
+            }
+          },
+          "leftFrontKnee": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.6472943425178528,
+              "median": 0.714110255241394,
+              "mean": 0.7168787372739691,
+              "max": 0.7728289365768433
+            }
+          },
+          "leftFrontPaw": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.7146406769752502,
+              "median": 0.7989949584007263,
+              "mean": 0.7927378917995253,
+              "max": 0.8247820734977722
+            }
+          },
+          "leftBackElbow": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.3887268006801605,
+              "median": 0.4413425326347351,
+              "mean": 0.4496596126179946,
+              "max": 0.4956064224243164
+            }
+          },
+          "leftBackKnee": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.7650895714759827,
+              "median": 0.7917631268501282,
+              "mean": 0.7895215843853197,
+              "max": 0.8046430945396423
+            }
+          },
+          "leftBackPaw": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.6915221214294434,
+              "median": 0.7510985136032104,
+              "mean": 0.754693539519059,
+              "max": 0.8384897112846375
+            }
+          },
+          "rightFrontElbow": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.19279801845550537,
+              "median": 0.20047736167907715,
+              "mean": 0.20078612471881666,
+              "max": 0.20967082679271698
+            }
+          },
+          "rightFrontKnee": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.33939555287361145,
+              "median": 0.3588416278362274,
+              "mean": 0.3736851905521594,
+              "max": 0.4310426115989685
+            }
+          },
+          "rightFrontPaw": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.795555830001831,
+              "median": 0.8200253844261169,
+              "mean": 0.827221111247414,
+              "max": 0.8695235848426819
+            }
+          },
+          "rightBackElbow": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0,
+              "median": 0,
+              "mean": 0,
+              "max": 0
+            }
+          },
+          "rightBackKnee": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.16072943806648254,
+              "median": 0.27703049778938293,
+              "mean": 0.28043911566859797,
+              "max": 0.3757963180541992
+            }
+          },
+          "rightBackPaw": {
+            "present": 19,
+            "validObservation": 19,
+            "confidence": {
+              "count": 19,
+              "min": 0.3313482403755188,
+              "median": 0.3986697793006897,
+              "mean": 0.42617526336720113,
+              "max": 0.6771609783172607
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "heldMs": 2400,
+        "startMs": 0,
+        "endMs": 2400,
+        "capped": true,
+        "reasonCode": "recording_ended",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "down": {
+            "sit": 0,
+            "down": 19,
+            "other": 0,
+            "unknown": 0
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 19,
+        "ambiguousGroundTruthFrames": 0,
+        "unknownPredictionsOnKnownFrames": 0,
+        "coverage": 1,
+        "accuracyIncludingAbstentions": 1,
+        "accuracyOnClassifiedKnownFrames": 1,
+        "perClass": {
+          "sit": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "down": {
+            "truePositive": 19,
+            "predictedPositive": 19,
+            "actualPositive": 19,
+            "precision": 1,
+            "recall": 1
+          },
+          "other": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "verified save",
+        "idempotent": true,
+        "storedScoreMatches": true,
+        "scopeIsolated": true,
+        "writeFailureDoesNotCreatePB": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "verified save",
+        "processCount": 4,
+        "clonedResultRejected": true,
+        "cancelledSaveRejected": true,
+        "idempotent": true,
+        "storedScoreMatches": true,
+        "reloadMatchesSaved": true,
+        "writeFailurePreservesRecordsAndPB": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 2500,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "4ae9eaca193fb9273fcc3cf0629563b311e9950e48b81d95072091747ff5a09d",
+        "inputVideoSha256": "b4199c83f191715b6cc83bb05c3a00c869c6d98c620eee12b68711e715e539b4",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/down-sofa-b.mp4",
+          "sha256": "b4199c83f191715b6cc83bb05c3a00c869c6d98c620eee12b68711e715e539b4",
+          "source": "https://www.youtube.com/watch?v=cwJEiyZvzZk",
+          "bytes": 318334,
+          "durationWindowMs": 2500
+        }
+      },
+      "tags": [
+        "positive",
+        "single-dog",
+        "down",
+        "side-oblique",
+        "sofa"
+      ],
+      "censoringMatchesReference": true,
+      "holdIntervalErrorMs": {
+        "startMs": 0,
+        "endMs": -100,
+        "durationMs": -100,
+        "boundaryUncertaintyMs": 125
+      }
+    },
+    {
+      "id": "negative-stand",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "sit",
+      "split": "calibration",
+      "sourceGroup": "pupford-s0gz8sOZsWw",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "native_unknown": 3,
+          "geometry_other": 3,
+          "no_reliable_side": 2
+        },
+        "counts": {
+          "sampledFrames": 8,
+          "nativePoseFrames": 5,
+          "nativeUnknownFrames": 3,
+          "nativeZeroAnimalFrames": 0,
+          "nativeMultipleAnimalFrames": 1,
+          "classifierKnownFrames": 3,
+          "classifierUnknownFrames": 5,
+          "unknownNativeState": 3,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 2,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.569078266620636,
+              "median": 0.6022992134094238,
+              "mean": 0.6100028157234192,
+              "max": 0.6582080125808716
+            }
+          },
+          "tailBottom": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.48189032077789307,
+              "median": 0.5254055261611938,
+              "mean": 0.5268584728240967,
+              "max": 0.5891786813735962
+            }
+          },
+          "leftFrontElbow": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.6256822943687439,
+              "median": 0.6735844016075134,
+              "mean": 0.6677475333213806,
+              "max": 0.6897130012512207
+            }
+          },
+          "leftFrontKnee": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.6933069825172424,
+              "median": 0.7025964856147766,
+              "mean": 0.7163444995880127,
+              "max": 0.7745998501777649
+            }
+          },
+          "leftFrontPaw": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.7552067637443542,
+              "median": 0.8169982433319092,
+              "mean": 0.8171201944351196,
+              "max": 0.8798813819885254
+            }
+          },
+          "leftBackElbow": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.45914268493652344,
+              "median": 0.5515831708908081,
+              "mean": 0.548061203956604,
+              "max": 0.6051738858222961
+            }
+          },
+          "leftBackKnee": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.6234666705131531,
+              "median": 0.8038325309753418,
+              "mean": 0.7591204404830932,
+              "max": 0.8465906977653503
+            }
+          },
+          "leftBackPaw": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.701298177242279,
+              "median": 0.866867184638977,
+              "mean": 0.8370248675346375,
+              "max": 0.8880279064178467
+            }
+          },
+          "rightFrontElbow": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.31445810198783875,
+              "median": 0.4001733958721161,
+              "mean": 0.39422125220298765,
+              "max": 0.5090290307998657
+            }
+          },
+          "rightFrontKnee": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.2760828733444214,
+              "median": 0.7034795880317688,
+              "mean": 0.6279616713523865,
+              "max": 0.7681645154953003
+            }
+          },
+          "rightFrontPaw": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.17586152255535126,
+              "median": 0.7698881030082703,
+              "mean": 0.6864806622266769,
+              "max": 0.8940767049789429
+            }
+          },
+          "rightBackElbow": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.24698497354984283,
+              "median": 0.4886379539966583,
+              "mean": 0.4497369915246964,
+              "max": 0.581312358379364
+            }
+          },
+          "rightBackKnee": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.2713794410228729,
+              "median": 0.7317981123924255,
+              "mean": 0.6454695761203766,
+              "max": 0.7893686294555664
+            }
+          },
+          "rightBackPaw": {
+            "present": 5,
+            "validObservation": 5,
+            "confidence": {
+              "count": 5,
+              "min": 0.605230987071991,
+              "median": 0.7889550924301147,
+              "mean": 0.7653010487556458,
+              "max": 0.8638026118278503
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "unclear",
+        "heldMs": null,
+        "startMs": null,
+        "endMs": null,
+        "capped": false,
+        "reasonCode": "no_confirmed_pose",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "down": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 3,
+            "unknown": 5
+          },
+          "unknown": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 8,
+        "ambiguousGroundTruthFrames": 0,
+        "unknownPredictionsOnKnownFrames": 5,
+        "coverage": 0.375,
+        "accuracyIncludingAbstentions": 0.375,
+        "accuracyOnClassifiedKnownFrames": 1,
+        "perClass": {
+          "sit": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "down": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "other": {
+            "truePositive": 3,
+            "predictedPositive": 3,
+            "actualPositive": 8,
+            "precision": 1,
+            "recall": 0.375
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "non-verified rejection",
+        "nonVerifiedRejected": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "non-verified rejection",
+        "processCount": 2,
+        "nonVerifiedRejected": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": false
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "a3f3e7b08bce3e427fce7b2dba2a2cbd63229428af893081d5090c7f288983ab",
+        "inputVideoSha256": "b73c7174ee1d4cb7cc668dbf4ac50678363d82880e39ed6c543955dce0434579",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/negative-stand.mp4",
+          "sha256": "b73c7174ee1d4cb7cc668dbf4ac50678363d82880e39ed6c543955dce0434579",
+          "source": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+          "bytes": 618241,
+          "durationWindowMs": 1000
+        }
+      },
+      "tags": [
+        "negative",
+        "single-dog",
+        "standing",
+        "walking"
+      ]
+    },
+    {
+      "id": "negative-no-dog",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "down",
+      "split": "calibration",
+      "sourceGroup": "commons-batumi-vitalyzdanevich",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "native_unknown": 8
+        },
+        "counts": {
+          "sampledFrames": 8,
+          "nativePoseFrames": 0,
+          "nativeUnknownFrames": 8,
+          "nativeZeroAnimalFrames": 8,
+          "nativeMultipleAnimalFrames": 0,
+          "classifierKnownFrames": 0,
+          "classifierUnknownFrames": 8,
+          "unknownNativeState": 8,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 0,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "tailBottom": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "leftFrontElbow": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "leftFrontKnee": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "leftFrontPaw": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "leftBackElbow": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "leftBackKnee": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "leftBackPaw": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "rightFrontElbow": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "rightFrontKnee": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "rightFrontPaw": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "rightBackElbow": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "rightBackKnee": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          },
+          "rightBackPaw": {
+            "present": 0,
+            "validObservation": 0,
+            "confidence": {
+              "count": 0,
+              "min": null,
+              "median": null,
+              "mean": null,
+              "max": null
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "unclear",
+        "heldMs": null,
+        "startMs": null,
+        "endMs": null,
+        "capped": false,
+        "reasonCode": "no_confirmed_pose",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "down": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 8
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 0,
+        "ambiguousGroundTruthFrames": 8,
+        "unknownPredictionsOnKnownFrames": 0,
+        "coverage": null,
+        "accuracyIncludingAbstentions": null,
+        "accuracyOnClassifiedKnownFrames": null,
+        "perClass": {
+          "sit": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "down": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "other": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "non-verified rejection",
+        "nonVerifiedRejected": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "non-verified rejection",
+        "processCount": 2,
+        "nonVerifiedRejected": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": false
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "a0bb452582b0ad6820ac404809b5299a1fc52ce09b3b354b18d6998c1eb0c067",
+        "inputVideoSha256": "7a1629c0f543e0729f52ed63c13d4162497d93a0f3e1fb8ce46382e4dc7da938",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/negative-no-dog.mp4",
+          "sha256": "7a1629c0f543e0729f52ed63c13d4162497d93a0f3e1fb8ce46382e4dc7da938",
+          "source": "https://commons.wikimedia.org/wiki/File:Batumi2025dog-laying-relax.webm",
+          "bytes": 1571767,
+          "durationWindowMs": 1000
+        }
+      },
+      "tags": [
+        "negative",
+        "no-dog",
+        "portrait",
+        "camera-motion"
+      ]
+    },
+    {
+      "id": "negative-occluded",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "down",
+      "split": "calibration",
+      "sourceGroup": "dogkind-2O0T7FijIEE",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "native_unknown": 25,
+          "no_reliable_side": 2
+        },
+        "counts": {
+          "sampledFrames": 27,
+          "nativePoseFrames": 2,
+          "nativeUnknownFrames": 25,
+          "nativeZeroAnimalFrames": 2,
+          "nativeMultipleAnimalFrames": 2,
+          "classifierKnownFrames": 0,
+          "classifierUnknownFrames": 27,
+          "unknownNativeState": 25,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 2,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.5520310997962952,
+              "median": 0.5567953586578369,
+              "mean": 0.5567953586578369,
+              "max": 0.5615596175193787
+            }
+          },
+          "tailBottom": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.6193418502807617,
+              "median": 0.6238064765930176,
+              "mean": 0.6238064765930176,
+              "max": 0.6282711029052734
+            }
+          },
+          "leftFrontElbow": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.45192959904670715,
+              "median": 0.47202812135219574,
+              "mean": 0.47202812135219574,
+              "max": 0.4921266436576843
+            }
+          },
+          "leftFrontKnee": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.5932491421699524,
+              "median": 0.5993452370166779,
+              "mean": 0.5993452370166779,
+              "max": 0.6054413318634033
+            }
+          },
+          "leftFrontPaw": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.7475086450576782,
+              "median": 0.7605498135089874,
+              "mean": 0.7605498135089874,
+              "max": 0.7735909819602966
+            }
+          },
+          "leftBackElbow": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.5224851369857788,
+              "median": 0.5461060702800751,
+              "mean": 0.5461060702800751,
+              "max": 0.5697270035743713
+            }
+          },
+          "leftBackKnee": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.16452822089195251,
+              "median": 0.2831215262413025,
+              "mean": 0.2831215262413025,
+              "max": 0.40171483159065247
+            }
+          },
+          "leftBackPaw": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.21434606611728668,
+              "median": 0.38928327709436417,
+              "mean": 0.38928327709436417,
+              "max": 0.5642204880714417
+            }
+          },
+          "rightFrontElbow": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0,
+              "median": 0,
+              "mean": 0,
+              "max": 0
+            }
+          },
+          "rightFrontKnee": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.10277378559112549,
+              "median": 0.12979599833488464,
+              "mean": 0.12979599833488464,
+              "max": 0.1568182110786438
+            }
+          },
+          "rightFrontPaw": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.34480297565460205,
+              "median": 0.39807724952697754,
+              "mean": 0.39807724952697754,
+              "max": 0.451351523399353
+            }
+          },
+          "rightBackElbow": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0,
+              "median": 0,
+              "mean": 0,
+              "max": 0
+            }
+          },
+          "rightBackKnee": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0,
+              "median": 0.10538826882839203,
+              "mean": 0.10538826882839203,
+              "max": 0.21077653765678406
+            }
+          },
+          "rightBackPaw": {
+            "present": 2,
+            "validObservation": 2,
+            "confidence": {
+              "count": 2,
+              "min": 0.180802583694458,
+              "median": 0.28508082032203674,
+              "mean": 0.28508082032203674,
+              "max": 0.3893590569496155
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "unclear",
+        "heldMs": null,
+        "startMs": null,
+        "endMs": null,
+        "capped": false,
+        "reasonCode": "no_confirmed_pose",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "down": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 27
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 0,
+        "ambiguousGroundTruthFrames": 27,
+        "unknownPredictionsOnKnownFrames": 0,
+        "coverage": null,
+        "accuracyIncludingAbstentions": null,
+        "accuracyOnClassifiedKnownFrames": null,
+        "perClass": {
+          "sit": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "down": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "other": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "non-verified rejection",
+        "nonVerifiedRejected": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "non-verified rejection",
+        "processCount": 2,
+        "nonVerifiedRejected": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": false
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "659a3e5307426f75069d0e370907a659e22cea9a69bf76da4c167c4dab536709",
+        "inputVideoSha256": "60f54aa35dfd46187a7d5a86b439278435f089a20f3a87325efa4564bc50f13a",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/negative-occluded.mp4",
+          "sha256": "60f54aa35dfd46187a7d5a86b439278435f089a20f3a87325efa4564bc50f13a",
+          "source": "https://www.youtube.com/watch?v=2O0T7FijIEE",
+          "bytes": 407873,
+          "durationWindowMs": 3500
+        }
+      },
+      "tags": [
+        "negative",
+        "single-dog",
+        "occluded-limbs",
+        "distant",
+        "bed"
+      ]
+    },
+    {
+      "id": "sit-transition",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "sit",
+      "split": "calibration",
+      "sourceGroup": "pupford-s0gz8sOZsWw",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "native_unknown": 13,
+          "geometry_other": 12,
+          "no_reliable_side": 6,
+          "geometry_sit": 11
+        },
+        "counts": {
+          "sampledFrames": 42,
+          "nativePoseFrames": 29,
+          "nativeUnknownFrames": 13,
+          "nativeZeroAnimalFrames": 0,
+          "nativeMultipleAnimalFrames": 0,
+          "classifierKnownFrames": 23,
+          "classifierUnknownFrames": 19,
+          "unknownNativeState": 13,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 6,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.3630402684211731,
+              "median": 0.5724868178367615,
+              "mean": 0.5647703111171722,
+              "max": 0.6779779195785522
+            }
+          },
+          "tailBottom": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.24283654987812042,
+              "median": 0.6164565682411194,
+              "mean": 0.5876179702323059,
+              "max": 0.8516461253166199
+            }
+          },
+          "leftFrontElbow": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.5987399816513062,
+              "median": 0.6899462938308716,
+              "mean": 0.6877154769568607,
+              "max": 0.7718688249588013
+            }
+          },
+          "leftFrontKnee": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.5561264753341675,
+              "median": 0.7112693786621094,
+              "mean": 0.6993128636787678,
+              "max": 0.7756111025810242
+            }
+          },
+          "leftFrontPaw": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.661189615726471,
+              "median": 0.838695228099823,
+              "mean": 0.8236882563295036,
+              "max": 0.8770656585693359
+            }
+          },
+          "leftBackElbow": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.44979462027549744,
+              "median": 0.5821914672851562,
+              "mean": 0.5775660636096165,
+              "max": 0.7087509632110596
+            }
+          },
+          "leftBackKnee": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.4320617914199829,
+              "median": 0.7347745299339294,
+              "mean": 0.7150444419219576,
+              "max": 0.8465744256973267
+            }
+          },
+          "leftBackPaw": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.6880292892456055,
+              "median": 0.8547502160072327,
+              "mean": 0.8435942489525368,
+              "max": 0.892111599445343
+            }
+          },
+          "rightFrontElbow": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.29326102137565613,
+              "median": 0.5696896314620972,
+              "mean": 0.5484445280042188,
+              "max": 0.7660395503044128
+            }
+          },
+          "rightFrontKnee": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.2941884398460388,
+              "median": 0.6982371807098389,
+              "mean": 0.6368446596737566,
+              "max": 0.8257783651351929
+            }
+          },
+          "rightFrontPaw": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.20305359363555908,
+              "median": 0.7555862665176392,
+              "mean": 0.6934774841727882,
+              "max": 0.9079285860061646
+            }
+          },
+          "rightBackElbow": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.1822749823331833,
+              "median": 0.4251660406589508,
+              "mean": 0.3978377441907751,
+              "max": 0.642521321773529
+            }
+          },
+          "rightBackKnee": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.2564806044101715,
+              "median": 0.5874964594841003,
+              "mean": 0.5770077222380144,
+              "max": 0.8426218628883362
+            }
+          },
+          "rightBackPaw": {
+            "present": 29,
+            "validObservation": 29,
+            "confidence": {
+              "count": 29,
+              "min": 0.29033559560775757,
+              "median": 0.7986947894096375,
+              "mean": 0.720401498778113,
+              "max": 0.8921124339103699
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "unclear",
+        "heldMs": null,
+        "startMs": null,
+        "endMs": null,
+        "capped": false,
+        "reasonCode": "no_confirmed_pose",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 9,
+            "down": 0,
+            "other": 0,
+            "unknown": 11
+          },
+          "down": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 12,
+            "unknown": 6
+          },
+          "unknown": {
+            "sit": 2,
+            "down": 0,
+            "other": 0,
+            "unknown": 2
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 38,
+        "ambiguousGroundTruthFrames": 4,
+        "unknownPredictionsOnKnownFrames": 17,
+        "coverage": 0.5526315789473685,
+        "accuracyIncludingAbstentions": 0.5526315789473685,
+        "accuracyOnClassifiedKnownFrames": 1,
+        "perClass": {
+          "sit": {
+            "truePositive": 9,
+            "predictedPositive": 9,
+            "actualPositive": 20,
+            "precision": 1,
+            "recall": 0.45
+          },
+          "down": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "other": {
+            "truePositive": 12,
+            "predictedPositive": 12,
+            "actualPositive": 18,
+            "precision": 1,
+            "recall": 0.6666666666666666
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "non-verified rejection",
+        "nonVerifiedRejected": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "non-verified rejection",
+        "processCount": 2,
+        "nonVerifiedRejected": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex visual review; single agent, not human adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 1625,
+          "endMs": 4375,
+          "censored": false,
+          "boundaryUncertaintyMs": 250
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "cf4d8e8c0844449043bfd3b271554873f200d940117983ddfd4f876f8c3e986f",
+        "inputVideoSha256": "9da951a302cba1ecc9a3fcf4cf68361c2d175601b87f6d040ca9b806ec4500ef",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/sit-transition.mp4",
+          "sha256": "9da951a302cba1ecc9a3fcf4cf68361c2d175601b87f6d040ca9b806ec4500ef",
+          "source": "https://www.youtube.com/watch?v=s0gz8sOZsWw",
+          "bytes": 2544116,
+          "durationWindowMs": 5500
+        }
+      },
+      "tags": [
+        "positive",
+        "single-dog",
+        "sit",
+        "stand-to-sit-to-stand",
+        "timing"
+      ]
+    },
+    {
+      "id": "v2-sit-handling",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "sit",
+      "split": "calibration",
+      "sourceGroup": "youtube-fEVVeKv5VCo",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "geometry_sit": 22,
+          "no_reliable_side": 1
+        },
+        "counts": {
+          "sampledFrames": 23,
+          "nativePoseFrames": 23,
+          "nativeUnknownFrames": 0,
+          "nativeZeroAnimalFrames": 0,
+          "nativeMultipleAnimalFrames": 0,
+          "classifierKnownFrames": 22,
+          "classifierUnknownFrames": 1,
+          "unknownNativeState": 0,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 1,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.3543917238712311,
+              "median": 0.5230649709701538,
+              "mean": 0.5147161820660466,
+              "max": 0.5855840444564819
+            }
+          },
+          "tailBottom": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.6270090937614441,
+              "median": 0.6886663436889648,
+              "mean": 0.6813372943712317,
+              "max": 0.7624877691268921
+            }
+          },
+          "leftFrontElbow": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.6197274923324585,
+              "median": 0.6675606966018677,
+              "mean": 0.6669413343719814,
+              "max": 0.6957172155380249
+            }
+          },
+          "leftFrontKnee": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.6125207543373108,
+              "median": 0.6705998778343201,
+              "mean": 0.6717354188794675,
+              "max": 0.7329545021057129
+            }
+          },
+          "leftFrontPaw": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.7831874489784241,
+              "median": 0.8110401034355164,
+              "mean": 0.809677559396495,
+              "max": 0.827118992805481
+            }
+          },
+          "leftBackElbow": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.4406546652317047,
+              "median": 0.502670168876648,
+              "mean": 0.5225341086802275,
+              "max": 0.7026067972183228
+            }
+          },
+          "leftBackKnee": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.15028493106365204,
+              "median": 0.2784889042377472,
+              "mean": 0.2752946654091711,
+              "max": 0.47544020414352417
+            }
+          },
+          "leftBackPaw": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.16411252319812775,
+              "median": 0.22300280630588531,
+              "mean": 0.23080465391926144,
+              "max": 0.35503727197647095
+            }
+          },
+          "rightFrontElbow": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.5109320282936096,
+              "median": 0.6127980947494507,
+              "mean": 0.6048787884090258,
+              "max": 0.672073483467102
+            }
+          },
+          "rightFrontKnee": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.5307719111442566,
+              "median": 0.6032677292823792,
+              "mean": 0.6018290882525237,
+              "max": 0.6815480589866638
+            }
+          },
+          "rightFrontPaw": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.39744555950164795,
+              "median": 0.5826359391212463,
+              "mean": 0.5706505542216094,
+              "max": 0.6524302959442139
+            }
+          },
+          "rightBackElbow": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.5949406623840332,
+              "median": 0.655181348323822,
+              "mean": 0.652673822382222,
+              "max": 0.6986680030822754
+            }
+          },
+          "rightBackKnee": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.7402592301368713,
+              "median": 0.7965797781944275,
+              "mean": 0.7950975428456846,
+              "max": 0.8398880362510681
+            }
+          },
+          "rightBackPaw": {
+            "present": 23,
+            "validObservation": 23,
+            "confidence": {
+              "count": 23,
+              "min": 0.3170016407966614,
+              "median": 0.49320346117019653,
+              "mean": 0.47191645269808563,
+              "max": 0.5523371696472168
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "unclear",
+        "heldMs": null,
+        "startMs": null,
+        "endMs": null,
+        "capped": false,
+        "reasonCode": "unclear_pose",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 22,
+            "down": 0,
+            "other": 0,
+            "unknown": 1
+          },
+          "down": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "unknown": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 23,
+        "ambiguousGroundTruthFrames": 0,
+        "unknownPredictionsOnKnownFrames": 1,
+        "coverage": 0.9565217391304348,
+        "accuracyIncludingAbstentions": 0.9565217391304348,
+        "accuracyOnClassifiedKnownFrames": 1,
+        "perClass": {
+          "sit": {
+            "truePositive": 22,
+            "predictedPositive": 22,
+            "actualPositive": 23,
+            "precision": 1,
+            "recall": 0.9565217391304348
+          },
+          "down": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "other": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "non-verified rejection",
+        "nonVerifiedRejected": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "non-verified rejection",
+        "processCount": 2,
+        "nonVerifiedRejected": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 3000,
+          "censored": true,
+          "boundaryUncertaintyMs": 125
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "c0469146435e70a993cd9f88e1b4d392baad4406ad7d93d58c2a8032bc0de13c",
+        "inputVideoSha256": "803faadcd5a53fde5d537ad62e327a2782518aa8067df2e9b8542ddb3806622b",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/v2-sit-handling.mp4",
+          "sha256": "803faadcd5a53fde5d537ad62e327a2782518aa8067df2e9b8542ddb3806622b",
+          "source": "https://www.youtube.com/watch?v=fEVVeKv5VCo",
+          "bytes": 760986,
+          "durationWindowMs": 3000
+        }
+      },
+      "tags": [
+        "positive",
+        "black-tan-handling",
+        "continuous"
+      ]
+    },
+    {
+      "id": "v2-sit-rise",
+      "dataKind": "real-video",
+      "status": "evaluated",
+      "reason": null,
+      "stance": "sit",
+      "split": "calibration",
+      "sourceGroup": "youtube-4sDCPXcZkEM",
+      "diagnostics": {
+        "note": "Raw confidence is not calibrated action accuracy. Rule reasons come only from the loaded production classifier; no thresholds are inferred.",
+        "source": "src/features/game/flow/longestPoseClassifier.ts",
+        "policy": {
+          "version": "longest-pose-anatomy-v3",
+          "confidence": {
+            "neck": 0.3,
+            "tailBottom": 0.3,
+            "frontElbow": 0.45,
+            "frontKnee": 0.5,
+            "frontPaw": 0.6,
+            "backElbow": 0.3,
+            "backKnee": 0.45,
+            "backPaw": 0.4,
+            "alternateTorsoHip": 0.5,
+            "foldedHip": 0.6,
+            "foldedKnee": 0.7,
+            "foldedPaw": 0.3,
+            "frontMean": 0.62,
+            "backMean": 0.55
+          },
+          "minimumTorsoSpan": 0.055,
+          "minimumSegmentToTorso": 0.025,
+          "maximumLimbToTorso": 2.5,
+          "sit": {
+            "torsoRise": 0.4,
+            "frontDrop": 0.2,
+            "frontDown": 0.65,
+            "elbowDrop": 0.1,
+            "neckToPawDrop": 0.65,
+            "rearReach": 0.6,
+            "frontAngle": 130,
+            "backAngle": 145
+          },
+          "down": {
+            "frontOutward": -0.5,
+            "shoulderAlignment": 0.75,
+            "rearReach": 1.25,
+            "minimumSupportNeckAboveRump": -0.15,
+            "minimumSupportSpan": 0.2,
+            "occludedRearFrontElbow": 0.6,
+            "occludedRearFrontKnee": 0.6,
+            "occludedRearFrontPaw": 0.65,
+            "occludedRearFrontMean": 0.68,
+            "occludedRearMaximumFrontDown": 0.6,
+            "occludedRearMinimumElbowDrop": 0.12,
+            "corroboratingHip": 0.4,
+            "strongHip": 0.65,
+            "strongTailRoot": 0.65,
+            "minimumOccludedRearTorsoRise": -0.05
+          },
+          "stand": {
+            "frontDown": 0.7,
+            "frontDrop": 0.2,
+            "rearReach": 0.65,
+            "rearDrop": 0.35,
+            "maximumTorsoRise": 0.45,
+            "shoulderAlignment": 0.8
+          }
+        },
+        "reasonCounts": {
+          "geometry_sit": 13,
+          "native_unknown": 3,
+          "unreliable_torso": 4,
+          "no_reliable_side": 9
+        },
+        "counts": {
+          "sampledFrames": 29,
+          "nativePoseFrames": 26,
+          "nativeUnknownFrames": 3,
+          "nativeZeroAnimalFrames": 0,
+          "nativeMultipleAnimalFrames": 1,
+          "classifierKnownFrames": 13,
+          "classifierUnknownFrames": 16,
+          "unknownNativeState": 3,
+          "unknownAnimalCount": 0,
+          "unknownInvalidDimensions": 0,
+          "unknownClassifierRule": 13,
+          "unknownUndiagnosed": 0
+        },
+        "keypoints": {
+          "neck": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0.1669849157333374,
+              "median": 0.45874978601932526,
+              "mean": 0.42062049760268283,
+              "max": 0.5233809947967529
+            }
+          },
+          "tailBottom": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0.21103303134441376,
+              "median": 0.4486686438322067,
+              "mean": 0.4081631073584923,
+              "max": 0.6154543161392212
+            }
+          },
+          "leftFrontElbow": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0,
+              "median": 0.15371603518724442,
+              "mean": 0.13030177240188306,
+              "max": 0.29436373710632324
+            }
+          },
+          "leftFrontKnee": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0,
+              "median": 0.1217726394534111,
+              "mean": 0.17104646907402918,
+              "max": 0.7399518489837646
+            }
+          },
+          "leftFrontPaw": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0,
+              "median": 0.21472956240177155,
+              "mean": 0.31892919483093113,
+              "max": 0.8308383822441101
+            }
+          },
+          "leftBackElbow": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0,
+              "median": 0.3458525091409683,
+              "mean": 0.317295515193389,
+              "max": 0.5322579145431519
+            }
+          },
+          "leftBackKnee": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0,
+              "median": 0.5246117115020752,
+              "mean": 0.5396332717858828,
+              "max": 0.7849847674369812
+            }
+          },
+          "leftBackPaw": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0,
+              "median": 0.23417147994041443,
+              "mean": 0.4414549613228211,
+              "max": 0.8521230816841125
+            }
+          },
+          "rightFrontElbow": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0.4339869022369385,
+              "median": 0.6979825794696808,
+              "mean": 0.6803703674903283,
+              "max": 0.7844604849815369
+            }
+          },
+          "rightFrontKnee": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0.49164190888404846,
+              "median": 0.7475131154060364,
+              "mean": 0.728655836903132,
+              "max": 0.8107172250747681
+            }
+          },
+          "rightFrontPaw": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0.5591047406196594,
+              "median": 0.848547488451004,
+              "mean": 0.8270227450590867,
+              "max": 0.8810513019561768
+            }
+          },
+          "rightBackElbow": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0.19639839231967926,
+              "median": 0.5271056592464447,
+              "mean": 0.510630570925199,
+              "max": 0.6658523082733154
+            }
+          },
+          "rightBackKnee": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0.24794219434261322,
+              "median": 0.7356023788452148,
+              "mean": 0.688875284905617,
+              "max": 0.8160675764083862
+            }
+          },
+          "rightBackPaw": {
+            "present": 26,
+            "validObservation": 26,
+            "confidence": {
+              "count": 26,
+              "min": 0.10596800595521927,
+              "median": 0.7825844585895538,
+              "mean": 0.7278354927324332,
+              "max": 0.8434485793113708
+            }
+          }
+        }
+      },
+      "verification": {
+        "status": "verified",
+        "heldMs": 1066,
+        "startMs": 800,
+        "endMs": 1866.6666666666667,
+        "capped": true,
+        "reasonCode": "visibility_lost",
+        "method": "On-device posture check",
+        "rulesVersion": "longest-hold-side-view-v3"
+      },
+      "posture": {
+        "confusionMatrix": {
+          "sit": {
+            "sit": 13,
+            "down": 0,
+            "other": 0,
+            "unknown": 2
+          },
+          "down": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 0
+          },
+          "other": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 13
+          },
+          "unknown": {
+            "sit": 0,
+            "down": 0,
+            "other": 0,
+            "unknown": 1
+          }
+        },
+        "matrixOrientation": "rows=manual label; columns=production prediction",
+        "knownGroundTruthFrames": 28,
+        "ambiguousGroundTruthFrames": 1,
+        "unknownPredictionsOnKnownFrames": 15,
+        "coverage": 0.4642857142857143,
+        "accuracyIncludingAbstentions": 0.4642857142857143,
+        "accuracyOnClassifiedKnownFrames": 1,
+        "perClass": {
+          "sit": {
+            "truePositive": 13,
+            "predictedPositive": 13,
+            "actualPositive": 15,
+            "precision": 1,
+            "recall": 0.8666666666666667
+          },
+          "down": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 0,
+            "precision": null,
+            "recall": null
+          },
+          "other": {
+            "truePositive": 0,
+            "predictedPositive": 0,
+            "actualPositive": 13,
+            "precision": null,
+            "recall": 0
+          }
+        }
+      },
+      "storageAudit": {
+        "adapter": "in-memory; not device persistence",
+        "applicable": "verified save",
+        "idempotent": true,
+        "storedScoreMatches": true,
+        "scopeIsolated": true,
+        "writeFailureDoesNotCreatePB": true
+      },
+      "fileStorageAudit": {
+        "adapter": "Node filesystem in isolated temporary directory; not device AsyncStorage",
+        "separateProcesses": true,
+        "scopeIsolated": true,
+        "applicable": "verified save",
+        "processCount": 4,
+        "clonedResultRejected": true,
+        "cancelledSaveRejected": true,
+        "idempotent": true,
+        "storedScoreMatches": true,
+        "reloadMatchesSaved": true,
+        "writeFailurePreservesRecordsAndPB": true
+      },
+      "groundTruth": {
+        "method": "visual-video-review",
+        "reviewer": "Codex corpus agent; single visual reviewer, not human/expert adjudicated",
+        "reviewerKind": "agent",
+        "independentOfModel": true,
+        "expectedHold": {
+          "eligible": true,
+          "startMs": 0,
+          "endMs": 2000,
+          "censored": false,
+          "boundaryUncertaintyMs": 250
+        }
+      },
+      "provenance": {
+        "nativeOutputSha256": "2680ed9aa11a00c0fbd7faae040156278c958a37496e58990a122cd1366ec549",
+        "inputVideoSha256": "c947f0bb6d862787af9b33d061549593bb44c4d0b0fdf44f782fd3ae416d0f61",
+        "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+        "platform": "macOS",
+        "osVersion": "Version 26.4.1 (Build 25E253)",
+        "poseRequestRevision": 1,
+        "animalRequestRevision": 2,
+        "video": {
+          "path": "../../../.hold-validation-media/v2-sit-rise.mp4",
+          "sha256": "c947f0bb6d862787af9b33d061549593bb44c4d0b0fdf44f782fd3ae416d0f61",
+          "source": "https://www.youtube.com/watch?v=4sDCPXcZkEM",
+          "bytes": 534494,
+          "durationWindowMs": 3750
+        }
+      },
+      "tags": [
+        "positive",
+        "small-long-coated-black",
+        "transition"
+      ],
+      "censoringMatchesReference": false,
+      "holdIntervalErrorMs": {
+        "startMs": 800,
+        "endMs": -133.33333333333326,
+        "durationMs": -934,
+        "boundaryUncertaintyMs": 250
+      }
+    },
+    {
+      "id": "v2-down-shepherd",
+      "dataKind": "real-video",
+      "status": "error",
+      "reason": "evaluation_failed",
+      "message": "File storage audit final failed: Production source changed between evaluation and storage audit processes."
+    },
+    {
+      "id": "v2-cropped-dog",
+      "dataKind": "real-video",
+      "status": "error",
+      "reason": "evaluation_failed",
+      "message": "File storage audit save failed: Production source changed between evaluation and storage audit processes."
+    },
+    {
+      "id": "v2-walking-small",
+      "dataKind": "real-video",
+      "status": "error",
+      "reason": "evaluation_failed",
+      "message": "File storage audit save failed: Production source changed between evaluation and storage audit processes."
+    },
+    {
+      "id": "v2-side-lying",
+      "dataKind": "real-video",
+      "status": "error",
+      "reason": "evaluation_failed",
+      "message": "File storage audit save failed: Production source changed between evaluation and storage audit processes."
+    },
+    {
+      "id": "v2-multiple-dogs",
+      "dataKind": "real-video",
+      "status": "error",
+      "reason": "evaluation_failed",
+      "message": "File storage audit save failed: Production source changed between evaluation and storage audit processes."
+    },
+    {
+      "id": "v2-walking-lab",
+      "dataKind": "real-video",
+      "status": "error",
+      "reason": "evaluation_failed",
+      "message": "File storage audit save failed: Production source changed between evaluation and storage audit processes."
+    },
+    {
+      "id": "v2-down-lab",
+      "dataKind": "real-video",
+      "status": "error",
+      "reason": "evaluation_failed",
+      "message": "File storage audit save failed: Production source changed between evaluation and storage audit processes."
+    }
+  ],
+  "manifestSha256": "d0a35435649ef816a68010934ddae4ebb19dc03459d65c4d91026fc528796f7a"
+}

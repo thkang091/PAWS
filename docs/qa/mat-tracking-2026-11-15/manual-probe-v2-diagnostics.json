@@ -1,0 +1,169 @@
+{
+  "buildId": "7002dca3-598e-412b-950a-6dd7499c6ed9",
+  "trackerSha256": "51061d302ae6df8a0304422907b4f6c5e2a1e87000f7d08f852773544f077525",
+  "iosTypecheck": {
+    "target": "arm64-apple-ios16.4",
+    "status": "passed",
+    "source": "native/PawsObjectTracker.swift",
+    "sourceSha256": "d16ba0913dff680d9450bf0758ed2b6c7154602f831af7141bc772608fc3eb09",
+    "processExitCode": 0
+  },
+  "cases": [
+    {
+      "id": "front-outdoor-retreat",
+      "seed": {
+        "corners": [
+          {
+            "x": 0.2222222222222222,
+            "y": 0.4359375
+          },
+          {
+            "x": 0.7611111111111111,
+            "y": 0.4578125
+          },
+          {
+            "x": 0.7416666666666667,
+            "y": 0.6234375
+          },
+          {
+            "x": 0.041666666666666664,
+            "y": 0.58125
+          }
+        ],
+        "timestampMs": 0
+      },
+      "firstLost": {
+        "actualVideoMs": 1700,
+        "phase": "lost",
+        "diagnostic": {
+          "error": "Tracking of VNRectangleTracking_BottomLeftTracker failed: confidence = 0.601855; threshold = 0.650000",
+          "frameId": 17,
+          "reason": "vision-error",
+          "stage": "frame"
+        }
+      },
+      "seedDiagnostic": {
+        "areaRatio": 0.9777549996728673,
+        "confidence": 1,
+        "corners": [
+          {
+            "x": 0.2222222222222222,
+            "y": 0.4359375000000001
+          },
+          {
+            "x": 0.7611111111111111,
+            "y": 0.45781249999999996
+          },
+          {
+            "x": 0.7416666666666667,
+            "y": 0.6234375
+          },
+          {
+            "x": 0.06527777777777778,
+            "y": 0.58125
+          }
+        ],
+        "frameId": 0,
+        "maxCornerJump": 0.023611111111111117,
+        "previousCorners": [
+          {
+            "x": 0.2222222222222222,
+            "y": 0.4359375
+          },
+          {
+            "x": 0.7611111111111111,
+            "y": 0.4578125
+          },
+          {
+            "x": 0.7416666666666667,
+            "y": 0.6234375
+          },
+          {
+            "x": 0.041666666666666664,
+            "y": 0.58125
+          }
+        ],
+        "reason": "accepted",
+        "stage": "seed-replay"
+      }
+    },
+    {
+      "id": "front-indoor-occlusion",
+      "seed": {
+        "corners": [
+          {
+            "x": 0.49166666666666664,
+            "y": 0.4828125
+          },
+          {
+            "x": 0.8027777777777778,
+            "y": 0.5296875
+          },
+          {
+            "x": 0.7361111111111112,
+            "y": 0.8578125
+          },
+          {
+            "x": 0.28888888888888886,
+            "y": 0.765625
+          }
+        ],
+        "timestampMs": 4000
+      },
+      "firstLost": {
+        "actualVideoMs": 4066.6666666666665,
+        "phase": "lost",
+        "diagnostic": {
+          "error": "Tracking of VNRectangleTracking_BottomRightTracker failed: confidence = 0.347686; threshold = 0.650000",
+          "frameId": 1,
+          "reason": "vision-error",
+          "stage": "frame"
+        }
+      },
+      "seedDiagnostic": {
+        "areaRatio": 1.0000000000000002,
+        "confidence": 1,
+        "corners": [
+          {
+            "x": 0.4916666666666666,
+            "y": 0.4828125
+          },
+          {
+            "x": 0.8027777777777778,
+            "y": 0.5296875
+          },
+          {
+            "x": 0.7361111111111112,
+            "y": 0.8578125
+          },
+          {
+            "x": 0.28888888888888886,
+            "y": 0.765625
+          }
+        ],
+        "frameId": 0,
+        "maxCornerJump": 5.551115123125783e-17,
+        "previousCorners": [
+          {
+            "x": 0.49166666666666664,
+            "y": 0.4828125
+          },
+          {
+            "x": 0.8027777777777778,
+            "y": 0.5296875
+          },
+          {
+            "x": 0.7361111111111112,
+            "y": 0.8578125
+          },
+          {
+            "x": 0.28888888888888886,
+            "y": 0.765625
+          }
+        ],
+        "reason": "accepted",
+        "stage": "seed-replay"
+      }
+    }
+  ]
+}

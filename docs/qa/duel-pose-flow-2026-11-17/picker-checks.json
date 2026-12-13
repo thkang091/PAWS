@@ -1,0 +1,241 @@
+{
+  "passed": true,
+  "source": "Actual app UI interaction; development fixtures, no camera/AI/server operation",
+  "checks": [
+    {
+      "label": "Solo panel open 390",
+      "width": 390,
+      "height": 844,
+      "text": "Choose three tricks\n1\nChoose\n2\nChoose\n3\nChoose\nChoose move 1\nSit\nDown\nStand\nUse a different pose for neighboring moves\nUse this sequence",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Close dialog",
+          "top": 418,
+          "bottom": 462,
+          "left": 310,
+          "right": 354
+        },
+        {
+          "label": "Edit move 1",
+          "top": 474,
+          "bottom": 530,
+          "left": 36,
+          "right": 136.65625
+        },
+        {
+          "label": "Edit move 2",
+          "top": 474,
+          "bottom": 530,
+          "left": 144.65625,
+          "right": 245.328125
+        },
+        {
+          "label": "Edit move 3",
+          "top": 474,
+          "bottom": 530,
+          "left": 253.328125,
+          "right": 354
+        },
+        {
+          "label": "Choose Sit for move 1",
+          "top": 578,
+          "bottom": 704,
+          "left": 36,
+          "right": 136.65625
+        },
+        {
+          "label": "Choose Down for move 1",
+          "top": 578,
+          "bottom": 704,
+          "left": 144.65625,
+          "right": 245.328125
+        },
+        {
+          "label": "Choose Stand for move 1",
+          "top": 578,
+          "bottom": 704,
+          "left": 253.328125,
+          "right": 354
+        },
+        {
+          "label": "Use this sequence",
+          "top": 748,
+          "bottom": 804,
+          "left": 36,
+          "right": 354
+        }
+      ]
+    },
+    {
+      "label": "Solo select1/2/3; adjacent duplicates blocked; confirm stores order; cancel discards edit",
+      "passed": true
+    },
+    {
+      "label": "Solo panel open compact360",
+      "width": 360,
+      "height": 640,
+      "text": "Choose three tricks\n1\nSit\n2\nDown\n3\nStand\nChoose move 2\nSit\nDown\nStand\nUse a different pose for neighboring moves\nUse this sequence",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Close dialog",
+          "top": 214,
+          "bottom": 258,
+          "left": 280,
+          "right": 324
+        },
+        {
+          "label": "Edit move 1: Sit",
+          "top": 270,
+          "bottom": 326,
+          "left": 36,
+          "right": 126.65625
+        },
+        {
+          "label": "Edit move 2: Down",
+          "top": 270,
+          "bottom": 326,
+          "left": 134.65625,
+          "right": 225.328125
+        },
+        {
+          "label": "Edit move 3: Stand",
+          "top": 270,
+          "bottom": 326,
+          "left": 233.328125,
+          "right": 324
+        },
+        {
+          "label": "Choose Sit for move 2",
+          "top": 374,
+          "bottom": 500,
+          "left": 36,
+          "right": 126.65625
+        },
+        {
+          "label": "Choose Down for move 2",
+          "top": 374,
+          "bottom": 500,
+          "left": 134.65625,
+          "right": 225.328125
+        },
+        {
+          "label": "Choose Stand for move 2",
+          "top": 374,
+          "bottom": 500,
+          "left": 233.328125,
+          "right": 324
+        },
+        {
+          "label": "Use this sequence",
+          "top": 544,
+          "bottom": 600,
+          "left": 36,
+          "right": 324
+        }
+      ]
+    },
+    {
+      "label": "One More panel390",
+      "width": 390,
+      "height": 844,
+      "text": "Choose your next move\nChoose move 1\nSit\nDown\nStand\nAdd + ready",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Close dialog",
+          "top": 518,
+          "bottom": 562,
+          "left": 310,
+          "right": 354
+        },
+        {
+          "label": "Choose Sit for move 1",
+          "top": 606,
+          "bottom": 732,
+          "left": 36,
+          "right": 136.65625
+        },
+        {
+          "label": "Choose Down for move 1",
+          "top": 606,
+          "bottom": 732,
+          "left": 144.65625,
+          "right": 245.328125
+        },
+        {
+          "label": "Choose Stand for move 1",
+          "top": 606,
+          "bottom": 732,
+          "left": 253.328125,
+          "right": 354
+        },
+        {
+          "label": "Add + ready",
+          "top": 748,
+          "bottom": 804,
+          "left": 36,
+          "right": 354
+        }
+      ]
+    },
+    {
+      "label": "One More select is draft; cancel leaves unready; Add+ready commits",
+      "passed": true
+    },
+    {
+      "label": "One More next choice compact360",
+      "width": 360,
+      "height": 640,
+      "text": "Choose your next move\nChoose move 3\nSit\nDown\nStand\nAdd + ready",
+      "overflowX": false,
+      "overflowY": false,
+      "controls": [
+        {
+          "label": "Close dialog",
+          "top": 314,
+          "bottom": 358,
+          "left": 280,
+          "right": 324
+        },
+        {
+          "label": "Choose Sit for move 3",
+          "top": 402,
+          "bottom": 528,
+          "left": 36,
+          "right": 126.65625
+        },
+        {
+          "label": "Choose Down for move 3",
+          "top": 402,
+          "bottom": 528,
+          "left": 134.65625,
+          "right": 225.328125
+        },
+        {
+          "label": "Choose Stand for move 3",
+          "top": 402,
+          "bottom": 528,
+          "left": 233.328125,
+          "right": 324
+        },
+        {
+          "label": "Add + ready",
+          "top": 544,
+          "bottom": 600,
+          "left": 36,
+          "right": 324
+        }
+      ]
+    },
+    {
+      "label": "One More next choice numbering and current-actor duplicate rejection",
+      "passed": true,
+      "trigger": "Choose move 3"
+    }
+  ]
+}

@@ -10,6 +10,15 @@ const connectedHost = () => transition(host(), { type: "friend-connect", friend:
 const readyHost = () => transition(connectedHost(), { type: "self-ready", ready: true }, { type: "friend-ready", ready: true });
 const selectedHost = () => transition(readyHost(), { type: "select-game", game: "paws-says" });
 
+test("paused game cannot be selected or started from an old selected-room snapshot", () => {
+  const state = readyHost();
+  expect(duelRoomReducer(state, { type: "select-game", game: "rock-paper-woof" })).toBe(state);
+  const restored = { ...state, selectedGame: "rock-paper-woof" as const };
+  expect(canStartDuel(restored)).toBe(false);
+  expect(duelRoomReducer(restored, { type: "start" })).toBe(restored);
+  expect(duelRoomReducer(restored, { type: "select-game", game: "one-more" }).selectedGame).toBe("one-more");
+});
+
 test("entry has no invented room, participant, selection or readiness", () => {
   const state = createDuelRoomState();
   expect(state).toMatchObject({ location: "together", room: null, friend: null, selectedGame: null, selfReady: false });

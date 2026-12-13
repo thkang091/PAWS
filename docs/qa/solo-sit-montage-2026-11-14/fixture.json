@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "sit-loop-20s",
+  "videoPath": ".hold-validation-media/sit-montage-v1/sit-loop-20s.mp4",
+  "sha256": "708cefd892abba4851a4bb1175620e75be892ffca6444906cb0b5113d63e13ef",
+  "bytes": 1792998,
+  "durationMs": 20000,
+  "provenance": {
+    "kind": "edited-real-video-montage",
+    "sourceVideoSha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+    "sourceRangeMs": {
+      "start": 2000,
+      "end": 4500
+    },
+    "repeatCount": 8,
+    "transforms": [
+      "Source frames from 2.000 to 4.500 seconds (75 frames at 30 FPS)",
+      "Repeat the same 2.5-second segment eight times; seven hard loop cuts",
+      "H.264 CRF18 re-encode; original 480x360 full frame and 30 FPS retained",
+      "No audio, crop, stabilization, synthetic frames, freeze frames, slow motion or interpolation"
+    ],
+    "note": "User-requested edited high-score diagnostic. Only 2.5 seconds of unique source footage; NOT a real uninterrupted 20-second dog hold or independent accuracy benchmark."
+  }
+}

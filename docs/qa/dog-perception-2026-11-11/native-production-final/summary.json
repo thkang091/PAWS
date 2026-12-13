@@ -1,0 +1,1885 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-12T06:21:37.024Z",
+  "methodology": "Exact source snapshots; same input video hashes and independent reference labels; unknowns count against recall. Classifier and extraction effects remain separate.",
+  "limitations": [
+    "Source-heldout smoke footage is small and single-agent annotated, not human adjudicated.",
+    "Neither stored-video macOS inference nor cached replay establishes iPhone capture/runtime behavior.",
+    "Development and previously exposed reserve cases are regression only.",
+    "No model training or public redistribution of media."
+  ],
+  "runs": [
+    {
+      "name": "development-baseline-v3",
+      "set": "development",
+      "classifier": "v3",
+      "nativeVariant": "baseline",
+      "evaluatedCases": 18,
+      "uniqueVideos": 18,
+      "knownGroundTruthFrames": 284,
+      "classifiedKnownFrames": 169,
+      "unknownKnownFrames": 115,
+      "coverage": 0.5950704225352113,
+      "accuracyIncludingAbstentions": 0.5950704225352113,
+      "conditionalClassifiedAccuracy": 1,
+      "perClass": {
+        "sit": {
+          "truePositive": 75,
+          "predictedPositive": 75,
+          "actualPositive": 99,
+          "precision": 1,
+          "recall": 0.7575757575757576
+        },
+        "down": {
+          "truePositive": 67,
+          "predictedPositive": 67,
+          "actualPositive": 85,
+          "precision": 1,
+          "recall": 0.788235294117647
+        },
+        "other": {
+          "truePositive": 27,
+          "predictedPositive": 27,
+          "actualPositive": 100,
+          "precision": 1,
+          "recall": 0.27
+        }
+      },
+      "positiveCases": 9,
+      "verifiedPositiveCases": 2,
+      "negativeCases": 9,
+      "falseAwardedNegativeCases": 0,
+      "intervalErrors": {
+        "matchedVerifiedCases": 2,
+        "startSigned": {
+          "count": 2,
+          "min": 0,
+          "median": 533.3333333333334,
+          "mean": 533.3333333333334,
+          "max": 1066.6666666666667
+        },
+        "endSigned": {
+          "count": 2,
+          "min": -600,
+          "median": -350,
+          "mean": -350,
+          "max": -100
+        },
+        "durationSigned": {
+          "count": 2,
+          "min": -1667,
+          "median": -883.5,
+          "mean": -883.5,
+          "max": -100
+        },
+        "startAbsolute": {
+          "count": 2,
+          "min": 0,
+          "median": 533.3333333333334,
+          "mean": 533.3333333333334,
+          "max": 1066.6666666666667
+        },
+        "endAbsolute": {
+          "count": 2,
+          "min": 100,
+          "median": 350,
+          "mean": 350,
+          "max": 600
+        },
+        "durationAbsolute": {
+          "count": 2,
+          "min": 100,
+          "median": 883.5,
+          "mean": 883.5,
+          "max": 1667
+        }
+      },
+      "nativeDiagnostics": {
+        "sampledFrames": 389,
+        "nativePoseFrames": 306,
+        "nativeUnknownFrames": 83,
+        "nativeZeroAnimalFrames": 12,
+        "nativeMultipleAnimalFrames": 9,
+        "classifierKnownFrames": 171,
+        "classifierUnknownFrames": 218,
+        "unknownNativeState": 83,
+        "unknownAnimalCount": 0,
+        "unknownInvalidDimensions": 0,
+        "unknownClassifierRule": 135,
+        "unknownUndiagnosed": 0
+      },
+      "totals": {
+        "declaredCases": 18,
+        "realVideoEvaluated": 18,
+        "syntheticEvaluated": 0,
+        "skippedCases": 0,
+        "errorCases": 0
+      },
+      "cases": [
+        {
+          "id": "sit-platform-a",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "down-rug-a",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "movement_observed",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-multiple",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "sit-platform-b",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "down-sofa-b",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "verified",
+            "reasonCode": "recording_ended",
+            "heldMs": 2400
+          }
+        },
+        {
+          "id": "negative-stand",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-no-dog",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-occluded",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "sit-transition",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-sit-handling",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-sit-rise",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-down-shepherd",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "verified",
+            "reasonCode": "visibility_lost",
+            "heldMs": 1333
+          }
+        },
+        {
+          "id": "v2-cropped-dog",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-walking-small",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-side-lying",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-multiple-dogs",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-walking-lab",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-down-lab",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "development-baseline-v4",
+      "set": "development",
+      "classifier": "v4",
+      "nativeVariant": "baseline",
+      "evaluatedCases": 18,
+      "uniqueVideos": 18,
+      "knownGroundTruthFrames": 284,
+      "classifiedKnownFrames": 170,
+      "unknownKnownFrames": 114,
+      "coverage": 0.5985915492957746,
+      "accuracyIncludingAbstentions": 0.5985915492957746,
+      "conditionalClassifiedAccuracy": 1,
+      "perClass": {
+        "sit": {
+          "truePositive": 75,
+          "predictedPositive": 75,
+          "actualPositive": 99,
+          "precision": 1,
+          "recall": 0.7575757575757576
+        },
+        "down": {
+          "truePositive": 68,
+          "predictedPositive": 68,
+          "actualPositive": 85,
+          "precision": 1,
+          "recall": 0.8
+        },
+        "other": {
+          "truePositive": 27,
+          "predictedPositive": 27,
+          "actualPositive": 100,
+          "precision": 1,
+          "recall": 0.27
+        }
+      },
+      "positiveCases": 9,
+      "verifiedPositiveCases": 2,
+      "negativeCases": 9,
+      "falseAwardedNegativeCases": 0,
+      "intervalErrors": {
+        "matchedVerifiedCases": 2,
+        "startSigned": {
+          "count": 2,
+          "min": 0,
+          "median": 533.3333333333334,
+          "mean": 533.3333333333334,
+          "max": 1066.6666666666667
+        },
+        "endSigned": {
+          "count": 2,
+          "min": -600,
+          "median": -350,
+          "mean": -350,
+          "max": -100
+        },
+        "durationSigned": {
+          "count": 2,
+          "min": -1667,
+          "median": -883.5,
+          "mean": -883.5,
+          "max": -100
+        },
+        "startAbsolute": {
+          "count": 2,
+          "min": 0,
+          "median": 533.3333333333334,
+          "mean": 533.3333333333334,
+          "max": 1066.6666666666667
+        },
+        "endAbsolute": {
+          "count": 2,
+          "min": 100,
+          "median": 350,
+          "mean": 350,
+          "max": 600
+        },
+        "durationAbsolute": {
+          "count": 2,
+          "min": 100,
+          "median": 883.5,
+          "mean": 883.5,
+          "max": 1667
+        }
+      },
+      "nativeDiagnostics": {
+        "sampledFrames": 389,
+        "nativePoseFrames": 306,
+        "nativeUnknownFrames": 83,
+        "nativeZeroAnimalFrames": 12,
+        "nativeMultipleAnimalFrames": 9,
+        "classifierKnownFrames": 172,
+        "classifierUnknownFrames": 217,
+        "unknownNativeState": 83,
+        "unknownAnimalCount": 0,
+        "unknownInvalidDimensions": 0,
+        "unknownClassifierRule": 134,
+        "unknownUndiagnosed": 0
+      },
+      "totals": {
+        "declaredCases": 18,
+        "realVideoEvaluated": 18,
+        "syntheticEvaluated": 0,
+        "skippedCases": 0,
+        "errorCases": 0
+      },
+      "cases": [
+        {
+          "id": "sit-platform-a",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "down-rug-a",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "movement_observed",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-multiple",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "sit-platform-b",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "down-sofa-b",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "verified",
+            "reasonCode": "recording_ended",
+            "heldMs": 2400
+          }
+        },
+        {
+          "id": "negative-stand",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-no-dog",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-occluded",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "sit-transition",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-sit-handling",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-sit-rise",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-down-shepherd",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "verified",
+            "reasonCode": "visibility_lost",
+            "heldMs": 1333
+          }
+        },
+        {
+          "id": "v2-cropped-dog",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-walking-small",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-side-lying",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-multiple-dogs",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-walking-lab",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-down-lab",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "development-candidate-v3",
+      "set": "development",
+      "classifier": "v3",
+      "nativeVariant": "candidate",
+      "evaluatedCases": 18,
+      "uniqueVideos": 18,
+      "knownGroundTruthFrames": 284,
+      "classifiedKnownFrames": 54,
+      "unknownKnownFrames": 230,
+      "coverage": 0.19014084507042253,
+      "accuracyIncludingAbstentions": 0.19014084507042253,
+      "conditionalClassifiedAccuracy": 1,
+      "perClass": {
+        "sit": {
+          "truePositive": 51,
+          "predictedPositive": 51,
+          "actualPositive": 99,
+          "precision": 1,
+          "recall": 0.5151515151515151
+        },
+        "down": {
+          "truePositive": 2,
+          "predictedPositive": 2,
+          "actualPositive": 85,
+          "precision": 1,
+          "recall": 0.023529411764705882
+        },
+        "other": {
+          "truePositive": 1,
+          "predictedPositive": 1,
+          "actualPositive": 100,
+          "precision": 1,
+          "recall": 0.01
+        }
+      },
+      "positiveCases": 9,
+      "verifiedPositiveCases": 1,
+      "negativeCases": 9,
+      "falseAwardedNegativeCases": 0,
+      "intervalErrors": {
+        "matchedVerifiedCases": 1,
+        "startSigned": {
+          "count": 1,
+          "min": 1733.3333333333335,
+          "median": 1733.3333333333335,
+          "mean": 1733.3333333333335,
+          "max": 1733.3333333333335
+        },
+        "endSigned": {
+          "count": 1,
+          "min": -66.66666666666697,
+          "median": -66.66666666666697,
+          "mean": -66.66666666666697,
+          "max": -66.66666666666697
+        },
+        "durationSigned": {
+          "count": 1,
+          "min": -1801,
+          "median": -1801,
+          "mean": -1801,
+          "max": -1801
+        },
+        "startAbsolute": {
+          "count": 1,
+          "min": 1733.3333333333335,
+          "median": 1733.3333333333335,
+          "mean": 1733.3333333333335,
+          "max": 1733.3333333333335
+        },
+        "endAbsolute": {
+          "count": 1,
+          "min": 66.66666666666697,
+          "median": 66.66666666666697,
+          "mean": 66.66666666666697,
+          "max": 66.66666666666697
+        },
+        "durationAbsolute": {
+          "count": 1,
+          "min": 1801,
+          "median": 1801,
+          "mean": 1801,
+          "max": 1801
+        }
+      },
+      "nativeDiagnostics": {
+        "sampledFrames": 389,
+        "nativePoseFrames": 250,
+        "nativeUnknownFrames": 139,
+        "nativeZeroAnimalFrames": 12,
+        "nativeMultipleAnimalFrames": 9,
+        "classifierKnownFrames": 58,
+        "classifierUnknownFrames": 331,
+        "unknownNativeState": 139,
+        "unknownAnimalCount": 0,
+        "unknownInvalidDimensions": 0,
+        "unknownClassifierRule": 192,
+        "unknownUndiagnosed": 0
+      },
+      "totals": {
+        "declaredCases": 18,
+        "realVideoEvaluated": 18,
+        "syntheticEvaluated": 0,
+        "skippedCases": 0,
+        "errorCases": 0
+      },
+      "cases": [
+        {
+          "id": "sit-platform-a",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "down-rug-a",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-multiple",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "sit-platform-b",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "down-sofa-b",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-stand",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-no-dog",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-occluded",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "sit-transition",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-sit-handling",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "verified",
+            "reasonCode": "recording_ended",
+            "heldMs": 1199
+          }
+        },
+        {
+          "id": "v2-sit-rise",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-down-shepherd",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-cropped-dog",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-walking-small",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-side-lying",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-multiple-dogs",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-walking-lab",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-down-lab",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "development-candidate-v4",
+      "set": "development",
+      "classifier": "v4",
+      "nativeVariant": "candidate",
+      "evaluatedCases": 18,
+      "uniqueVideos": 18,
+      "knownGroundTruthFrames": 284,
+      "classifiedKnownFrames": 54,
+      "unknownKnownFrames": 230,
+      "coverage": 0.19014084507042253,
+      "accuracyIncludingAbstentions": 0.19014084507042253,
+      "conditionalClassifiedAccuracy": 1,
+      "perClass": {
+        "sit": {
+          "truePositive": 51,
+          "predictedPositive": 51,
+          "actualPositive": 99,
+          "precision": 1,
+          "recall": 0.5151515151515151
+        },
+        "down": {
+          "truePositive": 2,
+          "predictedPositive": 2,
+          "actualPositive": 85,
+          "precision": 1,
+          "recall": 0.023529411764705882
+        },
+        "other": {
+          "truePositive": 1,
+          "predictedPositive": 1,
+          "actualPositive": 100,
+          "precision": 1,
+          "recall": 0.01
+        }
+      },
+      "positiveCases": 9,
+      "verifiedPositiveCases": 1,
+      "negativeCases": 9,
+      "falseAwardedNegativeCases": 0,
+      "intervalErrors": {
+        "matchedVerifiedCases": 1,
+        "startSigned": {
+          "count": 1,
+          "min": 1733.3333333333335,
+          "median": 1733.3333333333335,
+          "mean": 1733.3333333333335,
+          "max": 1733.3333333333335
+        },
+        "endSigned": {
+          "count": 1,
+          "min": -66.66666666666697,
+          "median": -66.66666666666697,
+          "mean": -66.66666666666697,
+          "max": -66.66666666666697
+        },
+        "durationSigned": {
+          "count": 1,
+          "min": -1801,
+          "median": -1801,
+          "mean": -1801,
+          "max": -1801
+        },
+        "startAbsolute": {
+          "count": 1,
+          "min": 1733.3333333333335,
+          "median": 1733.3333333333335,
+          "mean": 1733.3333333333335,
+          "max": 1733.3333333333335
+        },
+        "endAbsolute": {
+          "count": 1,
+          "min": 66.66666666666697,
+          "median": 66.66666666666697,
+          "mean": 66.66666666666697,
+          "max": 66.66666666666697
+        },
+        "durationAbsolute": {
+          "count": 1,
+          "min": 1801,
+          "median": 1801,
+          "mean": 1801,
+          "max": 1801
+        }
+      },
+      "nativeDiagnostics": {
+        "sampledFrames": 389,
+        "nativePoseFrames": 250,
+        "nativeUnknownFrames": 139,
+        "nativeZeroAnimalFrames": 12,
+        "nativeMultipleAnimalFrames": 9,
+        "classifierKnownFrames": 58,
+        "classifierUnknownFrames": 331,
+        "unknownNativeState": 139,
+        "unknownAnimalCount": 0,
+        "unknownInvalidDimensions": 0,
+        "unknownClassifierRule": 192,
+        "unknownUndiagnosed": 0
+      },
+      "totals": {
+        "declaredCases": 18,
+        "realVideoEvaluated": 18,
+        "syntheticEvaluated": 0,
+        "skippedCases": 0,
+        "errorCases": 0
+      },
+      "cases": [
+        {
+          "id": "sit-platform-a",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "down-rug-a",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-multiple",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "sit-platform-b",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "down-sofa-b",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-stand",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-no-dog",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "negative-occluded",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "sit-transition",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-sit-handling",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "verified",
+            "reasonCode": "recording_ended",
+            "heldMs": 1199
+          }
+        },
+        {
+          "id": "v2-sit-rise",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-down-shepherd",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-cropped-dog",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-walking-small",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-side-lying",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-multiple-dogs",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-walking-lab",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "v2-down-lab",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "fresh-baseline-v3",
+      "set": "fresh",
+      "classifier": "v3",
+      "nativeVariant": "baseline",
+      "evaluatedCases": 7,
+      "uniqueVideos": 7,
+      "knownGroundTruthFrames": 115,
+      "classifiedKnownFrames": 31,
+      "unknownKnownFrames": 84,
+      "coverage": 0.26956521739130435,
+      "accuracyIncludingAbstentions": 0.2608695652173913,
+      "conditionalClassifiedAccuracy": 0.967741935483871,
+      "perClass": {
+        "sit": {
+          "truePositive": 19,
+          "predictedPositive": 20,
+          "actualPositive": 42,
+          "precision": 0.95,
+          "recall": 0.4523809523809524
+        },
+        "down": {
+          "truePositive": 0,
+          "predictedPositive": 0,
+          "actualPositive": 11,
+          "precision": null,
+          "recall": 0
+        },
+        "other": {
+          "truePositive": 11,
+          "predictedPositive": 11,
+          "actualPositive": 62,
+          "precision": 1,
+          "recall": 0.1774193548387097
+        }
+      },
+      "positiveCases": 3,
+      "verifiedPositiveCases": 1,
+      "negativeCases": 4,
+      "falseAwardedNegativeCases": 0,
+      "intervalErrors": {
+        "matchedVerifiedCases": 1,
+        "startSigned": {
+          "count": 1,
+          "min": 666.6666666666666,
+          "median": 666.6666666666666,
+          "mean": 666.6666666666666,
+          "max": 666.6666666666666
+        },
+        "endSigned": {
+          "count": 1,
+          "min": -100,
+          "median": -100,
+          "mean": -100,
+          "max": -100
+        },
+        "durationSigned": {
+          "count": 1,
+          "min": -767,
+          "median": -767,
+          "mean": -767,
+          "max": -767
+        },
+        "startAbsolute": {
+          "count": 1,
+          "min": 666.6666666666666,
+          "median": 666.6666666666666,
+          "mean": 666.6666666666666,
+          "max": 666.6666666666666
+        },
+        "endAbsolute": {
+          "count": 1,
+          "min": 100,
+          "median": 100,
+          "mean": 100,
+          "max": 100
+        },
+        "durationAbsolute": {
+          "count": 1,
+          "min": 767,
+          "median": 767,
+          "mean": 767,
+          "max": 767
+        }
+      },
+      "nativeDiagnostics": {
+        "sampledFrames": 141,
+        "nativePoseFrames": 100,
+        "nativeUnknownFrames": 41,
+        "nativeZeroAnimalFrames": 4,
+        "nativeMultipleAnimalFrames": 3,
+        "classifierKnownFrames": 39,
+        "classifierUnknownFrames": 102,
+        "unknownNativeState": 41,
+        "unknownAnimalCount": 0,
+        "unknownInvalidDimensions": 0,
+        "unknownClassifierRule": 61,
+        "unknownUndiagnosed": 0
+      },
+      "totals": {
+        "declaredCases": 7,
+        "realVideoEvaluated": 7,
+        "syntheticEvaluated": 0,
+        "skippedCases": 0,
+        "errorCases": 0
+      },
+      "cases": [
+        {
+          "id": "fresh-sit-white-side",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "verified",
+            "reasonCode": "recording_ended",
+            "heldMs": 1733
+          }
+        },
+        {
+          "id": "fresh-sit-white-front",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-down-merle",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-down-golden-crate",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-moving-yellow",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-moving-black",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-standing-corgi",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "fresh-baseline-v4",
+      "set": "fresh",
+      "classifier": "v4",
+      "nativeVariant": "baseline",
+      "evaluatedCases": 7,
+      "uniqueVideos": 7,
+      "knownGroundTruthFrames": 115,
+      "classifiedKnownFrames": 31,
+      "unknownKnownFrames": 84,
+      "coverage": 0.26956521739130435,
+      "accuracyIncludingAbstentions": 0.2608695652173913,
+      "conditionalClassifiedAccuracy": 0.967741935483871,
+      "perClass": {
+        "sit": {
+          "truePositive": 19,
+          "predictedPositive": 20,
+          "actualPositive": 42,
+          "precision": 0.95,
+          "recall": 0.4523809523809524
+        },
+        "down": {
+          "truePositive": 0,
+          "predictedPositive": 0,
+          "actualPositive": 11,
+          "precision": null,
+          "recall": 0
+        },
+        "other": {
+          "truePositive": 11,
+          "predictedPositive": 11,
+          "actualPositive": 62,
+          "precision": 1,
+          "recall": 0.1774193548387097
+        }
+      },
+      "positiveCases": 3,
+      "verifiedPositiveCases": 1,
+      "negativeCases": 4,
+      "falseAwardedNegativeCases": 0,
+      "intervalErrors": {
+        "matchedVerifiedCases": 1,
+        "startSigned": {
+          "count": 1,
+          "min": 666.6666666666666,
+          "median": 666.6666666666666,
+          "mean": 666.6666666666666,
+          "max": 666.6666666666666
+        },
+        "endSigned": {
+          "count": 1,
+          "min": -100,
+          "median": -100,
+          "mean": -100,
+          "max": -100
+        },
+        "durationSigned": {
+          "count": 1,
+          "min": -767,
+          "median": -767,
+          "mean": -767,
+          "max": -767
+        },
+        "startAbsolute": {
+          "count": 1,
+          "min": 666.6666666666666,
+          "median": 666.6666666666666,
+          "mean": 666.6666666666666,
+          "max": 666.6666666666666
+        },
+        "endAbsolute": {
+          "count": 1,
+          "min": 100,
+          "median": 100,
+          "mean": 100,
+          "max": 100
+        },
+        "durationAbsolute": {
+          "count": 1,
+          "min": 767,
+          "median": 767,
+          "mean": 767,
+          "max": 767
+        }
+      },
+      "nativeDiagnostics": {
+        "sampledFrames": 141,
+        "nativePoseFrames": 100,
+        "nativeUnknownFrames": 41,
+        "nativeZeroAnimalFrames": 4,
+        "nativeMultipleAnimalFrames": 3,
+        "classifierKnownFrames": 39,
+        "classifierUnknownFrames": 102,
+        "unknownNativeState": 41,
+        "unknownAnimalCount": 0,
+        "unknownInvalidDimensions": 0,
+        "unknownClassifierRule": 61,
+        "unknownUndiagnosed": 0
+      },
+      "totals": {
+        "declaredCases": 7,
+        "realVideoEvaluated": 7,
+        "syntheticEvaluated": 0,
+        "skippedCases": 0,
+        "errorCases": 0
+      },
+      "cases": [
+        {
+          "id": "fresh-sit-white-side",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "verified",
+            "reasonCode": "recording_ended",
+            "heldMs": 1733
+          }
+        },
+        {
+          "id": "fresh-sit-white-front",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-down-merle",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-down-golden-crate",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-moving-yellow",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-moving-black",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-standing-corgi",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "fresh-candidate-v3",
+      "set": "fresh",
+      "classifier": "v3",
+      "nativeVariant": "candidate",
+      "evaluatedCases": 7,
+      "uniqueVideos": 7,
+      "knownGroundTruthFrames": 115,
+      "classifiedKnownFrames": 1,
+      "unknownKnownFrames": 114,
+      "coverage": 0.008695652173913044,
+      "accuracyIncludingAbstentions": 0.008695652173913044,
+      "conditionalClassifiedAccuracy": 1,
+      "perClass": {
+        "sit": {
+          "truePositive": 1,
+          "predictedPositive": 1,
+          "actualPositive": 42,
+          "precision": 1,
+          "recall": 0.023809523809523808
+        },
+        "down": {
+          "truePositive": 0,
+          "predictedPositive": 0,
+          "actualPositive": 11,
+          "precision": null,
+          "recall": 0
+        },
+        "other": {
+          "truePositive": 0,
+          "predictedPositive": 0,
+          "actualPositive": 62,
+          "precision": null,
+          "recall": 0
+        }
+      },
+      "positiveCases": 3,
+      "verifiedPositiveCases": 0,
+      "negativeCases": 4,
+      "falseAwardedNegativeCases": 0,
+      "intervalErrors": {
+        "matchedVerifiedCases": 0,
+        "startSigned": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        },
+        "endSigned": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        },
+        "durationSigned": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        },
+        "startAbsolute": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        },
+        "endAbsolute": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        },
+        "durationAbsolute": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        }
+      },
+      "nativeDiagnostics": {
+        "sampledFrames": 141,
+        "nativePoseFrames": 43,
+        "nativeUnknownFrames": 98,
+        "nativeZeroAnimalFrames": 4,
+        "nativeMultipleAnimalFrames": 3,
+        "classifierKnownFrames": 9,
+        "classifierUnknownFrames": 132,
+        "unknownNativeState": 98,
+        "unknownAnimalCount": 0,
+        "unknownInvalidDimensions": 0,
+        "unknownClassifierRule": 34,
+        "unknownUndiagnosed": 0
+      },
+      "totals": {
+        "declaredCases": 7,
+        "realVideoEvaluated": 7,
+        "syntheticEvaluated": 0,
+        "skippedCases": 0,
+        "errorCases": 0
+      },
+      "cases": [
+        {
+          "id": "fresh-sit-white-side",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-sit-white-front",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-down-merle",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-down-golden-crate",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-moving-yellow",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-moving-black",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-standing-corgi",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        }
+      ]
+    },
+    {
+      "name": "fresh-candidate-v4",
+      "set": "fresh",
+      "classifier": "v4",
+      "nativeVariant": "candidate",
+      "evaluatedCases": 7,
+      "uniqueVideos": 7,
+      "knownGroundTruthFrames": 115,
+      "classifiedKnownFrames": 1,
+      "unknownKnownFrames": 114,
+      "coverage": 0.008695652173913044,
+      "accuracyIncludingAbstentions": 0.008695652173913044,
+      "conditionalClassifiedAccuracy": 1,
+      "perClass": {
+        "sit": {
+          "truePositive": 1,
+          "predictedPositive": 1,
+          "actualPositive": 42,
+          "precision": 1,
+          "recall": 0.023809523809523808
+        },
+        "down": {
+          "truePositive": 0,
+          "predictedPositive": 0,
+          "actualPositive": 11,
+          "precision": null,
+          "recall": 0
+        },
+        "other": {
+          "truePositive": 0,
+          "predictedPositive": 0,
+          "actualPositive": 62,
+          "precision": null,
+          "recall": 0
+        }
+      },
+      "positiveCases": 3,
+      "verifiedPositiveCases": 0,
+      "negativeCases": 4,
+      "falseAwardedNegativeCases": 0,
+      "intervalErrors": {
+        "matchedVerifiedCases": 0,
+        "startSigned": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        },
+        "endSigned": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        },
+        "durationSigned": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        },
+        "startAbsolute": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        },
+        "endAbsolute": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        },
+        "durationAbsolute": {
+          "count": 0,
+          "min": null,
+          "median": null,
+          "mean": null,
+          "max": null
+        }
+      },
+      "nativeDiagnostics": {
+        "sampledFrames": 141,
+        "nativePoseFrames": 43,
+        "nativeUnknownFrames": 98,
+        "nativeZeroAnimalFrames": 4,
+        "nativeMultipleAnimalFrames": 3,
+        "classifierKnownFrames": 9,
+        "classifierUnknownFrames": 132,
+        "unknownNativeState": 98,
+        "unknownAnimalCount": 0,
+        "unknownInvalidDimensions": 0,
+        "unknownClassifierRule": 34,
+        "unknownUndiagnosed": 0
+      },
+      "totals": {
+        "declaredCases": 7,
+        "realVideoEvaluated": 7,
+        "syntheticEvaluated": 0,
+        "skippedCases": 0,
+        "errorCases": 0
+      },
+      "cases": [
+        {
+          "id": "fresh-sit-white-side",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-sit-white-front",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-down-merle",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-down-golden-crate",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-moving-yellow",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-moving-black",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "no_confirmed_pose",
+            "heldMs": null
+          }
+        },
+        {
+          "id": "fresh-standing-corgi",
+          "status": "evaluated",
+          "reason": null,
+          "result": {
+            "status": "unclear",
+            "reasonCode": "unclear_pose",
+            "heldMs": null
+          }
+        }
+      ]
+    }
+  ]
+}

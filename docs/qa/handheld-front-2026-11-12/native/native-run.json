@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "captureProtocol": "handheld-front-0-60-v1",
+  "runtimePlatform": "macOS",
+  "inferenceSource": "apple-vision-animal-pose-v1",
+  "productionExtractor": "modules/paws-pose/ios/HoldPoseExtractor.swift",
+  "extractorSha256": "89e0147d6960f20ecaf0896b571b33827f5432ef9e979f9695811f3cd5ffc85b",
+  "experimentalExtractor": false,
+  "harnessSha256": "6b15519b3614af5ea6a31d9e1496746c61d0579c4cb35b1269a219c695611379",
+  "manifestSha256": "e1190d80b599949a6019556b2e74ee5e0b795917adb180ab0960f989e92b5cef",
+  "architecture": "arm64",
+  "swiftVersion": "Apple Swift version 6.3.1 (swiftlang-6.3.1.1.2 clang-2100.0.123.102)\nTarget: arm64-apple-macosx26.0",
+  "startedAt": "2026-11-12T21:15:52.685Z",
+  "limitations": [
+    "Stored-video inference on macOS; this does not exercise iPhone capture or live pose callbacks.",
+    "Identical source does not establish identical model output or performance across macOS and iOS.",
+    "Extracted frames alone are not a passing score or an accuracy measurement."
+  ],
+  "cases": [
+    {
+      "id": "front-iphone-round-sit",
+      "videoSha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+      "targetFps": 8,
+      "animalRequestRevision": 2,
+      "elapsedMs": 13824.952708333334,
+      "frameCount": 150,
+      "osVersion": "Version 26.4.1 (Build 25E253)",
+      "poseFrameCount": 45,
+      "poseRequestRevision": 1,
+      "runtimePlatform": "macOS",
+      "status": "extracted",
+      "analysisFile": "front-iphone-round-sit.analysis.json",
+      "analysisSha256": "6b886fde6248be278dbe7a9f9706af72e93aec07631b026ad11f33a99501a2df",
+      "diagnosticsFile": "front-iphone-round-sit.native-stderr.txt",
+      "processExitCode": 0,
+      "processTimedOut": false
+    },
+    {
+      "id": "front-iphone-round-down",
+      "videoSha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+      "targetFps": 8,
+      "animalRequestRevision": 2,
+      "elapsedMs": 13756.967583333335,
+      "frameCount": 150,
+      "osVersion": "Version 26.4.1 (Build 25E253)",
+      "poseFrameCount": 45,
+      "poseRequestRevision": 1,
+      "runtimePlatform": "macOS",
+      "status": "extracted",
+      "analysisFile": "front-iphone-round-down.analysis.json",
+      "analysisSha256": "6b886fde6248be278dbe7a9f9706af72e93aec07631b026ad11f33a99501a2df",
+      "diagnosticsFile": "front-iphone-round-down.native-stderr.txt",
+      "processExitCode": 0,
+      "processTimedOut": false
+    }
+  ],
+  "completedAt": "2026-11-12T21:16:20.485Z",
+  "errorCount": 0
+}

@@ -1,0 +1,20 @@
+{
+  "preparedAt": "2026-11-14T08:17:36.252267+00:00",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "apiRevision": "2026-05-20",
+  "videoRelativePath": ".hold-validation-media\\handheld-front-v1\\front-iphone-round.mp4",
+  "videoSha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+  "videoBytes": 1543134,
+  "durationMs": 20000,
+  "requestedFps": 8,
+  "plannedGenerations": 1,
+  "noAutomaticRetries": true,
+  "referenceLabelsSent": false,
+  "nativeResultsSent": false,
+  "audioPresent": false,
+  "evaluation": "Existing consumed diagnostic video, one source, no independent acceptance claim",
+  "requestTemplateSha256": "c349ff767b0eb294dd990ac4b1a799e29785f0a121f0920202139bec9276a553",
+  "runnerSha256": "c23386c4b60231d63e841f17f5befc1ff8057ccb08b0f7db82a21e398850dd30",
+  "manifestSha256": "70b50d03cee9b272f032fa091f8faf8e7a4e82e86467519ed55cf9ca03b9b17b",
+  "metricPlan": "Compare half-open predicted intervals at the same150 native timestamps; include unknown as non-correct on122 clear reference frames. Report28 ambiguous reference frames separately. Also duration-weighted intersections and first>=600ms sit/down intervals; no game score."
+}

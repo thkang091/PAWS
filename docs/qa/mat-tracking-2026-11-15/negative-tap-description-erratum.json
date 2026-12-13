@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "querySet": "scripts/hold-validation/mat-tracking/negative-taps-v1.json",
+  "querySetSha256Unchanged": "137756af3f35dce815d79ba8f5b1922153e15a6433341476eb1551742f69da06",
+  "queryId": "front-flat-towel-negative-2",
+  "correction": "The original pixel point (550,130) is in the non-mat wall/baseboard area near the radiator, rather than on bare wooden floor as the frozen descriptive reason states.",
+  "expectedSelectionUnchanged": "none",
+  "tapCoordinatesUnchanged": true,
+  "observedAfterOutputInAnnotatedSourceFrame": true,
+  "effectOnEvaluation": "No change to expected non-mat label, coordinates, inference or false-selection metric. Describe the set as three floor/ground taps and one wall-adjacent non-mat tap, not four floor taps. The frozen query file remains unmodified."
+}

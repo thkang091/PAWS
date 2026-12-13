@@ -109,6 +109,14 @@ describe("connection-aware lobby state", () => {
 });
 
 describe("actionable errors", () => {
+  test("paused game selection is rejected locally and has actionable server copy", async () => {
+    const rpc = jest.fn();
+    await expect(new DuelRoomApi({ rpc } as unknown as SupabaseClient).select(ROOM, "rock-paper-woof")).rejects.toThrow("DUEL_GAME_PAUSED");
+    expect(rpc).not.toHaveBeenCalled();
+    expect(duelErrorCode({ message: "DUEL_GAME_PAUSED" })).toBe("DUEL_GAME_PAUSED");
+    expect(duelErrorMessage({ message: "DUEL_GAME_PAUSED" })).toBe("Rock, Paper, Woof is on hold. Choose another game.");
+  });
+
   test("maps a server room error without exposing raw database details", () => {
     const error = { code: "P0001", message: "DUEL_ROOM_FULL", details: "private database context" };
     expect(duelErrorCode(error)).toBe("DUEL_ROOM_FULL");

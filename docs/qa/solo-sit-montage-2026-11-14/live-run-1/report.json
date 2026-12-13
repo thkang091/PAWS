@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "runId": "0743b4a5-4ac2-42c6-9275-23947102acb1",
+  "startedAt": "2026-11-14T17:18:01.000Z",
+  "endpoint": "https://ytitmpodghiehzlmrhte.supabase.co/functions/v1/verify-solo-video",
+  "marker": "solo-gemini-2026-11-14",
+  "videoPath": ".hold-validation-media/sit-montage-v1/sit-loop-20s.mp4",
+  "videoSha256": "708cefd892abba4851a4bb1175620e75be892ffca6444906cb0b5113d63e13ef",
+  "videoBytes": 1792998,
+  "fixtureId": "sit-loop-20s",
+  "clipProvenance": "User-requested edited real-video montage: the same 2.5-second sitting interval repeats eight times. This is a score-path test, not evidence of a genuine continuous 20-second hold or iPhone E2E accuracy.",
+  "fixtureManifestPath": "docs/qa/solo-sit-montage-2026-11-14/fixture.json",
+  "fixtureManifestSha256": "29db5606080da978f0cc39b7669bcbe040023f437a36c77a1defaf55918896b8",
+  "editingProvenance": {
+    "kind": "edited-real-video-montage",
+    "sourceVideoSha256": "ca9ebf724c0691e876ea47b30f70cc1311a4f192839680e1b3518b93cf78565a",
+    "sourceRangeMs": {
+      "start": 2000,
+      "end": 4500
+    },
+    "repeatCount": 8,
+    "transforms": [
+      "Source frames from 2.000 to 4.500 seconds (75 frames at 30 FPS)",
+      "Repeat the same 2.5-second segment eight times; seven hard loop cuts",
+      "H.264 CRF18 re-encode; original 480x360 full frame and 30 FPS retained",
+      "No audio, crop, stabilization, synthetic frames, freeze frames, slow motion or interpolation"
+    ],
+    "note": "User-requested edited high-score diagnostic. Only 2.5 seconds of unique source footage; NOT a real uninterrupted 20-second dog hold or independent accuracy benchmark."
+  },
+  "plannedProviderCalls": 1,
+  "providerAttempts": 1,
+  "automaticRetries": false,
+  "expectedPromptVersion": "dog-video-v2",
+  "sharedContractSha256": "7564aa5da644056defbe24a495dd8723323011b42137941b7fc04b28f6b39b6a",
+  "checks": [
+    {
+      "name": "invalid JWT rejected before provider",
+      "ok": true,
+      "httpStatus": 401
+    },
+    {
+      "name": "marked anonymous account created",
+      "ok": true,
+      "userId": "1edb4286-00c4-4682-af94-f81c86a51bd1"
+    },
+    {
+      "name": "isolated test dog created",
+      "ok": true,
+      "dogId": "4bf20bbd-b0ac-4dac-bb90-c9f81ecf0f86"
+    },
+    {
+      "name": "authenticated wrong dog rejected before provider",
+      "ok": true,
+      "httpStatus": 403
+    },
+    {
+      "name": "actual video request returned HTTP 200",
+      "ok": true,
+      "httpStatus": 200,
+      "roundTripLatencyMs": 12162.2714
+    },
+    {
+      "name": "receipt bound to the exact account, dog, clip and context",
+      "ok": true,
+      "requestId": "f2dda58b-66f2-4a0e-9afc-a73c5b5df282",
+      "assessment": {
+        "status": "verified",
+        "scoreMs": 20000,
+        "startMs": 0,
+        "endMs": 20000,
+        "capped": true,
+        "metric": "hold_time",
+        "reasonCode": "cap_reached",
+        "reason": "Minimum uninterrupted stationary hold observed to the round limit.",
+        "completedTricks": 0,
+        "completedRedStops": 0,
+        "timingUncertaintyMs": 125
+      },
+      "serverLatencyMs": 11883,
+      "usage": {
+        "total_input_tokens": 13919,
+        "total_output_tokens": 196,
+        "total_thought_tokens": 1791,
+        "total_cached_tokens": 0,
+        "total_tokens": 15906,
+        "total_tool_use_tokens": 0
+      }
+    }
+  ],
+  "outcome": "authenticated_real_provider_response_received",
+  "note": "HTTP 200 can legitimately contain unclear/not_performed; no model result was rerolled to obtain a pass.",
+  "endedAt": "2026-11-14T17:18:15.463Z"
+}

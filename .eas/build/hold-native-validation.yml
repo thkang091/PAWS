@@ -1,0 +1,13 @@
+build:
+  name: Handheld frontal dog capture evidence on macOS
+  steps:
+    - eas/checkout
+    - run:
+        name: Compile the unchanged production extractor and process the corpus
+        command: node scripts/hold-validation/native/run.mjs scripts/hold-validation/data-handheld-front-v1/manifest.json artifacts/hold-validation/native
+    - eas/upload_artifact:
+        name: Upload native observations and provenance
+        if: ${ always() }
+        inputs:
+          type: build-artifact
+          path: artifacts/hold-validation/native
