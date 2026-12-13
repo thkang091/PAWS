@@ -3,7 +3,7 @@ export type PlayMode = "solo" | "duel" | "tournament";
 export type PlayLocation = "together" | "remote";
 
 // Keep the planned group flow behind one entry gate while Solo and Duel are reviewed.
-export const TOURNAMENT_ENABLED = false;
+export const TOURNAMENT_ENABLED = true;
 
 // Solo capture windows exclude the three-second setup countdown.
 export const SOLO_ROUND_SECONDS = 20;

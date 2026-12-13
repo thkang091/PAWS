@@ -11,6 +11,8 @@ module.exports = {
           allowImportingTsExtensions: true,
           esModuleInterop: true,
         },
+        // Edge function modules import each other with ".ts" extensions, as Deno requires.
+        diagnostics: { ignoreCodes: [5097] },
       },
     ],
   },

@@ -50,7 +50,7 @@ test.each([{}, { exists: true, size: 1792998, md5: "incorrect" }, { exists: true
 test("loads the pinned fixture in its own cache without forging a camera recording", async () => {
   const h = harness();
   const video = await h.module.getSoloSitTestVideo();
-  expect(video.uri).toContain("/SoloTestFixtures/"); expect(video.uri).not.toContain("/Camera/");
+  expect(video.uri).toContain("/SoloTestClips/"); expect(video.uri).not.toContain("/Camera/");
   expect(video.durationMs).toBe(20000); expect(h.files.createDownloadResumable).not.toHaveBeenCalled();
   await h.module.verifySoloSitTest({ owner: { userId: "u", dogId: "d" } });
   const input = h.verify.mock.calls[0][0];

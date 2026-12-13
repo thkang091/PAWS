@@ -52,7 +52,7 @@ function currentAssetUrl(): string {
 
 function nativeUri(): string {
   if (!FileSystem.cacheDirectory) throw new Error("Test video storage is unavailable.");
-  return `${FileSystem.cacheDirectory}SoloTestFixtures/sit-${SOLO_SIT_TEST.sha256}.mp4`;
+  return `${FileSystem.cacheDirectory}SoloTestClips/sit-${SOLO_SIT_TEST.sha256}.mp4`;
 }
 
 export function isSoloSitTestFile(info: { exists: boolean; isDirectory?: boolean; size?: number; md5?: string }): boolean {
