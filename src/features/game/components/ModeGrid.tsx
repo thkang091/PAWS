@@ -48,14 +48,14 @@ export const ModeGrid = ({ tiles }: { tiles: readonly ModeTile[] }) => (
 const styles = StyleSheet.create({
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10, paddingHorizontal: layout.gutter },
   tile: { borderRadius: 22, padding: space.lg, overflow: "hidden" },
-  half: { flexBasis: "46%", flexGrow: 1, height: 196 },
-  wide: { flexBasis: "100%", height: 116 },
+  half: { flexBasis: "46%", flexGrow: 1, minHeight: 196 },
+  wide: { flexBasis: "100%", minHeight: 116 },
   art: { position: "absolute", right: 4, bottom: 4 },
   artWide: { right: 10, bottom: 8 },
-  copy: { gap: 4 },
+  copy: { gap: 4, paddingBottom: 84 },
   copyWide: { gap: 4, width: "62%" },
   badge: { alignSelf: "flex-start", height: 22, paddingHorizontal: 8, borderRadius: 11, backgroundColor: play.card, justifyContent: "center", marginBottom: 2 },
-  badgeText: { fontSize: 11, fontWeight: "800", color: text.primary },
+  badgeText: { fontSize: 11, fontWeight: "800", letterSpacing: 0.2, color: text.primary },
   title: { ...playType.section, fontSize: 20 },
   headline: { fontSize: 12.5, lineHeight: 17, fontWeight: "600", color: play.muted },
 });

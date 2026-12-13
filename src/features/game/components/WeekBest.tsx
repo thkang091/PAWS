@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import Animated, { FadeIn, FadeInDown, ZoomIn, useReducedMotion } from "react-native-reanimated";
+import Animated, { FadeIn, FadeInDown, useReducedMotion } from "react-native-reanimated";
 import { router } from "expo-router";
 import { StarIcon } from "phosphor-react-native";
 
@@ -91,9 +91,7 @@ export const WeekBest = ({ games, loading }: { games: readonly WeekGame[] | unde
                   {r.stars > 0 ? (
                     <View style={styles.stars} accessibilityElementsHidden>
                       {[0, 1, 2, 3, 4].map((s) => (
-                        <Animated.View key={s} entering={reduceMotion ? undefined : ZoomIn.delay(i * 50 + s * 30).duration(160).withInitialValues({ transform: [{ scale: 0.6 }] })}>
-                          <StarIcon size={15} color={s < r.stars ? "#F2B632" : "#E6E3DA"} weight="fill" />
-                        </Animated.View>
+                        <StarIcon key={s} size={15} color={s < r.stars ? "#F2B632" : "#E6E3DA"} weight="fill" />
                       ))}
                     </View>
                   ) : null}

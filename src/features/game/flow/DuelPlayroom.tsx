@@ -3,12 +3,14 @@ import { BackHandler, Keyboard, KeyboardAvoidingView, Platform, ScrollView, Styl
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useIsFocused, usePreventRemove } from "expo-router/react-navigation";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Animated, { useAnimatedStyle, useReducedMotion, withTiming } from "react-native-reanimated";
+import * as Haptics from "expo-haptics";
 import { ArrowRightIcon, CheckIcon, MagnifyingGlassIcon, PlusIcon, QrCodeIcon } from "phosphor-react-native";
 
 import { PressScale } from "@/components/ui/PressScale";
 import { ProfileDog } from "@/features/profile/components/ProfileDog";
 import { useCurrentDog } from "@/hooks/useCurrentDog";
-import { accent, border, layout, pastel, radius, space, text, type } from "@/constants/design";
+import { accent, border, layout, motion, pastel, radius, space, text, type } from "@/constants/design";
 import { GameButton, GameHeading, GameScreen, ui } from "./GameFlowUI";
 import { DuelGamesPreview } from "./DuelEntryPanels";
 import { play } from "@/features/game/look";
@@ -187,7 +189,7 @@ export function DuelPlayroom() {
   const selfName = room.snapshot?.players.find(player => player.userId === room.snapshot?.meUserId)?.name || dog.data?.name || "Your dog";
   const openJoin = () => { setFormError(""); room.clearError(); setJoining(true); scroll.current?.scrollTo({ y: 0, animated: false }); };
 
-  return <GameScreen label={joining ? "Join game" : undefined} onBack={back} scrollable={false} liveRooms>
+  return <GameScreen label={joining ? "Join game" : "Duel"} onBack={back} scrollable={false} liveRooms>
     <KeyboardAvoidingView style={styles.frame} behavior={Platform.OS === "ios" ? "padding" : "height"}
       onLayout={event => setFrameHeight(Math.round(event.nativeEvent.layout.height))}
       keyboardVerticalOffset={insets.top + space.sm * 2 + layout.iconButton}>
@@ -204,7 +206,7 @@ export function DuelPlayroom() {
             if (measured > 0) setParticipantHeight(measured);
           }} testID="duel-participant-header">
           <View testID="duel-entry-heading">
-            <GameHeading eyebrow={entry ? undefined : "Duel"} title={returnRequested && !state.room ? "Returning to your room" : state.room ? choosingGame ? "Pick a game" : state.friend ? "Ready to play?" : "Invite your friend" : "Play together"}
+            <GameHeading title={returnRequested && !state.room ? "Returning to your room" : state.room ? choosingGame ? "Pick a game" : state.friend ? "Ready to play?" : "Invite your friend" : "Play together"}
               description={returnRequested && !state.room ? "Reconnect to keep playing together" : state.room ? choosingGame ? state.room.role === "host" ? "Choose a challenge. You’ll take turns" : "Your host is choosing the challenge" : state.friend ? "Both tap ready to choose your game" : "Share the code or scan the QR" : remote ? "Find a partner to play with" : "Create a room or join with a code"} />
           </View>
           <View style={[styles.players, { marginTop: entry ? space.lg : Math.min(32, Math.max(12, (usableHeight - 600) * 0.12)) }]}>
@@ -320,12 +322,23 @@ function ParticipantSpot({ reserveStatus = true, name, subtitle, friend = false,
   </View>;
 }
 
+/** Same place or Remote. A white thumb slides to the choice (crossfades with Reduce Motion), with a selection tick. */
 function LocationControl({ value, onChange }: { value: PlayLocation; onChange: (location: PlayLocation) => void }) {
-  return <View style={styles.locationControl} accessibilityRole="radiogroup" accessibilityLabel="Play location">
+  const reduceMotion = useReducedMotion();
+  const [width, setWidth] = useState(0);
+  const half = Math.max(0, (width - 6) / 2);
+  const index = value === "remote" ? 1 : 0;
+  const thumb = useAnimatedStyle(() => reduceMotion
+    ? { width: half, opacity: withTiming(half ? 1 : 0, { duration: motion.duration.select }), transform: [{ translateX: index * half }] }
+    : { width: half, opacity: half ? 1 : 0, transform: [{ translateX: withTiming(index * half, { duration: motion.duration.select, easing: motion.easing.out }) }] },
+  [half, index, reduceMotion]);
+  return <View style={styles.locationControl} accessibilityRole="radiogroup" accessibilityLabel="Play location"
+    onLayout={event => setWidth(Math.round(event.nativeEvent.layout.width))}>
+    <Animated.View pointerEvents="none" style={[styles.locationThumb, thumb]} />
     {(["together", "remote"] as const).map(location => <PressScale key={location} accessibilityRole="radio"
       accessibilityLabel={location === "together" ? "Same place" : "Remote"} accessibilityState={{ checked: value === location }} aria-checked={value === location}
-      onPress={() => onChange(location)} style={[styles.location, value === location && styles.locationOn]}>
-      <Text style={styles.locationText}>{location === "together" ? "Same place" : "Remote"}</Text>
+      onPress={() => { if (value !== location) void Haptics.selectionAsync(); onChange(location); }} style={styles.location}>
+      <Text style={[styles.locationText, value !== location && styles.locationTextOff]}>{location === "together" ? "Same place" : "Remote"}</Text>
     </PressScale>)}
   </View>;
 }
@@ -376,8 +389,9 @@ const styles = StyleSheet.create({
   versusText: { fontSize: 18, fontWeight: "900", letterSpacing: 0.5, color: border.strong },
   locationControl: { flexDirection: "row", backgroundColor: play.track, borderRadius: radius.pill, padding: 3 },
   location: { flex: 1, minHeight: 44, paddingHorizontal: space.sm, paddingVertical: space.sm, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
-  locationOn: { backgroundColor: play.card, shadowColor: "#000000", shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
+  locationThumb: { position: "absolute", top: 3, bottom: 3, left: 3, borderRadius: radius.pill, backgroundColor: play.card, shadowColor: "#000000", shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   locationText: { ...type.supporting, color: text.primary, fontWeight: "700", textAlign: "center" },
+  locationTextOff: { color: text.secondary },
   matchNotice: { ...type.supporting, color: text.secondary, textAlign: "center", paddingHorizontal: space.sm },
   reconnect: { gap: space.md },
   inlineError: { ...type.supporting, color: "#A14937" },

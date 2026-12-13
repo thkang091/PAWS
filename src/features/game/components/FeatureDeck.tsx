@@ -63,14 +63,14 @@ export const FeatureDeck = ({ slides }: { slides: readonly HeroSlide[] }) => {
 };
 
 const styles = StyleSheet.create({
-  card: { height: H, borderRadius: 26, padding: space.xl, overflow: "hidden", justifyContent: "space-between", backgroundColor: play.feature },
+  card: { minHeight: H, borderRadius: 26, padding: space.xl, overflow: "hidden", justifyContent: "space-between", backgroundColor: play.feature },
   art: { position: "absolute", right: -6, top: 18, width: 132, height: 132, alignItems: "center", justifyContent: "center", opacity: 0.95 },
   copy: { width: "62%", gap: 6 },
   badge: { alignSelf: "flex-start", height: 24, paddingHorizontal: 9, borderRadius: 12, backgroundColor: "#FFFFFF", justifyContent: "center" },
-  badgeText: { fontSize: 12, fontWeight: "800" },
+  badgeText: { fontSize: 12, fontWeight: "800", letterSpacing: 0.2 },
   title: { fontSize: 24, lineHeight: 28, fontWeight: "800", letterSpacing: -0.6, marginTop: 4 },
   line: { fontSize: 14, lineHeight: 19, fontWeight: "600" },
-  foot: { flexDirection: "row", alignItems: "center", gap: space.md },
+  foot: { flexDirection: "row", alignItems: "center", gap: space.md, marginTop: space.lg },
   cta: { minHeight: 44, paddingHorizontal: 20, borderRadius: 22, backgroundColor: play.action, alignItems: "center", justifyContent: "center" },
   ctaText: { fontSize: 15, fontWeight: "800", color: text.primary },
   meta: { flex: 1, fontSize: 12, fontWeight: "800" },

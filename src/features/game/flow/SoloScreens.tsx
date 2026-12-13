@@ -1,9 +1,10 @@
 import { useCallback, useState, type ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
+import Animated, { FadeIn, FadeInDown, useReducedMotion } from "react-native-reanimated";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { CaretRightIcon, FilmStripIcon, PackageIcon, SealCheckIcon, TimerIcon } from "phosphor-react-native";
 import { PressScale } from "@/components/ui/PressScale";
-import { accent, bg, border, pastel, radius, space, text, type } from "@/constants/design";
+import { accent, bg, border, motion, pastel, radius, space, text, type } from "@/constants/design";
 import { SOLO_GAMES, findPlayGame, gameForMode, modeLabel, parsePlayLocation, parsePlayMode, type PlayGame } from "./gameFlow";
 import { play, playType } from "@/features/game/look";
 import { useSoloProgress } from "./useSoloProgress";
@@ -25,6 +26,7 @@ export function SoloGamesScreen() {
   const latest = progress.latest;
   const latestGame = latest ? findPlayGame(latest.gameId) : undefined;
   const latestPoints = latest ? soloRecordPoints(latest) : null;
+  const reduceMotion = useReducedMotion();
   const playedGames = SOLO_GAMES.filter(game => progress.byGame[game.id as SoloPlayGameId]?.plays).length;
   return <GameScreen localSolo label="Solo" backLabel="Play" onBack={() => router.dismissTo("/(tabs)/game")}>
     <View style={styles.summary} testID="solo-summary">
@@ -53,8 +55,11 @@ export function SoloGamesScreen() {
 
     <View style={styles.section}>
       <SectionHeader title="Games" detail="20-second rounds" />
-      <View style={styles.grid}>{SOLO_GAMES.map(game => <SoloGameTile key={game.id} game={game} progress={progress.byGame[game.id as SoloPlayGameId]}
-        onPress={() => router.push({ pathname: "/game/play/[gameId]", params: { gameId: game.id, mode: "solo" } })} />)}</View>
+      <View style={styles.grid}>{SOLO_GAMES.map((game, index) => <Animated.View key={game.id} style={styles.tileSlot}
+        entering={reduceMotion ? FadeIn.duration(motion.duration.enter) : FadeInDown.delay(index * 40).duration(motion.duration.enter).easing(motion.easing.out).withInitialValues({ opacity: 0, transform: [{ translateY: 8 }] })}>
+        <SoloGameTile game={game} progress={progress.byGame[game.id as SoloPlayGameId]}
+          onPress={() => router.push({ pathname: "/game/play/[gameId]", params: { gameId: game.id, mode: "solo" } })} />
+      </Animated.View>)}</View>
     </View>
 
     <PressScale accessibilityRole="button" accessibilityLabel="Play records" onPress={() => router.push("/game/history")} style={styles.linkRow}>
@@ -98,7 +103,7 @@ function SoloGameTile({ game, progress, onPress }: { game: PlayGame; progress?: 
     accessibilityLabel={`${game.title}. ${game.measure}. ${played ? `Played ${progress!.plays} times${progress!.best !== null ? `, best ${progress!.best} points` : ""}` : "Not played yet"}`}
     onPress={onPress} style={[styles.tile, { backgroundColor: gameTint(game.id) }]}>
     <View style={[styles.tileBadge, !played && styles.tileBadgeNew]}>
-      <Text style={styles.tileBadgeText}>{!played ? "New" : progress!.best === null ? `${progress!.plays}×` : `${progress!.best}`}</Text>
+      <Text style={[styles.tileBadgeText, !played && styles.tileBadgeTextNew]}>{!played ? "New" : progress!.best === null ? `${progress!.plays}×` : `${progress!.best}`}</Text>
     </View>
     <View style={styles.tileArt}><GameArt id={game.id} width={122} height={100} /></View>
     <View style={styles.tileCopy}>
@@ -195,10 +200,12 @@ const styles = StyleSheet.create({
   scorePill: { minWidth: 44, height: 32, paddingHorizontal: space.sm, borderRadius: radius.pill, backgroundColor: play.modeTint.solo, alignItems: "center", justifyContent: "center" },
   scorePillQuiet: { backgroundColor: play.track },
   scorePillText: { ...type.caption, fontWeight: "800", color: text.primary },
-  tile: { flexBasis: "46%", flexGrow: 1, minHeight: 206, borderRadius: 22, padding: space.md, gap: space.sm },
+  tileSlot: { flexBasis: "46%", flexGrow: 1 },
+  tile: { flex: 1, minHeight: 206, borderRadius: 22, padding: space.md, gap: space.sm },
   tileBadge: { position: "absolute", top: 10, right: 10, zIndex: 1, minWidth: 30, paddingHorizontal: 7, paddingVertical: 3, borderRadius: 10, backgroundColor: play.card, alignItems: "center" },
-  tileBadgeNew: { backgroundColor: play.action },
-  tileBadgeText: { fontSize: 11, lineHeight: 14, fontWeight: "800", color: text.primary },
+  tileBadgeNew: { backgroundColor: text.primary },
+  tileBadgeText: { fontSize: 11, lineHeight: 14, fontWeight: "800", letterSpacing: 0.2, color: text.primary },
+  tileBadgeTextNew: { color: "#FFFFFF" },
   tileArt: { alignItems: "center", paddingTop: space.md },
   tileCopy: { marginTop: "auto", gap: 2 },
   tileName: { fontSize: 15.5, lineHeight: 19, fontWeight: "800", letterSpacing: -0.2, color: text.primary },
