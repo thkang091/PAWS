@@ -81,7 +81,7 @@ export const OnboardingScreen = ({
         <Footer bottomInset={bottomInset}>
           <PrimaryCta label={ctaLabel} onPress={onContinue} disabled={ctaDisabled} loading={ctaLoading} />
           {ctaFootnote ? (
-            <Text style={[styles.footnote, ctaDisabled && styles.footnoteNeeded]} accessibilityLiveRegion="polite">
+            <Text style={styles.footnote}>
               {ctaFootnote}
             </Text>
           ) : null}
@@ -160,5 +160,4 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: space.md,
   },
-  footnoteNeeded: { color: text.secondary },
 });

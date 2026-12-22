@@ -95,7 +95,6 @@ export default function OnboardingIdentityScreen() {
       scrollRef={scrollRef}
       ctaLabel="Continue"
       ctaDisabled={!complete}
-      ctaFootnote={!askAge ? "Add a name to continue." : !complete ? "Pick an age to continue." : "You can change this anytime."}
       onContinue={() => {
         Keyboard.dismiss();
         router.push("/onboarding/goals");
