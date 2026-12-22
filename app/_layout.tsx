@@ -5,6 +5,8 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { bg } from "@/constants/design";
 import { CheckInLock } from "@/features/care/components/CheckInLock";
+import { LaunchTransition } from "@/features/launch/LaunchTransition";
+import { useLaunchPending } from "@/features/launch/launchHandoff";
 import { AppProvider } from "@/providers/AppProvider";
 import { SoloSubmissionNotice } from "@/features/game/flow/SoloSubmissionNotice";
 import { useAuth } from "@/providers/AuthProvider";
@@ -12,11 +14,12 @@ import { initNotifications } from "@/services/notificationService";
 
 const RootNavigator = () => {
   useAuth();
+  const launching = useLaunchPending();
 
   return (
     <Stack
       screenOptions={{
-        // The same white as the splash and the first screen, so opening the app never flashes.
+        // The same white as the first screen, so nothing flashes behind it while the app opens.
         contentStyle: { backgroundColor: bg.canvas },
         headerStyle: { backgroundColor: "#FFF8EC" },
         headerShadowVisible: false,
@@ -28,7 +31,7 @@ const RootNavigator = () => {
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="+not-found" options={{ headerShown: false }} />
       <Stack.Screen name="intro" options={{ headerShown: false }} />
-      <Stack.Screen name="welcome" options={{ headerShown: false }} />
+      <Stack.Screen name="welcome" options={{ headerShown: false, animation: launching ? "none" : "default" }} />
       <Stack.Screen name="onboarding" options={{ headerShown: false }} />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="rewards" options={{ title: "Rewards" }} />
@@ -96,6 +99,7 @@ export default function RootLayout() {
         {/* The evening check-in covers every screen once it is due, until it is answered. */}
         <CheckInLock />
         <SoloSubmissionNotice />
+        <LaunchTransition />
       </AppProvider>
     </GestureHandlerRootView>
   );
