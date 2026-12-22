@@ -17,15 +17,17 @@ export type DuelFlowSnapshot = {
   verification: "disabled"; score: null; winnerUserId: null;
 };
 
-export const DUEL_GAMES: ReadonlyArray<{ id: DuelGameId; title: string; subtitle: string; description: string; rounds: number }> = [
+type DuelGame = { id: DuelGameId; title: string; subtitle: string; description: string; rounds: number };
+export const DUEL_GAMES: readonly DuelGame[] = [
   { id: "rock-paper-woof", title: "가위바위멍", subtitle: "Rock, Paper, Woof", description: "Lock a pose in secret, then perform it together.", rounds: 3 },
   { id: "one-more", title: "하나 더!", subtitle: "One More!", description: "Follow the same sequence. Add one move each round.", rounds: 5 },
   { id: "just-right", title: "딱 맞춰!", subtitle: "Just Right!", description: "Hold a pose for the target time, then release it.", rounds: 3 },
   { id: "pawrange", title: "포오렌지", subtitle: "Pawrange", description: "Verify what your dog is holding. Compare your largest objects.", rounds: 3 },
 ];
 // Preserve paused game definitions and stored snapshots while hiding new entry.
-export const isDuelGamePaused = (id: unknown) => id === "rock-paper-woof";
-export const AVAILABLE_DUEL_GAMES = DUEL_GAMES.filter(game => !isDuelGamePaused(game.id));
+type PausedDuelGameId = "rock-paper-woof";
+export const isDuelGamePaused = (id: unknown): id is PausedDuelGameId => id === "rock-paper-woof";
+export const AVAILABLE_DUEL_GAMES = DUEL_GAMES.filter((game): game is DuelGame & { id: Exclude<DuelGameId, PausedDuelGameId> } => !isDuelGamePaused(game.id));
 export const DEFAULT_DUEL_GAME_ID: DuelGameId = "one-more";
 export const POSE_LABELS: Record<DuelPose, string> = { sit: "Sit · Rock", down: "Down · Paper", stand: "Stand · Scissors" };
 export const findDuelGame = (id: string | null | undefined) => DUEL_GAMES.find(game => game.id === id);

@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AccessibilityInfo, Platform, Share, StyleSheet, Text, TextInput, View } from "react-native";
-import { ArrowsClockwiseIcon, CheckIcon, CopySimpleIcon, HourglassMediumIcon, PlusCircleIcon, QrCodeIcon, RulerIcon, ShareNetworkIcon } from "phosphor-react-native";
+import { CaretRightIcon, CheckIcon, CopySimpleIcon, QrCodeIcon, ShareNetworkIcon } from "phosphor-react-native";
 import Animated, { FadeIn, FadeOut, useReducedMotion } from "react-native-reanimated";
 import QRCode from "react-native-qrcode-svg";
 
@@ -10,6 +10,10 @@ import { GameButton, ui } from "./GameFlowUI";
 import { play } from "@/features/game/look";
 import { sanitizeRoomCode } from "./duelRoomState";
 import { AVAILABLE_DUEL_GAMES, type DuelGameId } from "../duel/duelFlow";
+import type { DuelTurnGameId } from "../duel/duelTurn";
+import { DUEL_GAME_TINT, DuelGameArt } from "./DuelGameArt";
+import { DUEL_GAME_RULES } from "./duelGameRules";
+import { PlayroomSheet } from "./PlayroomSheet";
 
 const COPY_FALLBACK = "Touch and hold the code to copy.";
 
@@ -130,27 +134,57 @@ export function RoomInvitePanel({ code, qrSize = 156, compact = false }: {
   </View>;
 }
 
-const glyph = (Icon: typeof RulerIcon) => <Icon size={20} color={text.primary} weight="bold" />;
-const GAME_INFO: Record<DuelGameId, { icon: ReactNode; line: string; meta: string }> = {
-  "rock-paper-woof": { icon: glyph(ArrowsClockwiseIcon), line: "Lock a pose in secret, then show it together", meta: "3 rounds" },
-  "one-more": { icon: glyph(PlusCircleIcon), line: "Repeat the sequence, then add a move", meta: "2 sets · Take turns" },
-  "just-right": { icon: glyph(HourglassMediumIcon), line: "Hold a pose for the shared target time", meta: "3 rounds · New target each round" },
-  pawrange: { icon: glyph(RulerIcon), line: "Verify what your dog is holding. Largest object wins", meta: "3 turns each · Estimated size" },
+const GAME_INFO: Record<DuelTurnGameId, { line: string; meta: string }> = {
+  "one-more": { line: "Repeat the moves, then add one", meta: "2 sets · Take turns" },
+  "just-right": { line: "Hold a pose for the target time", meta: "3 rounds · New target each" },
+  pawrange: { line: "Hold the largest object to win", meta: "3 turns each · Estimated size" },
 };
+
+/** A game's rules, read in a sheet so opening them never touches either player's pick. */
+function GameRules({ game }: { game: DuelTurnGameId }) {
+  const rules = DUEL_GAME_RULES[game];
+  return <>
+    <View style={[styles.rulesArt, { backgroundColor: DUEL_GAME_TINT[game] }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <DuelGameArt game={game} size={120} />
+    </View>
+    <View style={styles.rulesGroup}>
+      {rules.steps.map((step, index) => <View key={step} style={styles.ruleRow}>
+        <View style={styles.stepBadge}><Text style={styles.stepNumber}>{index + 1}</Text></View>
+        <Text style={styles.ruleText}>{step}</Text>
+      </View>)}
+    </View>
+    <View style={styles.winning}>
+      <Text accessibilityRole="header" style={styles.rulesHeading}>How to win</Text>
+      <Text style={styles.winningText}>{rules.winning}</Text>
+    </View>
+    <View style={styles.rulesGroup}>
+      <Text accessibilityRole="header" style={styles.rulesHeading}>Good to know</Text>
+      {rules.notes.map(note => <View key={note} style={styles.ruleRow}>
+        <View style={styles.bulletSlot}><View style={styles.bullet} /></View>
+        <Text style={styles.noteText}>{note}</Text>
+      </View>)}
+    </View>
+  </>;
+}
 
 /**
  * The games page of a room. Both players can tap a game; the host's pick is the one that gets played. Your own pick is
  * the yellow card. The friend's is a purple outline with their name, outside the card, so both read on the same game.
  */
-export function GameSelectionPanel({ mine, friendPick, friendName, host, disabled = false, onChoose }: {
+export function GameSelectionPanel({ mine, friendPick, friendName, host, starting, disabled = false, onChoose }: {
   mine: DuelGameId | null;
   friendPick: DuelGameId | null;
   friendName: string;
   host: boolean;
+  starting: boolean;
   disabled?: boolean;
   onChoose: (game: DuelGameId) => void;
 }) {
   const reduceMotion = useReducedMotion();
+  const [rulesId, setRulesId] = useState<DuelGameId | null>(null);
+  const rulesGame = AVAILABLE_DUEL_GAMES.find(game => game.id === rulesId);
+  // This page stays mounted under the match. An open sheet would cover the camera when the host starts.
+  useEffect(() => { if (starting) setRulesId(null); }, [starting]);
   return <View style={styles.gamePanel} testID="duel-game-selection">
     {AVAILABLE_DUEL_GAMES.map(game => {
       const info = GAME_INFO[game.id];
@@ -160,8 +194,11 @@ export function GameSelectionPanel({ mine, friendPick, friendName, host, disable
         <PressScale accessibilityRole="button" accessibilityLabel={label}
           accessibilityHint={host ? "Pick this game for the room" : "Show your host you want this game"} accessibilityState={{ disabled, selected: picked }}
           disabled={disabled} onPress={() => onChoose(game.id)} style={[styles.gameRow, picked && styles.gameRowSelected]}>
-          <View style={styles.gameIcon}>{info.icon}</View>
-          <View style={styles.flex}>
+          <View style={[styles.gameArt, { backgroundColor: DUEL_GAME_TINT[game.id] }]}>
+            <DuelGameArt game={game.id} size={ART_SIZE} />
+            {picked ? <View style={styles.pickedBadge}><CheckIcon size={14} color={text.primary} weight="bold" /></View> : null}
+          </View>
+          <View style={styles.gameText}>
             <View style={styles.gameNames}>
               <Text style={styles.gameName} numberOfLines={1}>{game.title}</Text>
               <Text style={styles.gameSubtitle} numberOfLines={1}>{game.subtitle}</Text>
@@ -169,7 +206,11 @@ export function GameSelectionPanel({ mine, friendPick, friendName, host, disable
             <Text style={ui.small}>{info.line}</Text>
             <Text style={styles.gameMeta}>{info.meta}</Text>
           </View>
-          {picked ? <CheckIcon size={20} color={text.primary} weight="bold" /> : null}
+        </PressScale>
+        <PressScale accessibilityRole="button" accessibilityLabel={`How to play ${game.title}`} accessibilityHint="Opens the rules. Your pick stays the same"
+          testID={`duel-rules-${game.id}`} onPress={() => setRulesId(game.id)} style={styles.rulesLink}>
+          <Text style={styles.rulesLinkText}>How to play</Text>
+          <CaretRightIcon size={12} color={text.secondary} weight="bold" />
         </PressScale>
         {friendPicked ? <Animated.View pointerEvents="none" style={styles.friendOutline} testID="duel-friend-pick"
           accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
@@ -178,6 +219,9 @@ export function GameSelectionPanel({ mine, friendPick, friendName, host, disable
         </Animated.View> : null}
       </View>;
     })}
+    <PlayroomSheet visible={!!rulesGame && !starting} rise title={rulesGame ? `${rulesGame.title} ${rulesGame.subtitle}` : ""} onClose={() => setRulesId(null)}>
+      {rulesGame ? <GameRules game={rulesGame.id} /> : null}
+    </PlayroomSheet>
   </View>;
 }
 
@@ -214,6 +258,8 @@ export function JoinGamePanel({ code, error, onCodeChange, onSubmit, onScan, bus
   </View>;
 }
 
+const ART_SIZE = 96;
+
 const styles = StyleSheet.create({
   invitePanel: { gap: 0 },
   compactInviteRow: { flexDirection: "row", alignItems: "center", gap: space.md },
@@ -228,11 +274,27 @@ const styles = StyleSheet.create({
   iconAction: { width: layout.iconButton, height: layout.iconButton, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
   qrDetails: { alignItems: "center", marginTop: space.xs },
   scanFrame: { alignItems: "center", justifyContent: "center", backgroundColor: bg.canvas },
-  flex: { flex: 1, minWidth: 0, gap: space.xs },
   gamePanel: { gap: space.lg },
-  gameRow: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 88, paddingHorizontal: space.lg, paddingVertical: space.md, borderWidth: 1, borderColor: play.line, borderRadius: 20, backgroundColor: play.card },
+  gameRow: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.md, paddingVertical: space.md, borderWidth: 1, borderColor: play.line, borderRadius: 20, backgroundColor: play.card },
   gameRowSelected: { backgroundColor: accent.soft, borderColor: accent.deep },
-  gameIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: play.modeTint.duel, alignItems: "center", justifyContent: "center" },
+  gameArt: { width: ART_SIZE, height: ART_SIZE, borderRadius: radius.input },
+  pickedBadge: { position: "absolute", top: -6, left: -6, width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: accent.deep },
+  // The room below the text belongs to the How to play button, which sits over the card as its own target.
+  gameText: { flex: 1, minWidth: 0, gap: space.xs, paddingBottom: layout.iconButton - space.md },
+  rulesLink: { position: "absolute", left: space.md + ART_SIZE + space.md, bottom: 0, height: layout.iconButton, paddingRight: space.lg, flexDirection: "row", alignItems: "center", gap: space.xs },
+  rulesLinkText: { ...type.caption, fontWeight: "700", color: text.secondary, textDecorationLine: "underline" },
+  rulesArt: { alignItems: "center", paddingVertical: space.md, borderRadius: radius.input },
+  rulesGroup: { gap: space.md },
+  rulesHeading: { fontSize: 16, lineHeight: 20, fontWeight: "800", color: text.primary },
+  ruleRow: { flexDirection: "row", alignItems: "flex-start", gap: space.md },
+  stepBadge: { width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: play.track },
+  stepNumber: { ...type.caption, fontWeight: "800", color: text.primary },
+  ruleText: { ...type.body, flex: 1, color: text.primary },
+  winning: { gap: space.xs, padding: space.lg, borderRadius: radius.input, backgroundColor: play.ground, borderWidth: 1, borderColor: play.line },
+  winningText: { ...type.supporting, color: text.primary },
+  bulletSlot: { width: 24, height: type.supporting.lineHeight, alignItems: "center", justifyContent: "center" },
+  bullet: { width: 5, height: 5, borderRadius: 3, backgroundColor: text.tertiary },
+  noteText: { ...type.supporting, flex: 1, color: text.secondary },
   gameNames: { flexDirection: "row", alignItems: "baseline", gap: space.sm },
   gameName: { fontSize: 16, lineHeight: 20, fontWeight: "800", color: text.primary },
   gameSubtitle: { ...type.caption, fontWeight: "700", color: text.secondary, flexShrink: 1 },

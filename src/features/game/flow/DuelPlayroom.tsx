@@ -277,7 +277,7 @@ export function DuelPlayroom() {
           {joining ? <JoinGamePanel code={code} error={error} busy={busy} onScan={() => { setFormError(""); room.clearError(); setScanning(true); }}
             onCodeChange={value => { setCode(value); setFormError(""); room.clearError(); }} onSubmit={() => void join()} />
             : state.room ? choosingGame ? <GameSelectionPanel mine={myPick} friendPick={friendPick} friendName={state.friend?.name ?? "Your friend"}
-              host={host} disabled={state.starting || (bothReady && busy)} onChoose={chooseGame} /> : <>
+              host={host} starting={state.starting} disabled={state.starting || (bothReady && busy)} onChoose={chooseGame} /> : <>
               {!remote ? <View onLayout={event => {
                 // Keep the stacked measurement stable when switching to the compact row.
                 if (!compactInvite) setInviteChromeHeight(Math.round(event.nativeEvent.layout.height - qrSize));
