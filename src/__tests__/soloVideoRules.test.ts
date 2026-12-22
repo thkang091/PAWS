@@ -1,7 +1,8 @@
 import {
-  DOG_VIDEO_EVIDENCE_VERSION, evaluateSoloVideo, parseDogVideoEvidence, parseSoloVideoContext,
+  DOG_VIDEO_EVIDENCE_VERSION, evaluateSoloVideo, parseDogVideoEvidence, parseSoloVideoContext, SOLO_VIDEO_PROMPT_VERSION, soloVideoRulesVersion,
   type DogVideoEvidence, type DogVideoSegment, type SoloVideoConfiguration, type SoloVideoContext,
 } from "../../supabase/functions/_shared/solo-video";
+import { parseSoloVideoReceipt } from "../features/dog-perception/videoReceipt";
 
 // Synthetic evidence tests verify deterministic rules; they do not measure Gemini animal accuracy.
 const polygon = [{ x: .1, y: .1 }, { x: .9, y: .1 }, { x: .9, y: .9 }, { x: .1, y: .9 }];
@@ -167,12 +168,12 @@ test("red/green applies the native cue and its uncertainty", () => {
 
 test("red/green fails observed movement on certainly red, regardless of camera motion", () => {
   const pieces = passingRedGreen.map(([end, fields]) => [end, { ...fields }] as Piece);
-  pieces[0][0] = 4000;
+  pieces[0][0] = 4500;
   expect(assess(context(redGreen), pieces)).toMatchObject({ status: "not_performed", reasonCode: "moved_on_red", scoreMs: null });
 });
 
 test("red/green does not turn uncertain light-boundary movement into a pass or failure", () => {
-  const pieces: Piece[] = [[3000, { bodyMotion: "moving" }], [5000, {}],
+  const pieces: Piece[] = [[3000, { bodyMotion: "moving" }], [4800, {}],
     [8000, { bodyMotion: "moving", targetRelation: "all_paws_inside", progressTowardTarget: "yes" }],
     [20000, { targetRelation: "all_paws_inside", progressTowardTarget: "yes" }]];
   expect(assess(context(redGreen), pieces)).toMatchObject({ status: "unclear", reasonCode: "light_timing_uncertain", scoreMs: null });
@@ -198,4 +199,42 @@ test("a completed finish is not invalidated by later irrelevant movement", () =>
 test("red/green cross-checks claimed progress against observed movement on green", () => {
   expect(assess(context(redGreen), [[6000, {}], [20000, { targetRelation: "all_paws_inside", progressTowardTarget: "yes" }]]))
     .toMatchObject({ status: "unclear", reasonCode: "progress_unclear", scoreMs: null });
+});
+
+test("red/green gives a real dog time to stop and lets it leave right on green", () => {
+  const run = (stopMs: number, goMs: number, cueUncertaintyMs = 350, boundaryUncertaintyMs = 125) => {
+    const ctx = context(redGreen, { cueVideoMs: 3000, cueUncertaintyMs, videoDurationMs: 23500 });
+    const pieces: Piece[] = [[3000, {}], [6000 + stopMs, { bodyMotion: "moving" }], [8000 + goMs, {}],
+      [10000, { bodyMotion: "moving", targetRelation: "all_paws_inside", progressTowardTarget: "yes" }],
+      [23500, { targetRelation: "all_paws_inside", progressTowardTarget: "yes" }]];
+    const seen = evidence(ctx, pieces, { boundaryUncertaintyMs });
+    return { now: evaluateSoloVideo(ctx, seen).status, before: evaluateSoloVideo(ctx, seen, "solo-gemini-v1").status,
+      reason: evaluateSoloVideo(ctx, seen).reasonCode };
+  };
+  expect(run(800, 0)).toMatchObject({ now: "verified", before: "unclear" });
+  expect(run(200, 0)).toMatchObject({ now: "verified", before: "unclear" });
+  expect(run(500, 0, 350, 500)).toMatchObject({ now: "verified" });
+  // Still running well into red, or leaving well before green, is still caught.
+  expect(run(1600, 0)).toMatchObject({ now: "not_performed", reason: "moved_on_red" });
+  expect(run(800, -600)).toMatchObject({ now: "not_performed", reason: "moved_on_red" });
+  expect(run(1000, 0).now).toBe("unclear");
+});
+
+test("only red/green moved to the new rules version", () => {
+  expect(soloVideoRulesVersion("red-light-green-light")).toBe("solo-gemini-v2");
+  for (const id of ["longest-sit", "trick-combo", "spot-sprint"] as const) expect(soloVideoRulesVersion(id)).toBe("solo-gemini-v1");
+});
+
+test("saved red/green results keep the rules they were scored with", () => {
+  const ctx = context(redGreen, { cueVideoMs: 3000, cueUncertaintyMs: 350, videoDurationMs: 23500 });
+  const seen = evidence(ctx, [[3000, {}], [6800, { bodyMotion: "moving" }], [8000, {}],
+    [10000, { bodyMotion: "moving", targetRelation: "all_paws_inside", progressTowardTarget: "yes" }],
+    [23500, { targetRelation: "all_paws_inside", progressTowardTarget: "yes" }]]);
+  const receipt = (rulesVersion: "solo-gemini-v1" | "solo-gemini-v2") => ({ version: 1, provider: "gemini", model: "gemini-4-hydrogen",
+    promptVersion: SOLO_VIDEO_PROMPT_VERSION, rulesVersion, requestId: "request", userId: "user", dogId: ctx.dogId, recordingId: ctx.recordingId,
+    context: ctx, videoSha256: "a".repeat(64), assessedAt: "2026-12-22T12:00:00.000Z", latencyMs: 1000, evidence: seen,
+    assessment: evaluateSoloVideo(ctx, seen, rulesVersion) });
+  expect(parseSoloVideoReceipt(receipt("solo-gemini-v1")).assessment.status).toBe("unclear");
+  expect(parseSoloVideoReceipt(receipt("solo-gemini-v2")).assessment.status).toBe("verified");
+  expect(() => parseSoloVideoReceipt({ ...receipt("solo-gemini-v2"), rulesVersion: "solo-gemini-v1" })).toThrow();
 });

@@ -1,7 +1,7 @@
 import {
   evaluateSoloVideo, parseDogVideoEvidence, parseSoloVideoContext,
-  SOLO_VIDEO_PROMPT_VERSION, SOLO_VIDEO_RULES_VERSION,
-  type DogVideoEvidence, type SoloVideoAssessment, type SoloVideoContext,
+  SOLO_VIDEO_PROMPT_VERSION, SOLO_VIDEO_RULES_VERSION, soloVideoRulesVersion,
+  type DogVideoEvidence, type SoloVideoAssessment, type SoloVideoContext, type SoloVideoRulesVersion,
 } from "./video";
 
 export type SoloVideoVerification = Readonly<{
@@ -9,7 +9,7 @@ export type SoloVideoVerification = Readonly<{
   provider: "gemini";
   model: "gemini-4-hydrogen";
   promptVersion: "dog-video-v1" | typeof SOLO_VIDEO_PROMPT_VERSION;
-  rulesVersion: typeof SOLO_VIDEO_RULES_VERSION;
+  rulesVersion: SoloVideoRulesVersion;
   requestId: string;
   userId: string;
   dogId: string;
@@ -46,7 +46,7 @@ function freeze<T>(value: T): T {
 /** Also used to read historical local receipts; it never grants new save authority. */
 export function parseSoloVideoReceipt(value: unknown): SoloVideoVerification {
   if (!object(value) || value.version !== 1 || value.provider !== "gemini" || value.model !== "gemini-4-hydrogen" ||
-    (value.promptVersion !== "dog-video-v1" && value.promptVersion !== SOLO_VIDEO_PROMPT_VERSION) || value.rulesVersion !== SOLO_VIDEO_RULES_VERSION ||
+    (value.promptVersion !== "dog-video-v1" && value.promptVersion !== SOLO_VIDEO_PROMPT_VERSION) ||
     !text(value.requestId) || !text(value.userId) || !text(value.dogId) || !text(value.recordingId) ||
     typeof value.videoSha256 !== "string" || !/^[a-f0-9]{64}$/.test(value.videoSha256) ||
     typeof value.assessedAt !== "string" || !/^\d{4}-\d{2}-\d{2}T/.test(value.assessedAt) || !Number.isFinite(Date.parse(value.assessedAt)) ||
@@ -54,14 +54,17 @@ export function parseSoloVideoReceipt(value: unknown): SoloVideoVerification {
     throw new Error("The video verification response was incomplete. No score was saved.");
   }
   const context = parseSoloVideoContext(value.context);
+  // A result is always re-checked by the rules it was scored with.
+  const rulesVersion = value.rulesVersion === SOLO_VIDEO_RULES_VERSION ? SOLO_VIDEO_RULES_VERSION : soloVideoRulesVersion(context.configuration.gameId);
+  if (value.rulesVersion !== rulesVersion) throw new Error("The video verification response was incomplete. No score was saved.");
   if (value.recordingId !== context.recordingId || value.dogId !== context.dogId) throw new Error("The checked recording did not match.");
   const evidence = parseDogVideoEvidence(value.evidence, context);
-  const assessment = evaluateSoloVideo(context, evidence);
+  const assessment = evaluateSoloVideo(context, evidence, rulesVersion);
   if (canonicalVideoValue(assessment) !== canonicalVideoValue(value.assessment)) {
     throw new Error("The video assessment did not match its evidence. No score was saved.");
   }
   return freeze({ version: 1, provider: "gemini", model: "gemini-4-hydrogen", promptVersion: value.promptVersion,
-    rulesVersion: SOLO_VIDEO_RULES_VERSION, requestId: value.requestId, userId: value.userId, dogId: value.dogId,
+    rulesVersion, requestId: value.requestId, userId: value.userId, dogId: value.dogId,
     recordingId: value.recordingId, context, videoSha256: value.videoSha256, assessedAt: value.assessedAt,
     latencyMs: value.latencyMs, evidence, assessment });
 }

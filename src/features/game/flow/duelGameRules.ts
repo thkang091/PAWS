@@ -13,6 +13,7 @@ export const DUEL_GAME_RULES: Record<DuelTurnGameId, DuelGameRules> = {
     winning: "When a dog misses, the other player gets 1 point. Nobody scores for a full chain of 6. Most points after 2 sets wins, and equal points is a tie.",
     notes: [
       "The move you add can’t be the same as the one before it.",
+      "Your dog has 5 seconds to leave the pose they start in. After that, staying in it is a miss.",
       "Keep each pose until its check appears.",
       "Who goes first is random, then switches for set 2.",
       "If the camera can’t follow a turn, you get one more try. If that is unclear too, the game ends without a winner.",
@@ -24,7 +25,7 @@ export const DUEL_GAME_RULES: Record<DuelTurnGameId, DuelGameRules> = {
       "Start with your dog standing. On the cue, ask for the pose.",
       "Count in your head from when your dog takes the pose, then release them when you think time is up.",
     ],
-    winning: "The hold closest to the target gets 1 point. If it’s too close to call, you get half a point each. Most points after 3 rounds wins.",
+    winning: "The hold closest to the target gets 1 point. If it’s less than 1 second closer, or too close to call, you get half a point each. Most points after 3 rounds wins.",
     notes: [
       "There’s no timer on screen while you hold.",
       "Times stay hidden until you’ve both had a turn.",

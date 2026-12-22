@@ -79,6 +79,8 @@ export type DuelLiveState = DuelLiveSnapshot & {
     holdStart: { low: number; high: number } | null;
     holdEnd: { low: number; high: number } | null;
     releaseCount: number; lastTargetAt: number | null; lastTargetUncertainty: number;
+    /** Optional: matches saved before these rules existed do not have them. */
+    startPose?: DuelLivePose | null; baselineSeen?: boolean; photoGapMs?: number; timingGaps?: Record<string, number>;
     requestIds: string[]; verificationStartedAt: number | null;
     issuedAt: number; outcomePending: boolean;
   };

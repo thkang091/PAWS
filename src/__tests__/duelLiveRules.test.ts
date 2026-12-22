@@ -1,5 +1,5 @@
-import { applyDuelLiveObservation, claimDuelLiveEpoch, createDuelLiveState, reduceDuelLive,
-  timingErrorRange, toDuelLiveSnapshot } from "../../supabase/functions/_shared/duel-live-rules";
+import { applyDuelLiveObservation, claimDuelLiveEpoch, createDuelLiveState, JUST_RIGHT_MARGIN_MS, ONE_MORE_BASE_MS,
+  ONE_MORE_MOVE_MS, ONE_MORE_START_GRACE_MS, reduceDuelLive, timingError, timingMargin, toDuelLiveSnapshot } from "../../supabase/functions/_shared/duel-live-rules";
 import type { DuelLiveEnvironment, DuelLiveGame, DuelLiveMode, DuelLiveObservation, DuelLivePose, DuelLiveState } from "../../supabase/functions/_shared/duel-live-contract";
 
 function game(gameId: DuelLiveGame, mode: DuelLiveMode = "dev") {
@@ -144,7 +144,7 @@ describe("One More live chain", () => {
   });
   test("wrong confirmed pose ends a set; missing frames do not award opponent points", () => {
     const g = game("one-more"); g.prepare("sit", "down");
-    g.frame(103100, { posture: "stand" }); g.frame(104100, { posture: "stand" });
+    g.frame(102900, { posture: "stand" }); g.frame(103100, { posture: "down" }); g.frame(104100, { posture: "down" });
     expect(g.s.setNumber).toBe(2); expect(g.s.players[1].score).toBe(1);
     const h = game("one-more"); h.prepare("sit", "down"); h.env.now = h.s.endsAt! + 9000; h.command("a", { action: "get" });
     expect(h.s.phase).toBe("inconclusive"); expect(h.s.players.map(p => p.score)).toEqual([0, 0]);
@@ -169,11 +169,12 @@ describe("Just Right random targets and interval scoring", () => {
     expect(g.s.roundNumber).toBe(2); expect(g.s.config.targetSeconds).toBe(4);
     expect(g.s.players.map(p => p.score)).toEqual([0.5, 0.5]);
   });
-  test("all six attempts finish; overlapping intervals never manufacture precise winners", () => {
+  test("all six attempts finish; equal holds split every round", () => {
     const g = game("just-right");
     for (let i = 0; i < 6; i++) g.hold(g.s.config.targetSeconds!);
     expect(g.s.phase).toBe("complete"); expect(g.s.players.map(p => p.score)).toEqual([1.5, 1.5]);
-    expect(timingErrorRange(4000, 6000, 5000)).toEqual([0, 1000]);
+    expect(timingError(4000, 6000, 5000)).toBe(0); expect(timingError(1000, 3000, 5000)).toBe(3000);
+    expect([1100, 1500, 2200].map(timingMargin)).toEqual([1000, 1000, 2200]);
   });
   test("occlusion during a hold is inconclusive and retry retains the random target", () => {
     const g = game("just-right"); g.prepare();
@@ -200,7 +201,7 @@ describe("Just Right random targets and interval scoring", () => {
     g.frame(105500, { posture: "transition" }); expect(g.s.phase).toBe("playing");
     g.frame(106500, { posture: "stand" }); g.frame(107500, { posture: "stand" });
     expect(g.s.records[0].status).toBe("valid");
-    expect(g.s.records[0].lowerMs).toBe(900); expect(g.s.records[0].upperMs).toBe(3550);
+    expect(g.s.records[0].lowerMs).toBe(900); expect(g.s.records[0].upperMs).toBe(2550);
     expect(g.s.records[0].evidence?.capturedAtMs).toBe(107500);
   });
 });
@@ -262,5 +263,109 @@ describe("Pawrange verify and absolute coarse size records", () => {
       g.frame(g.env.now + 100, object(id === "a" ? 2 : 3, 3));
     }
     expect(g.s.result?.reason).toBe("tie");
+  });
+});
+
+/** A dog whose pose changes at set times after the cue, photographed at the real client pace: every
+ * 1.1 s, and only once the previous answer is back. */
+function virtualTurn(g: ReturnType<typeof game>, changes: [number, DuelLivePose][], options: { latency?: number; phase?: number; settle?: number } = {}) {
+  const { latency = 500, phase = 0, settle = 0 } = options, cue = g.s.startsAt!, end = g.s.endsAt!, turn = g.s.turnId;
+  const poseAt = (t: number): DuelLiveObservation["posture"] => {
+    const last = changes.filter(([at]) => at <= t).at(-1)!;
+    return last !== changes[0] && t < last[0] + settle ? "transition" : last[1];
+  };
+  let answered = -Infinity;
+  for (let t = cue - 1000 + phase; t <= end; t += 1100) {
+    if (t < answered) continue;
+    answered = t + latency;
+    g.frame(t, { posture: poseAt(t - cue) });
+    if (g.s.turnId !== turn || g.s.phase === "inconclusive" || g.s.phase === "complete") return;
+  }
+}
+const phases = Array.from({ length: 11 }, (_, i) => i * 100);
+const latencies = [500, 2200, 2600, 3000];
+
+describe("a virtual dog gets a fair chance", () => {
+  const first = (changes: [number, DuelLivePose][], options: Parameters<typeof virtualTurn>[2]) => {
+    const g = game("one-more"); g.prepare("sit", "down"); virtualTurn(g, changes, options); return g.s.records[0]?.status ?? g.s.phase;
+  };
+  test.each(latencies)("One More: sitting up to 4 s late passes with %i ms answers", latency => {
+    for (const phase of phases) for (const late of [500, 2000, 3000, 4000])
+      expect([phase, late, first([[-9999, "stand"], [late, "sit"]], { latency, phase })]).toEqual([phase, late, "valid"]);
+  });
+  test("One More: never sitting, or a new wrong pose, is still a miss", () => {
+    for (const phase of phases) {
+      expect(first([[-9999, "stand"]], { phase })).toBe("failed");
+      expect(first([[-9999, "stand"], [1000, "down"]], { phase })).toBe("failed");
+    }
+    const g = game("one-more"); g.prepare("sit", "down"); const cue = g.s.startsAt!;
+    g.frame(cue - 100, { posture: "stand" });
+    for (let t = 1000; t < ONE_MORE_START_GRACE_MS; t += 1000) g.frame(cue + t, { posture: "stand" });
+    expect(g.s.records).toHaveLength(0);
+    g.frame(cue + ONE_MORE_START_GRACE_MS, { posture: "stand" }); g.frame(cue + ONE_MORE_START_GRACE_MS + 1000, { posture: "stand" });
+    expect(g.s.records[0].status).toBe("failed");
+  });
+  test("One More: starting in the asked pose counts, and each move adds 7 seconds", () => {
+    expect(first([[-9999, "sit"]], {})).toBe("valid");
+    const g = game("one-more"); g.prepare("sit", "down");
+    expect(g.s.endsAt! - g.s.startsAt!).toBe(ONE_MORE_BASE_MS + ONE_MORE_MOVE_MS);
+    g.sequence(); expect(g.s.endsAt! - g.s.startsAt!).toBe(20_000);
+  });
+  test.each(latencies)("One More: a full chain of six can finish with %i ms answers", latency => {
+    const poses: DuelLivePose[] = ["sit", "down", "stand"], g = game("one-more");
+    for (let turn = 0; turn < 6; turn++) {
+      if (g.s.phase === "preparing") g.prepare(poses[turn % 3], poses[(turn + 1) % 3]);
+      if (turn < 5) { g.sequence(); continue; }
+      const cue = g.s.startsAt!, list = [...g.s.config.sequence]; let t = cue + 500, answered = -Infinity;
+      while (g.s.records.length < 6 && t <= g.s.endsAt!) {
+        if (t >= answered) { answered = t + latency; g.frame(t, { posture: list[g.s.progress.index] }); }
+        t += 1100;
+      }
+    }
+    expect(g.s.records.map(r => r.status)).toEqual(Array(6).fill("valid"));
+  });
+  test("a photo gap over 4 seconds still voids a turn in progress", () => {
+    for (const [gap, phase] of [[4000, "playing"], [4001, "inconclusive"]] as const) {
+      const g = game("just-right"); g.prepare(); const cue = g.s.startsAt!;
+      g.frame(cue + 100, { posture: "stand" }); g.frame(cue + 1100, { posture: "sit" }); g.frame(cue + 1100 + gap, { posture: "sit" });
+      expect(g.s.phase).toBe(phase);
+    }
+  });
+
+  const round = (holds: [number, number], options: { latency?: number; settle?: number; phases?: [number, number] } = {}) => {
+    const g = game("just-right"); g.prepare();
+    holds.forEach((hold, i) => {
+      if (i) { if (g.s.phase === "preparing") g.prepare(); else g.claim(); }
+      virtualTurn(g, [[-9999, "stand"], [1000, "sit"], [1000 + hold, "stand"]], { ...options, phase: options.phases?.[i] ?? 0 });
+    });
+    return { scores: g.s.players.map(p => p.score), records: g.s.records.map(r => r.status) };
+  };
+  test("Just Right: a 2 s bigger error nearly always loses and never wins", () => {
+    let decided = 0, total = 0;
+    for (const a of phases) for (const b of phases) {
+      const two = round([3000, 5000], { phases: [a, b] }).scores;
+      expect(two[0]).toBeGreaterThanOrEqual(two[1]); total++; if (two[0] === 1) decided++;
+      const one = round([3000, 4000], { phases: [a, b] }).scores;
+      expect(one[0]).toBeGreaterThanOrEqual(one[1]);
+    }
+    expect(decided / total).toBeGreaterThan(0.85);
+    expect(round([3000, 3000]).scores).toEqual([0.5, 0.5]);
+    expect(JUST_RIGHT_MARGIN_MS).toBe(1000);
+  });
+  test("Just Right: photos of the dog sitting down or getting up do not void the try", () => {
+    for (const a of phases) expect(round([4000, 4000], { settle: 1100, phases: [a, a] }).records).toEqual(["valid", "valid"]);
+  });
+  test.each(latencies)("Just Right: a 4 s hold is measured with %i ms answers, and a slow answer never picks a wrong winner", latency => {
+    for (const a of phases) for (const b of phases) {
+      const result = round([4000, 4000], { latency, phases: [a, b] });
+      expect(result.records).toEqual(["valid", "valid"]); if (latency > 1500) expect(result.scores).toEqual([0.5, 0.5]);
+    }
+  });
+  test("Just Right: a dog already in the pose, or hidden while sitting down, gets no start time", () => {
+    const g = game("just-right"); g.prepare(); const cue = g.s.startsAt!;
+    g.frame(cue - 100, { posture: "sit" }); g.frame(cue + 1000, { posture: "transition" }); g.frame(cue + 2000, { posture: "sit" });
+    expect(g.s.internal.holdStart).toBeNull();
+    g.frame(cue + 3000, { posture: "stand" }); g.frame(cue + 4000, { posture: "transition", visibility: "obscured" }); g.frame(cue + 5000, { posture: "sit" });
+    expect(g.s.internal.holdStart).toBeNull();
   });
 });

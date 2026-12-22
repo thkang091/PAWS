@@ -1,5 +1,11 @@
 /** Shared, pure video-evidence contract. No native joints, network calls, or client verdicts. */
 export const SOLO_VIDEO_RULES_VERSION = "solo-gemini-v1";
+/** v2 changes only Red Light, Green Light: more time to stop, and leaving right on green counts. */
+export const SOLO_VIDEO_RED_LIGHT_RULES_VERSION = "solo-gemini-v2";
+export type SoloVideoRulesVersion = typeof SOLO_VIDEO_RULES_VERSION | typeof SOLO_VIDEO_RED_LIGHT_RULES_VERSION;
+/** Other games keep v1, so their saved results and older app copies stay valid. */
+export const soloVideoRulesVersion = (gameId: SoloVideoConfiguration["gameId"]): SoloVideoRulesVersion =>
+  gameId === "red-light-green-light" ? SOLO_VIDEO_RED_LIGHT_RULES_VERSION : SOLO_VIDEO_RULES_VERSION;
 export const SOLO_VIDEO_PROMPT_VERSION = "dog-video-v2";
 export const DOG_VIDEO_EVIDENCE_VERSION = "paws-solo-video-evidence-v1";
 export type SoloVideoPoint = Readonly<{ x: number; y: number }>;
@@ -206,7 +212,8 @@ function covered(values: readonly Run[], key: string, start: number, end: number
 }
 
 /** The server derives every score from parsed visual intervals; no model verdict is accepted. */
-export function evaluateSoloVideo(rawContext: SoloVideoContext, rawEvidence: DogVideoEvidence): SoloVideoAssessment {
+export function evaluateSoloVideo(rawContext: SoloVideoContext, rawEvidence: DogVideoEvidence,
+  rulesVersion: SoloVideoRulesVersion = soloVideoRulesVersion(rawContext.configuration.gameId)): SoloVideoAssessment {
   const context = parseSoloVideoContext(rawContext), evidence = parseDogVideoEvidence(rawEvidence, context);
   const config = context.configuration, game = config.gameId;
   const metric = game === "longest-sit" ? "hold_time" : game === "trick-combo" ? "combo_time" : game === "spot-sprint" ? "zone_hold" : "finish_time";
@@ -296,16 +303,20 @@ export function evaluateSoloVideo(rawContext: SoloVideoContext, rawEvidence: Dog
   const motion = runs(evidence, context, s => !identifiable(s) ? "unknown" : s.bodyMotion === "stationary" ? "stationary" :
     s.bodyMotion === "moving" || s.bodyMotion === "transitioning" ? "moving" : "unknown", uncertainty);
   const finishes = runs(evidence, context, s => identifiable(s) && s.targetRelation === "all_paws_inside" && s.progressTowardTarget === "yes" ? "finish" : "other", uncertainty);
+  const original = rulesVersion === SOLO_VIDEO_RULES_VERSION;
+  const stopGraceMs = original ? 400 : 1000;
   const inspectBefore = (until: number): SoloVideoAssessment | null => {
     completedRedStops = 0;
     if (!covered(identity, "known", gate, until)) return result("unclear", "unclear_pose", "The same dog and target were not continuously identifiable before the finish.");
     for (let cycle = 0; cycle < 4; cycle++) {
-      const possibleStart = context.cueVideoMs + cycle * 5000 + 3400;
+      const possibleStart = context.cueVideoMs + cycle * 5000 + 3000 + stopGraceMs;
       const possibleEnd = context.cueVideoMs + (cycle + 1) * 5000 + context.cueUncertaintyMs;
       if (possibleStart >= until) break;
-      const checkedEnd = Math.min(possibleEnd, until);
+      const redEnd = context.cueVideoMs + (cycle + 1) * 5000;
+      // Leaving exactly on green looks early by up to the observation margin.
+      const checkedEnd = Math.min(original ? possibleEnd : redEnd - uncertainty, until);
       const certainStart = possibleStart + context.cueUncertaintyMs;
-      const certainEnd = Math.min(context.cueVideoMs + (cycle + 1) * 5000, until);
+      const certainEnd = Math.min(original ? redEnd : redEnd - uncertainty, until);
       if (motion.some(run => run.key === "moving" && overlap(run.safeStart, run.safeEnd, certainStart, certainEnd))) {
         return result("not_performed", "moved_on_red", "The dog's body moved during a definitely red interval after the reaction grace period.");
       }

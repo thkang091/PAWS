@@ -1,7 +1,7 @@
 import {
   DOG_VIDEO_RESPONSE_SCHEMA,
   SOLO_VIDEO_PROMPT_VERSION,
-  SOLO_VIDEO_RULES_VERSION,
+  soloVideoRulesVersion,
   evaluateSoloVideo,
   parseDogVideoEvidence,
   parseSoloVideoContext,
@@ -423,7 +423,7 @@ export function createSoloVideoHandler(dependencies: SoloEndpointDependencies): 
       const assessment = evaluateSoloVideo(context, evidence);
       return json({
         version: 1, provider: "gemini", model: SOLO_GEMINI_MODEL,
-        promptVersion: SOLO_VIDEO_PROMPT_VERSION, rulesVersion: SOLO_VIDEO_RULES_VERSION,
+        promptVersion: SOLO_VIDEO_PROMPT_VERSION, rulesVersion: soloVideoRulesVersion(context.configuration.gameId),
         requestId, userId: actorId, dogId: context.dogId, recordingId: context.recordingId,
         context, videoSha256, assessedAt: new Date(now()).toISOString(), latencyMs: Math.max(0, now() - started),
         evidence, assessment, usage: publicUsage(raw),

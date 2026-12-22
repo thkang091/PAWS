@@ -4,7 +4,16 @@ import { DUEL_LIVE_RULES_VERSION, type DuelLiveCommand, type DuelLiveEnvironment
 
 const POSES: DuelLivePose[] = ["sit", "down", "stand"];
 const READY_TTL = 60_000;
-const MAX_GAP = 2_500;
+/** The next photo waits for the previous answer, so this must leave room for a slow one (about 3 s). */
+const MAX_GAP = 4_000;
+/** One More!: the pose a dog starts the turn in is not a miss until this long after the cue. */
+export const ONE_MORE_START_GRACE_MS = 5_000;
+export const ONE_MORE_BASE_MS = 6_000;
+export const ONE_MORE_MOVE_MS = 7_000;
+/** Just Right!: errors closer than this split the point. */
+export const JUST_RIGHT_MARGIN_MS = 1_000;
+/** Photos further apart than this cannot support that margin; their spacing becomes the margin. */
+const JUST_RIGHT_SPARSE_MS = 1_500;
 const fail = (code: string): never => { throw new Error(`DUEL_LIVE_${code}`); };
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 const player = (s: DuelLiveState, id: string) => s.players.find(p => p.userId === id) ?? fail("NOT_MEMBER");
@@ -16,7 +25,7 @@ const actorOnly = (s: DuelLiveState, id: string) => { player(s, id); if (s.activ
 function clearEvidence(s: DuelLiveState) {
   Object.assign(s.internal, { epoch: null, lastSeq: -1, seenFrames: [], candidatePose: null,
     candidateCount: 0, previousFrame: null, holdStart: null, holdEnd: null, releaseCount: 0,
-    lastTargetAt: null, lastTargetUncertainty: 0 });
+    lastTargetAt: null, lastTargetUncertainty: 0, startPose: null, baselineSeen: false, photoGapMs: 0 });
   s.progress = { index: 0, total: s.gameId === "one-more" ? s.internal.chain.length + 1 : 1,
     observedPose: null, status: "waiting", message: null };
 }
@@ -43,7 +52,7 @@ function maybeStart(s: DuelLiveState, env: DuelLiveEnvironment) {
   refreshConfig(s);
   s.phase = "countdown";
   s.startsAt = env.now + (s.turnNumber === 1 ? 3000 : 1200);
-  s.endsAt = s.startsAt + (s.gameId === "one-more" ? 6000 + 5000 * s.config.sequence.length : 20000);
+  s.endsAt = s.startsAt + (s.gameId === "one-more" ? ONE_MORE_BASE_MS + ONE_MORE_MOVE_MS * s.config.sequence.length : 20000);
   s.progress.message = null;
 }
 function newTurn(s: DuelLiveState, userId: string, env: DuelLiveEnvironment, clearReady = false) {
@@ -89,20 +98,25 @@ function finishSequence(s: DuelLiveState, passed: boolean, env: DuelLiveEnvironm
     newTurn(s, first.userId, env, true);
   } else newTurn(s, other(s, s.activeUserId).userId, env);
 }
-export function timingErrorRange(lowerMs: number, upperMs: number, targetMs: number): [number, number] {
-  return [targetMs >= lowerMs && targetMs <= upperMs ? 0 : Math.min(Math.abs(lowerMs - targetMs), Math.abs(upperMs - targetMs)),
-    Math.max(Math.abs(lowerMs - targetMs), Math.abs(upperMs - targetMs))];
+/** Best estimate of how far a hold was from the target: the middle of what the photos allow. */
+export function timingError(lowerMs: number, upperMs: number, targetMs: number): number {
+  return Math.abs((lowerMs + upperMs) / 2 - targetMs);
+}
+export function timingMargin(photoGapMs: number): number {
+  return photoGapMs > JUST_RIGHT_SPARSE_MS ? photoGapMs : JUST_RIGHT_MARGIN_MS;
 }
 function finishTiming(s: DuelLiveState, r: DuelLiveRecord, env: DuelLiveEnvironment) {
   append(s, r);
+  s.internal.timingGaps = { ...s.internal.timingGaps, [r.id]: s.internal.photoGapMs ?? 0 };
   const pair = s.records.filter(x => x.kind === "timing" && x.round === s.roundNumber);
   if (pair.length === 2) {
     if (pair.every(x => x.status === "valid")) {
       const target = s.internal.targets[s.roundNumber - 1] * 1000;
-      const a = timingErrorRange(pair[0].lowerMs!, pair[0].upperMs!, target);
-      const b = timingErrorRange(pair[1].lowerMs!, pair[1].upperMs!, target);
-      if (a[1] < b[0]) player(s, pair[0].userId).score++;
-      else if (b[1] < a[0]) player(s, pair[1].userId).score++;
+      const a = timingError(pair[0].lowerMs!, pair[0].upperMs!, target);
+      const b = timingError(pair[1].lowerMs!, pair[1].upperMs!, target);
+      const margin = timingMargin(Math.max(...pair.map(x => s.internal.timingGaps?.[x.id] ?? 0)));
+      if (b - a >= margin) player(s, pair[0].userId).score++;
+      else if (a - b >= margin) player(s, pair[1].userId).score++;
       else { player(s, pair[0].userId).score += 0.5; player(s, pair[1].userId).score += 0.5; }
     }
     if (s.roundNumber === 3) {
@@ -166,6 +180,7 @@ export function createDuelLiveState(seed: DuelLiveSeed, mode: DuelLiveMode, env:
     internal: { targets, chain: [], firstSlot, initialAcknowledged: [], preparedAt: {}, retryCount: 0,
       epoch: null, lastSeq: -1, seenFrames: [], candidatePose: null, candidateCount: 0, previousFrame: null,
       holdStart: null, holdEnd: null, releaseCount: 0, lastTargetAt: null, lastTargetUncertainty: 0,
+      startPose: null, baselineSeen: false, photoGapMs: 0, timingGaps: {},
       requestIds: [], verificationStartedAt: null, issuedAt: env.now, outcomePending: false },
   };
   return s;
@@ -272,6 +287,16 @@ export function claimDuelLiveEpoch(state: DuelLiveState, actorId: string, turnId
   return changed(state, s, env.now);
 }
 
+/** Two photos confirm a pose. When they are far apart a short hold may only fit one, so one is enough. */
+function poseConfirmed(s: DuelLiveState): boolean {
+  return s.internal.candidateCount >= ((s.internal.photoGapMs ?? 0) > JUST_RIGHT_SPARSE_MS ? 1 : 2);
+}
+function endHold(s: DuelLiveState, frame: DuelLiveFrame) {
+  const last = s.internal.lastTargetAt!;
+  s.internal.holdEnd = { low: last - s.internal.lastTargetUncertainty, high: frame.capturedAtMs + frame.uncertaintyMs };
+  s.internal.photoGapMs = Math.max(s.internal.photoGapMs ?? 0, frame.capturedAtMs - last);
+}
+
 export function applyDuelLiveObservation(state: DuelLiveState, actorId: string, turnId: string,
   frame: DuelLiveFrame, observation: DuelLiveObservation, env: DuelLiveEnvironment): DuelLiveState {
   actorOnly(state, actorId); if (turnId !== state.turnId || frame.epoch !== state.internal.epoch) fail("STALE_STREAM");
@@ -309,12 +334,16 @@ export function applyDuelLiveObservation(state: DuelLiveState, actorId: string, 
     unclear(s, "Part of the movement was missed. Repeat this turn."); return changed(state, s, env.now);
   }
   if (s.gameId === "one-more") {
+    const seen = observation.visibility === "clear" ? s.progress.observedPose : null;
+    // The latest pose before the cue, or the first one after it, is where the dog started.
+    if (seen && s.startsAt !== null && (frame.capturedAtMs < s.startsAt || !s.internal.startPose)) s.internal.startPose = seen;
     if (s.startsAt === null || frame.capturedAtMs < s.startsAt || s.endsAt !== null && frame.capturedAtMs > s.endsAt)
       return changed(state, s, env.now);
     const pose = s.progress.observedPose;
     if (observation.visibility !== "clear" || !pose || gap > MAX_GAP) {
       s.internal.candidatePose = null; s.internal.candidateCount = 0;
-    } else if (s.progress.index > 0 && pose === s.config.sequence[s.progress.index - 1]) {
+    } else if (s.progress.index > 0 ? pose === s.config.sequence[s.progress.index - 1]
+      : pose === s.internal.startPose && pose !== s.config.sequence[0] && frame.capturedAtMs < s.startsAt + ONE_MORE_START_GRACE_MS) {
       s.internal.candidatePose = null; s.internal.candidateCount = 0;
     } else {
       const distinct = !previous || gap >= 700;
@@ -330,11 +359,19 @@ export function applyDuelLiveObservation(state: DuelLiveState, actorId: string, 
     }
   } else {
     const clear = observation.visibility === "clear" && s.progress.observedPose !== null;
-    if (observation.visibility === "clear" && observation.posture === "transition" && s.internal.holdStart && s.internal.candidateCount >= 2) {
-      // A sampled release may contain a transition frame. Keep a conservative interval
-      // from the last confirmed target until a confirmed different pose follows.
-      if (s.internal.lastTargetAt === null || frame.capturedAtMs - s.internal.lastTargetAt > MAX_GAP)
+    const moving = observation.visibility === "clear" && observation.posture === "transition";
+    const hadBaseline = !!s.internal.baselineSeen && gap <= MAX_GAP;
+    // A photo taken while the dog is getting into the pose keeps the clear pose seen before it.
+    s.internal.baselineSeen = clear ? observation.posture !== s.config.stance : moving && hadBaseline;
+    if (moving && s.internal.holdStart && poseConfirmed(s)) {
+      // The hold ended between the last target photo and this one, once a different pose confirms it.
+      if (s.internal.lastTargetAt === null || !s.internal.holdEnd && frame.capturedAtMs - s.internal.lastTargetAt > MAX_GAP)
         unclear(s, "The release was unclear. Repeat the same target.");
+      else if (!s.internal.holdEnd) endHold(s, frame);
+    } else if (moving && s.internal.holdStart) {
+      // One photo of the pose, then still moving: the dog has not settled yet.
+      s.internal.holdStart = null; s.internal.lastTargetAt = null; s.internal.candidateCount = 0;
+      s.progress.index = 0; s.internal.baselineSeen = true;
     } else if (!clear) {
       if (s.internal.holdStart) unclear(s, "The hold was obscured. Repeat the same target.");
       s.internal.candidateCount = 0;
@@ -343,21 +380,22 @@ export function applyDuelLiveObservation(state: DuelLiveState, actorId: string, 
       if (target) {
         if (s.internal.holdEnd || s.internal.holdStart && previous?.posture === "transition") { unclear(s, "The release was unclear. Repeat the same target."); }
         else {
-          if (!s.internal.holdStart && previous && previous.posture !== "unknown" && previous.posture !== "transition" &&
-            previous.posture !== s.config.stance && gap <= MAX_GAP) {
+          if (!s.internal.holdStart && previous && hadBaseline) {
+            s.internal.photoGapMs = gap;
             s.internal.holdStart = { low: Math.max(s.startsAt, previous.capturedAtMs - previous.uncertaintyMs), high: frame.capturedAtMs + frame.uncertaintyMs };
           }
           s.internal.lastTargetAt = frame.capturedAtMs; s.internal.lastTargetUncertainty = frame.uncertaintyMs;
           if (!s.internal.candidateCount || gap >= 700) s.internal.candidateCount++;
-          s.progress.index = s.internal.holdStart && s.internal.candidateCount >= 2 ? 1 : 0;
+          s.progress.index = s.internal.holdStart && poseConfirmed(s) ? 1 : 0;
         }
-      } else if (s.internal.holdStart && s.internal.lastTargetAt !== null && s.internal.candidateCount >= 2) {
-        if (!s.internal.holdEnd) s.internal.holdEnd = { low: s.internal.lastTargetAt - s.internal.lastTargetUncertainty, high: frame.capturedAtMs + frame.uncertaintyMs };
+      } else if (s.internal.holdStart && s.internal.lastTargetAt !== null && poseConfirmed(s)) {
+        if (!s.internal.holdEnd) endHold(s, frame);
         s.internal.releaseCount++;
         if (s.internal.releaseCount >= 2 && gap >= 700) {
           const r = recordBase(s, env, frame, observation);
-          r.lowerMs = Math.max(0, s.internal.holdEnd.low - s.internal.holdStart.high);
-          r.upperMs = Math.max(r.lowerMs, s.internal.holdEnd.high - s.internal.holdStart.low);
+          const { holdStart, holdEnd } = s.internal;
+          r.lowerMs = Math.max(0, holdEnd!.low - holdStart.high);
+          r.upperMs = Math.max(r.lowerMs, holdEnd!.high - holdStart.low);
           finishTiming(s, r, env);
         }
       } else {

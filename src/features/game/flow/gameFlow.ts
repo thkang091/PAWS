@@ -55,7 +55,7 @@ export const PLAY_GAMES: readonly PlayGame[] = [
     id: "red-light-green-light", title: "Red Light, Green Light", subtitle: "Stop and go",
     description: "Go on green. Stop on red.",
     measure: "Stop & go", duration: `${SOLO_ROUND_SECONDS}-second challenge`,
-    steps: ["Mark the finish mat. Start with all paws outside.", "Keep your dog, paws and mat in view.", "Stop for a full red light. Reach the mat on green.", "Confirm the same mat in video review."],
+    steps: ["Mark the finish mat. Start with all paws outside.", "Keep your dog, paws and mat in view.", "Stop as soon as it turns red and stay still. Go again on green to reach the mat.", "Confirm the same mat in video review."],
     equipment: "Phone · finish mat · clear path",
     cues: ["Green light: Come closer", "Red light: Stop"], sampleScore: "00:11.4", scoreLabel: "Time to finish",
   },
