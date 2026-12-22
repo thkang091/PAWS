@@ -53,6 +53,7 @@ export function DuelPlayroom() {
   const [keyboardVisible, setKeyboardVisible] = useState(false);
   const [matchUnavailable, setMatchUnavailable] = useState(false);
   const [returningToRoom, setReturningToRoom] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [gamesOpen, setGamesOpen] = useState(false);
   // Ready was tapped but the server doesn't have it yet. It only accepts Ready once a friend has joined, so someone
   // who is alone waits here and it is sent, once, when the friend arrives.
@@ -138,6 +139,13 @@ export function DuelPlayroom() {
     back();
   });
 
+  // Leaving a room goes to the Game tab. It waits for the room and sheet to clear, because the guard above holds this
+  // route until then, and the entry screen stays hidden so it doesn't flash on the way out.
+  const exiting = leaving && !state.room;
+  useEffect(() => {
+    if (exiting && !busy && !sheet) router.dismissTo("/(tabs)/game");
+  }, [exiting, busy, sheet]);
+
   // Only returning from the game resets the start latch; inline lobby UI changes do not.
   const returnToRoom = useCallback(async () => {
     if (returnFlight.current) return;
@@ -177,7 +185,8 @@ export function DuelPlayroom() {
   };
   const leave = async () => {
     if (busy) return;
-    if (!await room.leave()) return;
+    setLeaving(true);
+    if (!await room.leave()) { setLeaving(false); return; }
     Keyboard.dismiss(); launched.current = false;
     setSheet(null); setJoining(false); setScanning(false); setCode(""); setFormError(""); setLocation("together");
     scroll.current?.scrollTo({ y: 0, animated: false });
@@ -236,7 +245,7 @@ export function DuelPlayroom() {
   const openJoin = () => { setFormError(""); room.clearError(); setJoining(true); scroll.current?.scrollTo({ y: 0, animated: false }); };
 
   return <GameScreen label={joining ? "Join game" : choosingGame ? "Games" : "Duel"} onBack={back} scrollable={false} liveRooms>
-    <KeyboardAvoidingView style={styles.frame} behavior={Platform.OS === "ios" ? "padding" : "height"}
+    {exiting ? null : <KeyboardAvoidingView style={styles.frame} behavior={Platform.OS === "ios" ? "padding" : "height"}
       onLayout={event => setFrameHeight(Math.round(event.nativeEvent.layout.height))}
       keyboardVerticalOffset={insets.top + space.sm * 2 + layout.iconButton}>
       <ScrollView ref={scroll} style={styles.scroll} contentContainerStyle={styles.scrollContent}
@@ -323,7 +332,7 @@ export function DuelPlayroom() {
             </>}
         </View>
       </View>
-    </KeyboardAvoidingView>
+    </KeyboardAvoidingView>}
 
     <PlayroomSheet visible={sheet === "leave"} rise title="Leave game?" onClose={() => { if (!busy) closeSheet(); }}>
       <Text style={ui.body}>{state.room?.role === "host" ? "Leaving closes this room for both players." : "Leave this room and clear your ready status?"}</Text>
