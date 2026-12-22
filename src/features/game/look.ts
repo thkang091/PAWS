@@ -13,6 +13,8 @@ export const play = {
   feature: "#2F2E2B",
   action: accent.deep,
   muted: text.secondary,
+  /** The other player's live choice, like another person's cursor in a shared document. */
+  friend: "#7B5CD6",
   modeTint: { solo: pastel.mint, duel: pastel.peach, tournament: pastel.sky },
 } as const;
 

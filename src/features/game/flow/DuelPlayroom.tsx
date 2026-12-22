@@ -20,8 +20,8 @@ import { useDuelRoom } from "./useDuelRoom";
 import { useDuelPicks } from "./useDuelPicks";
 import { normalizeDuelCode } from "./duelRoomApi";
 import { parsePlayLocation, type PlayLocation } from "./gameFlow";
-import { areDuelPlayersReady, canChooseDuelGame, canReadyDuel, type DuelRoomState } from "./duelRoomState";
-import { isDuelGameId, isDuelGamePaused, type DuelGameId } from "../duel/duelFlow";
+import { areDuelPlayersReady, canReadyDuel, type DuelRoomState } from "./duelRoomState";
+import { findDuelGame, isDuelGameId, isDuelGamePaused, type DuelGameId } from "../duel/duelFlow";
 
 type Sheet = "leave" | null;
 // Preserve the accepted lower action position, independently of development tools.
@@ -74,14 +74,12 @@ export function DuelPlayroom() {
   const host = state.room?.role === "host";
   const friendUserId = room.snapshot?.players.find(player => player.userId !== meUserId)?.userId;
   const friendPick = friendUserId ? picks[friendUserId] ?? null : null;
-  // Only the host's pick is played. A friend's pick is a suggestion.
-  const roomGame = host ? myPick : friendPick;
   const bothReady = areDuelPlayersReady(state);
   const selfReady = state.selfReady || readyPending;
   const hasRoomDetails = state.connection === "reconnecting" || !!error;
-  // Games are the page after Ready. It stays in front while both are ready with nothing picked.
-  const mustChoose = bothReady && !roomGame && !state.starting;
-  const choosingGame = !!state.room && (gamesOpen || mustChoose);
+  // Games are the page after Ready. Once both are ready it stays in front, so each can follow the other's pick live
+  // until the host starts. Picking never starts a game by itself.
+  const choosingGame = !!state.room && (gamesOpen || bothReady);
   // The room has a shorter footer than the entry screen. Its first render must
   // not size the invite using the entry ScrollView's previous onLayout value.
   const roomButtonHeight = Math.max(layout.controlHeight, Math.ceil(type.cardTitle.lineHeight * fontScale) + space.md * 2);
@@ -128,10 +126,10 @@ export function DuelPlayroom() {
     if (scanning) setScanning(false);
     else if (sheet) closeSheet();
     else if (joining) cancelJoin();
-    else if (gamesOpen && !mustChoose) showGames(false);
+    else if (gamesOpen && !bothReady) showGames(false);
     else if (state.room) { Keyboard.dismiss(); setSheet("leave"); }
     else router.dismissTo("/(tabs)/game");
-  }, [busy, changingRoom, scanning, sheet, joining, cancelJoin, state.room, closeSheet, gamesOpen, mustChoose, showGames]);
+  }, [busy, changingRoom, scanning, sheet, joining, cancelJoin, state.room, closeSheet, gamesOpen, bothReady, showGames]);
 
   // Join and the room are inline steps within this route. A native back gesture
   // must consume that step just like the header button, not remove the route.
@@ -150,6 +148,7 @@ export function DuelPlayroom() {
         launched.current = false;
         setReturningToRoom(false);
         setGamesOpen(false);
+        setMyPick(null);
         router.setParams({ returnFromMatch: undefined, resetPending: undefined });
       }
     } finally { returnFlight.current = false; }
@@ -201,23 +200,17 @@ export function DuelPlayroom() {
   }, [readyPending, canSendReady, busy, isFocused, room.ready]);
   const markReady = () => { room.clearError(); setReadyPending(true); showGames(true); };
   const cancelReady = () => { setReadyPending(false); if (state.selfReady) void room.ready(false); };
-  const startGame = useCallback(async (game: DuelGameId) => {
-    if (choosing.current) return;
+  const startGame = async () => {
+    if (choosing.current || !myPick) return;
     choosing.current = true;
-    // A pick is used once: after the round, or if starting fails, the room asks again instead of restarting by itself.
-    try { if (await room.select(game)) await room.start(); }
-    finally { choosing.current = false; setMyPick(null); }
-  }, [room.select, room.start]);
-  const canStart = canChooseDuelGame(state);
-  useEffect(() => {
-    if (canStart && myPick && !busy && !sheet && isFocused && !returnRequested && !returningToRoom) void startGame(myPick);
-  }, [canStart, myPick, busy, sheet, isFocused, returnRequested, returningToRoom, startGame]);
+    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    try { if (await room.select(myPick)) await room.start(); }
+    finally { choosing.current = false; }
+  };
   const chooseGame = (game: DuelGameId) => {
     void Haptics.selectionAsync();
     room.clearError();
-    // Stay on this page while the game opens, rather than flashing the room behind it.
-    if (bothReady) setGamesOpen(true);
-    setMyPick(current => current === game && !bothReady ? null : game);
+    setMyPick(current => current === game ? null : game);
   };
   useEffect(() => {
     if (!state.starting) { launched.current = false; setReturningToRoom(false); return; }
@@ -261,7 +254,7 @@ export function DuelPlayroom() {
           }} testID="duel-participant-header">
           <View testID="duel-entry-heading">
             <GameHeading title={returnRequested && !state.room ? "Returning to your room" : state.room ? choosingGame ? "Choose a game" : state.friend ? "Ready to play?" : "Invite your friend" : "Play together"}
-              description={returnRequested && !state.room ? "Reconnect to keep playing together" : state.room ? choosingGame ? host ? bothReady ? "You’re both ready. Tap a game to start" : state.friend ? "You both see each other’s picks. Yours is played" : "You can pick before your friend joins" : "Tap the one you want. Your host has the final pick" : state.friend ? "Both tap ready to start" : "Share the code or scan the QR" : remote ? "Find a partner to play with" : "Create a room or join with a code"} />
+              description={returnRequested && !state.room ? "Reconnect to keep playing together" : state.room ? choosingGame ? state.friend ? host ? "Purple is your friend’s pick. Yours is the one you’ll play" : "Purple is your host’s pick, the one you’ll play" : "You can pick before your friend joins" : state.friend ? "Both tap ready to start" : "Share the code or scan the QR" : remote ? "Find a partner to play with" : "Create a room or join with a code"} />
           </View>
           {choosingGame ? null : <View style={[styles.players, { marginTop: entry ? space.lg : Math.min(32, Math.max(12, (usableHeight - 600) * 0.12)) }]}>
             <ParticipantSpot reserveStatus={!entry} name={selfName} subtitle={selfName === "Your dog" ? "You" : "Your dog"}
@@ -317,7 +310,7 @@ export function DuelPlayroom() {
               <GameButton label={busy ? "Returning to room…" : "Retry return to room"}
                 disabled={busy} onPress={() => void returnToRoom()} />
             </>
-            : <RoomActionBar state={state} busy={busy} selfReady={selfReady} picked={!!roomGame} choosing={choosingGame}
+            : <RoomActionBar state={state} busy={busy} selfReady={selfReady} pick={myPick} choosing={choosingGame} onStart={() => void startGame()}
               onReady={markReady} onGames={() => showGames(true)} onInvite={() => showGames(false)} onRetry={() => void room.retry()} />
             : remote ? <>
               <GameButton label="Find a match" onPress={findMatch} icon={<MagnifyingGlassIcon size={20} color={text.primary} />} />
@@ -390,15 +383,16 @@ function LocationControl({ value, onChange }: { value: PlayLocation; onChange: (
 }
 
 /** Ready leads from the invite to the games page. There, someone still waiting can go back to the code and QR. */
-function RoomActionBar({ state, busy, selfReady, picked, choosing, onReady, onGames, onInvite, onRetry }: {
-  state: DuelRoomState; busy: boolean; selfReady: boolean; picked: boolean; choosing: boolean;
+function RoomActionBar({ state, busy, selfReady, pick, choosing, onStart, onReady, onGames, onInvite, onRetry }: {
+  state: DuelRoomState; busy: boolean; selfReady: boolean; pick: DuelGameId | null; choosing: boolean; onStart: () => void;
   onReady: () => void; onGames: () => void; onInvite: () => void; onRetry: () => void;
 }) {
   const arrow = <ArrowRightIcon size={20} color={text.primary} />;
   if (state.connection === "reconnecting") return <GameButton label="Try again" disabled={busy} onPress={onRetry} />;
-  if (state.starting || areDuelPlayersReady(state)) return <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>
-    {state.starting || picked ? "Opening game…" : state.room?.role === "guest" ? "Your host is choosing a game" : "Tap a game to play together"}
-  </Text>;
+  if (state.starting) return <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>Opening game…</Text>;
+  if (areDuelPlayersReady(state)) return state.room?.role === "guest"
+    ? <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>{`You’re both ready. Waiting for ${state.friend?.name ?? "your host"} to start`}</Text>
+    : <GameButton label={pick ? `Start ${findDuelGame(pick)?.title}` : "Pick a game to start"} disabled={busy || !pick} onPress={onStart} icon={arrow} />;
   if (!selfReady) return <GameButton label="I’m ready" disabled={busy} onPress={onReady} icon={arrow} />;
   if (!choosing) return <GameButton label="Choose a game" onPress={onGames} icon={arrow} />;
   return <View style={styles.waiting}>

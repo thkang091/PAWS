@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Platform, Share, StyleSheet, Text, TextInput, View } from "react-native";
 import { ArrowsClockwiseIcon, CheckIcon, CopySimpleIcon, HourglassMediumIcon, PlusCircleIcon, QrCodeIcon, RulerIcon, ShareNetworkIcon } from "phosphor-react-native";
+import Animated, { FadeIn, FadeOut, useReducedMotion } from "react-native-reanimated";
 import QRCode from "react-native-qrcode-svg";
 
 import { PressScale } from "@/components/ui/PressScale";
-import { accent, bg, border, layout, radius, space, text, type } from "@/constants/design";
+import { accent, bg, border, layout, motion, radius, space, text, type } from "@/constants/design";
 import { GameButton, ui } from "./GameFlowUI";
 import { play } from "@/features/game/look";
 import { sanitizeRoomCode } from "./duelRoomState";
@@ -137,7 +138,10 @@ const GAME_INFO: Record<DuelGameId, { icon: ReactNode; line: string; meta: strin
   pawrange: { icon: glyph(RulerIcon), line: "Verify what your dog is holding. Largest object wins", meta: "3 turns each · Estimated size" },
 };
 
-/** The games page of a room. Both players can tap a game; the host's pick is the one that gets played. */
+/**
+ * The games page of a room. Both players can tap a game; the host's pick is the one that gets played. Your own pick is
+ * the yellow card. The friend's is a purple outline with their name, outside the card, so both read on the same game.
+ */
 export function GameSelectionPanel({ mine, friendPick, friendName, host, disabled = false, onChoose }: {
   mine: DuelGameId | null;
   friendPick: DuelGameId | null;
@@ -146,26 +150,33 @@ export function GameSelectionPanel({ mine, friendPick, friendName, host, disable
   disabled?: boolean;
   onChoose: (game: DuelGameId) => void;
 }) {
+  const reduceMotion = useReducedMotion();
   return <View style={styles.gamePanel} testID="duel-game-selection">
     {AVAILABLE_DUEL_GAMES.map(game => {
       const info = GAME_INFO[game.id];
       const picked = mine === game.id, friendPicked = friendPick === game.id;
-      const tags = [picked ? "Your pick" : "", friendPicked ? `${friendName}’s pick` : ""].filter(Boolean);
-      return <PressScale key={game.id} accessibilityRole="button" accessibilityLabel={[`${game.title}. ${game.subtitle}`, info.line, info.meta, ...tags].join(". ")}
-        accessibilityHint={host ? "Pick this game for the room" : "Show your host you want this game"} accessibilityState={{ disabled, selected: picked }}
-        disabled={disabled} onPress={() => onChoose(game.id)} style={[styles.gameRow, picked && styles.gameRowSelected]}>
-        <View style={styles.gameIcon}>{info.icon}</View>
-        <View style={styles.flex}>
-          <View style={styles.gameNames}>
-            <Text style={styles.gameName} numberOfLines={1}>{game.title}</Text>
-            <Text style={styles.gameSubtitle} numberOfLines={1}>{game.subtitle}</Text>
+      const label = [`${game.title}. ${game.subtitle}`, info.line, info.meta, picked ? "Your pick" : "", friendPicked ? `${friendName}’s pick` : ""].filter(Boolean).join(". ");
+      return <View key={game.id}>
+        <PressScale accessibilityRole="button" accessibilityLabel={label}
+          accessibilityHint={host ? "Pick this game for the room" : "Show your host you want this game"} accessibilityState={{ disabled, selected: picked }}
+          disabled={disabled} onPress={() => onChoose(game.id)} style={[styles.gameRow, picked && styles.gameRowSelected]}>
+          <View style={styles.gameIcon}>{info.icon}</View>
+          <View style={styles.flex}>
+            <View style={styles.gameNames}>
+              <Text style={styles.gameName} numberOfLines={1}>{game.title}</Text>
+              <Text style={styles.gameSubtitle} numberOfLines={1}>{game.subtitle}</Text>
+            </View>
+            <Text style={ui.small}>{info.line}</Text>
+            <Text style={styles.gameMeta}>{info.meta}</Text>
           </View>
-          <Text style={ui.small}>{info.line}</Text>
-          <Text style={styles.gameMeta}>{info.meta}</Text>
-          {tags.length ? <View style={styles.pickTags}>{tags.map(tag => <View key={tag} style={styles.pickTag}><Text style={styles.pickTagText} numberOfLines={1}>{tag}</Text></View>)}</View> : null}
-        </View>
-        {picked ? <CheckIcon size={20} color={text.primary} weight="bold" /> : null}
-      </PressScale>;
+          {picked ? <CheckIcon size={20} color={text.primary} weight="bold" /> : null}
+        </PressScale>
+        {friendPicked ? <Animated.View pointerEvents="none" style={styles.friendOutline} testID="duel-friend-pick"
+          accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+          entering={reduceMotion ? undefined : FadeIn.duration(motion.duration.select)} exiting={reduceMotion ? undefined : FadeOut.duration(motion.duration.select)}>
+          <View style={styles.friendFlag}><Text style={styles.friendFlagText} numberOfLines={1}>{friendName}</Text></View>
+        </Animated.View> : null}
+      </View>;
     })}
   </View>;
 }
@@ -218,7 +229,7 @@ const styles = StyleSheet.create({
   qrDetails: { alignItems: "center", marginTop: space.xs },
   scanFrame: { alignItems: "center", justifyContent: "center", backgroundColor: bg.canvas },
   flex: { flex: 1, minWidth: 0, gap: space.xs },
-  gamePanel: { gap: space.sm },
+  gamePanel: { gap: space.lg },
   gameRow: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 88, paddingHorizontal: space.lg, paddingVertical: space.md, borderWidth: 1, borderColor: play.line, borderRadius: 20, backgroundColor: play.card },
   gameRowSelected: { backgroundColor: accent.soft, borderColor: accent.deep },
   gameIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: play.modeTint.duel, alignItems: "center", justifyContent: "center" },
@@ -226,9 +237,9 @@ const styles = StyleSheet.create({
   gameName: { fontSize: 16, lineHeight: 20, fontWeight: "800", color: text.primary },
   gameSubtitle: { ...type.caption, fontWeight: "700", color: text.secondary, flexShrink: 1 },
   gameMeta: { ...type.caption, fontWeight: "700", color: text.primary },
-  pickTags: { flexDirection: "row", flexWrap: "wrap", gap: space.xs, marginTop: space.xs },
-  pickTag: { maxWidth: "100%", paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, backgroundColor: play.modeTint.duel },
-  pickTagText: { ...type.caption, fontWeight: "700", color: text.primary },
+  friendOutline: { position: "absolute", top: -4, right: -4, bottom: -4, left: -4, borderRadius: 24, borderWidth: 2.5, borderColor: play.friend },
+  friendFlag: { position: "absolute", top: -12, right: 18, maxWidth: "60%", paddingHorizontal: 10, paddingVertical: 2, borderRadius: radius.pill, backgroundColor: play.friend },
+  friendFlagText: { ...type.caption, fontWeight: "800", color: "#FFFFFF" },
   joinPanel: { gap: space.xl },
   joinCard: { gap: space.lg, padding: space.xl, borderRadius: radius.card, borderWidth: 1, borderColor: border.soft, backgroundColor: bg.canvas },
   joinDivider: { flexDirection: "row", alignItems: "center", gap: space.lg },
