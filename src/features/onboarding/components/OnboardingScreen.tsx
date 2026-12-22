@@ -1,5 +1,6 @@
-import type { ReactNode, RefObject } from "react";
+import { useEffect, useState, type ReactNode, type RefObject } from "react";
 import {
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -7,6 +8,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { OnboardingHeader } from "@/features/onboarding/components/OnboardingHeader";
@@ -18,7 +20,7 @@ type OnboardingScreenProps = {
   stage: number;
   /** Stages in this flow (defaults to first-run onboarding's three). */
   total?: number;
-  /** Extra room at the bottom, when the screen sits above a tab bar. */
+  /** Room under the button, when the screen sits above a tab bar. */
   bottomInset?: number;
   onBack: () => void;
   canGoBack?: boolean;
@@ -54,7 +56,8 @@ export const OnboardingScreen = ({
     >
       <ScrollView
         ref={scrollRef}
-        contentContainerStyle={[styles.content, bottomInset ? { paddingBottom: bottomInset } : null]}
+        style={styles.flex}
+        contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}
@@ -71,23 +74,38 @@ export const OnboardingScreen = ({
 
         {children}
 
-        <View style={styles.spacer} />
-
-        {ctaLabel && onContinue ? (
-          <View style={styles.cta}>
-            <PrimaryCta
-              label={ctaLabel}
-              onPress={onContinue}
-              disabled={ctaDisabled}
-              loading={ctaLoading}
-            />
-            {ctaFootnote ? <Text style={styles.footnote}>{ctaFootnote}</Text> : null}
-          </View>
-        ) : null}
       </ScrollView>
+
+      {ctaLabel && onContinue ? (
+        <Footer bottomInset={bottomInset}>
+          <PrimaryCta label={ctaLabel} onPress={onContinue} disabled={ctaDisabled} loading={ctaLoading} />
+          {ctaFootnote ? <Text style={styles.footnote}>{ctaFootnote}</Text> : null}
+        </Footer>
+      ) : null}
     </KeyboardAvoidingView>
   </SafeAreaView>
 );
+
+/** The main button stays on screen, below the scrolling answers. The fade shows when there is more to scroll to. */
+const Footer = ({ bottomInset, children }: { bottomInset: number; children: ReactNode }) => {
+  // The tab bar sits behind the keyboard, so its room isn't needed while typing.
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    const ios = Platform.OS === "ios";
+    const show = Keyboard.addListener(ios ? "keyboardWillShow" : "keyboardDidShow", () => setTyping(true));
+    const hide = Keyboard.addListener(ios ? "keyboardWillHide" : "keyboardDidHide", () => setTyping(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return (
+    <View style={[styles.footer, bottomInset && !typing ? { paddingBottom: bottomInset } : null]}>
+      <LinearGradient pointerEvents="none" colors={["rgba(255,255,255,0)", bg.canvas]} style={styles.fade} />
+      {children}
+    </View>
+  );
+};
 
 export const OnboardingSection = ({
   children,
@@ -118,12 +136,18 @@ const styles = StyleSheet.create({
   section: {
     marginTop: space.section,
   },
-  spacer: {
-    flexGrow: 1,
-    minHeight: space.sectionLg,
+  footer: {
+    paddingHorizontal: layout.gutter,
+    paddingTop: space.sm,
+    paddingBottom: space.md,
+    backgroundColor: bg.canvas,
   },
-  cta: {
-    marginTop: space.xxl,
+  fade: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    top: -space.xxl,
+    height: space.xxl,
   },
   footnote: {
     ...type.caption,

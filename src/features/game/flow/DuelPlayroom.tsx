@@ -12,16 +12,16 @@ import { ProfileDog } from "@/features/profile/components/ProfileDog";
 import { useCurrentDog } from "@/hooks/useCurrentDog";
 import { accent, border, layout, motion, pastel, radius, space, text, type } from "@/constants/design";
 import { GameButton, GameHeading, GameScreen, ui } from "./GameFlowUI";
-import { DuelGamesPreview } from "./DuelEntryPanels";
 import { play } from "@/features/game/look";
-import { GameSelectionPanel, JoinGamePanel, RoomInvitePanel } from "./DuelLobbyPanels";
+import { GameSelectionPanel, JoinGamePanel, RoomGameRow, RoomInvitePanel } from "./DuelLobbyPanels";
 import { PlayroomSheet } from "./PlayroomSheet";
 import { DuelQrScanner } from "./DuelQrScanner";
 import { useDuelRoom } from "./useDuelRoom";
+import { useDuelPicks } from "./useDuelPicks";
 import { normalizeDuelCode } from "./duelRoomApi";
 import { parsePlayLocation, type PlayLocation } from "./gameFlow";
-import { areDuelPlayersReady, canReadyDuel, type DuelRoomState } from "./duelRoomState";
-import { isDuelGameId, isDuelGamePaused } from "../duel/duelFlow";
+import { areDuelPlayersReady, canChooseDuelGame, canReadyDuel, type DuelRoomState } from "./duelRoomState";
+import { isDuelGameId, isDuelGamePaused, type DuelGameId } from "../duel/duelFlow";
 
 type Sheet = "leave" | null;
 // Preserve the accepted lower action position, independently of development tools.
@@ -43,7 +43,7 @@ export function DuelPlayroom() {
   const [viewportHeight, setViewportHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
   const [participantHeight, setParticipantHeight] = useState(0);
-  const [roomDetailsHeight, setRoomDetailsHeight] = useState(0);
+  const [roomDetailsHeight, setRoomDetailsHeight] = useState(66);
   const [inviteChromeHeight, setInviteChromeHeight] = useState(80);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [code, setCode] = useState("");
@@ -53,6 +53,8 @@ export function DuelPlayroom() {
   const [keyboardVisible, setKeyboardVisible] = useState(false);
   const [matchUnavailable, setMatchUnavailable] = useState(false);
   const [returningToRoom, setReturningToRoom] = useState(false);
+  const [gamesOpen, setGamesOpen] = useState(false);
+  const [myPick, setMyPick] = useState<DuelGameId | null>(null);
   const launched = useRef(false);
   const choosing = useRef(false);
   const returnFlight = useRef(false);
@@ -63,15 +65,25 @@ export function DuelPlayroom() {
   const changingRoom = room.operation === "create" || room.operation === "join";
   const usableHeight = height - insets.top - insets.bottom;
   const compact = usableHeight < 740 || fontScale > 1.3;
-  const choosingGame = areDuelPlayersReady(state);
-  const hasRoomDetails = state.connection === "reconnecting" || !!error;
+  const roomId = room.snapshot?.room.id ?? null;
+  const meUserId = room.snapshot?.meUserId ?? null;
+  const picks = useDuelPicks(roomId, meUserId, myPick);
+  const host = state.room?.role === "host";
+  const friendUserId = room.snapshot?.players.find(player => player.userId !== meUserId)?.userId;
+  const friendPick = friendUserId ? picks[friendUserId] ?? null : null;
+  // Only the host's pick is played. A friend's pick is a suggestion.
+  const roomGame = host ? myPick : friendPick;
+  const bothReady = areDuelPlayersReady(state);
+  // Games are their own page: opened from the room at any time, or shown when both are ready with nothing picked.
+  const mustChoose = bothReady && !roomGame && !state.starting;
+  const choosingGame = !!state.room && (gamesOpen || mustChoose);
   // The room has a shorter footer than the entry screen. Its first render must
   // not size the invite using the entry ScrollView's previous onLayout value.
   const roomButtonHeight = Math.max(layout.controlHeight, Math.ceil(type.cardTitle.lineHeight * fontScale) + space.md * 2);
   const roomDockHeight = space.md + roomButtonHeight + insets.bottom + space.xxl + space.xl;
   const roomViewportHeight = Math.max(0, (frameHeight || height - insets.top - space.sm * 2 - layout.iconButton) - roomDockHeight);
   const inviteAvailableHeight = roomViewportHeight && participantHeight
-    ? Math.floor(roomViewportHeight - participantHeight - space.sm * 2 - (hasRoomDetails ? roomDetailsHeight + space.md : 0))
+    ? Math.floor(roomViewportHeight - participantHeight - space.sm * 2 - roomDetailsHeight - space.md)
     : 0;
   const compactInvite = width >= 360 && fontScale <= 1.3 && inviteAvailableHeight > 0 && inviteAvailableHeight < inviteChromeHeight + 112;
   const qrSize = compactInvite ? 112 : inviteAvailableHeight
@@ -89,6 +101,10 @@ export function DuelPlayroom() {
   }, [state.room, busy, sheet, closeSheet]);
 
   useEffect(() => {
+    setGamesOpen(false); setMyPick(null);
+  }, [roomId]);
+
+  useEffect(() => {
     const show = Keyboard.addListener("keyboardDidShow", () => setKeyboardVisible(true));
     const hide = Keyboard.addListener("keyboardDidHide", () => setKeyboardVisible(false));
     return () => { show.remove(); hide.remove(); };
@@ -98,14 +114,19 @@ export function DuelPlayroom() {
     Keyboard.dismiss(); setJoining(false); setCode(""); setFormError(""); room.clearError();
     scroll.current?.scrollTo({ y: 0, animated: false });
   }, [room.clearError]);
+  const showGames = useCallback((open: boolean) => {
+    setGamesOpen(open);
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }, []);
   const back = useCallback(() => {
     if (busy && (!!state.room || changingRoom)) return;
     if (scanning) setScanning(false);
     else if (sheet) closeSheet();
     else if (joining) cancelJoin();
+    else if (gamesOpen && !mustChoose) showGames(false);
     else if (state.room) { Keyboard.dismiss(); setSheet("leave"); }
     else router.dismissTo("/(tabs)/game");
-  }, [busy, changingRoom, scanning, sheet, joining, cancelJoin, state.room, closeSheet]);
+  }, [busy, changingRoom, scanning, sheet, joining, cancelJoin, state.room, closeSheet, gamesOpen, mustChoose, showGames]);
 
   // Join and the room are inline steps within this route. A native back gesture
   // must consume that step just like the header button, not remove the route.
@@ -123,6 +144,7 @@ export function DuelPlayroom() {
       if (await room.resetRound()) {
         launched.current = false;
         setReturningToRoom(false);
+        setGamesOpen(false);
         router.setParams({ returnFromMatch: undefined, resetPending: undefined });
       }
     } finally { returnFlight.current = false; }
@@ -166,6 +188,24 @@ export function DuelPlayroom() {
     setJoining(false); setScanning(false);
     scroll.current?.scrollTo({ y: 0, animated: false });
   };
+  const startGame = useCallback(async (game: DuelGameId) => {
+    if (choosing.current) return;
+    choosing.current = true;
+    // A pick is used once: after the round, or if starting fails, the room asks again instead of restarting by itself.
+    try { if (await room.select(game)) await room.start(); }
+    finally { choosing.current = false; setMyPick(null); }
+  }, [room.select, room.start]);
+  const canStart = canChooseDuelGame(state);
+  useEffect(() => {
+    if (canStart && myPick && !busy && !sheet && isFocused && !returnRequested && !returningToRoom) void startGame(myPick);
+  }, [canStart, myPick, busy, sheet, isFocused, returnRequested, returningToRoom, startGame]);
+  const chooseGame = (game: DuelGameId) => {
+    void Haptics.selectionAsync();
+    room.clearError();
+    // Stay on this page while the game opens, rather than flashing the room behind it.
+    if (bothReady) setGamesOpen(true);
+    setMyPick(current => current === game && !bothReady ? null : game);
+  };
   useEffect(() => {
     if (!state.starting) { launched.current = false; setReturningToRoom(false); return; }
     if (!isFocused || launched.current || sheet || returnRequested || returningToRoom) return;
@@ -189,7 +229,7 @@ export function DuelPlayroom() {
   const selfName = room.snapshot?.players.find(player => player.userId === room.snapshot?.meUserId)?.name || dog.data?.name || "Your dog";
   const openJoin = () => { setFormError(""); room.clearError(); setJoining(true); scroll.current?.scrollTo({ y: 0, animated: false }); };
 
-  return <GameScreen label={joining ? "Join game" : "Duel"} onBack={back} scrollable={false} liveRooms>
+  return <GameScreen label={joining ? "Join game" : choosingGame ? "Games" : "Duel"} onBack={back} scrollable={false} liveRooms>
     <KeyboardAvoidingView style={styles.frame} behavior={Platform.OS === "ios" ? "padding" : "height"}
       onLayout={event => setFrameHeight(Math.round(event.nativeEvent.layout.height))}
       keyboardVerticalOffset={insets.top + space.sm * 2 + layout.iconButton}>
@@ -203,13 +243,14 @@ export function DuelPlayroom() {
         <View style={[styles.participantHeader, (joining || (keyboardVisible && !state.room)) && styles.keyboardHidden]}
           onLayout={event => {
             const measured = Math.round(event.nativeEvent.layout.height);
-            if (measured > 0) setParticipantHeight(measured);
+            // The games page hides the players; keep the room's own measurement for sizing the invite.
+            if (measured > 0 && !choosingGame) setParticipantHeight(measured);
           }} testID="duel-participant-header">
           <View testID="duel-entry-heading">
-            <GameHeading title={returnRequested && !state.room ? "Returning to your room" : state.room ? choosingGame ? "Pick a game" : state.friend ? "Ready to play?" : "Invite your friend" : "Play together"}
-              description={returnRequested && !state.room ? "Reconnect to keep playing together" : state.room ? choosingGame ? state.room.role === "host" ? "Choose a challenge. You’ll take turns" : "Your host is choosing the challenge" : state.friend ? "Both tap ready to choose your game" : "Share the code or scan the QR" : remote ? "Find a partner to play with" : "Create a room or join with a code"} />
+            <GameHeading title={returnRequested && !state.room ? "Returning to your room" : state.room ? choosingGame ? "Choose a game" : state.friend ? "Ready to play?" : "Invite your friend" : "Play together"}
+              description={returnRequested && !state.room ? "Reconnect to keep playing together" : state.room ? choosingGame ? host ? bothReady ? "You’re both ready. Tap a game to start" : state.friend ? "You both see each other’s picks. Yours is played" : "Pick now, while you wait for your friend" : "Tap the one you want. Your host has the final pick" : state.friend ? "Both tap ready to start" : "Share the code or scan the QR" : remote ? "Find a partner to play with" : "Create a room or join with a code"} />
           </View>
-          <View style={[styles.players, { marginTop: entry ? space.lg : Math.min(32, Math.max(12, (usableHeight - 600) * 0.12)) }]}>
+          {choosingGame ? null : <View style={[styles.players, { marginTop: entry ? space.lg : Math.min(32, Math.max(12, (usableHeight - 600) * 0.12)) }]}>
             <ParticipantSpot reserveStatus={!entry} name={selfName} subtitle={selfName === "Your dog" ? "You" : "Your dog"}
               ready={state.room ? state.selfReady : undefined}
               onUnready={state.selfReady && !state.starting && !busy ? () => void room.ready(false) : undefined} />
@@ -222,40 +263,35 @@ export function DuelPlayroom() {
               reconnecting={reconnecting} matchmaking={remote}
               emptyActionLabel={remote ? "Find a match" : state.room ? "Show game code" : "Create game"}
               onEmptyPress={!state.friend ? remote ? findMatch : createRoom : undefined} />
-          </View>
+          </View>}
         </View>
 
         <View style={[styles.middle, !state.room && !joining && styles.entryMiddle,
-          state.room && styles.roomMiddle, joining && styles.joinMiddle]} testID="duel-lobby-middle">
+          state.room && styles.roomMiddle, choosingGame && styles.gamesMiddle, joining && styles.joinMiddle]} testID="duel-lobby-middle">
           {joining ? <JoinGamePanel code={code} error={error} busy={busy} onScan={() => { setFormError(""); room.clearError(); setScanning(true); }}
             onCodeChange={value => { setCode(value); setFormError(""); room.clearError(); }} onSubmit={() => void join()} />
-            : state.room ? choosingGame ? <GameSelectionPanel state={state}
-              busy={busy || state.starting} onChoose={game => {
-                if (choosing.current) return;
-                choosing.current = true;
-                void (async () => { if (await room.select(game)) await room.start(); })()
-                  .finally(() => { choosing.current = false; });
-              }} /> : <>
+            : state.room ? choosingGame ? <GameSelectionPanel mine={myPick} friendPick={friendPick} friendName={state.friend?.name ?? "Your friend"}
+              host={host} disabled={state.starting || (bothReady && busy)} onChoose={chooseGame} /> : <>
               {!remote ? <View onLayout={event => {
                 // Keep the stacked measurement stable when switching to the compact row.
                 if (!compactInvite) setInviteChromeHeight(Math.round(event.nativeEvent.layout.height - qrSize));
               }}>
                 <RoomInvitePanel code={state.room.code} qrSize={qrSize} compact={compactInvite} />
               </View> : null}
-              {hasRoomDetails ? <View style={styles.roomDetails} onLayout={event => setRoomDetailsHeight(Math.round(event.nativeEvent.layout.height))}>
+              <View style={styles.roomDetails} onLayout={event => setRoomDetailsHeight(Math.round(event.nativeEvent.layout.height))}>
+                <RoomGameRow game={roomGame} disabled={state.starting} onPress={() => showGames(true)}
+                  detail={host ? roomGame ? "Your pick. Tap to change" : friendPick ? `${state.friend?.name ?? "Your friend"} picked one` : "Pick now or with your friend"
+                    : roomGame ? "Your host’s pick" : myPick ? "Your host hasn’t picked yet" : "Show your host what you want"} />
                 {reconnecting ? <View style={styles.reconnect} accessibilityLiveRegion="polite">
                 <Text style={ui.cardName}>Reconnecting…</Text>
                 <Text style={ui.caption}>Ready status cleared. Waiting for the connection.</Text>
                 </View> : null}
                 {error ? <Text accessibilityRole="alert" style={styles.inlineError}>{error}</Text> : null}
-              </View> : null}
-            </> : <>
-              <LocationControl value={state.location} onChange={location => {
+              </View>
+            </> : <LocationControl value={state.location} onChange={location => {
                 if (busy) return;
                 setLocation(location); setMatchUnavailable(false); setFormError(""); room.clearError();
-              }} />
-              <DuelGamesPreview />
-            </>}
+              }} />}
           {choosingGame && error ? <Text accessibilityRole="alert" style={styles.inlineError}>{error}</Text> : null}
         </View>
       </ScrollView>
@@ -271,7 +307,8 @@ export function DuelPlayroom() {
               <GameButton label={busy ? "Returning to room…" : "Retry return to room"}
                 disabled={busy} onPress={() => void returnToRoom()} />
             </>
-            : <ReadyActionBar state={state} busy={busy} onReady={ready => void room.ready(ready)}
+            : choosingGame && !bothReady && state.connection === "connected" ? <GameButton label={myPick ? "Done" : "Back to room"} secondary={!myPick} onPress={() => showGames(false)} />
+            : <ReadyActionBar state={state} busy={busy} picked={!!roomGame} onReady={ready => void room.ready(ready)}
               onRetry={() => void room.retry()} />
             : remote ? <>
               <GameButton label="Find a match" onPress={findMatch} icon={<MagnifyingGlassIcon size={20} color={text.primary} />} />
@@ -343,12 +380,12 @@ function LocationControl({ value, onChange }: { value: PlayLocation; onChange: (
   </View>;
 }
 
-function ReadyActionBar({ state, busy, onReady, onRetry }: {
-  state: DuelRoomState; busy: boolean; onReady: (ready: boolean) => void; onRetry: () => void;
+function ReadyActionBar({ state, busy, picked, onReady, onRetry }: {
+  state: DuelRoomState; busy: boolean; picked: boolean; onReady: (ready: boolean) => void; onRetry: () => void;
 }) {
   if (state.connection === "reconnecting") return <GameButton label="Try again" disabled={busy} onPress={onRetry} />;
   if (areDuelPlayersReady(state)) return <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>
-    {state.starting ? "Opening game…" : state.room?.role === "guest" ? "Your host is choosing a game" : "Tap a game to play together"}
+    {state.starting || picked ? "Opening game…" : state.room?.role === "guest" ? "Your host is choosing a game" : "Tap a game to play together"}
   </Text>;
   return <GameButton label={state.selfReady ? "Ready" : "I’m ready"} secondary={state.selfReady}
     disabled={busy || !canReadyDuel(state)} onPress={() => onReady(!state.selfReady)}
@@ -364,6 +401,7 @@ const styles = StyleSheet.create({
   middle: { flexGrow: 1, gap: space.lg, paddingHorizontal: layout.gutter, paddingTop: space.md, paddingBottom: space.xxl },
   entryMiddle: { justifyContent: "flex-start" },
   roomMiddle: { gap: space.md, paddingTop: space.sm, paddingBottom: space.sm },
+  gamesMiddle: { paddingTop: space.xl },
   joinMiddle: { paddingTop: space.xxl, paddingBottom: space.lg },
   roomDetails: { gap: space.sm },
   actionDock: { paddingHorizontal: layout.gutter, paddingTop: space.xl, backgroundColor: play.ground },

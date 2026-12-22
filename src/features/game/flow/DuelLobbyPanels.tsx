@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Platform, Share, StyleSheet, Text, TextInput, View } from "react-native";
-import { ArrowRightIcon, CheckIcon, CopySimpleIcon, QrCodeIcon, ShareNetworkIcon } from "phosphor-react-native";
+import { ArrowsClockwiseIcon, CaretRightIcon, CheckIcon, CopySimpleIcon, GameControllerIcon, HourglassMediumIcon, PlusCircleIcon, QrCodeIcon, RulerIcon, ShareNetworkIcon } from "phosphor-react-native";
 import QRCode from "react-native-qrcode-svg";
 
 import { PressScale } from "@/components/ui/PressScale";
 import { accent, bg, border, layout, radius, space, text, type } from "@/constants/design";
 import { GameButton, ui } from "./GameFlowUI";
-import { canChooseDuelGame, sanitizeRoomCode, type DuelRoomState } from "./duelRoomState";
-import { AVAILABLE_DUEL_GAMES, type DuelGameId } from "../duel/duelFlow";
+import { play } from "@/features/game/look";
+import { sanitizeRoomCode } from "./duelRoomState";
+import { AVAILABLE_DUEL_GAMES, findDuelGame, type DuelGameId } from "../duel/duelFlow";
 
 const COPY_FALLBACK = "Touch and hold the code to copy.";
 
@@ -128,28 +129,61 @@ export function RoomInvitePanel({ code, qrSize = 156, compact = false }: {
   </View>;
 }
 
-export function GameSelectionPanel({ state, onChoose, busy = false }: {
-  state: DuelRoomState;
-  onChoose: (game: DuelGameId) => void;
-  busy?: boolean;
-}) {
-  const editable = !busy && canChooseDuelGame(state);
-  const selected = !!state.selectedGame;
-  const guest = state.room?.role === "guest";
+const glyph = (Icon: typeof RulerIcon) => <Icon size={20} color={text.primary} weight="bold" />;
+const GAME_INFO: Record<DuelGameId, { icon: ReactNode; line: string; meta: string }> = {
+  "rock-paper-woof": { icon: glyph(ArrowsClockwiseIcon), line: "Lock a pose in secret, then show it together", meta: "3 rounds" },
+  "one-more": { icon: glyph(PlusCircleIcon), line: "Repeat the sequence, then add a move", meta: "2 sets · Take turns" },
+  "just-right": { icon: glyph(HourglassMediumIcon), line: "Hold a pose for the shared target time", meta: "3 rounds · New target each round" },
+  pawrange: { icon: glyph(RulerIcon), line: "Verify what your dog is holding. Largest object wins", meta: "3 turns each · Estimated size" },
+};
 
+/** The games page of a room. Both players can tap a game; the host's pick is the one that gets played. */
+export function GameSelectionPanel({ mine, friendPick, friendName, host, disabled = false, onChoose }: {
+  mine: DuelGameId | null;
+  friendPick: DuelGameId | null;
+  friendName: string;
+  host: boolean;
+  disabled?: boolean;
+  onChoose: (game: DuelGameId) => void;
+}) {
   return <View style={styles.gamePanel} testID="duel-game-selection">
-    {guest && !selected ? <Text style={ui.caption}>Your host is choosing</Text> : null}
-    {AVAILABLE_DUEL_GAMES.map(game => <PressScale key={game.id} accessibilityRole="button" accessibilityLabel={`${game.title}. ${game.subtitle}`}
-      accessibilityHint="Start this game for both players" accessibilityState={{ disabled: !editable, selected: state.selectedGame === game.id }}
-      disabled={!editable} onPress={() => onChoose(game.id)} style={[styles.gameRow, state.selectedGame === game.id && styles.gameRowSelected]}>
-      <View style={styles.flex}>
-        <Text style={ui.cardName}>{game.title}</Text>
-        <Text style={ui.caption}>{game.id === "one-more" ? "Repeat the sequence, then add a move" : game.id === "just-right" ? "Hold a pose for the shared target time" : "Verify what your dog is holding. Largest object wins"}</Text>
-        <Text style={ui.small}>{game.id === "one-more" ? "2 sets · Take turns" : game.id === "just-right" ? "3 rounds · A new target each round" : "3 turns each · Estimated object size"}</Text>
-      </View>
-      {state.selectedGame === game.id ? <CheckIcon size={20} color={text.primary} /> : editable ? <ArrowRightIcon size={19} color={text.primary} /> : null}
-    </PressScale>)}
+    {AVAILABLE_DUEL_GAMES.map(game => {
+      const info = GAME_INFO[game.id];
+      const picked = mine === game.id, friendPicked = friendPick === game.id;
+      const tags = [picked ? "Your pick" : "", friendPicked ? `${friendName}’s pick` : ""].filter(Boolean);
+      return <PressScale key={game.id} accessibilityRole="button" accessibilityLabel={[`${game.title}. ${game.subtitle}`, info.line, info.meta, ...tags].join(". ")}
+        accessibilityHint={host ? "Pick this game for the room" : "Show your host you want this game"} accessibilityState={{ disabled, selected: picked }}
+        disabled={disabled} onPress={() => onChoose(game.id)} style={[styles.gameRow, picked && styles.gameRowSelected]}>
+        <View style={styles.gameIcon}>{info.icon}</View>
+        <View style={styles.flex}>
+          <View style={styles.gameNames}>
+            <Text style={styles.gameName} numberOfLines={1}>{game.title}</Text>
+            <Text style={styles.gameSubtitle} numberOfLines={1}>{game.subtitle}</Text>
+          </View>
+          <Text style={ui.small}>{info.line}</Text>
+          <Text style={styles.gameMeta}>{info.meta}</Text>
+          {tags.length ? <View style={styles.pickTags}>{tags.map(tag => <View key={tag} style={styles.pickTag}><Text style={styles.pickTagText} numberOfLines={1}>{tag}</Text></View>)}</View> : null}
+        </View>
+        {picked ? <CheckIcon size={20} color={text.primary} weight="bold" /> : null}
+      </PressScale>;
+    })}
   </View>;
+}
+
+/** The room's way into the games page, showing what will be played. */
+export function RoomGameRow({ game, detail, disabled = false, onPress }: {
+  game: DuelGameId | null; detail: string; disabled?: boolean; onPress: () => void;
+}) {
+  const chosen = findDuelGame(game);
+  return <PressScale accessibilityRole="button" accessibilityLabel={chosen ? `Game: ${chosen.title}, ${chosen.subtitle}. ${detail}` : `Choose a game. ${detail}`}
+    accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={styles.roomGame} testID="duel-room-game">
+    <View style={styles.gameIcon}>{chosen ? GAME_INFO[chosen.id].icon : glyph(GameControllerIcon)}</View>
+    <View style={styles.roomGameCopy}>
+      <Text style={styles.gameName} numberOfLines={1}>{chosen ? `${chosen.title} ${chosen.subtitle}` : "Choose a game"}</Text>
+      <Text style={ui.small} numberOfLines={1}>{detail}</Text>
+    </View>
+    <CaretRightIcon size={18} color={text.secondary} />
+  </PressScale>;
 }
 
 export function JoinGamePanel({ code, error, onCodeChange, onSubmit, onScan, busy = false }: {
@@ -201,8 +235,18 @@ const styles = StyleSheet.create({
   scanFrame: { alignItems: "center", justifyContent: "center", backgroundColor: bg.canvas },
   flex: { flex: 1, minWidth: 0, gap: space.xs },
   gamePanel: { gap: space.sm },
-  gameRow: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 88, paddingHorizontal: space.lg, paddingVertical: space.md, borderWidth: 1, borderColor: border.soft, borderRadius: radius.card },
+  gameRow: { flexDirection: "row", alignItems: "center", gap: space.md, minHeight: 88, paddingHorizontal: space.lg, paddingVertical: space.md, borderWidth: 1, borderColor: play.line, borderRadius: 20, backgroundColor: play.card },
   gameRowSelected: { backgroundColor: accent.soft, borderColor: accent.deep },
+  gameIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: play.modeTint.duel, alignItems: "center", justifyContent: "center" },
+  gameNames: { flexDirection: "row", alignItems: "baseline", gap: space.sm },
+  gameName: { fontSize: 16, lineHeight: 20, fontWeight: "800", color: text.primary },
+  gameSubtitle: { ...type.caption, fontWeight: "700", color: text.secondary, flexShrink: 1 },
+  gameMeta: { ...type.caption, fontWeight: "700", color: text.primary },
+  pickTags: { flexDirection: "row", flexWrap: "wrap", gap: space.xs, marginTop: space.xs },
+  pickTag: { maxWidth: "100%", paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, backgroundColor: play.modeTint.duel },
+  pickTagText: { ...type.caption, fontWeight: "700", color: text.primary },
+  roomGame: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, borderRadius: 20, borderWidth: 1, borderColor: play.line, backgroundColor: play.card },
+  roomGameCopy: { flex: 1, minWidth: 0, gap: 2 },
   joinPanel: { gap: space.xl },
   joinCard: { gap: space.lg, padding: space.xl, borderRadius: radius.card, borderWidth: 1, borderColor: border.soft, backgroundColor: bg.canvas },
   joinDivider: { flexDirection: "row", alignItems: "center", gap: space.lg },

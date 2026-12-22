@@ -4,13 +4,12 @@ import Animated, { FadeIn, FadeInDown, useReducedMotion } from "react-native-rea
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { CaretRightIcon, FilmStripIcon, PackageIcon, SealCheckIcon, TimerIcon } from "phosphor-react-native";
 import { PressScale } from "@/components/ui/PressScale";
-import { accent, bg, border, motion, pastel, radius, space, text, type } from "@/constants/design";
-import { SOLO_GAMES, findPlayGame, gameForMode, modeLabel, parsePlayLocation, parsePlayMode, type PlayGame } from "./gameFlow";
+import { motion, pastel, radius, space, text, type } from "@/constants/design";
+import { SOLO_GAMES, gameForMode, modeLabel, parsePlayLocation, parsePlayMode, type PlayGame } from "./gameFlow";
 import { play, playType } from "@/features/game/look";
 import { useSoloProgress } from "./useSoloProgress";
-import { soloRecordPoints, type SoloGameProgress } from "./soloProgress";
-import type { SoloPlayGameId, SoloPlayRecord } from "./soloPlayRecords";
-import { formatSoloPlayDate } from "./SoloPlaySettings";
+import type { SoloGameProgress } from "./soloProgress";
+import type { SoloPlayGameId } from "./soloPlayRecords";
 import { CameraStage, ChoiceRow, GameArt, GameButton, GameGlyph, GameHeading, GameScreen, MissingGame, TextAction, gameTint, ui } from "./GameFlowUI";
 
 export function useGameFlowParams() {
@@ -23,38 +22,10 @@ export function useGameFlowParams() {
 
 export function SoloGamesScreen() {
   const { progress } = useSoloProgress();
-  const latest = progress.latest;
-  const latestGame = latest ? findPlayGame(latest.gameId) : undefined;
-  const latestPoints = latest ? soloRecordPoints(latest) : null;
   const reduceMotion = useReducedMotion();
-  const playedGames = SOLO_GAMES.filter(game => progress.byGame[game.id as SoloPlayGameId]?.plays).length;
   return <GameScreen localSolo label="Solo" backLabel="Play" onBack={() => router.dismissTo("/(tabs)/game")}>
-    <View style={styles.summary} testID="solo-summary">
-      <Stat value={`${progress.weekPlays}`} label="This week" />
-      <View style={styles.summaryDivider} />
-      <Stat value={progress.best === null ? "–" : `${progress.best}`} label="Best score" />
-      <View style={styles.summaryDivider} />
-      <Stat value={`${playedGames}/${SOLO_GAMES.length}`} label="Played" />
-    </View>
-
-    {latest && latestGame ? <View style={styles.section}>
-      <SectionHeader title="Last play" />
-      <PressScale accessibilityRole="button" accessibilityLabel={`Last play, ${latestGame.title}, ${formatSoloPlayDate(latest.recordedAt)}. Open video.`}
-        onPress={() => router.push({ pathname: "/game/play-record", params: { recordId: latest.id } })} style={styles.recent}>
-        <View style={[styles.recentArt, { backgroundColor: gameTint(latestGame.id) }]}><GameArt id={latestGame.id} width={64} height={52} /></View>
-        <View style={ui.flex}>
-          <Text style={ui.cardName} numberOfLines={1}>{latestGame.title}</Text>
-          <Text style={ui.small}>{formatSoloPlayDate(latest.recordedAt)}</Text>
-        </View>
-        <View style={[styles.scorePill, latestPoints === null && styles.scorePillQuiet]}>
-          <Text style={styles.scorePillText}>{latestPoints === null ? recordStatusShort(latest.verificationStatus) : `${latestPoints}`}</Text>
-        </View>
-        <CaretRightIcon size={18} color={text.secondary} />
-      </PressScale>
-    </View> : null}
-
     <View style={styles.section}>
-      <SectionHeader title="Games" detail="20-second rounds" />
+      <Text accessibilityRole="header" style={styles.sectionTitle}>Games</Text>
       <View style={styles.grid}>{SOLO_GAMES.map((game, index) => <Animated.View key={game.id} style={styles.tileSlot}
         entering={reduceMotion ? FadeIn.duration(motion.duration.enter) : FadeInDown.delay(index * 40).duration(motion.duration.enter).easing(motion.easing.out).withInitialValues({ opacity: 0, transform: [{ translateY: 8 }] })}>
         <SoloGameTile game={game} progress={progress.byGame[game.id as SoloPlayGameId]}
@@ -79,23 +50,6 @@ export function SoloGamesScreen() {
 }
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
-
-const recordStatusShort = (status: SoloPlayRecord["verificationStatus"]) =>
-  status === "unclear" ? "Unclear" : status === "not_performed" ? "0" : "Unchecked";
-
-function SectionHeader({ title, detail }: { title: string; detail?: string }) {
-  return <View style={styles.sectionHeader}>
-    <Text accessibilityRole="header" style={styles.sectionTitle}>{title}</Text>
-    {detail ? <Text style={ui.small}>{detail}</Text> : null}
-  </View>;
-}
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return <View style={styles.stat}>
-    <Text style={styles.statValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{value}</Text>
-    <Text style={ui.small}>{label}</Text>
-  </View>;
-}
 
 function SoloGameTile({ game, progress, onPress }: { game: PlayGame; progress?: SoloGameProgress; onPress: () => void }) {
   const played = !!progress?.plays;
@@ -188,18 +142,8 @@ export function GamePreparationScreen() {
 
 const styles = StyleSheet.create({
   section: { gap: space.md },
-  sectionHeader: { flexDirection: "row", alignItems: "baseline", justifyContent: "space-between", gap: space.sm },
   sectionTitle: playType.section,
-  summary: { flexDirection: "row", alignItems: "center", paddingVertical: space.lg, borderRadius: 20, borderWidth: 1, borderColor: play.line, backgroundColor: play.card },
-  summaryDivider: { width: 1, height: 36, backgroundColor: play.line },
-  stat: { flex: 1, minWidth: 0, alignItems: "center", gap: 2 },
-  statValue: { fontSize: 22, lineHeight: 27, fontWeight: "800", letterSpacing: -0.4, color: text.primary },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
-  recent: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, borderRadius: 20, borderWidth: 1, borderColor: play.line, backgroundColor: play.card },
-  recentArt: { width: 64, height: 56, borderRadius: 16, alignItems: "center", justifyContent: "center", overflow: "hidden" },
-  scorePill: { minWidth: 44, height: 32, paddingHorizontal: space.sm, borderRadius: radius.pill, backgroundColor: play.modeTint.solo, alignItems: "center", justifyContent: "center" },
-  scorePillQuiet: { backgroundColor: play.track },
-  scorePillText: { ...type.caption, fontWeight: "800", color: text.primary },
   tileSlot: { flexBasis: "46%", flexGrow: 1 },
   tile: { flex: 1, minHeight: 206, borderRadius: 22, padding: space.md, gap: space.sm },
   tileBadge: { position: "absolute", top: 10, right: 10, zIndex: 1, minWidth: 30, paddingHorizontal: 7, paddingVertical: 3, borderRadius: 10, backgroundColor: play.card, alignItems: "center" },
