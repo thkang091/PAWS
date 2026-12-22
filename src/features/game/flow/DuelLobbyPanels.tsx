@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AccessibilityInfo, Platform, Share, StyleSheet, Text, TextInput, View } from "react-native";
-import { ArrowsClockwiseIcon, CaretRightIcon, CheckIcon, CopySimpleIcon, GameControllerIcon, HourglassMediumIcon, PlusCircleIcon, QrCodeIcon, RulerIcon, ShareNetworkIcon } from "phosphor-react-native";
+import { ArrowsClockwiseIcon, CheckIcon, CopySimpleIcon, HourglassMediumIcon, PlusCircleIcon, QrCodeIcon, RulerIcon, ShareNetworkIcon } from "phosphor-react-native";
 import QRCode from "react-native-qrcode-svg";
 
 import { PressScale } from "@/components/ui/PressScale";
@@ -8,7 +8,7 @@ import { accent, bg, border, layout, radius, space, text, type } from "@/constan
 import { GameButton, ui } from "./GameFlowUI";
 import { play } from "@/features/game/look";
 import { sanitizeRoomCode } from "./duelRoomState";
-import { AVAILABLE_DUEL_GAMES, findDuelGame, type DuelGameId } from "../duel/duelFlow";
+import { AVAILABLE_DUEL_GAMES, type DuelGameId } from "../duel/duelFlow";
 
 const COPY_FALLBACK = "Touch and hold the code to copy.";
 
@@ -170,22 +170,6 @@ export function GameSelectionPanel({ mine, friendPick, friendName, host, disable
   </View>;
 }
 
-/** The room's way into the games page, showing what will be played. */
-export function RoomGameRow({ game, detail, disabled = false, onPress }: {
-  game: DuelGameId | null; detail: string; disabled?: boolean; onPress: () => void;
-}) {
-  const chosen = findDuelGame(game);
-  return <PressScale accessibilityRole="button" accessibilityLabel={chosen ? `Game: ${chosen.title}, ${chosen.subtitle}. ${detail}` : `Choose a game. ${detail}`}
-    accessibilityState={{ disabled }} disabled={disabled} onPress={onPress} style={styles.roomGame} testID="duel-room-game">
-    <View style={styles.gameIcon}>{chosen ? GAME_INFO[chosen.id].icon : glyph(GameControllerIcon)}</View>
-    <View style={styles.roomGameCopy}>
-      <Text style={styles.gameName} numberOfLines={1}>{chosen ? `${chosen.title} ${chosen.subtitle}` : "Choose a game"}</Text>
-      <Text style={ui.small} numberOfLines={1}>{detail}</Text>
-    </View>
-    <CaretRightIcon size={18} color={text.secondary} />
-  </PressScale>;
-}
-
 export function JoinGamePanel({ code, error, onCodeChange, onSubmit, onScan, busy = false }: {
   code: string;
   error: string;
@@ -245,8 +229,6 @@ const styles = StyleSheet.create({
   pickTags: { flexDirection: "row", flexWrap: "wrap", gap: space.xs, marginTop: space.xs },
   pickTag: { maxWidth: "100%", paddingHorizontal: 10, paddingVertical: 3, borderRadius: radius.pill, backgroundColor: play.modeTint.duel },
   pickTagText: { ...type.caption, fontWeight: "700", color: text.primary },
-  roomGame: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, borderRadius: 20, borderWidth: 1, borderColor: play.line, backgroundColor: play.card },
-  roomGameCopy: { flex: 1, minWidth: 0, gap: 2 },
   joinPanel: { gap: space.xl },
   joinCard: { gap: space.lg, padding: space.xl, borderRadius: radius.card, borderWidth: 1, borderColor: border.soft, backgroundColor: bg.canvas },
   joinDivider: { flexDirection: "row", alignItems: "center", gap: space.lg },
