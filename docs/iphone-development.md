@@ -158,7 +158,17 @@ binaries retain a manual center guide and can still record normally.
 
 Official guide: https://docs.expo.dev/tutorial/eas/ios-development-build-for-devices/
 
-## Build 10 — current development build
+## Build 11 — current development build
+
+Build 11 finished on 2026-12-22 from `final_polish` (5d432bb):
+https://expo.dev/accounts/tminjae1124/projects/paws/builds/3f1a2bb1-01b4-4f5c-b9f0-ef5c6f65b657
+
+It adds the PAWS app icon and a matching yellow splash, so the icon, the splash and the launch motion share one
+picture. A development build shows its own connection screen between the splash and the app; judge the whole
+launch in a non-development build. **Checks on the physical iPhone are still pending.**
+[Build evidence and QR codes](qa/ios-build11-2026-12-22/).
+
+## Build 10 — previous development build
 
 Build 10 finished on 2026-12-22 from `final_polish` (91bfed6):
 https://expo.dev/accounts/tminjae1124/projects/paws/builds/fc46e371-1a06-4a76-8fcf-7c4dc567cc8e
