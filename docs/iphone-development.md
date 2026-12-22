@@ -158,9 +158,19 @@ binaries retain a manual center guide and can still record normally.
 
 Official guide: https://docs.expo.dev/tutorial/eas/ios-development-build-for-devices/
 
-## Build 9 — current Solo play flow
+## Build 10 — current development build
 
-Build 9 finished on 2026-11-13 at 10:05 UTC and is the current internal development build for the AI-independent Solo flow.
+Build 10 finished on 2026-12-22 from `final_polish` (91bfed6):
+https://expo.dev/accounts/tminjae1124/projects/paws/builds/fc46e371-1a06-4a76-8fcf-7c4dc567cc8e
+
+It adds native Solo target scanning and target tracking, the PAWS logo splash on white, and the wider location
+permission text. The IPA passed the framework, native-marker, signing and registered-device checks.
+**Installation and camera behavior on the physical iPhone are still pending.**
+[Build evidence and QR codes](qa/ios-build10-2026-12-22/).
+
+## Build 9 — previous Solo play flow
+
+Build 9 finished on 2026-11-13 at 10:05 UTC and was the internal development build for the AI-independent Solo flow.
 [Build page](https://expo.dev/accounts/tminjae1124/projects/paws/builds/d6f15c3d-a65c-4692-8045-000ed945a082).
 Install it over the existing app, then reconnect to the HTTPS development server.
 
