@@ -303,7 +303,7 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
           : phase === "interrupted" ? <View pointerEvents="none" style={styles.centerOverlay}><Text style={styles.centerTitle}>Round interrupted</Text><Text style={styles.centerHelp}>{snapshot.error ?? "Start again when you’re ready."}</Text></View> : null}
     <Modal visible={leaving} transparent animationType={reduceMotion ? "none" : "fade"} onRequestClose={() => setLeaving(false)}>
       <View style={ui.scrim}><View style={ui.dialog} accessibilityViewIsModal><Text style={ui.sectionTitle}>Leave this round?</Text><Text style={ui.body}>This recording will be discarded.</Text>
-        <GameButton label="Keep playing" onPress={() => setLeaving(false)} /><GameButton secondary label="Leave round" onPress={() => { setLeaving(false); close(); }} />
+        <GameButton label="Cancel" onPress={() => setLeaving(false)} /><GameButton secondary label="Leave round" onPress={() => { setLeaving(false); close(); }} />
       </View></View>
     </Modal>
   </View>;

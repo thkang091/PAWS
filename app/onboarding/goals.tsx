@@ -116,6 +116,7 @@ export default function OnboardingFocusScreen() {
       scrollRef={scrollRef}
       ctaLabel="Continue"
       ctaDisabled={!ready}
+      ctaFootnote={focus === null ? "Pick one to continue." : !ready ? "Answer one more question to continue." : "You can change this anytime."}
       onContinue={() => router.push("/onboarding/level")}
     >
       <View style={styles.hero}>

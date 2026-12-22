@@ -74,7 +74,7 @@ export default function RecordScreen() {
 
   const remove = () =>
     Alert.alert("Delete this record?", `${CARE_LABEL[kind]} on ${shortDay(saved.date)}`, [
-      { text: "Keep", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       {
         text: "Delete",
         style: "destructive",

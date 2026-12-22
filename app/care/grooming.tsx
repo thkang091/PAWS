@@ -111,12 +111,20 @@ export default function GroomingScreen() {
   const log = (job: Job, withNote: string | null) => {
     const next = new Date();
     next.setDate(next.getDate() + job.intervalDays);
-    logGroom.mutate({
-      groomingType: job.key,
-      doneDate: today(),
-      nextDueDate: next.toISOString().slice(0, 10),
-      notes: withNote,
-    });
+    logGroom.mutate(
+      {
+        groomingType: job.key,
+        doneDate: today(),
+        nextDueDate: next.toISOString().slice(0, 10),
+        notes: withNote,
+      },
+      {
+        onSuccess: () => {
+          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+          setNoteFor(null);
+        },
+      },
+    );
   };
 
   const spotlight = worst
@@ -164,7 +172,6 @@ export default function GroomingScreen() {
             order={index}
             busy={logGroom.isPending}
             onLog={() => {
-              void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
               log(job, null);
             }}
             onNote={() => {
@@ -185,7 +192,6 @@ export default function GroomingScreen() {
         onSave={() => {
           if (!noteFor) return;
           log(noteFor, note.trim() || null);
-          setNoteFor(null);
         }}
       >
         <Text style={styles.sheetNote}>{noteFor?.description}</Text>

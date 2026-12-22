@@ -149,7 +149,7 @@ export const NtLive = ({ state, offsetMs, live, walk, onChanged }: { state: Race
 
   const leave = () =>
     Alert.alert("Leave the race?", "You won't be able to finish this race.", [
-      { text: "Keep racing", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       { text: "Leave", style: "destructive", onPress: () => void leaveNumberRace(state.room.id).catch(() => undefined).finally(() => router.replace((state.match.mode === "online" ? "/game/tournament?mode=online" : ROUTES.nearby) as never)) },
     ]);
   const [help, setHelp] = useState(false);

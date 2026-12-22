@@ -9,7 +9,8 @@ import { CheckCircleIcon, ImageIcon, QuestionIcon, SparkleIcon, WarningIcon, XCi
 
 import { DetailShell } from "@/features/care/components/DetailShell";
 import { RaisedButton } from "@/features/game/arena/RaisedButton";
-import { Chip, CriteriaList, PoseFacts, PoseImage, SectionTitle, Segments, chooseFrom } from "@/features/photoPose/components/PoseParts";
+import { Chip, CriteriaList, PoseFacts, PoseImage, SectionTitle, Segments } from "@/features/photoPose/components/PoseParts";
+import { chooseFrom } from "@/lib/chooseFrom";
 import { CATEGORY_LABEL, DIFFICULTY_LABEL, poseError } from "@/features/photoPose/copy";
 import { OrganizerGate } from "@/features/rooms/components/OrganizerGate";
 import { poseKeys, useConcept, useReferenceUrl } from "@/hooks/usePhotoPose";
@@ -98,7 +99,7 @@ const Review = ({ id }: { id: string }) => {
       "Why reject it?",
       [["unsafe", "Not safe for dogs"], ["unclear", "Hard to understand"], ["repeat", "Too close to another pose"], ["dull", "Not fun enough"]],
       (why) => void run("reject", () => DogPhotoPoseDiscoveryService.review(id, "reject", { reason: why })),
-      true,
+      { destructive: true },
     );
 
   if (concept.isPending) return <Centered />;

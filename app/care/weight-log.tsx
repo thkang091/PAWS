@@ -3,6 +3,7 @@ import { regionWeightUnit } from "@/lib/units";
 import { StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import Svg, { Circle, Polyline } from "react-native-svg";
 import Animated, { FadeIn, useReducedMotion } from "react-native-reanimated";
+import * as Haptics from "expo-haptics";
 import { ForkKnifeIcon, PlusIcon, ScalesIcon } from "phosphor-react-native";
 
 import { DetailEmpty, DetailShell } from "@/features/care/components/DetailShell";
@@ -83,6 +84,7 @@ export default function NutritionScreen() {
       },
       {
         onSuccess: () => {
+          void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
           setOpen(false);
           setWeight("");
           setNote("");

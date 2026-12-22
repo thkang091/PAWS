@@ -80,7 +80,7 @@ export function DuelFlowScreen() {
     <PlayroomSheet visible={leaving} title="Leave this round?" onClose={() => { if (!exiting) setLeaving(false); }} rise>
       <Text style={ui.body}>Your recording will stop and you’ll return to your room.</Text>
       {flow.error ? <Text style={styles.error} accessibilityRole="alert">{flow.error}</Text> : null}
-      <GameButton label="Keep playing" disabled={exiting} onPress={() => setLeaving(false)} />
+      <GameButton label="Cancel" disabled={exiting} onPress={() => setLeaving(false)} />
       <GameButton label={exiting ? "Leaving…" : "Leave round"} secondary disabled={exiting} onPress={() => void leave()} />
     </PlayroomSheet>
   </>;

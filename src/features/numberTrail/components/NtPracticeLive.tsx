@@ -125,7 +125,7 @@ export const NtPracticeLive = ({ practice, onFinished, onQuit }: { practice: Sav
   };
   const endEarly = () =>
     Alert.alert("End this walk?", "PAWS checks what you've walked so far. You can start a new practice after.", [
-      { text: "Keep walking", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       { text: "End and check", onPress: () => void end() },
     ]);
 

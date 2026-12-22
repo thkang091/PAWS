@@ -208,7 +208,7 @@ export default function VaccinationsScreen() {
 
   const remove = (record: Vaccination, row: Row) => {
     Alert.alert("Remove this record?", `${row.short}, given ${longDate(record.dateGiven)}.`, [
-      { text: "Keep it", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       {
         text: "Remove",
         style: "destructive",

@@ -29,8 +29,8 @@ import { DetailShell } from "@/features/care/components/DetailShell";
 import { RaisedButton } from "@/features/game/arena/RaisedButton";
 import {
   PoseImage,
-  chooseFrom,
 } from "@/features/photoPose/components/PoseParts";
+import { chooseFrom } from "@/lib/chooseFrom";
 import { REPORT_REASONS, poseError } from "@/features/photoPose/copy";
 import { timingLine } from "@/features/photoPose/flow";
 import { poseKeys, useGallery, usePhotoChallenges } from "@/hooks/usePhotoPose";

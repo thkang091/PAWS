@@ -556,7 +556,7 @@ const ItemEditor = ({ kind, item, name, onDone }: { kind: RecordKind; item: Reco
             label: "Remove",
             onPress: () =>
               Alert.alert(`Remove ${item.name}?`, `It will no longer be part of ${name}'s record.`, [
-                { text: "Keep", style: "cancel" },
+                { text: "Cancel", style: "cancel" },
                 {
                   text: "Remove",
                   style: "destructive",

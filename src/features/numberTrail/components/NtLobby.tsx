@@ -85,7 +85,7 @@ export const NtLobby = ({
 
   const leave = () =>
     Alert.alert("Leave this game?", host ? "The game passes to the next player. If nobody is left, it closes." : "You can rejoin with the code while it's open.", [
-      { text: "Stay", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       { text: "Leave", style: "destructive", onPress: () => void leaveNumberRace(state.room.id).catch(() => undefined).finally(() => router.replace(ROUTES.nearby as never)) },
     ]);
   // Back, for the host, is "pick another game": the room goes back to its game list (this race is set aside).
@@ -193,9 +193,9 @@ export const NtLobby = ({
           <PressScale
             accessibilityRole="button"
             style={styles.textButton}
-            onPress={() => Alert.alert("Cancel this game?", "Everyone in it will be sent back.", [{ text: "Keep it", style: "cancel" }, { text: "Cancel game", style: "destructive", onPress: () => void act(() => cancelRoom(state.room.id)) }])}
+            onPress={() => Alert.alert("Close this game?", "Everyone in it will be sent back.", [{ text: "Cancel", style: "cancel" }, { text: "Close game", style: "destructive", onPress: () => void act(() => cancelRoom(state.room.id)) }])}
           >
-            <Text style={styles.cancelText}>Cancel game</Text>
+            <Text style={styles.cancelText}>Close game</Text>
           </PressScale>
         ) : null}
       </ScrollView>

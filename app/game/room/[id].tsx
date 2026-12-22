@@ -46,7 +46,7 @@ export default function RoomScreen() {
   const home = (state?.room.playMode === "online" ? "/game/tournament?mode=online" : ROUTES.nearby) as never;
   const leave = () =>
     Alert.alert("Leave this room?", state?.me.isHost ? "The room passes to the next player. If nobody is left, it closes." : "You can rejoin with the code while it's open.", [
-      { text: "Stay", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       {
         text: "Leave",
         style: "destructive",
@@ -312,7 +312,7 @@ const Lobby = ({ state, online, openInvite, onChanged, onLeave }: { state: RoomS
           accessibilityRole="button"
           accessibilityLabel="Close the room"
           style={styles.textButton}
-          onPress={() => Alert.alert("Close this room?", "Everyone in it will be sent back.", [{ text: "Keep it", style: "cancel" }, { text: "Close room", style: "destructive", onPress: () => void act(() => cancelRoom(room.id)) }])}
+          onPress={() => Alert.alert("Close this room?", "Everyone in it will be sent back.", [{ text: "Cancel", style: "cancel" }, { text: "Close room", style: "destructive", onPress: () => void act(() => cancelRoom(room.id)) }])}
         >
           <Text style={styles.cancelText}>Close room</Text>
         </PressScale>

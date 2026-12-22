@@ -83,7 +83,7 @@ export default function CareScheduleScreen() {
     const time = item.time;
     const fromPlan = plan && time && ((item.iconKey === "walk" && plan.walkTimes?.includes(time)) || (item.iconKey === "bowl-mix" && plan.mealTimes?.includes(time)));
     Alert.alert(`Remove ${item.title.toLowerCase()}?`, fromPlan ? "Only this time comes off the day." : "It comes off every day.", [
-      { text: "Keep", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       {
         text: "Remove",
         style: "destructive",

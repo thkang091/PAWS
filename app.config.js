@@ -15,7 +15,7 @@ module.exports = ({ config }) => ({
       "expo-location",
       {
         locationWhenInUsePermission:
-          "PAWS uses your location during a walk to draw the route and track distance.",
+          "PAWS uses your location to draw your walks and measure distance, find vets near you, and play outdoor games and nearby rooms.",
       },
     ],
   ],

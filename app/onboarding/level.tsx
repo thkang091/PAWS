@@ -227,7 +227,13 @@ export default function OnboardingSetupScreen() {
       ctaLabel={`Build ${displayName === "your dog" ? "the" : `${displayName}'s`} plan`}
       ctaDisabled={!ready}
       ctaLoading={building}
-      ctaFootnote="You can change these anytime."
+      ctaFootnote={
+        draft.experience === null
+          ? "Pick your experience to continue."
+          : draft.dailyMinutes === null
+            ? "Pick a daily time to continue."
+            : "You can change these anytime."
+      }
       onContinue={submit}
     >
       <View style={styles.hero}>

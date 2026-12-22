@@ -17,12 +17,12 @@ export type DuelFlowSnapshot = {
   verification: "disabled"; score: null; winnerUserId: null;
 };
 
-type DuelGame = { id: DuelGameId; title: string; subtitle: string; description: string; rounds: number };
+type DuelGame = { id: DuelGameId; title: string; description: string; rounds: number };
 export const DUEL_GAMES: readonly DuelGame[] = [
-  { id: "rock-paper-woof", title: "가위바위멍", subtitle: "Rock, Paper, Woof", description: "Lock a pose in secret, then perform it together.", rounds: 3 },
-  { id: "one-more", title: "하나 더!", subtitle: "One More!", description: "Follow the same sequence. Add one move each round.", rounds: 5 },
-  { id: "just-right", title: "딱 맞춰!", subtitle: "Just Right!", description: "Hold a pose for the target time, then release it.", rounds: 3 },
-  { id: "pawrange", title: "포오렌지", subtitle: "Pawrange", description: "Verify what your dog is holding. Compare your largest objects.", rounds: 3 },
+  { id: "rock-paper-woof", title: "Rock, Paper, Woof", description: "Lock a pose in secret, then perform it together.", rounds: 3 },
+  { id: "one-more", title: "One More!", description: "Follow the same sequence. Add one move each round.", rounds: 5 },
+  { id: "just-right", title: "Just Right!", description: "Hold a pose for the target time, then release it.", rounds: 3 },
+  { id: "pawrange", title: "Pawrange", description: "Verify what your dog is holding. Compare your largest objects.", rounds: 3 },
 ];
 // Preserve paused game definitions and stored snapshots while hiding new entry.
 type PausedDuelGameId = "rock-paper-woof";

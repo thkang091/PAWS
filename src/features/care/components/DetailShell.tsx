@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import type { ReactNode, RefObject } from "react";
+import { StyleSheet, Text, View, type ScrollView } from "react-native";
 import Animated, { FadeIn, SlideInDown, useReducedMotion } from "react-native-reanimated";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -31,12 +31,14 @@ export const DetailShell = ({
   glyph,
   action,
   back = "/(tabs)/care",
+  scrollRef,
   children,
 }: {
   title: string;
   glyph: ReactNode;
   action?: { label: string; icon: ReactNode; onPress: () => void; disabled?: boolean };
   back?: string;
+  scrollRef?: RefObject<ScrollView | null>;
   children: ReactNode;
 }) => {
   const insets = useSafeAreaInsets();
@@ -65,6 +67,8 @@ export const DetailShell = ({
       </View>
 
       <Animated.ScrollView
+        ref={scrollRef as never}
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={[
           styles.content,
           {

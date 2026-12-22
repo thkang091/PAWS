@@ -34,7 +34,7 @@ describe("Duel flow response boundary", () => {
     expect(DEFAULT_DUEL_GAME_ID).toBe("one-more");
     expect(isDuelGamePaused("rock-paper-woof")).toBe(true);
     expect(isDuelGamePaused("one-more")).toBe(false);
-    expect(findDuelGame("rock-paper-woof")?.title).toBe("가위바위멍");
+    expect(findDuelGame("rock-paper-woof")?.title).toBe("Rock, Paper, Woof");
     expect(parseDuelFlow(snapshot(), ROOM, USER).gameId).toBe("rock-paper-woof");
     expect(duelFlowTerminal({ message: "DUEL_GAME_PAUSED" })).toBe(true);
     expect(duelFlowError({ message: "DUEL_GAME_PAUSED" })).toBe("Rock, Paper, Woof is on hold. Choose another game in your room.");

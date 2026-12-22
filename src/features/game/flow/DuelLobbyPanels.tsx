@@ -189,7 +189,7 @@ export function GameSelectionPanel({ mine, friendPick, friendName, host, startin
     {AVAILABLE_DUEL_GAMES.map(game => {
       const info = GAME_INFO[game.id];
       const picked = mine === game.id, friendPicked = friendPick === game.id;
-      const label = [`${game.title}. ${game.subtitle}`, info.line, info.meta, picked ? "Your pick" : "", friendPicked ? `${friendName}’s pick` : ""].filter(Boolean).join(". ");
+      const label = [game.title, info.line, info.meta, picked ? "Your pick" : "", friendPicked ? `${friendName}’s pick` : ""].filter(Boolean).join(". ");
       return <View key={game.id}>
         <PressScale accessibilityRole="button" accessibilityLabel={label}
           accessibilityHint={host ? "Pick this game for the room" : "Show your host you want this game"} accessibilityState={{ disabled, selected: picked }}
@@ -199,10 +199,7 @@ export function GameSelectionPanel({ mine, friendPick, friendName, host, startin
             {picked ? <View style={styles.pickedBadge}><CheckIcon size={14} color={text.primary} weight="bold" /></View> : null}
           </View>
           <View style={styles.gameText}>
-            <View style={styles.gameNames}>
-              <Text style={styles.gameName} numberOfLines={1}>{game.title}</Text>
-              <Text style={styles.gameSubtitle} numberOfLines={1}>{game.subtitle}</Text>
-            </View>
+            <Text style={styles.gameName} numberOfLines={1}>{game.title}</Text>
             <Text style={ui.small}>{info.line}</Text>
             <Text style={styles.gameMeta}>{info.meta}</Text>
           </View>
@@ -219,7 +216,7 @@ export function GameSelectionPanel({ mine, friendPick, friendName, host, startin
         </Animated.View> : null}
       </View>;
     })}
-    <PlayroomSheet visible={!!rulesGame && !starting} rise title={rulesGame ? `${rulesGame.title} ${rulesGame.subtitle}` : ""} onClose={() => setRulesId(null)}>
+    <PlayroomSheet visible={!!rulesGame && !starting} rise title={rulesGame?.title ?? ""} onClose={() => setRulesId(null)}>
       {rulesGame ? <GameRules game={rulesGame.id} /> : null}
     </PlayroomSheet>
   </View>;
@@ -295,9 +292,7 @@ const styles = StyleSheet.create({
   bulletSlot: { width: 24, height: type.supporting.lineHeight, alignItems: "center", justifyContent: "center" },
   bullet: { width: 5, height: 5, borderRadius: 3, backgroundColor: text.tertiary },
   noteText: { ...type.supporting, flex: 1, color: text.secondary },
-  gameNames: { flexDirection: "row", alignItems: "baseline", gap: space.sm },
   gameName: { fontSize: 16, lineHeight: 20, fontWeight: "800", color: text.primary },
-  gameSubtitle: { ...type.caption, fontWeight: "700", color: text.secondary, flexShrink: 1 },
   gameMeta: { ...type.caption, fontWeight: "700", color: text.primary },
   friendOutline: { position: "absolute", top: -4, right: -4, bottom: -4, left: -4, borderRadius: 24, borderWidth: 2.5, borderColor: play.friend },
   friendFlag: { position: "absolute", top: -12, right: 18, maxWidth: "60%", paddingHorizontal: 10, paddingVertical: 2, borderRadius: radius.pill, backgroundColor: play.friend },

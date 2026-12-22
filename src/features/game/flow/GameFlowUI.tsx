@@ -42,7 +42,7 @@ export function GameScreen({ label, children, footer, onBack, backLabel = "Back"
       </PressScale>
       {label ? <Text style={[ui.headerLabel, dark && ui.onDark]} numberOfLines={1}>{label}</Text> : <View style={ui.flex} />}
       {headerAction}
-      <PressScale accessibilityRole="button" accessibilityLabel={aboutContent ? "About this test" : (localSolo || localHold) ? "About play records" : "About this preview"} onPress={() => setAbout(true)} style={ui.previewButton}>
+      <PressScale accessibilityRole="button" accessibilityLabel={aboutContent ? "About this test" : (localSolo || localHold) ? "About play records" : "About this game"} onPress={() => setAbout(true)} style={ui.previewButton}>
         <InfoIcon size={21} color={dark ? "white" : text.secondary} />
       </PressScale>
     </View>
@@ -58,10 +58,10 @@ export function GameScreen({ label, children, footer, onBack, backLabel = "Back"
     <Modal visible={about} transparent animationType={reduceMotion ? "none" : "fade"} onRequestClose={() => setAbout(false)}>
       <View style={ui.scrim}><View style={ui.dialog} accessibilityViewIsModal>
         <InfoIcon size={24} color={text.primary} />
-        <Text accessibilityRole="header" style={ui.sectionTitle}>{aboutContent?.title ?? ((localSolo || localHold) ? "Play records" : "Screen preview")}</Text>
+        <Text accessibilityRole="header" style={ui.sectionTitle}>{aboutContent?.title ?? ((localSolo || localHold) ? "Play records" : liveRooms ? "How a room works" : "About this game")}</Text>
         <Text style={ui.body}>{aboutContent?.description ?? ((localSolo || localHold) ? "Submit a 20-second video for AI review. Internet required. Videos and results stay in Play records on this device." : liveRooms
-          ? "Same place uses a shared room code and each player’s Ready status. Remote matchmaking and AI review are not connected yet. No coins are spent."
-          : "This screen is a preview. Demo results are not saved and no coins are spent. Solo rounds have a separate video review after recording.")}</Text>
+          ? "Share the room code so a friend can join. When you’re both ready, the host starts the game. No coins are spent."
+          : "Results here are just for fun. They aren’t saved, and no coins are spent.")}</Text>
         <GameButton label="Got it" onPress={() => setAbout(false)} />
       </View></View>
     </Modal>

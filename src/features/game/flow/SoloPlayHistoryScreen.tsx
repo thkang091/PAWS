@@ -143,7 +143,7 @@ export function SoloPlayRecordDetails({ record, developmentPreview = false }: {
     <View style={styles.saved} accessibilityLiveRegion="polite">
       <FilmStripIcon size={20} color={text.primary} /><View style={ui.flex}>
         <Text style={ui.rowTitle}>{preview ? "Example play record" : "Saved on this device"}</Text>
-        <Text style={ui.small}>{verification ? "Video, game settings, and Gemini check" : "Video and game settings"}</Text>
+        <Text style={ui.small}>{verification ? "Video, game settings, and AI check" : "Video and game settings"}</Text>
       </View>
     </View>
     {preview ? <View style={styles.previewVideo}>

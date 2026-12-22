@@ -85,7 +85,7 @@ export const PrimaryCta = ({ label, onPress, disabled = false, loading = false }
           <ActivityIndicator color={text.secondary} />
         ) : (
           <>
-            <Text style={[styles.label, { color: contentColor }]}>{label.toUpperCase()}</Text>
+            <Text style={[styles.label, { color: contentColor }]}>{label}</Text>
             <Animated.View style={[styles.arrow, arrowStyle]}>
               <ArrowRight size={icon.button} color={contentColor} weight="regular" />
             </Animated.View>
@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   label: {
-    ...type.button,
+    ...type.cardTitle,
   },
   arrow: {
     position: "absolute",

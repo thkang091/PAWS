@@ -161,6 +161,16 @@ export default function BookVisitScreen() {
     setJustBooked(null);
   };
 
+  // Without a clinic the button leads to the list, or to the name field when there is nothing to pick from.
+  const scroll = useRef<ScrollView>(null);
+  const clinicY = useRef(0);
+  const nameField = useRef<TextInput>(null);
+  const toClinics = () => {
+    void Haptics.selectionAsync();
+    scroll.current?.scrollTo({ y: Math.max(0, clinicY.current - space.lg), animated: !reduceMotion });
+    if (!savedClinics.length && !nearbyClinics.length) nameField.current?.focus();
+  };
+
   const commit = () => {
     if (!chosen) return;
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -203,8 +213,7 @@ export default function BookVisitScreen() {
           : {
               label: chosen ? `Book ${dayKey === today ? "today" : dayLabel(dayKey)}, ${prettyTime(time)}` : "Pick a clinic",
               icon: <CalendarCheckIcon size={iconSize.button} color={text.primary} weight="bold" />,
-              disabled: !chosen,
-              onPress: commit,
+              onPress: chosen ? commit : toClinics,
             }
       }
     >
@@ -229,7 +238,9 @@ export default function BookVisitScreen() {
           }}
         />
 
-        <Text style={styles.section}>Clinic</Text>
+        <Text style={styles.section} onLayout={(event) => (clinicY.current = event.nativeEvent.layout.y)}>
+          Clinic
+        </Text>
         <View style={styles.list}>
           {savedClinics.map((item, index) => (
             <ClinicRow
@@ -255,6 +266,7 @@ export default function BookVisitScreen() {
           ))}
           <View style={[styles.other, (savedClinics.length > 0 || nearbyClinics.length > 0) && styles.ruled]}>
             <TextInput
+              ref={nameField}
               style={styles.otherInput}
               value={otherName}
               onChangeText={(next) => {

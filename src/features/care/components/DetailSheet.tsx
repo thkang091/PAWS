@@ -95,10 +95,7 @@ export const DetailSheet = ({
             scaleTo={0.97}
             disabled={!canSave || saving}
             style={[styles.save, (!canSave || saving) && styles.saveOff]}
-            onPress={() => {
-              void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-              onSave();
-            }}
+            onPress={onSave}
           >
             <Text style={[styles.saveText, (!canSave || saving) && styles.saveTextOff]}>
               {saving ? "Saving…" : saveLabel}

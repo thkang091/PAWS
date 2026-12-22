@@ -27,6 +27,7 @@ import {
 } from "phosphor-react-native";
 
 import { PressScale } from "@/components/ui/PressScale";
+import { chooseFrom } from "@/lib/chooseFrom";
 import { RaisedButton } from "@/features/game/arena/RaisedButton";
 import { InviteSheet } from "@/features/rooms/components/InviteSheet";
 import { LocationTracking } from "@/features/tournament/gps/locationTracking";
@@ -156,17 +157,16 @@ export const NtOnlineLobby = ({
     void numbersCheck.scan({ latitude: fix.latitude, longitude: fix.longitude, manual: false, accuracyM: fix.accuracyM }, 1_000);
   };
   const checkNumbersHow = () =>
-    Alert.alert("Check my streets", "PAWS checks which numbers can be walked near you. Nobody else sees where.", [
-      { text: "Near me", onPress: () => void checkNumbersNearMe() },
-      {
-        text: "Pick a spot",
-        onPress: () => {
-          setPickFor("numbers");
-          setPicking(true);
-        },
+    chooseFrom(
+      "Check my streets",
+      [["near", "Near me"], ["pick", "Pick a spot"]],
+      (how) => {
+        if (how === "near") return void checkNumbersNearMe();
+        setPickFor("numbers");
+        setPicking(true);
       },
-      { text: "Cancel", style: "cancel" },
-    ]);
+      { message: "PAWS checks which numbers can be walked near you. Nobody else sees where." },
+    );
   const choose = (n: string) => void act("choose", () => chooseOnlineNumber(matchId, n));
   const share = (candidateId: string) => void act("share", () => shareOnlineCourse(matchId, candidateId));
 
@@ -211,17 +211,16 @@ export const NtOnlineLobby = ({
     void searchFrom(fix);
   };
   const chooseHow = () =>
-    Alert.alert("Find my route", "Where should PAWS look?", [
-      { text: "Near me", onPress: () => void searchNearMe() },
-      {
-        text: "Pick a spot",
-        onPress: () => {
-          setPickFor("route");
-          setPicking(true);
-        },
+    chooseFrom(
+      "Find my route",
+      [["near", "Near me"], ["pick", "Pick a spot"]],
+      (how) => {
+        if (how === "near") return void searchNearMe();
+        setPickFor("route");
+        setPicking(true);
       },
-      { text: "Cancel", style: "cancel" },
-    ]);
+      { message: "Where should PAWS look?" },
+    );
 
   const checkIn = () =>
     act("checkin", async () => {
@@ -265,7 +264,7 @@ export const NtOnlineLobby = ({
       "Leave this race?",
       "You can rejoin with the code while it's open.",
       [
-        { text: "Stay", style: "cancel" },
+        { text: "Cancel", style: "cancel" },
         {
           text: "Leave",
           style: "destructive",
@@ -634,12 +633,12 @@ export const NtOnlineLobby = ({
             style={styles.textButton}
             onPress={() =>
               Alert.alert(
-                "Cancel this race?",
+                "Close this race?",
                 "Everyone in it will be sent back.",
                 [
-                  { text: "Keep it", style: "cancel" },
+                  { text: "Cancel", style: "cancel" },
                   {
-                    text: "Cancel race",
+                    text: "Close race",
                     style: "destructive",
                     onPress: () =>
                       void act("cancel", () => cancelRoom(state.room.id)),
@@ -648,7 +647,7 @@ export const NtOnlineLobby = ({
               )
             }
           >
-            <Text style={styles.cancelText}>Cancel race</Text>
+            <Text style={styles.cancelText}>Close race</Text>
           </PressScale>
         ) : null}
       </ScrollView>

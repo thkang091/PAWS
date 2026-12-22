@@ -31,6 +31,7 @@ import { setSupply, supplyOf, useSupply } from "@/features/care/state/medSupply"
 import { PressScale } from "@/components/ui/PressScale";
 import { useMedications } from "@/hooks/useCareHealth";
 import { useCurrentDog } from "@/hooks/useCurrentDog";
+import { chooseFrom } from "@/lib/chooseFrom";
 import { openLink } from "@/lib/openLink";
 import { mapsSearchUrl } from "@/services/placeSearch";
 import { accent, bg, border, icon as iconSize, motion, radius, space, text, type } from "@/constants/design";
@@ -99,11 +100,12 @@ export default function PharmacyScreen() {
 
   const refill = (product: string, rx: boolean) => {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    Alert.alert(`Refill ${product}`, rx ? "A vet needs to approve it. Online pharmacies ask your vet for you." : undefined, [
-      { text: "Order online", onPress: () => void openLink(shop(product)) },
-      ...(clinic?.phone ? [{ text: `Call ${clinic.name}`, onPress: () => void openLink(`tel:${clinic.phone}`) }] : []),
-      { text: "Cancel", style: "cancel" as const },
-    ]);
+    chooseFrom(
+      `Refill ${product}`,
+      [["online", "Order online"] as const, ...(clinic?.phone ? [["call", `Call ${clinic.name}`] as const] : [])],
+      (how) => void openLink(how === "call" ? `tel:${clinic?.phone}` : shop(product)),
+      { message: rx ? "A vet needs to approve it. Online pharmacies ask your vet for you." : undefined },
+    );
   };
 
   const enter = (order: number) => (reduceMotion ? undefined : FadeIn.duration(motion.duration.enter).delay(order * motion.stagger));

@@ -32,7 +32,6 @@ export default function TabsLayout() {
         name="profile"
         options={{ title: "Profile", tabBarIcon: glyph(UserIcon) }}
       />
-      <Tabs.Screen name="dog-moment" options={{ href: null }} />
     </Tabs>
   );
 }

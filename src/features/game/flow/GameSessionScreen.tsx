@@ -97,7 +97,7 @@ export function GameSessionScreen() {
     <Modal visible={leaving} transparent animationType={reduceMotion ? "none" : "fade"} onRequestClose={() => setLeaving(false)}>
       <View style={ui.scrim}><View style={ui.dialog} accessibilityViewIsModal>
         <Text style={ui.sectionTitle}>Leave this round?</Text><Text style={ui.body}>This round will not be saved.</Text>
-        <GameButton label="Keep playing" onPress={() => setLeaving(false)} /><GameButton label="Leave round" secondary onPress={close} />
+        <GameButton label="Cancel" onPress={() => setLeaving(false)} /><GameButton label="Leave round" secondary onPress={close} />
       </View></View>
     </Modal>
   </GameScreen>;

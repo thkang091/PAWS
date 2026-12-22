@@ -3,6 +3,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
+import { bg } from "@/constants/design";
 import { CheckInLock } from "@/features/care/components/CheckInLock";
 import { AppProvider } from "@/providers/AppProvider";
 import { SoloSubmissionNotice } from "@/features/game/flow/SoloSubmissionNotice";
@@ -15,6 +16,8 @@ const RootNavigator = () => {
   return (
     <Stack
       screenOptions={{
+        // The same white as the splash and the first screen, so opening the app never flashes.
+        contentStyle: { backgroundColor: bg.canvas },
         headerStyle: { backgroundColor: "#FFF8EC" },
         headerShadowVisible: false,
         headerTintColor: "#2E4633",
@@ -23,12 +26,10 @@ const RootNavigator = () => {
       }}
     >
       <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="+not-found" options={{ headerShown: false }} />
       <Stack.Screen name="intro" options={{ headerShown: false }} />
       <Stack.Screen name="welcome" options={{ headerShown: false }} />
       <Stack.Screen name="onboarding" options={{ headerShown: false }} />
-      <Stack.Screen name="personalizing" options={{ headerShown: false }} />
-      <Stack.Screen name="plan-selection" options={{ headerShown: false }} />
-      <Stack.Screen name="tutorial" options={{ headerShown: false }} />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="rewards" options={{ title: "Rewards" }} />
       <Stack.Screen name="game" options={{ headerShown: false }} />
@@ -42,14 +43,10 @@ const RootNavigator = () => {
       <Stack.Screen name="train/activity/[dayId]" options={{ title: "Training Activity" }} />
       <Stack.Screen name="train/reference-setup/[assetType]" options={{ title: "Reference Setup", headerShown: false }} />
       <Stack.Screen name="training/history" options={{ headerShown: false }} />
-      <Stack.Screen name="activity/[activityId]" options={{ title: "Verify Activity" }} />
       <Stack.Screen name="weekly-plan" options={{ title: "Weekly Plan" }} />
-      <Stack.Screen name="avatar-shop" options={{ title: "Avatar Shop" }} />
-      <Stack.Screen name="inventory" options={{ title: "Inventory" }} />
       <Stack.Screen name="notifications-settings" options={{ headerShown: false }} />
       <Stack.Screen name="account/link" options={{ headerShown: false }} />
       <Stack.Screen name="auth/callback" options={{ headerShown: false, gestureEnabled: false }} />
-      <Stack.Screen name="profile/edit" options={{ title: "Edit Profile" }} />
       <Stack.Screen name="profile/[section]" options={{ headerShown: false }} />
       <Stack.Screen name="profile/progress" options={{ headerShown: false }} />
       <Stack.Screen name="profile/settings" options={{ headerShown: false }} />
@@ -81,9 +78,6 @@ const RootNavigator = () => {
       <Stack.Screen name="care/medications" options={{ headerShown: false }} />
       <Stack.Screen name="care/exercise" options={{ headerShown: false }} />
       <Stack.Screen name="care/grooming" options={{ headerShown: false }} />
-      <Stack.Screen name="dog-moment/calendar" options={{ title: "Moment Calendar" }} />
-      <Stack.Screen name="dog-moment/recap" options={{ title: "Monthly Recap" }} />
-      <Stack.Screen name="dog-moment/share" options={{ title: "Share Moment" }} />
       <Stack.Screen name="dev-test" options={{ headerShown: false }} />
     </Stack>
   );

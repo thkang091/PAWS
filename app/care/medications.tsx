@@ -214,7 +214,7 @@ export default function MedicationsScreen() {
 
   const undoSaved = (log: MedicationLog, name: string) => {
     Alert.alert("Undo this dose?", `${name} will show as not given today.`, [
-      { text: "Keep it", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       {
         text: "Undo",
         style: "destructive",
@@ -335,7 +335,7 @@ export default function MedicationsScreen() {
 
   const stop = (med: Medication) => {
     Alert.alert(`Stop ${med.medicationName}?`, "It leaves today's list and the reminders stop. Past doses stay in the record.", [
-      { text: "Keep giving", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       {
         text: "Stop",
         style: "destructive",

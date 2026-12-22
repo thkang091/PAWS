@@ -29,7 +29,7 @@ export const ConditionsCard = ({ dogName, bare = false }: { dogName: string; bar
 
   const remove = (item: RecordItem) => {
     Alert.alert(`Remove ${item.name}?`, `It comes off ${dogName}'s record and the emergency brief.`, [
-      { text: "Keep it", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       {
         text: "Remove",
         style: "destructive",

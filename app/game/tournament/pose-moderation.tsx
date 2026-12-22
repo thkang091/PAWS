@@ -8,7 +8,8 @@ import { CheckCircleIcon, QuestionIcon, ShieldCheckIcon, XCircleIcon } from "pho
 
 import { DetailShell } from "@/features/care/components/DetailShell";
 import { RaisedButton } from "@/features/game/arena/RaisedButton";
-import { PoseImage, chooseFrom } from "@/features/photoPose/components/PoseParts";
+import { PoseImage } from "@/features/photoPose/components/PoseParts";
+import { chooseFrom } from "@/lib/chooseFrom";
 import { HELD_FOR_MODERATOR, REJECT_TEXT, REPORT_REASONS, countLabel, poseError } from "@/features/photoPose/copy";
 import { OrganizerGate } from "@/features/rooms/components/OrganizerGate";
 import { poseKeys, useModerationQueue } from "@/hooks/usePhotoPose";
@@ -108,7 +109,7 @@ const Queue = () => {
             ) : null}
             <View style={styles.actions}>
               <RaisedButton label="Approve" height={50} busy={busy === item.id + "approve"} onPress={() => void decide(item, "approve")} style={styles.half} />
-              <RaisedButton label="Reject" tone="white" height={50} busy={busy === item.id + "reject"} onPress={() => chooseFrom("Why reject it?", REPORT_REASONS, (k) => void decide(item, "reject", k as ReportReason), true)} style={styles.half} />
+              <RaisedButton label="Reject" tone="white" height={50} busy={busy === item.id + "reject"} onPress={() => chooseFrom("Why reject it?", REPORT_REASONS, (k) => void decide(item, "reject", k as ReportReason), { destructive: true })} style={styles.half} />
             </View>
           </Animated.View>
         ))

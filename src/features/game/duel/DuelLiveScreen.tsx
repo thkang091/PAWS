@@ -241,7 +241,7 @@ export function DuelLiveScreen() {
       onSwitchCamera={() => { camera.current?.cancel(); setFacing(value => value === "back" ? "front" : "back"); }} onDev={() => setSheet("dev")} />
     <PlayroomSheet visible={sheet === "leave"} title="Leave this game?" rise onClose={() => { if (!leaving) setSheet(null); }}>
       <Text style={ui.body}>Return both players to the room and choose another game together.</Text>
-      <GameButton label="Keep playing" disabled={leaving} onPress={() => setSheet(null)} />
+      <GameButton label="Cancel" disabled={leaving} onPress={() => setSheet(null)} />
       <GameButton label={leaving ? "Returning…" : "Leave game"} secondary disabled={leaving} onPress={() => void leave()} />
     </PlayroomSheet>
     {s?.mode === "dev" ? <PlayroomSheet visible={sheet === "dev"} title="Simulate an observation" rise onClose={() => setSheet(null)}>

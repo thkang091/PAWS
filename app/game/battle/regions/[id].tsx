@@ -317,7 +317,7 @@ const fmtPoint = (p: readonly [number, number] | undefined) => (p ? `${p[1].toFi
 
 const confirmDisable = (region: RegionSummary, after: () => unknown) =>
   Alert.alert(`Disable ${region.name}?`, "Players can't pick it for new rooms, and open rooms that picked it lose the pick.", [
-    { text: "Keep it live", style: "cancel" },
+    { text: "Cancel", style: "cancel" },
     {
       text: "Disable",
       style: "destructive",

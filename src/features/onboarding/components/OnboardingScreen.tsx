@@ -30,6 +30,7 @@ type OnboardingScreenProps = {
   onContinue?: () => void;
   ctaDisabled?: boolean;
   ctaLoading?: boolean;
+  /** One line under the button. While it is off, say what is still missing. */
   ctaFootnote?: string;
   children: ReactNode;
 };
@@ -79,7 +80,11 @@ export const OnboardingScreen = ({
       {ctaLabel && onContinue ? (
         <Footer bottomInset={bottomInset}>
           <PrimaryCta label={ctaLabel} onPress={onContinue} disabled={ctaDisabled} loading={ctaLoading} />
-          {ctaFootnote ? <Text style={styles.footnote}>{ctaFootnote}</Text> : null}
+          {ctaFootnote ? (
+            <Text style={[styles.footnote, ctaDisabled && styles.footnoteNeeded]} accessibilityLiveRegion="polite">
+              {ctaFootnote}
+            </Text>
+          ) : null}
         </Footer>
       ) : null}
     </KeyboardAvoidingView>
@@ -155,4 +160,5 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: space.md,
   },
+  footnoteNeeded: { color: text.secondary },
 });

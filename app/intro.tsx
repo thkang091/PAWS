@@ -9,14 +9,12 @@ import { LoadingState } from "@/components/ui/LoadingState";
 import { ScreenContainer } from "@/components/ui/ScreenContainer";
 import { theme } from "@/constants/theme";
 import { useCurrentDog } from "@/hooks/useCurrentDog";
-import { useCurrentPlanSelection } from "@/hooks/usePlanSelection";
 import { useCurrentProfile } from "@/hooks/useCurrentProfile";
 
 export default function IntroScreen() {
   const opacity = useSharedValue(0);
   const profileQuery = useCurrentProfile();
   const dogQuery = useCurrentDog();
-  const planQuery = useCurrentPlanSelection();
 
   useEffect(() => {
     opacity.value = withDelay(250, withTiming(1, { duration: 900 }));
@@ -27,24 +25,15 @@ export default function IntroScreen() {
   const decideNextRoute = useCallback(() => {
     const profile = profileQuery.data;
     const dog = dogQuery.data;
-    const planId = planQuery.data;
 
     if (!dog || !profile?.onboardingCompleted) {
       router.replace("/welcome");
       return;
     }
-    if (!planId) {
-      router.replace("/plan-selection");
-      return;
-    }
-    if (!profile.tutorialCompleted) {
-      router.replace("/tutorial");
-      return;
-    }
     router.replace("/(tabs)/train");
-  }, [dogQuery.data, planQuery.data, profileQuery.data]);
+  }, [dogQuery.data, profileQuery.data]);
 
-  if (profileQuery.isLoading || dogQuery.isLoading || planQuery.isLoading) {
+  if (profileQuery.isLoading || dogQuery.isLoading) {
     return (
       <ScreenContainer centered>
         <LoadingState message="Checking your PAWS setup..." />

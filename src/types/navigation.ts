@@ -1,9 +1,6 @@
 export type AppRoute =
   | "/intro"
   | "/onboarding"
-  | "/personalizing"
-  | "/plan-selection"
-  | "/tutorial"
   | "/rewards"
   | "/(tabs)/train"
   | "/(tabs)/game"

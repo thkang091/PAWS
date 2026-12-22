@@ -429,6 +429,8 @@ function CareTab({ revealing }: { revealing: boolean }) {
 
   // The single most important thing right now, in priority order.
   // Everything worth knowing right now, most important first. The first is the hero; the rest are a swipe away.
+  const keepingUp = useKeepingUpNews();
+  const missedCheckIns = Boolean(keepingUp?.missed);
   const news = useMemo<Focus[]>(() => {
     const out: Focus[] = [];
     const open = listItems.filter((item) => !item.done && item.key !== "checkin");
@@ -507,7 +509,16 @@ function CareTab({ revealing }: { revealing: boolean }) {
         action: next.iconKey === "walk" ? { label: "Start walk", run: () => router.push("/care/plan-walk?mode=now" as never) } : undefined,
       });
     }
-    if (!out.length && listItems.length && open.length === 0) {
+    // "All done" only when nothing is left: not with tonight's check-in still to come, nor missed ones on the next card.
+    if (!out.length && listItems.length && open.length === 0 && checkIn.enabled && !checkInEntry) {
+      out.push({
+        key: "next-checkin",
+        eyebrow: `NEXT · ${untilLabel(checkIn.time, minuteNow).toUpperCase()}`,
+        title: "Evening check-in",
+        detail: `${prettyTime(checkIn.time)} · About a minute`,
+        Glyph: HeartbeatIcon,
+      });
+    } else if (!out.length && listItems.length && open.length === 0 && !missedCheckIns) {
       out.push({ key: "done", eyebrow: "TODAY", title: "All done for today", detail: `${dogName} is well looked after.`, Glyph: CheckCircleIcon });
     }
     if (!out.length) {
@@ -524,9 +535,8 @@ function CareTab({ revealing }: { revealing: boolean }) {
     out[0] = { ...out[0], eyebrow: out[0].key.startsWith("late-") || out[0].key.startsWith("next-") || out[0].key === "vet" ? out[0].eyebrow : "MOST IMPORTANT" };
     return out.slice(0, 5);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [listItems, minuteNow, appointment, todayKey, checkIn.enabled, checkIn.time, checkInEntry, duty, dogName, intel]);
+  }, [listItems, minuteNow, appointment, todayKey, checkIn.enabled, checkIn.time, checkInEntry, missedCheckIns, duty, dogName, intel]);
   const focus = news[0];
-  const keepingUp = useKeepingUpNews();
   // The check-in record sits second: right after the one thing to do now, before the rest of the news.
   const pages = useMemo<NewsPage[]>(() => {
     const cards: NewsPage[] = news.map((item) => ({

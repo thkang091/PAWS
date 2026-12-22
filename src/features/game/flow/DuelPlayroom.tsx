@@ -323,7 +323,7 @@ export function DuelPlayroom() {
               onReady={markReady} onGames={() => showGames(true)} onInvite={() => showGames(false)} onRetry={() => void room.retry()} />
             : remote ? <>
               <GameButton label="Find a match" onPress={findMatch} icon={<MagnifyingGlassIcon size={20} color={text.primary} />} />
-              {matchUnavailable ? <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>Matchmaking isn’t connected yet.</Text> : null}
+              {matchUnavailable ? <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>Online matches aren’t open yet. Play with a friend for now.</Text> : null}
             </> : <>
               {error ? <Text accessibilityRole="alert" style={styles.inlineError}>{error}</Text> : null}
               <GameButton label={room.operation === "create" ? "Creating game…" : room.restoring ? "Connecting…" : "Create game"}
@@ -337,7 +337,7 @@ export function DuelPlayroom() {
     <PlayroomSheet visible={sheet === "leave"} rise title="Leave game?" onClose={() => { if (!busy) closeSheet(); }}>
       <Text style={ui.body}>{state.room?.role === "host" ? "Leaving closes this room for both players." : "Leave this room and clear your ready status?"}</Text>
       {error ? <Text accessibilityRole="alert" style={styles.inlineError}>{error}</Text> : null}
-      <GameButton label="Stay in game" disabled={busy} onPress={closeSheet} />
+      <GameButton label="Cancel" disabled={busy} onPress={closeSheet} />
       <GameButton label={room.operation === "leave" ? "Leaving…" : "Leave game"} secondary disabled={busy} onPress={() => void leave()} />
     </PlayroomSheet>
     <DuelQrScanner visible={scanning} busy={busy} error={error}

@@ -84,7 +84,7 @@ export default function TerritoryWalkScreen() {
 
   const endWalk = () =>
     Alert.alert("End this walk?", "Your route will be deleted and no territory is claimed.", [
-      { text: "Keep walking", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       {
         text: "End walk",
         style: "destructive",

@@ -19,9 +19,9 @@ export const useKeepingUpNews = () => {
   const settings = useCheckInSettings();
   const c = useConsistency();
   if (!settings.hydrated) return null;
-  if (!settings.enabled) return { alert: false, label: "Check-ins are paused" };
-  if (c.missedThisWeek > 0) return { alert: c.level === "slipping", label: `${c.missedThisWeek} check-ins missed this week` };
-  if (c.streak >= 2) return { alert: false, label: `${c.streak} days in a row` };
+  if (!settings.enabled) return { alert: false, missed: false, label: "Check-ins are paused" };
+  if (c.missedThisWeek > 0) return { alert: c.level === "slipping", missed: true, label: `${c.missedThisWeek} check-ins missed this week` };
+  if (c.streak >= 2) return { alert: false, missed: false, label: `${c.streak} days in a row` };
   return null;
 };
 

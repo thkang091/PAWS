@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ActionSheetIOS, ActivityIndicator, Alert, Platform, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import { Image } from "expo-image";
 import * as Haptics from "expo-haptics";
 import { CameraIcon, CheckIcon, ClockIcon, ImageBrokenIcon, PackageIcon, ShieldCheckIcon } from "phosphor-react-native";
@@ -175,19 +175,6 @@ export const Segments = <T extends string>({ value, options, onChange }: { value
     ))}
   </View>
 );
-
-/** A native list of choices: the action sheet on iOS, an alert elsewhere. */
-export const chooseFrom = (title: string, options: readonly (readonly [string, string])[], onPick: (key: string) => void, destructive = false) => {
-  const labels = options.map(([, l]) => l);
-  if (Platform.OS === "ios") {
-    ActionSheetIOS.showActionSheetWithOptions(
-      { title, options: [...labels, "Cancel"], cancelButtonIndex: labels.length, destructiveButtonIndex: destructive ? labels.map((_, i) => i) : undefined },
-      (i) => i < options.length && onPick(options[i][0]),
-    );
-  } else {
-    Alert.alert(title, undefined, [...options.map(([k, l]) => ({ text: l, onPress: () => onPick(k) })), { text: "Cancel", style: "cancel" as const }]);
-  }
-};
 
 const styles = StyleSheet.create({
   frame: { width: "100%", overflow: "hidden", backgroundColor: bg.stage, alignItems: "center", justifyContent: "center" },

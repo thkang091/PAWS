@@ -212,7 +212,7 @@ export function DuelTurnScreen() {
     </View>
     <PlayroomSheet visible={sheet === "leave"} title="Leave this game?" onClose={closeSheet} rise>
       <Text style={ui.body}>Return both players to the room and start a new game together</Text>
-      <GameButton label="Keep playing" disabled={leaving} onPress={closeSheet} /><GameButton label={leaving ? "Returning…" : "Leave game"} secondary disabled={leaving} onPress={() => void leave()} />
+      <GameButton label="Cancel" disabled={leaving} onPress={closeSheet} /><GameButton label={leaving ? "Returning…" : "Leave game"} secondary disabled={leaving} onPress={() => void leave()} />
     </PlayroomSheet>
     {snapshot ? <>
       <PlayroomSheet visible={sheet === "setup"} title={snapshot.gameId === "pawrange" ? "Choose your three toys" : "Choose a pose"} onClose={closeSheet} rise>

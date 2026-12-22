@@ -63,7 +63,7 @@ const RegionList = () => {
 
   const disable = (r: RegionSummary) =>
     Alert.alert(`Disable ${r.name}?`, "Players can't pick it for new rooms, and open rooms that picked it lose the pick. You can reopen it as a draft later.", [
-      { text: "Keep it", style: "cancel" },
+      { text: "Cancel", style: "cancel" },
       { text: "Disable", style: "destructive", onPress: () => void act(r.id, () => disableRegion(r.id)) },
     ]);
 
