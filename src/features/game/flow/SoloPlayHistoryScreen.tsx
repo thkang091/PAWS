@@ -66,7 +66,7 @@ export default function SoloPlayHistoryScreen() {
   const { state, retry } = useOwnedRequest(owner && validFilter ? `${ownerKey}:${filter?.id ?? "all"}` : "", request);
   if (!validFilter) return <MissingGame />;
   return <GameScreen localSolo label="Solo" onBack={() => router.dismissTo("/game/challenge")}>
-    <GameHeading title="Play history" description={filter ? filter.title : "Your saved videos, game settings, and checks."} />
+    <GameHeading title="Play history" description={filter?.title} />
     {loading ? <LoadingRecords /> : !owner ? <GameNote>Sign in and choose your dog to see play records on this device.</GameNote>
       : state.phase === "loading" ? <LoadingRecords />
         : state.phase === "error" ? <View style={styles.message} accessibilityRole="alert">
@@ -78,8 +78,7 @@ export default function SoloPlayHistoryScreen() {
           <GameButton label={filter ? "Play this game" : "Pick a game"} onPress={() => filter
             ? router.push({ pathname: "/game/play/[gameId]", params: { gameId: filter.id, mode: "solo" } })
             : router.dismissTo("/game/challenge")} />
-        </View> : <>
-          <View style={styles.list}>{state.data.map(record => {
+        </View> : <View style={styles.list}>{state.data.map(record => {
             const game = findPlayGame(record.gameId);
             return <PressScale key={record.id} accessibilityRole="button"
               accessibilityLabel={`${game?.title ?? "Solo round"}, ${formatSoloPlayDate(record.recordedAt)}, ${statusLabel(record)}. Open video.`}
@@ -90,9 +89,7 @@ export default function SoloPlayHistoryScreen() {
                 <Text style={ui.caption}>{statusLabel(record)}</Text>
               </View><CaretRightIcon size={18} color={text.secondary} />
             </PressScale>;
-          })}</View>
-          <GameNote>Play records are kept on this device.</GameNote>
-        </>}
+          })}</View>}
   </GameScreen>;
 }
 
@@ -143,7 +140,6 @@ export function SoloPlayRecordDetails({ record, developmentPreview = false }: {
     <View style={styles.saved} accessibilityLiveRegion="polite">
       <FilmStripIcon size={20} color={text.primary} /><View style={ui.flex}>
         <Text style={ui.rowTitle}>{preview ? "Example play record" : "Saved on this device"}</Text>
-        <Text style={ui.small}>{verification ? "Video, game settings, and AI check" : "Video and game settings"}</Text>
       </View>
     </View>
     {preview ? <View style={styles.previewVideo}>

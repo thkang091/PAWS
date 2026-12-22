@@ -238,9 +238,7 @@ export function JoinGamePanel({ code, error, onCodeChange, onSubmit, onScan, bus
         value={code} editable={!busy} onChangeText={value => onCodeChange(sanitizeRoomCode(value))}
         autoCapitalize="characters" autoCorrect={false} autoComplete="off" maxLength={6}
         returnKeyType="go" onSubmitEditing={() => { if (!busy) onSubmit(); }} style={[styles.codeInput, !!error && styles.codeInputError]} />
-      <Text accessibilityRole={error ? "alert" : undefined} accessibilityLiveRegion="polite" style={error ? styles.error : ui.small}>
-        {error || "6 characters from your friend’s lobby."}
-      </Text>
+      {error ? <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.error}>{error}</Text> : null}
     </View>
     <View style={styles.joinDivider}>
       <View style={styles.dividerLine} /><Text style={styles.dividerText}>OR</Text><View style={styles.dividerLine} />

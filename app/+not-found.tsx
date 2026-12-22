@@ -20,7 +20,6 @@ export default function NotFoundScreen() {
         <Text style={styles.title} accessibilityRole="header">
           This page isn’t here
         </Text>
-        <Text style={styles.body}>The link may be old, or missing a piece.</Text>
       </View>
       <PressScale
         accessibilityRole="button"
@@ -39,7 +38,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: bg.canvas, paddingHorizontal: layout.gutter },
   middle: { flex: 1, alignItems: "center", justifyContent: "center" },
   title: { ...type.sectionTitle, color: text.primary, textAlign: "center", marginTop: space.xl },
-  body: { ...type.supporting, color: text.secondary, textAlign: "center", marginTop: space.sm },
   button: {
     minHeight: layout.controlHeight,
     borderRadius: radius.pill,

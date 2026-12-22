@@ -36,7 +36,7 @@ export function SoloGamesScreen() {
     <PressScale accessibilityRole="button" accessibilityLabel="Play records" onPress={() => router.push("/game/history")} style={styles.linkRow}>
       <View style={styles.linkIcon}><FilmStripIcon size={20} color={text.primary} /></View>
       <View style={ui.flex}><Text style={ui.cardName}>Play records</Text>
-        <Text style={ui.small}>{progress.totalPlays ? `${progress.totalPlays} saved on this device` : "Saved videos and AI checks"}</Text></View>
+        {progress.totalPlays ? <Text style={ui.small}>{`${progress.totalPlays} saved on this device`}</Text> : null}</View>
       <CaretRightIcon size={18} color={text.secondary} />
     </PressScale>
 

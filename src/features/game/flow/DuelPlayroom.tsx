@@ -263,7 +263,7 @@ export function DuelPlayroom() {
           }} testID="duel-participant-header">
           <View testID="duel-entry-heading">
             <GameHeading title={returnRequested && !state.room ? "Returning to your room" : state.room ? choosingGame ? "Choose a game" : state.friend ? "Ready to play?" : "Invite your friend" : "Play together"}
-              description={returnRequested && !state.room ? "Reconnect to keep playing together" : state.room ? choosingGame ? state.friend ? host ? "Purple is your friend’s pick. Yours is the one you’ll play" : "Purple is your host’s pick, the one you’ll play" : "You can pick before your friend joins" : state.friend ? "Both tap ready to start" : "Share the code or scan the QR" : remote ? "Find a partner to play with" : "Create a room or join with a code"} />
+              description={returnRequested && !state.room ? "Reconnect to keep playing together" : undefined} />
           </View>
           {choosingGame ? null : <View style={[styles.players, { marginTop: entry ? space.lg : Math.min(32, Math.max(12, (usableHeight - 600) * 0.12)) }]}>
             <ParticipantSpot reserveStatus={!entry} name={selfName} subtitle={selfName === "Your dog" ? "You" : "Your dog"}
