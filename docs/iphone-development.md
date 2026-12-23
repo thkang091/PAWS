@@ -158,7 +158,17 @@ binaries retain a manual center guide and can still record normally.
 
 Official guide: https://docs.expo.dev/tutorial/eas/ios-development-build-for-devices/
 
-## Build 11 — current development build
+## Build 12 — current development build
+
+Build 12 finished on 2026-12-22 from `final_polish` (cb785a0):
+https://expo.dev/accounts/tminjae1124/projects/paws/builds/ab06f2ad-c6cd-4589-8edb-99f2c05944f6
+
+It adds the live mat outline for Spot Sprint and Red Light, Green Light ([how it works](solo-mat-outline.md)).
+The Swift code compiled and the outline model is inside the app unchanged. **Whether the model runs, how fast, and
+how well it finds a real mat still need a check on the physical iPhone.** Older builds keep the previous selector.
+[Build evidence and QR codes](qa/ios-build12-2026-12-22/).
+
+## Build 11 — previous development build
 
 Build 11 finished on 2026-12-22 from `final_polish` (5d432bb):
 https://expo.dev/accounts/tminjae1124/projects/paws/builds/3f1a2bb1-01b4-4f5c-b9f0-ef5c6f65b657

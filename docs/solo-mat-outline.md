@@ -21,4 +21,6 @@ Scoring is unchanged: the server still receives four corners, and the recorded-f
 - Masks from those runs are test fixtures. A box far larger than the mat usually scores too low and keeps the box.
 - An outline can still be accepted around something that is not a mat. The player confirms what is drawn.
 
-**Not checked:** Swift compilation, Core ML output, speed, heat and first-load time on an iPhone. This work was done without a Mac. In the first build, confirm that `PawsMatOutline.bundle` is in the IPA.
+- iOS build 12 compiled the Swift code, and its IPA contains `PawsMatOutline.bundle` with the model unchanged.
+
+**Not checked:** Core ML output, speed, heat and first-load time on an iPhone.
