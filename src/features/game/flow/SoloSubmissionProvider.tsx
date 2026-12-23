@@ -29,7 +29,7 @@ export function SoloSubmissionProvider({ children }: PropsWithChildren) {
   const [manager] = useState(() => createSoloSubmissionJobs({ owner: () => currentOwner.current,
     retain: retainSoloRecording, verify: async input => {
       const checked = await verifySoloRecording(input);
-      if (checked.gold) void queryClient.invalidateQueries({ queryKey: queryKeys.wallet(checked.dogId) });
+      if (checked.silver || checked.gold) void queryClient.invalidateQueries({ queryKey: queryKeys.wallet(checked.dogId) });
       return checked;
     }, save: saveSoloPlayRecord }));
   const snapshot = useSyncExternalStore(manager.subscribe, manager.getSnapshot, () => EMPTY);

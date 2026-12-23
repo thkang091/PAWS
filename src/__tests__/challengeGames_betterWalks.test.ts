@@ -123,7 +123,7 @@ describe("Better Walks Challenge Games seed", () => {
     const snapshot = validationSnapshot();
     expect(snapshot.difficultyCounts).toEqual(EXPECTED_DIFFICULTY_COUNTS);
     expect(snapshot.silverCoinEntryCostRange).toEqual([10, 35]);
-    expect(snapshot.goldCoinPassRewardRange).toEqual([2, 10]);
+    expect(snapshot.goldCoinPassRewardRange).toEqual([1, 3]);
 
     BETTER_WALKS_CHALLENGE_GAMES.forEach((game) => {
       expect(game.difficulty).not.toBe("featured");
@@ -177,7 +177,7 @@ describe("Better Walks Challenge Games seed", () => {
       exactGameCount: 10,
       difficultyCounts: EXPECTED_DIFFICULTY_COUNTS,
       silverCoinEntryCostRange: [10, 35],
-      goldCoinPassRewardRange: [2, 10],
+      goldCoinPassRewardRange: [1, 3],
       unsupportedLeashTensionClaimCount: 0,
       unsupportedReactivityClaimCount: 0,
       invalidReferencedActivityCount: 0,

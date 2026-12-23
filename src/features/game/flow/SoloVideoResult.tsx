@@ -31,9 +31,11 @@ export function SoloVideoResult({ verification, showStatus = false }: {
       {assessment.status === "verified" && assessment.scoreMs !== null ? <>
         <Text style={[ui.rowTitle, styles.center]}>{metricNames[assessment.metric] ?? "Verified time"} · {assessment.capped ? "At least " : ""}{formatHoldTime(assessment.scoreMs)}</Text>
       </> : null}
-      {verification.gold ? <View style={styles.gold} testID="solo-gold" accessible accessibilityLabel={`${verification.gold} gold earned`}>
-        <CoinGlyph size={20} tone="gold" /><Text style={ui.rowTitle}>+{verification.gold}</Text>
-      </View> : null}
+    </View> : null}
+    {verification.silver || verification.gold ? <View style={styles.coins} testID="solo-coins" accessible
+      accessibilityLabel={`${verification.silver ?? 0} silver paid, ${verification.gold ?? 0} gold earned`}>
+      {verification.silver ? <><CoinGlyph size={20} tone="silver" /><Text style={ui.rowTitle}>−{verification.silver}</Text></> : null}
+      {verification.gold ? <><CoinGlyph size={20} tone="gold" /><Text style={ui.rowTitle}>+{verification.gold}</Text></> : null}
     </View> : null}
     <GameNote>{assessment.reason}{assessment.status === "unclear" ? " No score awarded." : ""}</GameNote>
     {context.configuration.gameId === "trick-combo" ? <Text style={ui.caption}>{assessment.completedTricks} of 3 selected tricks confirmed</Text>
@@ -59,7 +61,7 @@ const styles = StyleSheet.create({
   result: { alignItems: "center", gap: space.sm, padding: space.lg, borderRadius: radius.card, backgroundColor: pastel.butter },
   score: { fontSize: 52, lineHeight: 60, fontWeight: "600", letterSpacing: -1.2, color: text.primary, fontVariant: ["tabular-nums"] },
   denominator: { fontSize: 22, lineHeight: 28, fontWeight: "500", letterSpacing: 0, color: text.secondary },
-  gold: { flexDirection: "row", alignItems: "center", gap: space.sm },
+  coins: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm },
   center: { textAlign: "center" },
   evidence: { gap: space.md },
   observation: { gap: space.sm, padding: space.md, borderRadius: radius.card, backgroundColor: bg.subtle },

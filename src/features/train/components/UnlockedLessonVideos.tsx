@@ -1,3 +1,4 @@
+import { CoinGlyph } from "@/components/ui/StatGlyphs";
 import { TrainingPracticeClip } from "./flow/TrainingPracticeClip";
 import { getTrainingClipPoster } from "../media/trainingClipPosters";
 import { useEffect, useState } from "react";
@@ -10,9 +11,12 @@ import { accent, bg, border, layout, radius, space, text, type } from "@/constan
 
 // This viewer has no training mutations. Watching, seeking, and switching
 // videos cannot spend Energy, report success, or alter checkpoint progress.
-export function UnlockedLessonVideos({ skillCode, title, onClose }: {
+// Finishing a video is only reported upward, where it can count as the day's training.
+export function UnlockedLessonVideos({ skillCode, title, silverEarned = 0, onWatched, onClose }: {
   skillCode: string;
   title: string;
+  silverEarned?: number;
+  onWatched?: () => void;
   onClose: () => void;
 }) {
   const [selectedLevel, setSelectedLevel] = useState<number | null>(null);
@@ -29,8 +33,8 @@ export function UnlockedLessonVideos({ skillCode, title, onClose }: {
   }, [selectedLevel]);
 
   if (selected) return <TrainingPracticeClip key={`${skillCode}-${selectedLevel}`} skillCode={skillCode}
-    level={selected.levelNumber} title={title} onClose={showLibrary} onContinue={showLibrary}
-    continueLabel="All videos" allowSkip />;
+    level={selected.levelNumber} title={title} onClose={showLibrary} onContinue={() => { onWatched?.(); showLibrary(); }}
+    continueLabel="Done" />;
 
   return <SafeAreaView style={styles.screen}>
     <ScrollView contentContainerStyle={styles.library}>
@@ -38,6 +42,9 @@ export function UnlockedLessonVideos({ skillCode, title, onClose }: {
         <Text accessibilityRole="header" style={styles.title}>Your lesson videos</Text>
         <Text style={styles.lessonTitle}>{title}</Text>
         <Text style={styles.subtitle}>Pick a moment to rewatch, anytime.</Text>
+        {silverEarned ? <View style={styles.silver} accessible accessibilityLiveRegion="polite" accessibilityLabel={`${silverEarned} silver earned`}>
+          <CoinGlyph tone="silver" /><Text style={styles.rowTitle}>+{silverEarned}</Text>
+        </View> : null}
       </View>
       <View style={styles.list}>
         {lessons.map(lesson => <PressScale key={lesson.id} accessibilityRole="button" accessibilityLabel={`Watch ${lesson.steps[0]?.title}`} onPress={() => setSelectedLevel(lesson.levelNumber)} style={styles.videoRow}>
@@ -58,6 +65,7 @@ const styles = StyleSheet.create({
   title: { ...type.pageTitle, color: text.primary, textAlign: "center" },
   lessonTitle: { ...type.cardTitle, color: text.primary, textAlign: "center" },
   subtitle: { ...type.supporting, color: text.secondary, textAlign: "center" },
+  silver: { flexDirection: "row", alignItems: "center", gap: space.sm },
   list: { gap: space.md },
   videoRow: { flexDirection: "row", alignItems: "center", gap: space.md, borderWidth: 1, borderColor: border.soft, borderRadius: radius.card, padding: space.md },
   thumbnail: { width: 80, height: 54, borderRadius: radius.control, backgroundColor: bg.subtle },

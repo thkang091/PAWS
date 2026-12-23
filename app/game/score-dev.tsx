@@ -61,6 +61,7 @@ function soloFixture(configuration: SoloVideoConfiguration, status: Status): Sol
     rulesVersion: SOLO_VIDEO_RULES_VERSION, requestId: "synthetic-display-only", userId: "synthetic-user",
     dogId: context.dogId, recordingId: context.recordingId, context, videoSha256: "synthetic-display-only",
     assessedAt: context.recordedAt, latencyMs: 0, evidence, assessment: evaluateSoloVideo(context, evidence),
+    ...(status === "unclear" ? {} : { silver: 50, gold: status === "verified" ? 5 : 0 }),
   };
 }
 

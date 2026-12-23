@@ -21,6 +21,8 @@ type Input = {
 type Upload = { uploadAsync(): Promise<{ status: number; body: string } | null | undefined>; cancelAsync(): Promise<unknown> };
 export type SoloVideoFileInput = {
   context: SoloVideoContext; userId: string; uri: string;
+  /** The round was entered with silver, so the server settles the fee and the gold with the result. */
+  entry?: "silver";
   onProgress?: (stage: SoloVideoProgress) => void;
   isCurrent?: () => boolean;
 };
@@ -28,7 +30,7 @@ export type SoloVideoClientDependencies = {
   endpoint: string; publicKey: string; cacheDirectory: string | null;
   session(): Promise<{ userId: string; accessToken: string } | null>;
   fileInfo(uri: string): Promise<{ exists: boolean; isDirectory?: boolean; size?: number; modificationTime?: number }>;
-  upload(uri: string, token: string, context: SoloVideoContext, progress: () => void): Upload;
+  upload(uri: string, token: string, context: SoloVideoContext, progress: () => void, entry?: "silver"): Upload;
   timeoutMs?: number;
 };
 export type SoloVideoFileDependencies = Pick<SoloVideoClientDependencies, "session" | "fileInfo" | "upload" | "timeoutMs"> & {
@@ -91,7 +93,7 @@ export function createSoloVideoFileVerifier(deps: SoloVideoFileDependencies) {
     const current = () => { if (input.isCurrent && !input.isCurrent()) throw new SoloVideoCancelledError(); };
     current();
     const context = parseSoloVideoContext(input.context);
-    const ownerId = input.userId, uri = input.uri;
+    const ownerId = input.userId, uri = input.uri, entry = input.entry;
     await deps.validateFile({ uri, context, userId: ownerId });
     current();
     input.onProgress?.("preparing");
@@ -104,7 +106,7 @@ export function createSoloVideoFileVerifier(deps: SoloVideoFileDependencies) {
       throw new Error("The recorded video is missing or empty. Retake the round.");
     }
     if (info.size > SOLO_VIDEO_MAX_BYTES) throw new Error(responseError(413));
-    const key = canonicalVideoValue({ ownerId, context, uri, size: info.size, modified: info.modificationTime });
+    const key = canonicalVideoValue({ ownerId, context, entry, uri, size: info.size, modified: info.modificationTime });
     const previous = completed.get(key);
     if (previous) return previous;
     const running = pending.get(key);
@@ -114,7 +116,7 @@ export function createSoloVideoFileVerifier(deps: SoloVideoFileDependencies) {
       input.onProgress?.("uploading");
       const upload = deps.upload(uri, session.accessToken, context, () => {
         if (!input.isCurrent || input.isCurrent()) input.onProgress?.("checking");
-      });
+      }, entry);
       let timeout: ReturnType<typeof setTimeout> | undefined;
       let cancellation: ReturnType<typeof setInterval> | undefined;
       let stopping = false;
@@ -169,7 +171,7 @@ export function createSoloVideoVerifier(deps: SoloVideoClientDependencies) {
   return async (input: Input): Promise<SoloVideoVerification> => {
     if (input.isCurrent && !input.isCurrent()) throw new SoloVideoCancelledError();
     const context = createSoloVideoContext(input);
-    return verifyFile({ context, userId: input.owner.userId, uri: input.recording.uri,
+    return verifyFile({ context, userId: input.owner.userId, uri: input.recording.uri, entry: input.recording.entry,
       onProgress: input.onProgress, isCurrent: input.isCurrent });
   };
 }
@@ -186,11 +188,12 @@ export async function verifySoloRecording(input: Input): Promise<SoloVideoVerifi
         return !error && data.session ? { userId: data.session.user.id, accessToken: data.session.access_token } : null;
       },
       fileInfo: uri => FileSystem.getInfoAsync(uri),
-      upload: (uri, accessToken, context, progress) => FileSystem.createUploadTask(endpoint, uri, {
+      upload: (uri, accessToken, context, progress, entry) => FileSystem.createUploadTask(endpoint, uri, {
         httpMethod: "POST", uploadType: FileSystem.FileSystemUploadType.MULTIPART,
         sessionType: FileSystem.FileSystemSessionType.FOREGROUND, fieldName: "video",
         mimeType: uri.toLowerCase().endsWith(".mov") ? "video/quicktime" : "video/mp4",
-        parameters: { context: JSON.stringify(context) }, headers: { Authorization: `Bearer ${accessToken}`, apikey: publicKey },
+        parameters: { context: JSON.stringify(context) }, headers: { Authorization: `Bearer ${accessToken}`, apikey: publicKey,
+          ...(entry ? { "x-solo-entry": entry } : {}) },
       }, data => { if (data.totalBytesExpectedToSend > 0 && data.totalBytesSent >= data.totalBytesExpectedToSend) progress(); }),
     });
   }

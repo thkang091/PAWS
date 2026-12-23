@@ -19,7 +19,7 @@ import { TrainingFlowButton } from "./TrainingFlowScreen";
 import { LessonProgressBar } from '../LessonProgressBar';
 import { getRoundPracticeAccess, nextVisitedPractice } from '../../rounds/lessonNavigation';
 import { getAllSectionRoadmaps, getTrainingLevelDetail, getTrainingPreparation } from "@/services/trainingCurriculumService";
-import { newRoundKey, trainingRoundAction, type RoundAction, type RoundQuestion, type TrainingRoundContext } from "@/services/trainingRoundService";
+import { completeTrainingReview, newRoundKey, trainingRoundAction, type RoundAction, type RoundQuestion, type TrainingRoundContext } from "@/services/trainingRoundService";
 import { getTrainingClipLessons } from "../../media/trainingClipLessons";
 import { getTrainingClipAssets } from "../../media/trainingClipAssets";
 import { prepareTrainingClip } from "../../media/prepareTrainingClip";
@@ -33,6 +33,7 @@ export function TrainingRoundLesson({ dogId, skillId, initial }: { dogId: string
   const [library, setLibrary] = useState(false);
   const [watch, setWatch] = useState<RoundQuestion | null>(null);
   const [browsing, setBrowsing] = useState<{ sessionId: string; level: number } | null>(null);
+  const [silver, setSilver] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pending = useRef(false);
@@ -74,6 +75,14 @@ export function TrainingRoundLesson({ dogId, skillId, initial }: { dogId: string
       void queryClient.invalidateQueries({ queryKey: key });
     }
   };
+  const earned = (amount: number) => {
+    setSilver(amount);
+    void queryClient.invalidateQueries({ queryKey: queryKeys.wallet(dogId) });
+  };
+  // Rewatching is never held up by the wallet: a failed call simply earns nothing, and the next video tries again.
+  const reviewed = () => {
+    void completeTrainingReview(dogId, skillId).then(amount => { if (amount) earned(amount); }).catch(() => {});
+  };
   const act = async (action: RoundAction, extra: Record<string,unknown> = {}) => {
     if (pending.current) return null;
     pending.current=true; setBusy(true); setError(null);
@@ -82,6 +91,7 @@ export function TrainingRoundLesson({ dogId, skillId, initial }: { dogId: string
         roundId: context.round?.id, sessionId: context.session?.id, ...extra,
       });
       setContext(updated);
+      if (updated.silverEarned) earned(updated.silverEarned);
       invalidate();
       return updated;
     } catch (e) {
@@ -98,7 +108,7 @@ export function TrainingRoundLesson({ dogId, skillId, initial }: { dogId: string
     if (showVideos && !context.unlocked) return;
     const done = context.round?.status === "completed" && !context.round.acknowledged_at;
     if (done && !await act("ack")) return;
-    if (showVideos) { setPreparing(false); setLibrary(true); } else close();
+    if (showVideos) { setSilver(0); setPreparing(false); setLibrary(true); } else close();
   };
   const start = async () => {
     if (context.unlocked && !needsReinforcement && !context.round) { await acknowledge(true); return; }
@@ -109,7 +119,7 @@ export function TrainingRoundLesson({ dogId, skillId, initial }: { dogId: string
   if (level.isLoading || preparation.isLoading || (needsProgress && lessonStarted.isLoading)) return <SafeAreaView style={styles.screen}><LoadingState message="Preparing lesson…" /></SafeAreaView>;
   if (level.isError || preparation.isError || (needsProgress && lessonStarted.isError && lessonStarted.data === undefined) || !skill || !clip) return <SafeAreaView style={styles.screen}><ErrorState message="Couldn't prepare this lesson." onRetry={() => { void level.refetch(); void preparation.refetch(); if (needsProgress) void lessonStarted.refetch(); }} /><TrainingFlowButton label="Back to roadmap" onPress={close} /></SafeAreaView>;
 
-  if (library && context.unlocked) return <UnlockedLessonVideos skillCode={code} title={skill.title} onClose={close} />;
+  if (library && context.unlocked) return <UnlockedLessonVideos skillCode={code} title={skill.title} silverEarned={silver} onWatched={reviewed} onClose={close} />;
   if (watch) return <TrainingPracticeClip key={watch.id} skillCode={watch.skillCode} title={watch.lessonTitle} level={watch.level} reviewAt={watch.cueAt} onContinue={() => setWatch(null)} onClose={() => setWatch(null)} />;
   if (!preparing && context.round?.phase === "quiz") return <TrainingReviewQuiz
     questions={context.round.review_items.map(item => item.question)}
@@ -117,7 +127,7 @@ export function TrainingRoundLesson({ dogId, skillId, initial }: { dogId: string
     onAnswer={answer => { void act("answer",answer); }}
     onAdvance={() => { void act("advance_quiz", { cursor: context.round!.quiz_cursor }); }}
     onComplete={() => {}} onClose={close} onWatch={question => setWatch(question as RoundQuestion)} />;
-  if (!preparing && context.round?.status === "completed") return <TrainingRoundComplete lessonTitle={skill.title} lessonComplete={context.unlocked} needsReinforcement={needsReinforcement}
+  if (!preparing && context.round?.status === "completed") return <TrainingRoundComplete lessonTitle={skill.title} lessonComplete={context.unlocked} needsReinforcement={needsReinforcement} silverEarned={silver}
     busy={busy} error={error} onClose={() => { void acknowledge(); }} onViewVideos={() => { void acknowledge(true); }} />;
   if (!preparing && context.session && displayedClip) return <TrainingPracticeClip key={`${context.session.id}:${displayedClip.levelNumber}`} skillCode={code} title={skill.title} level={displayedClip.levelNumber}
     sessionId={context.session.id} busy={busy} error={error} onClose={close}

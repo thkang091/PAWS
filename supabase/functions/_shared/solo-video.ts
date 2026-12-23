@@ -211,7 +211,6 @@ function covered(values: readonly Run[], key: string, start: number, end: number
   return end <= start;
 }
 
-/** The server derives every score from parsed visual intervals; no model verdict is accepted. */
 /** A round good enough to earn gold: half the round held, or the whole course finished. The amount is decided in SQL. */
 export function soloRoundEarnsGold(assessment: SoloVideoAssessment): boolean {
   if (assessment.status !== "verified" || assessment.scoreMs === null) return false;
@@ -220,6 +219,7 @@ export function soloRoundEarnsGold(assessment: SoloVideoAssessment): boolean {
   return assessment.scoreMs >= ROUND_MS / 2;
 }
 
+/** The server derives every score from parsed visual intervals; no model verdict is accepted. */
 export function evaluateSoloVideo(rawContext: SoloVideoContext, rawEvidence: DogVideoEvidence,
   rulesVersion: SoloVideoRulesVersion = soloVideoRulesVersion(rawContext.configuration.gameId)): SoloVideoAssessment {
   const context = parseSoloVideoContext(rawContext), evidence = parseDogVideoEvidence(rawEvidence, context);

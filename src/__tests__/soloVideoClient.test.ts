@@ -25,7 +25,7 @@ test("sends the actual camera URI and authenticated context, reuses one in-fligh
   expect(isAuthenticatedSoloVideoResponse(a)).toBe(true);
   expect(Object.isFrozen(a.evidence.segments)).toBe(true);
   expect(h.deps.upload).toHaveBeenCalledTimes(1);
-  expect(h.deps.upload).toHaveBeenCalledWith(h.input.recording.uri, "user-session", a.context, expect.any(Function));
+  expect(h.deps.upload).toHaveBeenCalledWith(h.input.recording.uri, "user-session", a.context, expect.any(Function), undefined);
   expect(await h.verify(h.input)).toBe(a); expect(h.uploadAsync).toHaveBeenCalledTimes(1);
   expect(h.input.onProgress).toHaveBeenCalledWith("uploading");
   expect(h.input.onProgress).toHaveBeenCalledWith("checking");
@@ -44,7 +44,7 @@ test("an independently guarded file uses the same authenticated transport withou
   expect(a).toBe(b);
   expect(isAuthenticatedSoloVideoResponse(a)).toBe(true);
   expect(h.deps.upload).toHaveBeenCalledTimes(1);
-  expect(h.deps.upload).toHaveBeenCalledWith(uri, "user-session", input.context, expect.any(Function));
+  expect(h.deps.upload).toHaveBeenCalledWith(uri, "user-session", input.context, expect.any(Function), undefined);
   expect(await verifyFile(input)).toBe(a);
   expect(validateFile).toHaveBeenCalledTimes(3);
   expect(validateFile).toHaveBeenCalledWith({ uri, userId: videoOwner.userId, context: input.context });
@@ -177,4 +177,10 @@ test("cancellation retains the source file lease until cancellation acknowledgme
     expect(h.cancelAsync).toHaveBeenCalledTimes(1); expect(settled).toBe(false);
     acknowledgeCancel(); await rejected; expect(settled).toBe(true);
   } finally { jest.useRealTimers(); }
+});
+
+test("a round entered with silver says so to the server", async () => {
+  const h = harness();
+  await h.verify({ ...h.input, recording: { ...h.input.recording, entry: "silver" } });
+  expect(h.deps.upload).toHaveBeenCalledWith(h.input.recording.uri, "user-session", expect.anything(), expect.any(Function), "silver");
 });

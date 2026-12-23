@@ -1,16 +1,11 @@
 import {
-  DAILY_QUEST_COMPLETION_REWARD,
   type ChallengeGameDifficulty,
   CHALLENGE_GAME_ECONOMY,
-  type TrainingDifficulty,
-  TRAINING_REWARDS,
 } from "@/config/economy";
 
 export type EconomyVerdict = "PASS" | "FAIL" | "NEEDS_REVIEW";
 export type CurrencyType = "silver_coin" | "gold_coin";
 export type CurrencyTransactionReason =
-  | "training_activity_completion"
-  | "daily_quest_completion"
   | "challenge_game_entry"
   | "challenge_game_pass_reward"
   | "challenge_game_refund"
@@ -29,7 +24,6 @@ export type EconomyState = {
   goldCoins: number;
   xp: number;
   chargedAttemptKeys: Set<string>;
-  rewardedCompletionKeys: Set<string>;
   rewardedAttemptKeys: Set<string>;
   refundedAttemptKeys: Set<string>;
   purchasedCouponKeys: Set<string>;
@@ -44,7 +38,6 @@ export const createEconomyState = ({
   goldCoins,
   xp,
   chargedAttemptKeys: new Set(),
-  rewardedCompletionKeys: new Set(),
   rewardedAttemptKeys: new Set(),
   refundedAttemptKeys: new Set(),
   purchasedCouponKeys: new Set(),
@@ -55,74 +48,10 @@ const cloneState = (state: EconomyState): EconomyState => ({
   goldCoins: state.goldCoins,
   xp: state.xp,
   chargedAttemptKeys: new Set(state.chargedAttemptKeys),
-  rewardedCompletionKeys: new Set(state.rewardedCompletionKeys),
   rewardedAttemptKeys: new Set(state.rewardedAttemptKeys),
   refundedAttemptKeys: new Set(state.refundedAttemptKeys),
   purchasedCouponKeys: new Set(state.purchasedCouponKeys),
 });
-
-export const applyTrainingActivityCompletion = ({
-  state,
-  difficulty,
-  completionKey,
-}: {
-  state: EconomyState;
-  difficulty: TrainingDifficulty;
-  completionKey: string;
-}): { state: EconomyState; transactions: EconomyTransactionDraft[]; xpAwarded: number } => {
-  const next = cloneState(state);
-  if (next.rewardedCompletionKeys.has(completionKey)) {
-    return { state: next, transactions: [], xpAwarded: 0 };
-  }
-
-  const reward = TRAINING_REWARDS[difficulty];
-  next.rewardedCompletionKeys.add(completionKey);
-  next.silverCoins += reward.silverCoins;
-  next.xp += reward.xp;
-
-  return {
-    state: next,
-    xpAwarded: reward.xp,
-    transactions: [
-      {
-        currencyType: "silver_coin",
-        amount: reward.silverCoins,
-        reason: "training_activity_completion",
-        idempotencyKey: `${completionKey}:silver_coin`,
-      },
-    ],
-  };
-};
-
-export const applyDailyQuestCompletion = ({
-  state,
-  questDayKey,
-}: {
-  state: EconomyState;
-  questDayKey: string;
-}): { state: EconomyState; transactions: EconomyTransactionDraft[]; xpAwarded: number } => {
-  const next = cloneState(state);
-  if (next.rewardedCompletionKeys.has(questDayKey)) {
-    return { state: next, transactions: [], xpAwarded: 0 };
-  }
-
-  next.rewardedCompletionKeys.add(questDayKey);
-  next.silverCoins += DAILY_QUEST_COMPLETION_REWARD.silverCoins;
-  next.xp += DAILY_QUEST_COMPLETION_REWARD.xp;
-
-  return {
-    state: next,
-    xpAwarded: DAILY_QUEST_COMPLETION_REWARD.xp,
-    transactions: [
-      {
-        currencyType: "silver_coin",
-        amount: DAILY_QUEST_COMPLETION_REWARD.silverCoins,
-        reason: "daily_quest_completion",
-        idempotencyKey: `${questDayKey}:silver_coin`,
-      },
-    ],
-  };
-};
 
 export const enterChallengeGame = ({
   state,

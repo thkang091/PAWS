@@ -19,7 +19,6 @@ import * as Haptics from "expo-haptics";
 import { CameraIcon, HandIcon, SpeakerHighIcon, XIcon } from "phosphor-react-native";
 
 import { PressScale } from "@/components/ui/PressScale";
-import { CoinGlyph } from "@/components/ui/StatGlyphs";
 import { RaisedButton } from "@/features/game/arena/RaisedButton";
 import { GAMES, REASONS, SIT_TIERS, TRICK_INFO, errorText, formatClock, formatScore, ordinal } from "@/features/game/arena/arenaCopy";
 import { arenaKeys, useDuels, useMyArena } from "@/hooks/useArena";
@@ -533,8 +532,7 @@ const Result = ({
       <View style={styles.badges}>
         {result.personalBest ? (
           <View style={styles.badge}>
-            <CoinGlyph size={18} tone="silver" />
-            <Text style={styles.badgeText}>{`Personal best  +${result.silver ?? 0}`}</Text>
+            <Text style={styles.badgeText}>Personal best</Text>
           </View>
         ) : null}
         {result.rank ? (

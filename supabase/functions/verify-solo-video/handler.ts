@@ -24,7 +24,7 @@ export const SOLO_GEMINI_MODEL = "gemini-4-hydrogen";
 const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const cors = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type",
+  "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type, x-solo-entry",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
@@ -49,8 +49,9 @@ export type SoloEndpointDependencies = {
   geminiApiKey: string;
   authenticate: (bearerToken: string) => Promise<Actor | null>;
   ownsDog: (actorId: string, dogId: string, bearerToken: string) => Promise<boolean>;
-  /** Pays a good round and returns the gold really paid, which daily limits can bring to 0. */
-  awardGold?: (input: Readonly<{ userId: string; dogId: string; gameId: string; videoSha256: string }>) => Promise<number>;
+  /** Takes the entry fee of a judged round and pays its gold, together. Returns what really moved. */
+  settleEntry?: (input: Readonly<{ userId: string; dogId: string; gameId: string; videoSha256: string; passed: boolean }>) =>
+    Promise<Readonly<{ silver: number; gold: number }>>;
   fetch: typeof fetch;
   crypto: Pick<Crypto, "subtle" | "randomUUID">;
   now?: () => number;
@@ -424,18 +425,21 @@ export function createSoloVideoHandler(dependencies: SoloEndpointDependencies): 
       try { evidence = parseDogVideoEvidence(JSON.parse(text), context); }
       catch { fail(502, "invalid_provider_evidence", "The video service returned incomplete or inconsistent evidence. No result was awarded."); }
       const assessment = evaluateSoloVideo(context, evidence);
-      let gold = 0;
-      if (dependencies.awardGold && soloRoundEarnsGold(assessment)) {
-        // A payout problem never hides the player's result. Checking the same clip again pays it if it was missed.
-        try { gold = await dependencies.awardGold({ userId: actorId, dogId: context.dogId, gameId: context.configuration.gameId, videoSha256 }); }
-        catch { console.error("[verify-solo-video] gold_award_failed", requestId); }
+      let coins: Readonly<{ silver: number; gold: number }> = { silver: 0, gold: 0 };
+      // Silver is only taken for a clip that was really judged: an outage above, or an unclear video, costs nothing.
+      if (dependencies.settleEntry && request.headers.get("x-solo-entry") === "silver" && assessment.status !== "unclear") {
+        // A wallet problem never hides the player's result, and moves neither coin.
+        try {
+          coins = await dependencies.settleEntry({ userId: actorId, dogId: context.dogId, gameId: context.configuration.gameId,
+            videoSha256, passed: soloRoundEarnsGold(assessment) });
+        } catch { console.error("[verify-solo-video] entry_settlement_failed", requestId); }
       }
       return json({
         version: 1, provider: "gemini", model: SOLO_GEMINI_MODEL,
         promptVersion: SOLO_VIDEO_PROMPT_VERSION, rulesVersion: soloVideoRulesVersion(context.configuration.gameId),
         requestId, userId: actorId, dogId: context.dogId, recordingId: context.recordingId,
         context, videoSha256, assessedAt: new Date(now()).toISOString(), latencyMs: Math.max(0, now() - started),
-        evidence, assessment, gold, usage: publicUsage(raw),
+        evidence, assessment, silver: coins.silver, gold: coins.gold, usage: publicUsage(raw),
       });
     } catch (error) {
       const known = error instanceof RequestFailure ? error : new RequestFailure(500, "verification_unavailable", "Video verification is unavailable. No result was awarded.");

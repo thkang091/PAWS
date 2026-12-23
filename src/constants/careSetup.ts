@@ -47,7 +47,7 @@ export const ROUTINE_LIBRARY: readonly (CareRoutineDraft & { why: string })[] = 
     description: "The day's main outing",
     why: "The one routine every dog needs, whatever the breed.",
     iconKey: "walk",
-    silverReward: 10,
+    silverReward: 5,
     sortOrder: 0,
   },
   {
@@ -74,7 +74,7 @@ export const ROUTINE_LIBRARY: readonly (CareRoutineDraft & { why: string })[] = 
     description: "Fifteen minutes of thinking",
     why: "A tired brain settles a dog that a tired body will not.",
     iconKey: "brain",
-    silverReward: 10,
+    silverReward: 5,
     sortOrder: 3,
   },
   {
@@ -83,7 +83,7 @@ export const ROUTINE_LIBRARY: readonly (CareRoutineDraft & { why: string })[] = 
     description: "One short session",
     why: "Five good minutes a day beats an hour at the weekend.",
     iconKey: "star",
-    silverReward: 10,
+    silverReward: 0,
     sortOrder: 4,
   },
 ];

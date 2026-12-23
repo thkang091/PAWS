@@ -29,13 +29,13 @@ Deno.serve(createSoloVideoHandler({
     if (error) throw new Error("Dog ownership lookup failed.");
     return Boolean(data);
   },
-  async awardGold({ userId, dogId, gameId, videoSha256 }) {
-    // The only service-role call here: players cannot run the payout function themselves.
+  async settleEntry({ userId, dogId, gameId, videoSha256, passed }) {
+    // The only service-role call here: players cannot settle an entry themselves.
     const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
-    const { data, error } = await admin.rpc("award_solo_gold", {
-      p_owner_id: userId, p_dog_id: dogId, p_game: gameId, p_video_sha256: videoSha256,
+    const { data, error } = await admin.rpc("settle_solo_entry", {
+      p_owner_id: userId, p_dog_id: dogId, p_game: gameId, p_video_sha256: videoSha256, p_passed: passed,
     });
-    if (error) throw new Error("Gold award failed.");
-    return typeof data === "number" ? data : 0;
+    if (error) throw new Error("Entry settlement failed.");
+    return { silver: Number(data?.silver ?? 0), gold: Number(data?.gold ?? 0) };
   },
 }));

@@ -171,10 +171,6 @@ export default function RoadmapActivityDetailScreen() {
             <Ionicons name="flash-outline" size={14} color={theme.colors.primaryDark} />
             <Text style={styles.rewardChipText}>+{activity.xpReward} XP</Text>
           </View>
-          <View style={[styles.rewardChip, styles.rewardChipSilver]}>
-            <Ionicons name="cash-outline" size={14} color={theme.colors.silver} />
-            <Text style={[styles.rewardChipText, styles.rewardChipTextSilver]}>Silver on pass</Text>
-          </View>
           {(day.difficultyMode === "REAL_LIFE_PROOF" || isBoss) && (
             <View style={[styles.rewardChip, styles.rewardChipLevel]}>
               <Ionicons name="trending-up-outline" size={14} color={theme.colors.primaryDark} />
@@ -285,10 +281,8 @@ const styles = StyleSheet.create({
 
   rewardBar: { flexDirection: "row", gap: theme.spacing.sm, flexWrap: "wrap" },
   rewardChip: { flexDirection: "row", alignItems: "center", gap: 5, borderRadius: theme.radii.pill, backgroundColor: theme.colors.accentSoft, paddingHorizontal: 12, paddingVertical: 6 },
-  rewardChipSilver: { backgroundColor: theme.colors.silverSoft },
   rewardChipLevel: { backgroundColor: theme.colors.primarySoft },
   rewardChipText: { fontSize: theme.typography.xs, fontWeight: "800", color: theme.colors.primaryDark },
-  rewardChipTextSilver: { color: theme.colors.silver },
   rewardChipTextLevel: { color: theme.colors.primaryDark },
 
   whyCard: { backgroundColor: theme.colors.backgroundSoft, borderRadius: theme.radii.md, padding: theme.spacing.md, gap: theme.spacing.xs, borderLeftWidth: 3, borderLeftColor: theme.colors.primary },

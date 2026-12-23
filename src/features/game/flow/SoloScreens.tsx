@@ -11,6 +11,7 @@ import { StepList } from "@/features/photoPose/components/PoseParts";
 import { useSoloProgress } from "./useSoloProgress";
 import type { SoloGameProgress } from "./soloProgress";
 import type { SoloPlayGameId } from "./soloPlayRecords";
+import { SoloEntryChoice } from "./SoloEntry";
 import { CameraStage, ChoiceRow, GameArt, GameButton, GameGlyph, GameHeading, GameScreen, MissingGame, TextAction, gameTint, ui } from "./GameFlowUI";
 
 export function useGameFlowParams() {
@@ -99,6 +100,8 @@ export function GameDetailsScreen() {
       <View style={styles.bestDivider} />
       <View style={styles.bestItem}><Text style={styles.bestValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{mine?.lastAt ? shortDate(mine.lastAt) : "–"}</Text><Text style={ui.small}>Last played</Text></View>
     </View> : null}
+
+    {solo ? <SoloEntryChoice gameId={game.id} /> : null}
 
     <View style={styles.rules}><Text style={ui.sectionTitle}>How to play</Text>
       <StepList steps={game.steps} />

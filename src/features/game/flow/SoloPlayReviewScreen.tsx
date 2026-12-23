@@ -10,6 +10,7 @@ import { discardSoloRecording, rememberSoloGameConfig, type SoloRecording } from
 import { isCompleteSoloRound } from "./soloRoundCompletion";
 import type { SoloPlayConfiguration } from "./soloPlayRecords";
 import { SoloPlayVideo, type SoloPlayVideoState } from "./SoloPlayVideo";
+import { SoloEntrySummary } from "./SoloEntry";
 import { SoloPlaySettings } from "./SoloPlaySettings";
 import SoloReviewTarget from "./SoloReviewTarget";
 import type { SoloVideoTargetReference } from "./soloVideoVerification";
@@ -105,6 +106,7 @@ export default function SoloPlayReviewScreen({ game, recording, routeParams }: {
           <SoloPlayVideo uri={recording.uri} startMs={capture!.cueVideoMs} busy={busy} onState={setVideo} />
           <View style={styles.summary}><Text style={ui.rowTitle}>{SOLO_ROUND_SECONDS}-second round</Text></View>
           <SoloPlaySettings configuration={configuration!} />
+          {recording.entry ? <SoloEntrySummary /> : null}
           {needsTarget && !recordedTarget && configuration && configuration.targetPolygon && configuration.targetFrameSize
             ? <SoloReviewTarget key={`${recording.id}:${capture!.userId}:${capture!.dogId}`} uri={recording.uri} cueVideoMs={capture!.cueVideoMs}
               originalPolygon={configuration.targetPolygon} originalFrame={configuration.targetFrameSize}

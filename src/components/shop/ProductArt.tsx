@@ -119,7 +119,7 @@ export const ProductArt = memo(({ product, size }: { product: ProductKey; size: 
 
 ProductArt.displayName = "ProductArt";
 
-/** Gold coins come from passing challenges and become gift cards; silver coins come from daily care and pay for games. */
+/** Gold coins come from games entered with silver and become gift cards; silver coins come from training and care and pay for games. */
 export const COIN_FILL = { gold: accent.deep, silver: "#DADDE0" } as const;
 
 export const Coin = memo(({ size = 16, tone = "gold" }: { size?: number; tone?: "gold" | "silver" }) => (

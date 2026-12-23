@@ -1,7 +1,6 @@
+import { CHALLENGE_GAME_ECONOMY, DAILY_SILVER, SOLO_ENTRY } from "@/config/economy";
 import {
   applyChallengeGameResult,
-  applyDailyQuestCompletion,
-  applyTrainingActivityCompletion,
   createEconomyState,
   enterChallengeGame,
   levelFromXp,
@@ -9,53 +8,12 @@ import {
 } from "@/services/economyService";
 
 describe("PAWS two-currency economy", () => {
-  it("daily training awards Silver Coins and XP only", () => {
-    const result = applyTrainingActivityCompletion({
-      state: createEconomyState(),
-      difficulty: "easy",
-      completionKey: "activity-1",
-    });
-
-    expect(result.state.silverCoins).toBe(5);
-    expect(result.state.goldCoins).toBe(0);
-    expect(result.state.xp).toBe(10);
-    expect(result.transactions).toEqual([
-      expect.objectContaining({ currencyType: "silver_coin", reason: "training_activity_completion", amount: 5 }),
-    ]);
-  });
-
-  it("daily training does not award Gold Coins", () => {
-    const result = applyTrainingActivityCompletion({
-      state: createEconomyState(),
-      difficulty: "hard",
-      completionKey: "activity-hard",
-    });
-
-    expect(result.transactions.some((tx) => tx.currencyType === "gold_coin")).toBe(false);
-    expect(result.state.goldCoins).toBe(0);
-  });
-
-  it("Daily Quest completion awards Silver Coins and XP only", () => {
-    const result = applyDailyQuestCompletion({
-      state: createEconomyState(),
-      questDayKey: "dog-1:2026-06-12",
-    });
-
-    expect(result.state.silverCoins).toBe(20);
-    expect(result.state.goldCoins).toBe(0);
-    expect(result.state.xp).toBe(35);
-    expect(result.transactions).toEqual([
-      expect.objectContaining({ currencyType: "silver_coin", reason: "daily_quest_completion", amount: 20 }),
-    ]);
-  });
-
-  it("Daily Quest does not award Gold Coins", () => {
-    const result = applyDailyQuestCompletion({
-      state: createEconomyState(),
-      questDayKey: "dog-1:2026-06-13",
-    });
-
-    expect(result.transactions.some((tx) => tx.currencyType === "gold_coin")).toBe(false);
+  it("never gives more than one gold for ten silver, and a full day buys one Solo entry", () => {
+    for (const game of Object.values(CHALLENGE_GAME_ECONOMY)) {
+      expect(game.goldCoinPassReward * 10).toBeLessThanOrEqual(game.silverCoinEntryCost);
+    }
+    expect(SOLO_ENTRY.gold * 10).toBe(SOLO_ENTRY.silver);
+    expect(DAILY_SILVER.training + DAILY_SILVER.careDay).toBe(SOLO_ENTRY.silver);
   });
 
   it("Challenge Game entry deducts Silver Coins exactly once", () => {
@@ -96,12 +54,12 @@ describe("PAWS two-currency economy", () => {
       verdict: "PASS",
     });
 
-    expect(first.state.goldCoins).toBe(5);
+    expect(first.state.goldCoins).toBe(2);
     expect(first.xpAwarded).toBe(20);
     expect(first.transactions).toEqual([
-      expect.objectContaining({ currencyType: "gold_coin", reason: "challenge_game_pass_reward", amount: 5 }),
+      expect.objectContaining({ currencyType: "gold_coin", reason: "challenge_game_pass_reward", amount: 2 }),
     ]);
-    expect(second.state.goldCoins).toBe(5);
+    expect(second.state.goldCoins).toBe(2);
     expect(second.transactions).toHaveLength(0);
   });
 
@@ -196,7 +154,7 @@ describe("PAWS two-currency economy", () => {
       verdict: "PASS",
     });
 
-    expect(result.state.goldCoins).toBe(20);
+    expect(result.state.goldCoins).toBe(5);
     expect(result.state.goldCoins).not.toBe(999);
   });
 
@@ -255,23 +213,6 @@ describe("PAWS two-currency economy", () => {
 
     expect(result.allowed).toBe(false);
     expect(result.reason).toBe("insufficient_gold_coin");
-  });
-
-  it("duplicate completion requests do not award duplicate coins", () => {
-    const first = applyTrainingActivityCompletion({
-      state: createEconomyState(),
-      difficulty: "medium",
-      completionKey: "duplicate-completion",
-    });
-    const second = applyTrainingActivityCompletion({
-      state: first.state,
-      difficulty: "medium",
-      completionKey: "duplicate-completion",
-    });
-
-    expect(second.state.silverCoins).toBe(8);
-    expect(second.xpAwarded).toBe(0);
-    expect(second.transactions).toHaveLength(0);
   });
 
   it("duplicate purchase requests do not deduct duplicate coins", () => {

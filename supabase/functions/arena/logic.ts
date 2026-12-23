@@ -37,9 +37,6 @@ export const DUEL_HOURS = 48;
 export const CLOCK_SLACK_MS = 4_000;
 
 export const REWARDS = {
-  personalBestSilver: 10,
-  duelWinSilver: 20,
-  duelPlayedSilver: 5,
   /** Gold for the week's top three, only when enough dogs took part for a rank to mean something. */
   weeklyGold: [15, 10, 5],
   weeklyMinDogs: 5,

@@ -112,7 +112,7 @@ describe("Better Behavior at Home Challenge Games seed", () => {
     const snapshot = validationSnapshot();
     expect(snapshot.difficultyCounts).toEqual(EXPECTED_DIFFICULTY_COUNTS);
     expect(snapshot.silverCoinEntryCostRange).toEqual([10, 35]);
-    expect(snapshot.goldCoinPassRewardRange).toEqual([2, 10]);
+    expect(snapshot.goldCoinPassRewardRange).toEqual([1, 3]);
 
     BETTER_BEHAVIOR_AT_HOME_CHALLENGE_GAMES.forEach((game) => {
       expect(game.difficulty).not.toBe("featured");
@@ -156,7 +156,7 @@ describe("Better Behavior at Home Challenge Games seed", () => {
       exactGameCount: 10,
       difficultyCounts: EXPECTED_DIFFICULTY_COUNTS,
       silverCoinEntryCostRange: [10, 35],
-      goldCoinPassRewardRange: [2, 10],
+      goldCoinPassRewardRange: [1, 3],
       invalidReferencedActivityCount: 0,
       missingVerifierPromptCount: 0,
     });

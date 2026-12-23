@@ -4,7 +4,6 @@ import { createClient, type SupabaseClient } from "jsr:@supabase/supabase-js@2";
 import {
   DUEL_HOURS,
   OBSERVATION_SCHEMA,
-  REWARDS,
   RULES,
   better,
   checkClip,
@@ -204,19 +203,6 @@ const bestScore = (game: ArenaGame, attempts: AttemptRow[]) =>
 const turnOver = (game: ArenaGame, attempts: AttemptRow[]) =>
   bestScore(game, attempts) != null || (attempts.length >= DUEL_STARTS && attempts.every((a) => a.status !== "started" && a.status !== "judging"));
 
-const pay = async (admin: SupabaseClient, dogId: string, amount: number, reason: string, key: string, sourceId: string) => {
-  const { error } = await admin.rpc("apply_wallet_transaction", {
-    p_dog_id: dogId,
-    p_currency: "silver_coin",
-    p_amount: amount,
-    p_reason: reason,
-    p_idempotency_key: key,
-    p_source_entity_type: "arena",
-    p_source_entity_id: sourceId,
-  });
-  if (error) log("pay_failed", { reason, message: error.message });
-};
-
 const settleDuel = async (admin: SupabaseClient, duel: DuelRow): Promise<DuelRow> => {
   if (duel.status === "done" || duel.status === "expired") return duel;
   const { data } = await admin.from("arena_attempts").select("*").eq("duel_id", duel.id);
@@ -244,13 +230,6 @@ const settleDuel = async (admin: SupabaseClient, duel: DuelRow): Promise<DuelRow
     .select()
     .maybeSingle();
   if (!row) return duel;
-
-  // Coins only between two different people, so nobody farms them against their own second account.
-  if (duel.guest_owner_id && duel.guest_owner_id !== duel.host_owner_id) {
-    if (winner) await pay(admin, winner, REWARDS.duelWinSilver, "arena_duel_won", `arena_duel_win:${duel.id}`, duel.id);
-    if (hostBest != null) await pay(admin, duel.host_dog_id, REWARDS.duelPlayedSilver, "arena_duel_played", `arena_duel_play:${duel.id}:${duel.host_dog_id}`, duel.id);
-    if (guestBest != null) await pay(admin, duel.guest_dog_id, REWARDS.duelPlayedSilver, "arena_duel_played", `arena_duel_play:${duel.id}:${duel.guest_dog_id}`, duel.id);
-  }
   return row as DuelRow;
 };
 
@@ -435,7 +414,6 @@ const submit = async (admin: SupabaseClient, userId: string, body: Record<string
       .neq("id", attempt.id);
     const prior = (earlier ?? []).map((r: { score_ms: number }) => r.score_ms);
     personalBest = prior.every((s) => better(attempt.game, verdict.scoreMs!, s));
-    if (personalBest) await pay(admin, attempt.dog_id, REWARDS.personalBestSilver, "arena_personal_best", `arena_pb:${attempt.id}`, attempt.id);
   }
 
   let duel = null;
@@ -456,7 +434,6 @@ const submit = async (admin: SupabaseClient, userId: string, body: Record<string
       attemptId: attempt.id,
       summary: observation.summary,
       personalBest,
-      silver: personalBest ? REWARDS.personalBestSilver : 0,
       rank,
       duel,
     }),

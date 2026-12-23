@@ -29,7 +29,7 @@ begin
   insert into public.dogs (owner_id, name, gender, breed, obedience_level, energy_level, dog_tag, age_years)
     values (other, 'Coin2', 'female', 'Mixed', 'basic', 'moderate', 'COIN-2', 3) returning id into d2;
   insert into public.challenge_games (category, title, subtitle, description, difficulty, silver_coin_entry_cost, gold_coin_pass_reward)
-    values ('play', 'Coin test', 's', 'd', 'easy', 10, 7) returning id into g;
+    values ('play', 'Coin test', 's', 'd', 'easy', 10, 1) returning id into g;
   perform set_config('request.jwt.claim.sub', u::text, true);
   perform set_config('request.jwt.claim.role', 'authenticated', true);
 
@@ -44,18 +44,19 @@ begin
       if sqlerrm <> 'invalid_completion_date' then raise; end if;
     end;
   end loop;
-  -- A reward set to 100 pays 10, and a repeat pays nothing.
+  -- A reward set to 100 pays 5, and a repeat pays nothing.
   r := public.complete_dog_care_routine(rt, today, 'c0');
-  assert (r ->> 'silver_earned')::int = 10, 'one routine pays at most 10';
+  assert (r ->> 'silver_earned')::int = 5, 'one routine pays 5';
   r := public.complete_dog_care_routine(rt, today, 'c0-again');
   assert (r ->> 'silver_earned')::int = 0, 'the same routine pays once a day';
-  -- Twenty more routines stop at 50 for the day, and are still ticked off.
+  -- Twenty more routines stop at 20 for the day, and are still ticked off.
   for i in 1..20 loop
     insert into public.dog_care_routines (dog_id, owner_id, routine_key, title, description, icon_key, silver_reward)
       values (d, u, 'r' || i, 't', 'd', 'walk', 100) returning id into rt;
     perform public.complete_dog_care_routine(rt, today, 'c' || i);
   end loop;
-  assert (select silver_balance from public.dog_wallets where dog_id = d) = 50, 'a day of care pays at most 50';
+  assert (select silver_balance from public.dog_wallets where dog_id = d) = 20, 'a day of care pays at most 20';
+  perform public.apply_wallet_transaction(d, 'silver_coin', 30, 'test_top_up', 'top-up');
   assert (select count(*) from public.dog_care_routine_completions where dog_id = d) = 21, 'routines past the limit still count as done';
 
   -- Request keys: a key from care does not open a challenge, and one key does not buy two outfits.
@@ -95,7 +96,7 @@ begin
   end;
   perform public.approve_challenge_submission(s, 'PASS');
   perform public.approve_challenge_submission(s, 'PASS');
-  assert (select gold_balance from public.dog_wallets where dog_id = d) = 7, 'gold paid once';
+  assert (select gold_balance from public.dog_wallets where dog_id = d) = 1, 'gold paid once';
   perform public.fail_challenge_submission(s, 'late');
   assert (select silver_balance from public.dog_wallets where dog_id = d) = 35, 'a judged clip is not refunded';
 
@@ -122,7 +123,7 @@ begin
 
   -- Another player's attempt cannot be spent.
   insert into public.challenge_game_attempts (challenge_game_id, dog_id, owner_id, silver_coin_entry_cost, gold_coin_pass_reward, bonus_xp, idempotency_key)
-    values (g, d2, other, 10, 7, 0, 'other') returning id into a2;
+    values (g, d2, other, 10, 1, 0, 'other') returning id into a2;
   insert into public.dog_training_video_submissions (dog_id, user_id, activity_id, submission_hash) values (d, u, g, 'h5') returning id into s;
   begin
     perform public.bind_challenge_attempt(s, a2);

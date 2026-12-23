@@ -28,6 +28,8 @@ const TABS: readonly { key: Tab; label: string }[] = [
 
 const REASON: Record<string, string> = {
   care_routine_completed: "Daily care done",
+  training_day_completed: "Training done",
+  solo_entry_fee: "Solo entry",
   solo_round_verified: "Solo round",
   challenge_game_passed: "Challenge passed",
   game_entry_fee: "Game entry",
@@ -177,13 +179,13 @@ export default function TrainingHistoryScreen() {
         <Animated.View key="coins" entering={rise(0)}>
           <View style={styles.stats}>
             <Balance tone="gold" value={wallet.data?.goldBalance} label="Gold" from="From games" spend="Gift cards" onPress={() => router.push("/game/shop" as never)} />
-            <Balance tone="silver" value={wallet.data?.silverBalance} label="Silver" from="From daily care" spend="Games" onPress={() => router.push("/(tabs)/game" as never)} />
+            <Balance tone="silver" value={wallet.data?.silverBalance} label="Silver" from="From Train and Care" spend="Games" onPress={() => router.push("/(tabs)/game" as never)} />
           </View>
 
           {entries.isLoading ? (
             <View style={styles.skeleton} />
           ) : days.length === 0 ? (
-            <Empty title="No coins yet" body="Tick off today's care to earn your first silver." action="Open Care" onAction={() => router.push("/(tabs)/care" as never)} />
+            <Empty title="No coins yet" body="Finish a lesson or today's care to earn your first silver." action="Open Care" onAction={() => router.push("/(tabs)/care" as never)} />
           ) : (
             days.map(([label, list], gi) => (
               <Animated.View key={label} entering={rise(gi + 1)}>

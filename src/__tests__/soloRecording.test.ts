@@ -4,7 +4,7 @@ jest.mock("expo-file-system/legacy", () => ({
 }));
 
 import { deleteAsync } from "expo-file-system/legacy";
-import { deleteSoloVideo, discardSoloRecording, getSoloRecording, saveSoloRecording } from "../features/game/flow/soloRecording";
+import { deleteSoloVideo, discardSoloRecording, getSoloRecording, saveSoloRecording, setSoloSilverEntry } from "../features/game/flow/soloRecording";
 
 const clip = (name = "round.mov") => ({
   uri: `file:///paws/cache/Camera/${name}`,
@@ -67,4 +67,12 @@ test("cleanup accepts Expo Camera MOV and MP4 files and ignores a failed deletio
   deleteSoloVideo(clip("android.mp4").uri);
   await Promise.resolve();
   expect(deleteAsync).toHaveBeenCalledTimes(2);
+});
+
+test("the silver entry chosen before a round stays with that round", () => {
+  setSoloSilverEntry("longest-sit", true);
+  const paid = saveSoloRecording(clip("paid.mov"));
+  setSoloSilverEntry("longest-sit", false);
+  expect(getSoloRecording(paid.id)?.entry).toBe("silver");
+  expect(saveSoloRecording(clip("free.mov")).entry).toBeUndefined();
 });

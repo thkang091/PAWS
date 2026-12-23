@@ -340,34 +340,46 @@ test("process-local per-user rate brake rejects a fourth model call and later ex
   now += 60_001; expect((await h.handler(request())).status).toBe(200);
 });
 
-test("a good round is paid once by the server and the amount really paid is returned", async () => {
-  const awardGold = jest.fn(async () => 5);
-  const h = harness({ awardGold });
-  const result = await (await h.handler(request())).json();
-  expect(result.gold).toBe(5);
-  expect(awardGold).toHaveBeenCalledTimes(1);
-  expect(awardGold).toHaveBeenCalledWith({ userId: USER, dogId: DOG, gameId: "longest-sit", videoSha256: result.videoSha256 });
+const entered = () => { const value = request(); value.headers.set("x-solo-entry", "silver"); return value; };
+const shortHold = () => { const value = evidence();
+  value.segments = [{ ...value.segments[0], endMs: 6000 }, { ...value.segments[0], startMs: 6000, posture: "stand" }]; return value; };
+
+test("a round entered with silver is settled once and reports what really moved", async () => {
+  const settleEntry = jest.fn(async () => ({ silver: 50, gold: 5 }));
+  const h = harness({ settleEntry });
+  const result = await (await h.handler(entered())).json();
+  expect(result).toMatchObject({ silver: 50, gold: 5 });
+  expect(settleEntry).toHaveBeenCalledTimes(1);
+  expect(settleEntry).toHaveBeenCalledWith({ userId: USER, dogId: DOG, gameId: "longest-sit", videoSha256: result.videoSha256, passed: true });
 });
 
-test("short or unclear rounds earn no gold", async () => {
-  const awardGold = jest.fn(async () => 5);
-  const short = evidence();
-  short.segments = [{ ...short.segments[0], endMs: 6000 }, { ...short.segments[0], startMs: 6000, posture: "stand" }];
-  const unclear = { ...evidence(), targetDogUnambiguous: false };
-  for (const [value, status] of [[short, "verified"], [unclear, "unclear"]] as const) {
-    const h = harness({ awardGold, fetch: (async () => providerResponse(value)) as typeof fetch });
-    const result = await (await h.handler(request())).json();
-    expect(result.assessment.status).toBe(status);
-    expect(result.gold).toBe(0);
-  }
-  expect(awardGold).not.toHaveBeenCalled();
+test("a free round never touches the wallet", async () => {
+  const settleEntry = jest.fn(async () => ({ silver: 50, gold: 5 }));
+  expect(await (await harness({ settleEntry }).handler(request())).json()).toMatchObject({ silver: 0, gold: 0, assessment: { status: "verified" } });
+  expect(settleEntry).not.toHaveBeenCalled();
 });
 
-test("a failed payout keeps the round's result", async () => {
+test("a short hold is settled as a miss", async () => {
+  const settleEntry = jest.fn(async () => ({ silver: 50, gold: 0 }));
+  const h = harness({ settleEntry, fetch: (async () => providerResponse(shortHold())) as typeof fetch });
+  expect(await (await h.handler(entered())).json()).toMatchObject({ silver: 50, gold: 0 });
+  expect(settleEntry).toHaveBeenCalledWith(expect.objectContaining({ passed: false }));
+});
+
+test("an unclear video or a failed AI check takes no silver", async () => {
+  const settleEntry = jest.fn(async () => ({ silver: 50, gold: 0 }));
+  const unclear = harness({ settleEntry, fetch: (async () => providerResponse({ ...evidence(), targetDogUnambiguous: false })) as typeof fetch });
+  expect(await (await unclear.handler(entered())).json()).toMatchObject({ silver: 0, gold: 0, assessment: { status: "unclear" } });
+  const down = harness({ settleEntry, fetch: (async () => new Response("{}", { status: 503 })) as typeof fetch });
+  expect((await down.handler(entered())).status).toBe(503);
+  expect(settleEntry).not.toHaveBeenCalled();
+});
+
+test("a failed settlement keeps the round's result", async () => {
   const log = jest.spyOn(console, "error").mockImplementation(() => undefined);
-  const h = harness({ awardGold: async () => { throw new Error("database down"); } });
-  const response = await h.handler(request());
+  const h = harness({ settleEntry: async () => { throw new Error("database down"); } });
+  const response = await h.handler(entered());
   expect(response.status).toBe(200);
-  expect(await response.json()).toMatchObject({ gold: 0, assessment: { status: "verified" } });
+  expect(await response.json()).toMatchObject({ silver: 0, gold: 0, assessment: { status: "verified" } });
   log.mockRestore();
 });

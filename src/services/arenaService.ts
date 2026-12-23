@@ -34,7 +34,6 @@ export type ArenaResult = {
   attemptId?: string;
   summary?: string;
   personalBest?: boolean;
-  silver?: number;
   rank?: number | null;
   duel?: ArenaDuel | null;
 };

@@ -1,4 +1,4 @@
-import { getTrainingRoundContext, trainingRoundAction } from '../services/trainingRoundService';
+import { completeTrainingReview, getTrainingRoundContext, trainingRoundAction } from '../services/trainingRoundService';
 import { getClientOrThrow } from '../services/serviceUtils';
 import { flushCoachPractice } from '../services/coachPractice';
 jest.mock('../services/coachPractice', () => ({ flushCoachPractice: jest.fn() }));
@@ -31,4 +31,10 @@ test('pending Coach registration must save before progressing or starting anothe
   jest.mocked(flushCoachPractice).mockRejectedValueOnce(new Error('offline'));
   await expect(trainingRoundAction('dog','skill','continue',{})).rejects.toThrow('offline');
   expect(rpc).not.toHaveBeenCalled();
+});
+
+test('rewatching a finished lesson reports the silver the server paid', async () => {
+  rpc.mockResolvedValue({data:{silverEarned:30}});
+  await expect(completeTrainingReview('dog','skill')).resolves.toBe(30);
+  expect(rpc).toHaveBeenCalledWith('complete_training_review',{p_dog_id:'dog',p_skill_id:'skill',p_local_date:'2026-10-03'});
 });
