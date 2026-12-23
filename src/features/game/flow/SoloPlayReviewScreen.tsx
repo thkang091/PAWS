@@ -94,7 +94,7 @@ export default function SoloPlayReviewScreen({ game, recording, routeParams }: {
   const errorMessage = error ?? (job?.phase === "error" && !uploadStarted ? job.error : undefined);
 
   return <GameScreen localSolo label={game.title} onBack={leave} footer={uploadStarted ? undefined : <>
-    <GameButton label={busy ? phaseCopy : job?.phase === "error" ? "Try again" : "Submit"}
+    <GameButton label={busy ? phaseCopy : job?.phase === "error" ? "Try again" : "Send round"}
       disabled={!scopeMatches || !completeVideo || !targetReady || busy} onPress={submit} />
     {!busy ? <TextAction label="Retake round" onPress={retake} /> : null}
   </>}>

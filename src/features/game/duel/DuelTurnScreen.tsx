@@ -145,7 +145,7 @@ export function DuelTurnScreen() {
       status = me?.ready ? "Ready · Waiting for your friend" : !objectsReady ? "The host chooses your three toys" : "Both players ready up to begin";
       break;
     case "handoff":
-      action = mine ? <TurnButton label="Start my turn" arrow disabled={blocked} onPress={() => void flow.command("start", {}, snapshot.turnId)} /> : null;
+      action = mine ? <TurnButton label="Start my turn" disabled={blocked} onPress={() => void flow.command("start", {}, snapshot.turnId)} /> : null;
       status = mine ? null : "Your friend starts this turn";
       break;
     case "countdown": status = mine ? "Your turn starts on the cue" : "Watch your friend"; break;
@@ -155,7 +155,7 @@ export function DuelTurnScreen() {
       status = mine ? null : snapshot.nextUserId === snapshot.meUserId ? "Your friend is playing · You’re next" : "Your friend is playing";
       break;
     case "turn_result":
-      action = mine ? <TurnButton label={snapshot.nextUserId ? `Pass to ${nextName}` : "See results"} arrow disabled={blocked} onPress={() => void flow.command("advance", {}, snapshot.turnId)} /> : null;
+      action = mine ? <TurnButton label={snapshot.nextUserId ? `Pass to ${nextName}` : "See results"} disabled={blocked} onPress={() => void flow.command("advance", {}, snapshot.turnId)} /> : null;
       status = mine ? null : snapshot.nextUserId ? "Waiting for the turn to pass" : "Final scores are next";
       break;
     case "complete": action = <TurnButton label={leaving ? "Returning…" : "Back to room"} disabled={leaving} onPress={() => void leave()} />; break;
@@ -168,8 +168,8 @@ export function DuelTurnScreen() {
   return <View style={s.screen} testID="duel-turn-screen">
     {Platform.OS !== "web" ? <SoloCameraSurface active={activePreview} facing={facing} onReadyChange={setCameraReady}
       poseEnabled={false} trackingEnabled={false} fixedTarget={false} /> : <View style={StyleSheet.absoluteFill} />}
-    <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0.94)", "rgba(13,20,17,0)"]} style={s.topShade} />
-    <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0)", "rgba(13,20,17,0.94)"]} style={s.bottomShade} />
+    <LinearGradient pointerEvents="none" colors={["rgba(14,14,13,0.94)", "rgba(14,14,13,0)"]} style={s.topShade} />
+    <LinearGradient pointerEvents="none" colors={["rgba(14,14,13,0)", "rgba(14,14,13,0.94)"]} style={s.bottomShade} />
     <View pointerEvents="box-none" style={[s.chrome, compact && s.compactChrome, { paddingTop: insets.top + 8, paddingBottom: Math.max(insets.bottom, 16) }]}>
       <View style={s.header}>
         <PressScale accessibilityRole="button" accessibilityLabel="Back" onPress={requestBack} style={s.iconButton}><XIcon size={20} color={turnInk} /></PressScale>

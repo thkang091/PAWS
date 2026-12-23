@@ -160,10 +160,10 @@ const styles = StyleSheet.create({
   empty: { alignItems: "center", gap: space.lg, paddingVertical: space.xl },
   center: { textAlign: "center" },
   list: { gap: space.md },
-  record: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.lg, borderWidth: 1, borderColor: border.soft, borderRadius: radius.card, backgroundColor: bg.surface },
+  record: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.lg, borderRadius: radius.card, backgroundColor: bg.subtle },
   recordCopy: { flex: 1, gap: space.xs },
   icon: { width: 44, height: 44, borderRadius: 22, alignItems: "center", justifyContent: "center", backgroundColor: pastel.butter },
   saved: { flexDirection: "row", alignItems: "center", gap: space.md },
-  previewVideo: { height: 280, borderRadius: radius.card, backgroundColor: "#17211B", alignItems: "center", justifyContent: "center", gap: space.md, padding: space.lg },
+  previewVideo: { height: 280, borderRadius: radius.card, backgroundColor: "#0E0E0D", alignItems: "center", justifyContent: "center", gap: space.md, padding: space.lg },
   summary: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: space.md, padding: space.lg, borderRadius: radius.card, backgroundColor: pastel.butter },
 });

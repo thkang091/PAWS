@@ -122,7 +122,7 @@ const styles = StyleSheet.create({
   triggers: { flexDirection: "row", gap: space.sm, width: "100%" },
   singleTrigger: { maxWidth: 160, alignSelf: "center" },
   trigger: { flex: 1, minHeight: 64, minWidth: layout.iconButton, alignItems: "center", justifyContent: "center",
-    paddingVertical: space.sm, borderRadius: radius.input, backgroundColor: "rgba(16,28,21,0.66)" },
+    paddingVertical: space.sm, borderRadius: radius.input, backgroundColor: "rgba(0,0,0,0.66)" },
   lightTrigger: { backgroundColor: accent.soft },
   triggerNumber: { ...type.caption, color: "#D7E0D3" }, lightNumber: { color: text.secondary },
   triggerLabel: { ...type.body, fontWeight: "600", color: "#FFFFFF" }, lightLabel: { color: text.primary },

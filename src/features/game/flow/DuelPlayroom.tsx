@@ -5,13 +5,13 @@ import { useIsFocused, usePreventRemove } from "expo-router/react-navigation";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { useAnimatedStyle, useReducedMotion, withTiming } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
-import { ArrowRightIcon, CheckIcon, MagnifyingGlassIcon, PlusIcon, QrCodeIcon } from "phosphor-react-native";
+import { CheckIcon, MagnifyingGlassIcon, PlusIcon, QrCodeIcon, UsersIcon } from "phosphor-react-native";
 
 import { PressScale } from "@/components/ui/PressScale";
 import { ProfileDog } from "@/features/profile/components/ProfileDog";
 import { useCurrentDog } from "@/hooks/useCurrentDog";
-import { accent, border, layout, motion, pastel, radius, space, text, type } from "@/constants/design";
-import { GameButton, GameHeading, GameScreen, ui } from "./GameFlowUI";
+import { accent, bg, border, layout, motion, pastel, radius, space, text, type } from "@/constants/design";
+import { GAME_BUTTON_HEIGHT, GameButton, GameHeading, GameScreen, ui } from "./GameFlowUI";
 import { play } from "@/features/game/look";
 import { GameSelectionPanel, JoinGamePanel, RoomInvitePanel } from "./DuelLobbyPanels";
 import { PlayroomSheet } from "./PlayroomSheet";
@@ -24,8 +24,6 @@ import { areDuelPlayersReady, canReadyDuel, type DuelRoomState } from "./duelRoo
 import { findDuelGame, isDuelGameId, isDuelGamePaused, type DuelGameId } from "../duel/duelFlow";
 
 type Sheet = "leave" | null;
-// Preserve the accepted lower action position, independently of development tools.
-const ACTION_BOTTOM_CLEARANCE = 100;
 
 export function DuelPlayroom() {
   const params = useLocalSearchParams<{ action?: string; location?: string; returnFromMatch?: string; resetPending?: string }>();
@@ -68,7 +66,6 @@ export function DuelPlayroom() {
   const busy = room.busy || room.restoring;
   const changingRoom = room.operation === "create" || room.operation === "join";
   const usableHeight = height - insets.top - insets.bottom;
-  const compact = usableHeight < 740 || fontScale > 1.3;
   const roomId = room.snapshot?.room.id ?? null;
   const meUserId = room.snapshot?.meUserId ?? null;
   const picks = useDuelPicks(roomId, meUserId, myPick);
@@ -83,8 +80,7 @@ export function DuelPlayroom() {
   const choosingGame = !!state.room && (gamesOpen || bothReady);
   // The room has a shorter footer than the entry screen. Its first render must
   // not size the invite using the entry ScrollView's previous onLayout value.
-  const roomButtonHeight = Math.max(layout.controlHeight, Math.ceil(type.cardTitle.lineHeight * fontScale) + space.md * 2);
-  const roomDockHeight = space.md + roomButtonHeight + insets.bottom + space.xxl + space.xl;
+  const roomDockHeight = space.md + GAME_BUTTON_HEIGHT + insets.bottom + space.md;
   const roomViewportHeight = Math.max(0, (frameHeight || height - insets.top - space.sm * 2 - layout.iconButton) - roomDockHeight);
   const inviteAvailableHeight = roomViewportHeight && participantHeight
     ? Math.floor(roomViewportHeight - participantHeight - space.sm * 2 - (hasRoomDetails ? roomDetailsHeight + space.md : 0))
@@ -212,7 +208,6 @@ export function DuelPlayroom() {
   const startGame = async () => {
     if (choosing.current || !myPick) return;
     choosing.current = true;
-    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     try { if (await room.select(myPick)) await room.start(); }
     finally { choosing.current = false; }
   };
@@ -244,7 +239,7 @@ export function DuelPlayroom() {
   const selfName = room.snapshot?.players.find(player => player.userId === room.snapshot?.meUserId)?.name || dog.data?.name || "Your dog";
   const openJoin = () => { setFormError(""); room.clearError(); setJoining(true); scroll.current?.scrollTo({ y: 0, animated: false }); };
 
-  return <GameScreen label={joining ? "Join game" : choosingGame ? "Games" : "Duel"} onBack={back} scrollable={false} liveRooms>
+  return <GameScreen glyph={<UsersIcon size={20} color={accent.band} weight="fill" />} label={joining ? "Join game" : choosingGame ? "Games" : "Duel"} onBack={back} scrollable={false} liveRooms>
     {exiting ? null : <KeyboardAvoidingView style={styles.frame} behavior={Platform.OS === "ios" ? "padding" : "height"}
       onLayout={event => setFrameHeight(Math.round(event.nativeEvent.layout.height))}
       keyboardVerticalOffset={insets.top + space.sm * 2 + layout.iconButton}>
@@ -308,12 +303,11 @@ export function DuelPlayroom() {
         </View>
       </ScrollView>
 
-      <View style={[styles.actionDock, (state.room || joining) && styles.roomActionDock,
-        { paddingBottom: insets.bottom + (state.room ? space.xxl + space.xl : joining || compact || keyboardVisible || (entry && needsScroll) ? space.xxl : ACTION_BOTTOM_CLEARANCE) }]} testID="duel-action-dock">
+      <View style={[styles.actionDock, { paddingBottom: insets.bottom + space.md }]} testID="duel-action-dock">
         <View style={state.room || joining ? styles.roomActionStack : styles.actionStack}>
           {joining ?
             <GameButton label={room.operation === "join" ? "Joining game…" : "Join game"} disabled={busy || dog.isLoading}
-              onPress={() => void join()} icon={<ArrowRightIcon size={20} color={text.primary} />} />
+              onPress={() => void join()} />
           : state.room || returnRequested ? returningToRoom || returnRequested ? <>
               {!busy ? <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>Reconnect to finish returning to the room.</Text> : null}
               <GameButton label={busy ? "Returning to room…" : "Retry return to room"}
@@ -327,7 +321,7 @@ export function DuelPlayroom() {
             </> : <>
               {error ? <Text accessibilityRole="alert" style={styles.inlineError}>{error}</Text> : null}
               <GameButton label={room.operation === "create" ? "Creating game…" : room.restoring ? "Connecting…" : "Create game"}
-                disabled={busy || dog.isLoading} onPress={() => void createRoom()} icon={<ArrowRightIcon size={20} color={text.primary} />} />
+                disabled={busy || dog.isLoading} onPress={() => void createRoom()} />
               <GameButton label="Join game" secondary disabled={busy || dog.isLoading} onPress={openJoin} icon={<QrCodeIcon size={20} color={text.primary} />} />
             </>}
         </View>
@@ -396,14 +390,13 @@ function RoomActionBar({ state, busy, selfReady, pick, choosing, onStart, onRead
   state: DuelRoomState; busy: boolean; selfReady: boolean; pick: DuelGameId | null; choosing: boolean; onStart: () => void;
   onReady: () => void; onGames: () => void; onInvite: () => void; onRetry: () => void;
 }) {
-  const arrow = <ArrowRightIcon size={20} color={text.primary} />;
   if (state.connection === "reconnecting") return <GameButton label="Try again" disabled={busy} onPress={onRetry} />;
   if (state.starting) return <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>Opening game…</Text>;
   if (areDuelPlayersReady(state)) return state.room?.role === "guest"
     ? <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>{`You’re both ready. Waiting for ${state.friend?.name ?? "your host"} to start`}</Text>
-    : <GameButton label={pick ? `Start ${findDuelGame(pick)?.title}` : "Pick a game to start"} disabled={busy || !pick} onPress={onStart} icon={arrow} />;
-  if (!selfReady) return <GameButton label="I’m ready" disabled={busy} onPress={onReady} icon={arrow} />;
-  if (!choosing) return <GameButton label="Choose a game" onPress={onGames} icon={arrow} />;
+    : <GameButton label={pick ? `Start ${findDuelGame(pick)?.title}` : "Pick a game to start"} disabled={busy || !pick} onPress={onStart} />;
+  if (!selfReady) return <GameButton label="I’m ready" disabled={busy} onPress={onReady} />;
+  if (!choosing) return <GameButton label="Choose a game" onPress={onGames} />;
   return <View style={styles.waiting}>
     <Text accessibilityLiveRegion="polite" style={styles.matchNotice}>
       {state.friend ? `You’re ready. Waiting for ${state.friend.name}` : "You’re ready. Waiting for your friend to join"}
@@ -416,7 +409,7 @@ const styles = StyleSheet.create({
   frame: { flex: 1, minHeight: 0 },
   scroll: { flex: 1, minHeight: 0 },
   scrollContent: { flexGrow: 1 },
-  participantHeader: { backgroundColor: play.ground, paddingHorizontal: layout.gutter, paddingTop: space.lg },
+  participantHeader: { backgroundColor: bg.canvas, paddingHorizontal: layout.gutter, paddingTop: space.lg },
   keyboardHidden: { display: "none" },
   middle: { flexGrow: 1, gap: space.lg, paddingHorizontal: layout.gutter, paddingTop: space.md, paddingBottom: space.xxl },
   entryMiddle: { justifyContent: "flex-start" },
@@ -425,28 +418,27 @@ const styles = StyleSheet.create({
   joinMiddle: { paddingTop: space.xxl, paddingBottom: space.lg },
   waiting: { gap: space.md },
   roomDetails: { gap: space.sm },
-  actionDock: { paddingHorizontal: layout.gutter, paddingTop: space.xl, backgroundColor: play.ground },
-  roomActionDock: { paddingTop: space.md },
-  roomActionStack: { minHeight: layout.controlHeight },
-  actionStack: { minHeight: layout.controlHeight * 2 + space.md, gap: space.md },
-  players: { flexDirection: "row", alignItems: "flex-start", paddingTop: space.lg, paddingBottom: space.md, paddingHorizontal: space.sm, borderRadius: 24, borderWidth: 1, borderColor: play.line, backgroundColor: play.card, marginBottom: space.sm },
+  actionDock: { paddingHorizontal: layout.gutter, paddingTop: space.md, backgroundColor: bg.canvas, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: border.default },
+  roomActionStack: { minHeight: GAME_BUTTON_HEIGHT },
+  actionStack: { minHeight: GAME_BUTTON_HEIGHT * 2 + space.sm, gap: space.sm },
+  players: { flexDirection: "row", alignItems: "flex-start", paddingTop: space.lg, paddingBottom: space.md, paddingHorizontal: space.sm, borderRadius: 28, backgroundColor: bg.subtle, marginBottom: space.sm },
   participant: { flex: 1, minWidth: 0, alignItems: "center" },
   dogStage: { height: 108, width: "100%", alignItems: "center", justifyContent: "flex-end", paddingBottom: 9 },
-  ground: { position: "absolute", bottom: 4, width: "90%", maxWidth: 116, height: 20, borderRadius: radius.pill, backgroundColor: accent.soft },
-  friendGround: { backgroundColor: pastel.pistachio },
+  ground: { position: "absolute", bottom: 4, width: "90%", maxWidth: 116, height: 20, borderRadius: radius.pill, backgroundColor: accent.primary },
+  friendGround: { backgroundColor: border.soft },
   friendDrawing: { transform: [{ scaleX: -1 }] },
   emptySpot: { width: 80, height: 80, borderWidth: 1.5, borderStyle: "dashed", borderColor: border.strong, borderRadius: radius.pill, alignItems: "center", justifyContent: "center", backgroundColor: play.card },
   dogName: { ...type.cardTitle, fontWeight: "800", color: text.primary, textAlign: "center", marginTop: space.md, minHeight: type.cardTitle.lineHeight, width: "100%" },
   owner: { ...type.supporting, color: text.secondary, textAlign: "center", minHeight: type.supporting.lineHeight, width: "100%" },
   statusSpace: { minHeight: layout.iconButton, marginTop: space.sm, alignItems: "center", justifyContent: "flex-start", width: "100%" },
   statusCollapsed: { minHeight: 0, marginTop: 0 },
-  readyChip: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, borderWidth: 1, borderColor: border.default, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6, maxWidth: "100%" },
+  readyChip: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 5, backgroundColor: bg.surface, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 6, maxWidth: "100%" },
   readyChipAction: { minHeight: layout.iconButton, minWidth: layout.iconButton, alignItems: "center" },
-  readyChipOn: { backgroundColor: pastel.pistachio, borderColor: pastel.pistachio },
-  readyText: { ...type.caption, color: text.secondary, flexShrink: 1, textAlign: "center" },
+  readyChipOn: { backgroundColor: accent.deep },
+  readyText: { ...type.caption, fontWeight: "800", color: text.primary, flexShrink: 1, textAlign: "center" },
   versus: { width: 44, height: 108, alignItems: "center", justifyContent: "center" },
   versusText: { fontSize: 18, fontWeight: "900", letterSpacing: 0.5, color: border.strong },
-  locationControl: { flexDirection: "row", backgroundColor: play.track, borderRadius: radius.pill, padding: 3 },
+  locationControl: { flexDirection: "row", backgroundColor: bg.subtle, borderRadius: radius.pill, padding: 3 },
   location: { flex: 1, minHeight: 44, paddingHorizontal: space.sm, paddingVertical: space.sm, borderRadius: radius.pill, alignItems: "center", justifyContent: "center" },
   locationThumb: { position: "absolute", top: 3, bottom: 3, left: 3, borderRadius: radius.pill, backgroundColor: play.card, shadowColor: "#000000", shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 },
   locationText: { ...type.supporting, color: text.primary, fontWeight: "700", textAlign: "center" },

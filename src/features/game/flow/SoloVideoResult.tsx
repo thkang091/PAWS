@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import { border, pastel, radius, space, text } from "@/constants/design";
+import { bg, pastel, radius, space, text } from "@/constants/design";
 import type { SoloVideoVerification } from "@/features/dog-perception/videoReceipt";
 import { GameNote, ui } from "./GameFlowUI";
 import { SOLO_ROUND_SECONDS } from "./gameFlow";
@@ -57,5 +57,5 @@ const styles = StyleSheet.create({
   denominator: { fontSize: 22, lineHeight: 28, fontWeight: "500", letterSpacing: 0, color: text.secondary },
   center: { textAlign: "center" },
   evidence: { gap: space.md },
-  observation: { gap: space.sm, padding: space.md, borderWidth: 1, borderColor: border.soft, borderRadius: radius.card },
+  observation: { gap: space.sm, padding: space.md, borderRadius: radius.card, backgroundColor: bg.subtle },
 });

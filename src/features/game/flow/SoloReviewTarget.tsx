@@ -182,10 +182,10 @@ export default function SoloReviewTarget({ uri, cueVideoMs, originalPolygon, ori
 }
 
 const styles = StyleSheet.create({
-  section: { gap: space.md, padding: space.md, borderWidth: 1, borderColor: border.soft, borderRadius: radius.card },
+  section: { gap: space.md, padding: space.md, borderRadius: radius.card, backgroundColor: bg.subtle },
   loading: { gap: space.md, alignItems: "center", paddingVertical: space.md },
   frameLayout: { width: "100%", alignItems: "center" },
-  frame: { overflow: "hidden", borderRadius: radius.card, backgroundColor: "#17211B" },
+  frame: { overflow: "hidden", borderRadius: radius.card, backgroundColor: "#0E0E0D" },
   actions: { flexDirection: "row", flexWrap: "wrap", gap: space.xs },
   control: { minHeight: 44, minWidth: 36, paddingHorizontal: space.sm, alignItems: "center", justifyContent: "center", borderRadius: radius.card, backgroundColor: bg.subtle },
   selected: { backgroundColor: accent.primary },

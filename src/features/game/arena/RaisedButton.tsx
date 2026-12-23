@@ -52,7 +52,7 @@ export const RaisedButton = ({
       accessibilityLabel={accessibilityLabel ?? (sub ? `${label}. ${sub}` : label)}
       accessibilityState={{ disabled: Boolean(off), busy: Boolean(busy) }}
       disabled={off}
-      style={[{ height: height + LIP }, style]}
+      style={[{ height: height + LIP }, off && styles.off, style]}
       onPressIn={() => {
         sink.value = reduceMotion ? 1 : withTiming(1, { duration: 70 });
       }}
@@ -64,8 +64,8 @@ export const RaisedButton = ({
         onPress();
       }}
     >
-      <View style={[styles.lip, { top: LIP, height, backgroundColor: t.lip }, off && styles.off]} />
-      <Animated.View style={[styles.face, { height, backgroundColor: t.face }, off && styles.off, face]}>
+      <View style={[styles.lip, { top: LIP, height, backgroundColor: t.lip }]} />
+      <Animated.View style={[styles.face, { height, backgroundColor: t.face }, face]}>
         {busy ? (
           <ActivityIndicator color={t.ink} />
         ) : (

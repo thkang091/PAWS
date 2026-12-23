@@ -291,8 +291,8 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
       targetTrackingEnabled={trackingEnabled && id !== "trick-combo"} targetSeed={targetSeed} onTargetTrackingUpdate={receiveTarget}
       onRecordingStarted={() => round.recordingStarted()} />
       : <LinearGradient colors={["#56664D", "#414C43", "#252D29"]} style={StyleSheet.absoluteFill} />}
-    <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0.85)", "rgba(13,20,17,0)"]} style={[styles.topShade, { height: compact ? 255 : 300 }]} />
-    {phase !== "running" ? <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0)", "rgba(13,20,17,0.93)"]} style={styles.bottomShade} /> : null}
+    <LinearGradient pointerEvents="none" colors={["rgba(14,14,13,0.85)", "rgba(14,14,13,0)"]} style={[styles.topShade, { height: compact ? 255 : 300 }]} />
+    {phase !== "running" ? <LinearGradient pointerEvents="none" colors={["rgba(14,14,13,0)", "rgba(14,14,13,0.93)"]} style={styles.bottomShade} /> : null}
     {matSetup && (ready || fixture) ? <SoloMatSelector ref={matSelector} onLockableChange={setMatLockable} preview={!!fixture} viewport={viewport} frame={frameSize}
       enabled={phase === "setup" && (!!fixture || focused && foreground)} value={region} onChange={setRegion}
       onScan={scanMat} tracking={targetTracking}

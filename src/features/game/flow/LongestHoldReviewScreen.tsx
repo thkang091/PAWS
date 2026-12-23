@@ -242,7 +242,7 @@ export default function LongestHoldReviewScreen({ game, recording, routeParams }
     <GameButton label="Retake round" onPress={retake} />
     <TextAction label="Back to games" onPress={leave} />
   </> : <>
-    <GameButton label={busy ? phase === "saving" ? "Saving…" : "Checking posture…" : error?.kind === "save" ? "Try saving again" : error ? "Try again" : "Submit"}
+    <GameButton label={busy ? phase === "saving" ? "Saving…" : "Checking posture…" : error?.kind === "save" ? "Try saving again" : error ? "Try again" : "Send round"}
       disabled={!canSubmit} onPress={submit} />
     <TextAction label="Retake round" onPress={retake} />
   </>;
@@ -296,9 +296,9 @@ export default function LongestHoldReviewScreen({ game, recording, routeParams }
 
 const styles = StyleSheet.create({
   clip: { gap: space.sm },
-  videoFrame: { width: "100%", height: 260, borderRadius: radius.card, backgroundColor: "#17211B", overflow: "hidden" },
+  videoFrame: { width: "100%", height: 260, borderRadius: radius.card, backgroundColor: "#0E0E0D", overflow: "hidden" },
   video: { width: "100%", height: "100%" },
-  videoMessage: { ...StyleSheet.absoluteFill, gap: space.md, alignItems: "center", justifyContent: "center", padding: space.xxl, backgroundColor: "#17211B" },
+  videoMessage: { ...StyleSheet.absoluteFill, gap: space.md, alignItems: "center", justifyContent: "center", padding: space.xxl, backgroundColor: "#0E0E0D" },
   videoMessageText: { ...type.supporting, color: text.inverse, textAlign: "center" },
   clipMeta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.sm, flexWrap: "wrap" },
   checking: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.lg, borderRadius: radius.card, backgroundColor: pastel.butter },

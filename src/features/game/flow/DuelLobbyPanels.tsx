@@ -8,6 +8,7 @@ import { PressScale } from "@/components/ui/PressScale";
 import { accent, bg, border, layout, motion, radius, space, text, type } from "@/constants/design";
 import { GameButton, ui } from "./GameFlowUI";
 import { play } from "@/features/game/look";
+import { StepList } from "@/features/photoPose/components/PoseParts";
 import { sanitizeRoomCode } from "./duelRoomState";
 import { AVAILABLE_DUEL_GAMES, type DuelGameId } from "../duel/duelFlow";
 import type { DuelTurnGameId } from "../duel/duelTurn";
@@ -148,10 +149,7 @@ function GameRules({ game }: { game: DuelTurnGameId }) {
       <DuelGameArt game={game} size={120} />
     </View>
     <View style={styles.rulesGroup}>
-      {rules.steps.map((step, index) => <View key={step} style={styles.ruleRow}>
-        <View style={styles.stepBadge}><Text style={styles.stepNumber}>{index + 1}</Text></View>
-        <Text style={styles.ruleText}>{step}</Text>
-      </View>)}
+      <StepList steps={rules.steps} />
     </View>
     <View style={styles.winning}>
       <Text accessibilityRole="header" style={styles.rulesHeading}>How to win</Text>
@@ -270,7 +268,7 @@ const styles = StyleSheet.create({
   qrDetails: { alignItems: "center", marginTop: space.xs },
   scanFrame: { alignItems: "center", justifyContent: "center", backgroundColor: bg.canvas },
   gamePanel: { gap: space.lg },
-  gameRow: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.md, paddingVertical: space.md, borderWidth: 1, borderColor: play.line, borderRadius: 20, backgroundColor: play.card },
+  gameRow: { flexDirection: "row", alignItems: "center", gap: space.md, paddingHorizontal: space.md, paddingVertical: space.md, borderWidth: 1.5, borderColor: bg.subtle, borderRadius: radius.card, backgroundColor: bg.subtle },
   gameRowSelected: { backgroundColor: accent.soft, borderColor: accent.deep },
   gameArt: { width: ART_SIZE, height: ART_SIZE, borderRadius: radius.input },
   pickedBadge: { position: "absolute", top: -6, left: -6, width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: accent.deep },
@@ -282,10 +280,7 @@ const styles = StyleSheet.create({
   rulesGroup: { gap: space.md },
   rulesHeading: { fontSize: 16, lineHeight: 20, fontWeight: "800", color: text.primary },
   ruleRow: { flexDirection: "row", alignItems: "flex-start", gap: space.md },
-  stepBadge: { width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center", backgroundColor: play.track },
-  stepNumber: { ...type.caption, fontWeight: "800", color: text.primary },
-  ruleText: { ...type.body, flex: 1, color: text.primary },
-  winning: { gap: space.xs, padding: space.lg, borderRadius: radius.input, backgroundColor: play.ground, borderWidth: 1, borderColor: play.line },
+  winning: { gap: space.xs, padding: space.lg, borderRadius: radius.input, backgroundColor: accent.soft },
   winningText: { ...type.supporting, color: text.primary },
   bulletSlot: { width: 24, height: type.supporting.lineHeight, alignItems: "center", justifyContent: "center" },
   bullet: { width: 5, height: 5, borderRadius: 3, backgroundColor: text.tertiary },
@@ -296,7 +291,7 @@ const styles = StyleSheet.create({
   friendFlag: { position: "absolute", top: -12, right: 18, maxWidth: "60%", paddingHorizontal: 10, paddingVertical: 2, borderRadius: radius.pill, backgroundColor: play.friend },
   friendFlagText: { ...type.caption, fontWeight: "800", color: "#FFFFFF" },
   joinPanel: { gap: space.xl },
-  joinCard: { gap: space.lg, padding: space.xl, borderRadius: radius.card, borderWidth: 1, borderColor: border.soft, backgroundColor: bg.canvas },
+  joinCard: { gap: space.lg, padding: space.xl, borderRadius: radius.card, backgroundColor: bg.subtle },
   joinDivider: { flexDirection: "row", alignItems: "center", gap: space.lg },
   dividerLine: { flex: 1, height: 1, backgroundColor: border.soft },
   dividerText: { ...type.eyebrow, color: text.tertiary },
@@ -304,7 +299,7 @@ const styles = StyleSheet.create({
   scanBadge: { width: 60, height: 60, borderRadius: radius.input, backgroundColor: accent.soft, alignItems: "center", justifyContent: "center" },
   scanButton: { alignSelf: "stretch" },
   codeInput: { ...type.pageTitle, color: text.primary, letterSpacing: 4, textAlign: "center", minHeight: 64,
-    paddingHorizontal: space.md, paddingVertical: space.md, borderRadius: radius.input, borderWidth: 1, borderColor: border.default, backgroundColor: bg.subtle },
+    paddingHorizontal: space.md, paddingVertical: space.md, borderRadius: radius.input, borderWidth: 1, borderColor: border.default, backgroundColor: bg.surface },
   codeInputError: { borderColor: "#A14937" },
   error: { ...type.supporting, color: "#A14937" },
 });

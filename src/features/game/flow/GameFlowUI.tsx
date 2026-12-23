@@ -8,7 +8,7 @@ import { useReducedMotion } from "react-native-reanimated";
 import { PressScale } from "@/components/ui/PressScale";
 import { accent, bg, border, icon as iconSize, layout, pastel, radius, space, text, type } from "@/constants/design";
 import type { PlayGame, PlayGameId } from "./gameFlow";
-import { play, playType } from "@/features/game/look";
+import { RaisedButton } from "@/features/game/arena/RaisedButton";
 
 const ART = {
   "longest-sit": require("../../../../assets/images/game/longest-sit.png"),
@@ -17,10 +17,12 @@ const ART = {
   "red-light-green-light": require("../../../../assets/images/game/paws-says.png"),
   "paws-says": require("../../../../assets/images/game/paws-says.png"),
 };
+/** RaisedButton's face and its lip together, for screens that size themselves around a button. */
+export const GAME_BUTTON_HEIGHT = 65;
 const GAME_STAGES = ["Camera setup", "Play round", "Video review", "Result"];
 
-export function GameScreen({ label, children, footer, onBack, backLabel = "Back", centered = false, dark = false, progress, scrollable = true, headerAction, liveRooms = false, localHold = false, localSolo = false, aboutContent }: {
-  label?: string; children: ReactNode; footer?: ReactNode; onBack?: () => void;
+export function GameScreen({ label, glyph, children, footer, onBack, backLabel = "Back", centered = false, dark = false, progress, scrollable = true, headerAction, liveRooms = false, localHold = false, localSolo = false, aboutContent }: {
+  label?: string; glyph?: ReactNode; children: ReactNode; footer?: ReactNode; onBack?: () => void;
   backLabel?: string; centered?: boolean; dark?: boolean;
   progress?: { current: number; total: number };
   scrollable?: boolean;
@@ -40,7 +42,10 @@ export function GameScreen({ label, children, footer, onBack, backLabel = "Back"
         style={[ui.iconButton, dark && ui.darkOutline]}>
         {backLabel === "Close" ? <XIcon size={24} color={dark ? "white" : text.primary} /> : <CaretLeftIcon size={iconSize.nav} weight="bold" color={dark ? "white" : text.primary} />}
       </PressScale>
-      {label ? <Text style={[ui.headerLabel, dark && ui.onDark]} numberOfLines={1}>{label}</Text> : <View style={ui.flex} />}
+      {label ? <View style={ui.headerTitle}>
+        {glyph ?? <PawPrintIcon size={iconSize.standard} color={accent.band} weight="fill" />}
+        <Text style={[ui.headerLabel, dark && ui.onDark]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{label}</Text>
+      </View> : <View style={ui.flex} />}
       {headerAction}
       <PressScale accessibilityRole="button" accessibilityLabel={aboutContent ? "About this test" : (localSolo || localHold) ? "About play records" : "About this game"} onPress={() => setAbout(true)} style={ui.previewButton}>
         <InfoIcon size={21} color={dark ? "white" : text.secondary} />
@@ -54,12 +59,12 @@ export function GameScreen({ label, children, footer, onBack, backLabel = "Back"
       contentContainerStyle={[ui.content, centered && ui.centered, !footer && { paddingBottom: insets.bottom + space.section }]}>
       <View style={ui.stack}>{children}</View>
     </ScrollView> : <View style={{ flex: 1, minHeight: 0 }}>{children}</View>}
-    {footer ? <View style={[ui.footer, dark && ui.darkFooter, { paddingBottom: insets.bottom + space.lg }]}>{footer}</View> : null}
+    {footer ? <View style={[ui.footer, dark && ui.darkFooter, { paddingBottom: insets.bottom + space.md }]}>{footer}</View> : null}
     <Modal visible={about} transparent animationType={reduceMotion ? "none" : "fade"} onRequestClose={() => setAbout(false)}>
       <View style={ui.scrim}><View style={ui.dialog} accessibilityViewIsModal>
         <InfoIcon size={24} color={text.primary} />
         <Text accessibilityRole="header" style={ui.sectionTitle}>{aboutContent?.title ?? ((localSolo || localHold) ? "Play records" : liveRooms ? "How a room works" : "About this game")}</Text>
-        <Text style={ui.body}>{aboutContent?.description ?? ((localSolo || localHold) ? "Submit a 20-second video for AI review. Internet required. Videos and results stay in Play records on this device." : liveRooms
+        <Text style={ui.body}>{aboutContent?.description ?? ((localSolo || localHold) ? "Send a 20-second video for AI review. Internet required. Videos and results stay in Play records on this device." : liveRooms
           ? "Share the room code so a friend can join. When you’re both ready, the host starts the game. No coins are spent."
           : "Results here are just for fun. They aren’t saved, and no coins are spent.")}</Text>
         <GameButton label="Got it" onPress={() => setAbout(false)} />
@@ -71,10 +76,7 @@ export function GameScreen({ label, children, footer, onBack, backLabel = "Back"
 export function GameButton({ label, onPress, secondary = false, disabled = false, icon, style }: {
   label: string; onPress: () => void; secondary?: boolean; disabled?: boolean; icon?: ReactNode; style?: StyleProp<ViewStyle>;
 }) {
-  return <PressScale accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled}
-    onPress={onPress} style={[ui.button, secondary && ui.secondaryButton, disabled && ui.disabled, style]}>
-    <Text style={ui.buttonText}>{label}</Text>{icon}
-  </PressScale>;
+  return <RaisedButton label={label} icon={icon} tone={secondary ? "white" : "yellow"} disabled={disabled} onPress={onPress} style={style} />;
 }
 
 export function TextAction({ label, onPress }: { label: string; onPress: () => void }) {
@@ -163,12 +165,13 @@ export function MissingGame() {
 }
 
 export const ui = StyleSheet.create({
-  screen: { flex: 1, width: "100%", maxWidth: 520, alignSelf: "center", backgroundColor: play.ground },
-  darkScreen: { backgroundColor: "#191F1B" },
+  screen: { flex: 1, width: "100%", maxWidth: 520, alignSelf: "center", backgroundColor: bg.canvas },
+  darkScreen: { backgroundColor: "#0E0E0D" },
   header: { flexDirection: "row", alignItems: "center", gap: space.sm, paddingHorizontal: layout.gutter, paddingBottom: space.sm },
-  iconButton: { width: layout.iconButton, height: layout.iconButton, borderRadius: radius.pill, borderWidth: 1, borderColor: play.line, backgroundColor: play.card, alignItems: "center", justifyContent: "center" },
-  darkOutline: { borderColor: "#41473F", backgroundColor: "transparent" },
-  headerLabel: { fontSize: 17, lineHeight: 22, fontWeight: "700", color: text.primary, flex: 1, textAlign: "center" },
+  iconButton: { width: layout.iconButton, height: layout.iconButton, borderRadius: radius.pill, borderWidth: 1, borderColor: border.soft, backgroundColor: bg.surface, alignItems: "center", justifyContent: "center" },
+  darkOutline: { borderColor: "rgba(255,255,255,0.25)", backgroundColor: "transparent" },
+  headerTitle: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm },
+  headerLabel: { ...type.sectionTitle, color: text.primary, flexShrink: 1 },
   previewButton: { width: layout.iconButton, height: layout.iconButton, alignItems: "center", justifyContent: "center" },
   previewText: { ...type.caption, color: text.secondary },
   progress: { flexDirection: "row", gap: space.sm, paddingHorizontal: layout.gutter, paddingBottom: space.sm },
@@ -177,26 +180,22 @@ export const ui = StyleSheet.create({
   content: { flexGrow: 1, paddingHorizontal: layout.gutter, paddingTop: space.lg, paddingBottom: space.xxl },
   centered: { justifyContent: "center" },
   stack: { gap: space.xl },
-  heading: { gap: 8 },
-  title: playType.title,
-  sectionTitle: playType.section,
+  heading: { gap: space.xs },
+  title: { ...type.pageTitle, fontWeight: "800", color: text.primary },
+  sectionTitle: { ...type.sectionTitle, fontWeight: "800", color: text.primary },
   body: { ...type.body, color: text.secondary },
   caption: { ...type.supporting, color: text.secondary },
   small: { ...type.caption, color: text.secondary },
   eyebrow: { ...type.caption, color: text.secondary },
-  footer: { gap: space.sm, paddingHorizontal: layout.gutter, paddingTop: space.md, backgroundColor: play.ground, borderTopWidth: 1, borderTopColor: play.line },
-  darkFooter: { backgroundColor: "#191F1B", borderTopColor: "#30372F" },
-  button: { minHeight: layout.controlHeight, paddingHorizontal: space.lg, paddingVertical: space.md, borderRadius: radius.pill, backgroundColor: accent.deep, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm },
-  secondaryButton: { backgroundColor: play.card, borderWidth: 1, borderColor: play.line },
-  buttonText: { ...type.cardTitle, fontSize: 17, fontWeight: "800", color: text.primary, textAlign: "center", flexShrink: 1 },
-  disabled: { opacity: 0.4 },
+  footer: { gap: space.sm, paddingHorizontal: layout.gutter, paddingTop: space.md, backgroundColor: bg.canvas, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: border.default },
+  darkFooter: { backgroundColor: "#0E0E0D", borderTopColor: "rgba(255,255,255,0.16)" },
   textAction: { minHeight: 44, alignItems: "center", justifyContent: "center", paddingHorizontal: 12 },
   textActionText: { ...type.supporting, fontWeight: "600", color: text.secondary },
-  note: { flexDirection: "row", gap: space.sm, alignItems: "flex-start", padding: space.md, borderRadius: radius.input, backgroundColor: play.track },
+  note: { flexDirection: "row", gap: space.sm, alignItems: "flex-start", padding: space.md, borderRadius: radius.input, backgroundColor: bg.subtle },
   noteText: { ...type.caption, color: text.secondary, flexShrink: 1 },
   flex: { flex: 1, gap: 4 },
-  rowTitle: { ...type.body, color: text.primary, fontWeight: "500" },
-  cardName: { ...type.cardTitle, color: text.primary, fontWeight: "600" },
+  rowTitle: { ...type.cardTitle, color: text.primary, fontWeight: "800" },
+  cardName: { ...type.cardTitle, color: text.primary, fontWeight: "800" },
   gameCard: { borderRadius: 26, padding: space.lg, gap: space.sm },
   cardTop: { flexDirection: "row", alignItems: "center", gap: space.sm },
   gameName: { ...type.sectionTitle, color: text.primary },
@@ -207,9 +206,9 @@ export const ui = StyleSheet.create({
   cardAction: { flexDirection: "row", alignItems: "center", gap: space.xs, minHeight: 32, paddingHorizontal: space.md, borderRadius: radius.pill, backgroundColor: "rgba(255,255,255,0.82)" },
   cardActionText: { ...type.caption, fontWeight: "600", color: text.primary },
   arrowDisc: { width: 34, height: 34, borderRadius: 17, backgroundColor: accent.primary, alignItems: "center", justifyContent: "center" },
-  panel: { backgroundColor: play.card, borderWidth: 1, borderColor: play.line, borderRadius: radius.card, padding: space.lg, gap: space.md },
-  choiceRow: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, minHeight: 56, borderRadius: radius.card, backgroundColor: play.card, borderWidth: 1.5, borderColor: play.line },
-  choiceSelected: { backgroundColor: accent.soft, borderColor: accent.primary },
+  panel: { backgroundColor: bg.subtle, borderRadius: radius.card, padding: space.lg, gap: space.md },
+  choiceRow: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, minHeight: 56, borderRadius: radius.card, backgroundColor: bg.subtle, borderWidth: 1.5, borderColor: bg.subtle },
+  choiceSelected: { backgroundColor: accent.soft, borderColor: accent.deep },
   radioChoice: { minHeight: 72 },
   checkbox: { width: 22, height: 22, borderRadius: 8, borderWidth: 1, borderColor: border.default, backgroundColor: bg.canvas, alignItems: "center", justifyContent: "center" },
   radio: { borderRadius: 11 },
@@ -220,7 +219,7 @@ export const ui = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 10 },
   onDark: { color: "#F7F6EE" },
   cameraStage: { height: 296, backgroundColor: pastel.pistachio, borderRadius: 26, overflow: "hidden", position: "relative", justifyContent: "center", alignItems: "center" },
-  cameraDark: { backgroundColor: "#283128" },
+  cameraDark: { backgroundColor: "#1C1B1A" },
   cameraCompact: { height: 206 },
   cameraGrid: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, flexDirection: "row", justifyContent: "space-evenly" },
   gridVertical: { width: 1, backgroundColor: "rgba(255,255,255,0.045)" },

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, PanResponder, StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, Polygon } from "react-native-svg";
 import { PressScale } from "@/components/ui/PressScale";
+import { RaisedButton } from "@/features/game/arena/RaisedButton";
 import { accent, radius, scene, space, text } from "@/constants/design";
 import { imageToTargetViewport, isValidTargetQuad, manualTargetAt, moveTargetCorner,
   targetViewportToImage, validTargetScanResult, validTargetSize,
@@ -248,7 +249,7 @@ export default function SoloTargetSelector({ viewport, frame, mirrored = false, 
         ? "Tap the target, adjust its corners, then lock it."
         : "Hold the phone still. The scan suggests edges for you to review.")}</Text>
       {!busy ? <View style={styles.buttons}>
-        {draft && !value ? <PressScale accessibilityRole="button" accessibilityLabel="Lock target boundary" disabled={!canLock} onPress={() => {
+        {draft && !value ? <RaisedButton label="Lock target" height={44} accessibilityLabel="Lock target boundary" disabled={!canLock} onPress={() => {
           const latest = current.current.draft;
           if (!canLock || !latest) return;
           // This existing action explicitly confirms all four corners against
@@ -260,7 +261,7 @@ export default function SoloTargetSelector({ viewport, frame, mirrored = false, 
           callbacks.current.onChange({ corners: latest.corners, frameWidth: latest.frame.width, frameHeight: latest.frame.height,
             coordinateSpace: "video-top-left", method: latest.method, confirmed: true });
           setSelectedCorner(null); setNotice(null);
-        }} style={[styles.primary, !canLock && styles.disabled]}><Text style={styles.primaryText}>Lock target</Text></PressScale> : null}
+        }} /> : null}
         {draft ? <PressScale accessibilityRole="button" onPress={() => reset(manual)} style={styles.secondary}><Text style={styles.secondaryText}>Choose again</Text></PressScale> : null}
         {!draft && scanAvailable && !manual ? <PressScale accessibilityRole="button" onPress={() => reset(true)} style={styles.secondary}><Text style={styles.secondaryText}>Set manually</Text></PressScale> : null}
         {!draft && scanAvailable && manual ? <PressScale accessibilityRole="button" onPress={() => reset(false)} style={styles.secondary}><Text style={styles.secondaryText}>Use scan</Text></PressScale> : null}
@@ -277,9 +278,6 @@ const styles = StyleSheet.create({
   hint: { color: text.inverse, textAlign: "center", fontSize: 13, lineHeight: 18 },
   small: { color: "#E7E6DE", textAlign: "center", fontSize: 11, lineHeight: 15 },
   buttons: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: space.sm, flexWrap: "wrap" },
-  primary: { minHeight: 44, paddingHorizontal: space.lg, alignItems: "center", justifyContent: "center", borderRadius: radius.pill, backgroundColor: accent.deep },
-  primaryText: { color: text.primary, fontWeight: "600", fontSize: 14 },
-  secondary: { minHeight: 44, paddingHorizontal: space.md, justifyContent: "center", borderRadius: radius.pill, backgroundColor: scene.sageDeep },
+  secondary: { minHeight: 44, paddingHorizontal: space.md, justifyContent: "center", borderRadius: radius.pill, backgroundColor: "rgba(255,255,255,0.16)" },
   secondaryText: { color: text.inverse, fontSize: 13, fontWeight: "600" },
-  disabled: { opacity: 0.45 },
 });

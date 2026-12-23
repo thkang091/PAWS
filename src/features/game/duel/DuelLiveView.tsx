@@ -85,9 +85,9 @@ export function DuelLiveView(p: Props) {
   </View> : null;
   return <View style={styles.root} testID="duel-live-screen">
     {p.camera}
-    <LinearGradient pointerEvents="none" colors={["rgba(10,19,14,0.94)", "rgba(10,19,14,0.70)", "rgba(10,19,14,0)"]} locations={[0, 0.68, 1]} style={styles.topShade} />
+    <LinearGradient pointerEvents="none" colors={["rgba(14,14,13,0.94)", "rgba(14,14,13,0.70)", "rgba(14,14,13,0)"]} locations={[0, 0.68, 1]} style={styles.topShade} />
     {s?.phase === "playing" && mine && !p.error && !s.progress.message ? null
-      : <LinearGradient pointerEvents="none" colors={["rgba(10,19,14,0)", "rgba(10,19,14,0.82)", "rgba(10,19,14,0.96)"]} locations={[0, 0.45, 1]} style={styles.bottomShade} />}
+      : <LinearGradient pointerEvents="none" colors={["rgba(14,14,13,0)", "rgba(14,14,13,0.82)", "rgba(14,14,13,0.96)"]} locations={[0, 0.45, 1]} style={styles.bottomShade} />}
     <View pointerEvents="box-none" style={[styles.chrome, { paddingTop: p.insetTop + 8, paddingBottom: Math.max(16, p.insetBottom) }]}>
       <View style={styles.header}>
         <PressScale accessibilityRole="button" accessibilityLabel="Leave game" onPress={p.onLeave} style={styles.icon}><XIcon size={22} color={white} /></PressScale>
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
   headerSpacer: { width: layout.iconButton, height: layout.iconButton },
   gameTitle: { ...turnStyles.gameTitle },
   players: { flexDirection: "row", justifyContent: "center", gap: space.sm }, livePlayers: { flex: 1, minWidth: 0 },
-  player: { flexShrink: 1, minWidth: 0, minHeight: layout.iconButton, flexDirection: "row", alignItems: "center", gap: space.sm, paddingHorizontal: space.lg, borderRadius: layout.iconButton / 2, backgroundColor: "rgba(16,28,21,0.66)" },
+  player: { flexShrink: 1, minWidth: 0, minHeight: layout.iconButton, flexDirection: "row", alignItems: "center", gap: space.sm, paddingHorizontal: space.lg, borderRadius: layout.iconButton / 2, backgroundColor: "rgba(0,0,0,0.66)" },
   activePlayer: { backgroundColor: accent.deep }, activeText: { color: ink.primary },
   name: { ...type.supporting, flexShrink: 1, color: muted, fontWeight: "600" }, score: { ...type.supporting, color: muted, fontWeight: "700", fontVariant: ["tabular-nums"] },
   round: { ...type.supporting, minWidth: 28, color: white, fontWeight: "600", textAlign: "center", fontVariant: ["tabular-nums"] },
@@ -169,13 +169,13 @@ const styles = StyleSheet.create({
   controls: { gap: space.sm, width: "100%", maxWidth: 440, alignSelf: "center" },
   status: { ...type.supporting, color: muted, textAlign: "center" },
   progress: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: space.sm },
-  step: { minHeight: 40, flexDirection: "row", alignItems: "center", gap: space.xs, paddingHorizontal: space.lg, borderRadius: 20, backgroundColor: "rgba(16,28,21,0.66)" },
+  step: { minHeight: 40, flexDirection: "row", alignItems: "center", gap: space.xs, paddingHorizontal: space.lg, borderRadius: 20, backgroundColor: "rgba(0,0,0,0.66)" },
   currentStep: { backgroundColor: white }, stepLabel: { ...type.body, color: white, fontWeight: "600" }, doneText: { color: "#C5E8AA" },
   countdown: { ...turnStyles.countdown }, finalScore: { color: white, fontSize: 56, lineHeight: 64, fontVariant: ["tabular-nums"] },
   error: { ...turnStyles.error },
   quiet: { minHeight: layout.iconButton, alignItems: "center", justifyContent: "center" }, quietText: { ...type.supporting, color: muted },
   stances: { flexDirection: "row", justifyContent: "center", gap: space.lg }, stance: { minWidth: 64, minHeight: layout.iconButton, alignItems: "center", justifyContent: "center" }, selected: { color: accent.deep },
-  record: { flexDirection: "row", gap: space.md, maxWidth: 320, borderRadius: radius.input, padding: space.md, backgroundColor: "rgba(16,28,21,0.8)" },
+  record: { flexDirection: "row", gap: space.md, maxWidth: 320, borderRadius: radius.input, padding: space.md, backgroundColor: "rgba(0,0,0,0.8)" },
   timingPair: { gap: space.xs, paddingBottom: space.sm }, timingRow: { flexDirection: "row", gap: space.sm, alignItems: "center" },
   timingName: { ...type.caption, flex: 1, color: muted },
   photo: { width: 64, height: 64, borderRadius: space.sm }, recordText: { flex: 1, justifyContent: "center", gap: space.xs }, recordName: { ...type.cardTitle, color: white }, recordMeta: { ...type.caption, color: muted },

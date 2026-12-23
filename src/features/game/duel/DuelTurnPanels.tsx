@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type MutableRefObject } from "react";
 import { Text, TextInput, View } from "react-native";
-import { ArrowRightIcon } from "phosphor-react-native";
 import { PressScale } from "@/components/ui/PressScale";
+import { RaisedButton } from "@/features/game/arena/RaisedButton";
 import { text } from "@/constants/design";
 import { GameButton, ui } from "../flow/GameFlowUI";
 import { type DuelTurnAction, type DuelTurnResult, type DuelTurnSnapshot } from "./duelTurn";
@@ -12,13 +12,13 @@ import { turnStyles as s } from "./duelTurnStyles";
 export type DuelTurnCommand = (action: DuelTurnAction, payload?: Record<string, unknown>, turnId?: string) => Promise<boolean>;
 export type PendingDuelDevResult = { turnId: string; userId: string; result: DuelTurnResult; measuredMs?: number; payload: Record<string, unknown> };
 
-export function TurnButton({ label, onPress, disabled = false, secondary = false, arrow = false }: {
-  label: string; onPress: () => void; disabled?: boolean; secondary?: boolean; arrow?: boolean;
+export function TurnButton({ label, onPress, disabled = false, secondary = false }: {
+  label: string; onPress: () => void; disabled?: boolean; secondary?: boolean;
 }) {
+  if (!secondary) return <RaisedButton label={label} disabled={disabled} onPress={onPress} />;
   return <PressScale accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled}
-    onPress={onPress} style={[secondary ? s.secondary : s.primary, disabled && s.disabled]}>
-    <Text style={secondary ? s.secondaryText : s.primaryText}>{label}</Text>
-    {arrow && !secondary ? <ArrowRightIcon size={20} color={text.primary} /> : null}
+    onPress={onPress} style={[s.secondary, disabled && s.disabled]}>
+    <Text style={s.secondaryText}>{label}</Text>
   </PressScale>;
 }
 

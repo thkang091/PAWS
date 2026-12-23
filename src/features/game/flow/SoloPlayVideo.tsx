@@ -101,9 +101,9 @@ export function SoloPlayVideo({ uri, startMs = 0, busy = false, sourceLabel = "O
 
 const styles = StyleSheet.create({
   clip: { gap: space.sm },
-  frame: { width: "100%", height: 280, borderRadius: radius.card, backgroundColor: "#17211B", overflow: "hidden" },
+  frame: { width: "100%", height: 280, borderRadius: radius.card, backgroundColor: "#0E0E0D", overflow: "hidden" },
   video: { width: "100%", height: "100%" },
-  message: { ...StyleSheet.absoluteFill, gap: space.md, alignItems: "center", justifyContent: "center", padding: space.xl, backgroundColor: "#17211B" },
+  message: { ...StyleSheet.absoluteFill, gap: space.md, alignItems: "center", justifyContent: "center", padding: space.xl, backgroundColor: "#0E0E0D" },
   messageText: { ...type.supporting, color: text.inverse, textAlign: "center" },
   meta: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: space.sm, flexWrap: "wrap" },
 });

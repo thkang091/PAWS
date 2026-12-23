@@ -126,8 +126,8 @@ export default function LongestHoldCameraScreen({ game, initialStance, preview }
       trackingEnabled={showingGuide} trackingResetToken={framing.trackingResetToken} onTrackingUpdate={framing.receive}
       onRecordingStarted={() => round.recordingStarted()} />
       : <LinearGradient colors={["#56664D", "#414C43", "#252D29"]} style={StyleSheet.absoluteFill} />}
-    <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0.85)", "rgba(13,20,17,0)"]} style={[styles.topShade, { height: compact ? 255 : 300 }]} />
-    {phase !== "running" ? <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0)", "rgba(13,20,17,0.93)"]} style={styles.bottomShade} /> : null}
+    <LinearGradient pointerEvents="none" colors={["rgba(14,14,13,0.85)", "rgba(14,14,13,0)"]} style={[styles.topShade, { height: compact ? 255 : 300 }]} />
+    {phase !== "running" ? <LinearGradient pointerEvents="none" colors={["rgba(14,14,13,0)", "rgba(14,14,13,0.93)"]} style={styles.bottomShade} /> : null}
     {phase === "setup" && (ready || fixture) ? <SoloFramingReticle snapshot={shownFraming} width={viewport.width} height={viewport.height} /> : null}
     {phase === "interrupted" ? <View pointerEvents="none" style={styles.canceledShade} /> : null}
     <View style={[styles.chrome, { paddingTop: insets.top + 12, paddingBottom: Math.max(insets.bottom, 16) }]} pointerEvents="box-none">

@@ -4,9 +4,10 @@ import Animated, { FadeIn, FadeInDown, useReducedMotion } from "react-native-rea
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { CaretRightIcon, FilmStripIcon, PackageIcon, SealCheckIcon, TimerIcon } from "phosphor-react-native";
 import { PressScale } from "@/components/ui/PressScale";
-import { motion, pastel, radius, space, text, type } from "@/constants/design";
+import { bg, border, icon as iconSize, motion, pastel, radius, space, text, type } from "@/constants/design";
 import { SOLO_GAMES, gameForMode, modeLabel, parsePlayLocation, parsePlayMode, type PlayGame } from "./gameFlow";
-import { play, playType } from "@/features/game/look";
+import { play } from "@/features/game/look";
+import { StepList } from "@/features/photoPose/components/PoseParts";
 import { useSoloProgress } from "./useSoloProgress";
 import type { SoloGameProgress } from "./soloProgress";
 import type { SoloPlayGameId } from "./soloPlayRecords";
@@ -79,11 +80,11 @@ export function GameDetailsScreen() {
   const mine = solo ? progress.byGame[game.id as SoloPlayGameId] : undefined;
   return <GameScreen localHold={game.id === "longest-sit"} localSolo={solo && game.id !== "longest-sit"} label={modeLabel(mode)} footer={<GameButton label="Set up camera" onPress={() => router.push({ pathname: "/game/prepare", params: routeParams })} />}>
     <View style={[styles.art, { backgroundColor: gameTint(game.id) }]}>
-      <View style={styles.artBadge}><GameGlyph id={game.id} size={16} /><Text style={ui.small}>{game.duration}</Text></View>
+      <View style={styles.artBadge}><GameGlyph id={game.id} size={14} /><Text style={styles.artBadgeText}>{game.duration}</Text></View>
       <GameArt id={game.id} width={224} height={160} />
     </View>
     <View style={styles.titleBlock}>
-      <GameHeading eyebrow={game.subtitle} title={game.title} description={game.description} />
+      <GameHeading title={game.title} description={game.description} />
       <View style={styles.chips}>
         <Chip icon={<GameGlyph id={game.id} size={13} />} label={game.measure} />
         <Chip icon={<PackageIcon size={13} color={text.primary} />} label={game.equipment} />
@@ -100,15 +101,13 @@ export function GameDetailsScreen() {
     </View> : null}
 
     <View style={styles.rules}><Text style={ui.sectionTitle}>How to play</Text>
-      {game.steps.map((step, index) => <View key={step} style={styles.step}>
-        <View style={styles.numberDisc}><Text style={styles.number}>{index + 1}</Text></View><Text style={[ui.body, styles.stepCopy]}>{step}</Text>
-      </View>)}
+      <StepList steps={game.steps} />
     </View>
 
     {solo ? <View style={styles.scoringNote}>
-      <SealCheckIcon size={18} color={text.primary} weight="fill" />
+      <SealCheckIcon size={iconSize.standard} color={text.primary} weight="fill" />
       <View style={ui.flex}><Text style={ui.rowTitle}>How it’s scored</Text>
-        <Text style={ui.small}>Record all 20 seconds. AI checks the video and gives up to 100 points. Stopping early discards the round.</Text></View>
+        <Text style={ui.caption}>AI checks the full 20 seconds, up to 100 points. Stopping early discards the round.</Text></View>
     </View> : null}
     {solo && mine?.plays ? <TextAction label="See this game’s records" onPress={() => router.push({ pathname: "/game/history", params: { gameId: game.id } })} /> : null}
   </GameScreen>;
@@ -142,7 +141,7 @@ export function GamePreparationScreen() {
 
 const styles = StyleSheet.create({
   section: { gap: space.md },
-  sectionTitle: playType.section,
+  sectionTitle: { ...type.sectionTitle, fontWeight: "800", color: text.primary },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   tileSlot: { flexBasis: "46%", flexGrow: 1 },
   tile: { flex: 1, minHeight: 206, borderRadius: 22, padding: space.md, gap: space.sm },
@@ -154,24 +153,21 @@ const styles = StyleSheet.create({
   tileCopy: { marginTop: "auto", gap: 2 },
   tileName: { fontSize: 15.5, lineHeight: 19, fontWeight: "800", letterSpacing: -0.2, color: text.primary },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 6, flexShrink: 1 },
-  chip: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 10, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: play.card, borderWidth: 1, borderColor: play.line, maxWidth: "100%" },
-  chipText: { ...type.caption, color: text.primary, fontWeight: "600", flexShrink: 1 },
-  linkRow: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, borderRadius: 20, borderWidth: 1, borderColor: play.line, backgroundColor: play.card },
+  chip: { flexDirection: "row", alignItems: "center", gap: 6, minHeight: 30, paddingHorizontal: 11, paddingVertical: 5, borderRadius: radius.pill, backgroundColor: bg.subtle, maxWidth: "100%" },
+  chipText: { fontSize: 13, lineHeight: 17, color: text.primary, fontWeight: "700", flexShrink: 1 },
+  linkRow: { flexDirection: "row", alignItems: "center", gap: space.md, padding: space.md, borderRadius: radius.card, backgroundColor: bg.subtle },
   linkIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: play.modeTint.solo, alignItems: "center", justifyContent: "center" },
   titleBlock: { gap: space.md },
-  bestCard: { flexDirection: "row", alignItems: "center", paddingVertical: space.lg, paddingHorizontal: space.md, borderRadius: 20, borderWidth: 1, borderColor: play.line, backgroundColor: play.card },
+  bestCard: { flexDirection: "row", alignItems: "center", paddingVertical: space.lg, paddingHorizontal: space.md, borderRadius: radius.card, backgroundColor: bg.subtle },
   bestItem: { flex: 1, minWidth: 0, alignItems: "center", gap: 2 },
   bestValue: { fontSize: 22, lineHeight: 27, fontWeight: "800", letterSpacing: -0.4, color: text.primary },
-  bestDivider: { width: 1, height: 32, backgroundColor: play.line },
-  scoringNote: { flexDirection: "row", alignItems: "flex-start", gap: space.md, padding: space.lg, borderRadius: 20, borderWidth: 1, borderColor: play.line, backgroundColor: play.card },
+  bestDivider: { width: 1, height: 32, backgroundColor: border.default },
+  scoringNote: { flexDirection: "row", alignItems: "flex-start", gap: space.md, padding: space.lg, borderRadius: radius.card, backgroundColor: bg.subtle },
   developmentTest: { gap: space.sm, padding: space.lg, borderRadius: radius.card, backgroundColor: pastel.sky },
-  art: { alignItems: "center", paddingTop: 24, paddingBottom: 4, borderRadius: 26, overflow: "hidden" },
-  artBadge: { position: "absolute", top: 12, left: 12, flexDirection: "row", gap: 6, alignItems: "center", backgroundColor: "rgba(255,255,255,0.82)", paddingHorizontal: 10, paddingVertical: 6, borderRadius: radius.pill },
+  art: { alignItems: "center", paddingTop: 24, paddingBottom: 4, borderRadius: 28, overflow: "hidden" },
+  artBadge: { position: "absolute", top: 12, left: 12, flexDirection: "row", gap: 6, alignItems: "center", backgroundColor: "rgba(255,255,255,0.92)", minHeight: 26, paddingHorizontal: 10, borderRadius: radius.pill },
+  artBadgeText: { fontSize: 12, lineHeight: 16, fontWeight: "800", letterSpacing: 0.2, color: text.primary },
   rules: { gap: space.md },
-  step: { flexDirection: "row", alignItems: "flex-start", gap: space.md },
-  numberDisc: { width: 28, height: 28, borderRadius: radius.pill, backgroundColor: play.track, alignItems: "center", justifyContent: "center" },
-  number: { ...type.caption, color: text.primary, fontWeight: "800" },
-  stepCopy: { flex: 1, paddingTop: 3 },
   targetBlock: { gap: space.sm },
   targets: { flexDirection: "row", gap: space.sm },
   checks: { gap: space.sm },

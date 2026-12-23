@@ -3,7 +3,7 @@ import { accent, text, type } from "@/constants/design";
 const INK = "#FFFFFF";
 
 export const soloCameraStyles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#26342D", overflow: "hidden" },
+  screen: { flex: 1, backgroundColor: "#0E0E0D", overflow: "hidden" },
   topShade: { position: "absolute", top: 0, left: 0, right: 0 },
   bottomShade: { position: "absolute", bottom: 0, left: 0, right: 0, height: "38%" },
   chrome: { flex: 1, paddingHorizontal: 24 },
@@ -25,7 +25,7 @@ export const soloCameraStyles = StyleSheet.create({
   framingMetricDotAdjust: { backgroundColor: "#FFD367" },
   controls: { gap: 16, width: "100%", maxWidth: 440, alignSelf: "center" },
   controlsCompact: { gap: 12 },
-  secondaryButton: { minHeight: 56, borderRadius: 28, borderWidth: 1, borderColor: "rgba(255,255,255,0.4)", backgroundColor: "rgba(16,28,21,0.35)", justifyContent: "center", alignItems: "center" },
+  secondaryButton: { minHeight: 56, borderRadius: 28, borderWidth: 1, borderColor: "rgba(255,255,255,0.4)", backgroundColor: "rgba(0,0,0,0.35)", justifyContent: "center", alignItems: "center" },
   secondaryText: { ...type.body, color: INK, fontWeight: "500" },
   quietButton: { minHeight: 44, alignSelf: "center", paddingHorizontal: 16, marginVertical: -8, alignItems: "center", justifyContent: "center" },
   quietText: { fontSize: 14, lineHeight: 20, fontWeight: "500", color: "#EDF2E7" },
@@ -46,6 +46,6 @@ export const soloCameraStyles = StyleSheet.create({
   selectedText: { color: text.primary },
   centerOverlay: { ...StyleSheet.absoluteFill, justifyContent: "center", alignItems: "center", paddingHorizontal: 32, gap: 12 },
   countdown: { fontSize: 120, lineHeight: 132, letterSpacing: -4, fontWeight: "600", color: accent.primary, textAlign: "center", fontVariant: ["tabular-nums"] },
-  canceledShade: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(13,20,17,0.62)" },
+  canceledShade: { ...StyleSheet.absoluteFill, backgroundColor: "rgba(14,14,13,0.62)" },
   canceledText: { fontSize: 34, lineHeight: 41, fontWeight: "600", letterSpacing: -0.6, color: INK, textAlign: "center" },
 });
