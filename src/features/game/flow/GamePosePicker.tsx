@@ -72,19 +72,15 @@ export function GamePosePicker({ poses, selection, count, onConfirm, disabled = 
     <View style={[styles.triggers, count === 1 && styles.singleTrigger]} testID="game-pose-picker">
       {Array.from({ length: count }, (_, index) => {
         const pose = selection[index], number = index + sequenceOffset + 1;
+        // Empty slots sit back on the camera; a chosen move, or a single move to pick, stands out.
+        const light = !!pose || count === 1;
         return <PressScale key={index} testID={`pose-picker-slot-${index + 1}`} accessibilityRole="button"
           accessibilityLabel={pose ? `Change move ${number}: ${names[pose]}` : `Choose move ${number}`}
           accessibilityHint="Opens the pose choices from the bottom"
           accessibilityState={{ disabled, expanded: visible }} disabled={disabled} onPress={() => open(index)}
-          style={[styles.trigger, disabled && styles.disabled]}>
-          <Svg width="100%" height="100%" viewBox="0 0 112 88" preserveAspectRatio="none" style={StyleSheet.absoluteFill}>
-            <Path d="M56 1 L111 28 H92 V76 Q92 87 80 87 H32 Q20 87 20 76 V28 H1 Z"
-              fill={pose ? accent.deep : accent.soft} />
-          </Svg>
-          <View pointerEvents="none" style={styles.triggerContents}>
-            <Text style={styles.triggerNumber}>{number}</Text>
-            <Text style={styles.triggerLabel}>{pose ? names[pose] : "Choose"}</Text>
-          </View>
+          style={[styles.trigger, light && styles.lightTrigger, disabled && styles.disabled]}>
+          <Text style={[styles.triggerNumber, light && styles.lightNumber]}>{number}</Text>
+          <Text style={[styles.triggerLabel, light && styles.lightLabel]}>{pose ? names[pose] : "Choose"}</Text>
         </PressScale>;
       })}
     </View>
@@ -125,10 +121,11 @@ export function GamePosePicker({ poses, selection, count, onConfirm, disabled = 
 const styles = StyleSheet.create({
   triggers: { flexDirection: "row", gap: space.sm, width: "100%" },
   singleTrigger: { maxWidth: 160, alignSelf: "center" },
-  trigger: { flex: 1, height: 88, minWidth: layout.iconButton },
-  triggerContents: { flex: 1, alignItems: "center", justifyContent: "center", paddingTop: space.xl, gap: space.xs },
-  triggerNumber: { ...type.caption, color: text.secondary },
-  triggerLabel: { ...type.supporting, fontWeight: "600", color: text.primary },
+  trigger: { flex: 1, minHeight: 64, minWidth: layout.iconButton, alignItems: "center", justifyContent: "center",
+    paddingVertical: space.sm, borderRadius: radius.input, backgroundColor: "rgba(16,28,21,0.66)" },
+  lightTrigger: { backgroundColor: accent.soft },
+  triggerNumber: { ...type.caption, color: "#D7E0D3" }, lightNumber: { color: text.secondary },
+  triggerLabel: { ...type.body, fontWeight: "600", color: "#FFFFFF" }, lightLabel: { color: text.primary },
   disabled: { opacity: 0.4 },
   hint: { ...type.supporting, color: text.secondary },
   sequence: { flexDirection: "row", gap: space.sm },
