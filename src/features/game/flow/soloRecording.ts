@@ -1,6 +1,7 @@
 import { cacheDirectory, deleteAsync } from "expo-file-system/legacy";
 import type { PlayGameId } from "./gameFlow";
 import type { HoldCaptureTiming } from "./longestHoldCapture";
+import type { SoloVideoTargetReference } from "./soloVideoVerification";
 import { validateSoloGameConfig, type SoloGameConfig, type SoloVerifiedGameId } from "./soloGameVerification";
 
 export type SoloRecording = {
@@ -11,6 +12,8 @@ export type SoloRecording = {
   durationSeconds: number;
   solo?: HoldCaptureTiming & {
     config: SoloGameConfig;
+    /** Where the mat was in this video at the start signal. */
+    targetReference?: SoloVideoTargetReference;
     userId: string;
     dogId: string;
     recordedAt: string;

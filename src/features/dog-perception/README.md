@@ -17,7 +17,7 @@ This domain supplies anatomy, posture and movement evidence. It does not own a c
 
 Active Singleplayer preserves settings → preparation → countdown → 20-second capture → review. `game/flow/soloVideoVerification.ts` sends the reviewed video to the authenticated `verify-solo-video` function. Longest Sit/Down requests stationary posture; Trick Combo checks the selected order; Spot Sprint checks continuous all-paw occupancy; Red Light/Green Light checks cue-aligned stops and progress to the target. Shared rules own order, dwell, uncertainty and scoring; `game/flow` owns capture, user-confirmed targets and local records.
 
-Spot/RGL require confirmation of the physical target on an actual recorded frame. Gemini must identify that same target as the phone moves. Ambiguous posture, hidden paws or an untrackable target cannot be converted into a successful score. Provider failures remain retryable errors; they are not failed dog actions. API results are not real-time capture feedback.
+Spot/RGL need the physical target's corners in an actual recorded frame; the camera supplies them from the tracked mat, and older app builds ask the player. Gemini must identify that same target as the phone moves. Ambiguous posture, hidden paws or an untrackable target cannot be converted into a successful score. Provider failures remain retryable errors; they are not failed dog actions. API results are not real-time capture feedback.
 
 Live and recorded observations share normalization and posture code. Live feedback is advisory. Recorded verification, 20-second rounds, cancellation and per-dog storage remain in place; their existence is not evidence that normal handheld use succeeds.
 

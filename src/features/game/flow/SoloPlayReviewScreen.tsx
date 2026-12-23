@@ -34,7 +34,10 @@ export default function SoloPlayReviewScreen({ game, recording, routeParams }: {
     dog.data?.id === capture.dogId && dog.data?.ownerId === capture.userId;
   const [video, setVideo] = useState<SoloPlayVideoState>({ ready: false, durationMs: 0 });
   const [error, setError] = useState<string | null>(null);
-  const [targetReference, setTargetReference] = useState<SoloVideoTargetReference | null>(null);
+  // Rounds from older app builds have no mat position in the video, so the player marks it there.
+  const recordedTarget = recording.solo?.targetReference ?? null;
+  const [markedTarget, setTargetReference] = useState<SoloVideoTargetReference | null>(null);
+  const targetReference = recordedTarget ?? markedTarget;
   const focused = useRef(false);
   const discardTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const job = scopeMatches ? submissions.jobs.find(item => item.recordingId === recording.id) : undefined;
@@ -103,7 +106,7 @@ export default function SoloPlayReviewScreen({ game, recording, routeParams }: {
           <View style={styles.summary}><Text style={ui.rowTitle}>{SOLO_ROUND_SECONDS}-second round</Text>
             <Text style={ui.caption}>Ready for review</Text></View>
           <SoloPlaySettings configuration={configuration!} />
-          {needsTarget && configuration && configuration.targetPolygon && configuration.targetFrameSize
+          {needsTarget && !recordedTarget && configuration && configuration.targetPolygon && configuration.targetFrameSize
             ? <SoloReviewTarget key={`${recording.id}:${capture!.userId}:${capture!.dogId}`} uri={recording.uri} cueVideoMs={capture!.cueVideoMs}
               originalPolygon={configuration.targetPolygon} originalFrame={configuration.targetFrameSize}
               disabled={!!job} value={targetReference} onChange={changeTarget} /> : null}

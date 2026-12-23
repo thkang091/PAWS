@@ -29,8 +29,12 @@ import { useSoloFramingGuide } from "./useSoloFramingGuide";
 import type { SoloFramingSnapshot } from "./soloFramingGuide";
 import { useSoloTargetTracking } from "./useSoloTargetTracking";
 import { scanSoloTarget } from "./soloTargetScan";
+import { parseTargetTrackingEvent } from "./soloTargetTracking";
+import { createSoloMatWatch } from "./soloMatWatch";
+import type { SoloVideoTargetReference } from "./soloVideoVerification";
 
 const ACTIVE: HoldCapturePhase[] = ["starting", "countdown", "cueing", "running", "finishing"];
+const MAT_LEFT = "Your mat went out of view. Keep it on screen and try again.";
 const TRICKS: readonly SoloTrick[] = ["sit", "down", "stand"];
 const trickName = (v: SoloTrick) => v.charAt(0).toUpperCase() + v.slice(1);
 export type SoloCameraPreview = { phase: HoldCapturePhase; elapsed?: number; completedTricks?: number; polygon?: readonly SoloPoint[]; framing?: SoloFramingSnapshot };
@@ -76,6 +80,11 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
   const current = useRef({ userId: user?.id, dogId: dog.data?.id, config, frameSize });
   current.current = { userId: user?.id, dogId: dog.data?.id, config, frameSize };
   const owner = useRef<{ userId: string; dogId: string; config: SoloGameConfig; recordedAt: string } | null>(null);
+  // One frame for the mat, then one for the dog: both at once would compete on screen.
+  const matScan = !fixture && id !== "trick-combo" && soloMatScanAvailable;
+  const seedMat = useRef<(corners: TargetQuad, size: { width: number; height: number }) => { id: string } | null>(() => null);
+  const [matWatch] = useState(() => createSoloMatWatch((corners, size) => seedMat.current(corners, size)));
+  const targetReference = useRef<SoloVideoTargetReference | null>(null);
   const timeLimit = soloTimeLimitSeconds(id);
   const [round] = useState(() => createLongestHoldCapture({
     timeLimit,
@@ -84,16 +93,22 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
       return camera.current.record({ maxDuration: timeLimit + 15 });
     },
     stop: () => camera.current?.stop(),
-    markCue: () => {
+    markCue: async () => {
       if (!camera.current) throw new Error("Camera clock unavailable");
-      return camera.current.markCue();
+      const clock = await camera.current.markCue();
+      if (matScan) {
+        targetReference.current = matWatch.reference(clock);
+        if (!targetReference.current) round.interrupt(MAT_LEFT);
+      }
+      return clock;
     },
     onDiscard: deleteSoloVideo,
     onComplete: (clip, timing) => {
       const identity = owner.current;
       if (!identity || current.current.userId !== identity.userId || current.current.dogId !== identity.dogId) throw new Error("Dog or account changed");
       const recording = saveSoloRecording({ uri: clip.uri, gameId: id, target: "mat", durationSeconds: timing.elapsedSeconds,
-        solo: { ...timing, ...identity, captureSource: "expo-camera-paws-v1" } });
+        solo: { ...timing, ...identity, captureSource: "expo-camera-paws-v1",
+          ...(targetReference.current ? { targetReference: targetReference.current } : {}) } });
       router.replace({ pathname: "/game/review", params: { gameId: id, mode: "solo", target: "mat", recordingId: recording.id } });
     },
   }));
@@ -121,6 +136,18 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
     available: soloTargetTrackingAvailable,
     resetToken: `${targetEpoch}:${cameraEpoch}:${frameSize?.width}:${frameSize?.height}`,
   });
+  seedMat.current = targetTracking.seed;
+  const lockedSeed = useRef<string | null>(null);
+  lockedSeed.current = targetTracking.snapshot.command?.id ?? null;
+  useEffect(() => {
+    if (matScan && region) matWatch.lock(region.corners, lockedSeed.current);
+    else matWatch.stop();
+  }, [matScan, region, matWatch]);
+  const receiveTarget = (event: unknown) => {
+    targetTracking.receive(event);
+    const update = matScan ? parseTargetTrackingEvent(event) : null;
+    if (update && matWatch.receive(update) && ["countdown", "running"].includes(round.getSnapshot().phase)) round.interrupt(MAT_LEFT);
+  };
   const targetSeed = targetTracking.snapshot.command ? JSON.stringify(targetTracking.snapshot.command) : null;
 
   useEffect(() => {
@@ -196,7 +223,8 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
     rememberSoloGameConfig(config);
     const frozen = getRememberedSoloGameConfig(id);
     if (!frozen || !user?.id || !dog.data?.id) return;
-    owner.current = { userId: user.id, dogId: dog.data.id, config: frozen, recordedAt: new Date().toISOString() }; round.start();
+    owner.current = { userId: user.id, dogId: dog.data.id, config: frozen, recordedAt: new Date().toISOString() };
+    targetReference.current = null; matWatch.startRound(); round.start();
   };
   const scanTarget = async (tap: TargetPoint) => {
     if (fixture || !camera.current || !ready || !scanAvailable || scanJob.current || round.getSnapshot().phase !== "setup") throw new Error("Camera not ready");
@@ -240,8 +268,6 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
       if (scanJob.current === job) scanJob.current = null;
     }
   };
-  // One frame for the mat, then one for the dog: both at once would compete on screen.
-  const matScan = !fixture && id !== "trick-combo" && soloMatScanAvailable;
   const scanMat = (box: MatBox) => {
     if (!camera.current) return Promise.reject(new Error("Camera not ready"));
     return camera.current.scanMat({ requestId: `mat-scan-${cameraEpoch}-${++scanSequence.current}`, box });
@@ -254,7 +280,7 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
     {!fixture ? <SoloCameraSurface key={cameraEpoch} ref={camera} active={focused && foreground && phase !== "reviewing" && phase !== "interrupted"}
       facing="back" fixedTarget={id !== "trick-combo"} onReadyChange={receiveReady} poseEnabled={false}
       trackingEnabled={trackingEnabled} trackingResetToken={framing.trackingResetToken} onTrackingUpdate={receiveTracking}
-      targetTrackingEnabled={trackingEnabled && id !== "trick-combo"} targetSeed={targetSeed} onTargetTrackingUpdate={targetTracking.receive}
+      targetTrackingEnabled={trackingEnabled && id !== "trick-combo"} targetSeed={targetSeed} onTargetTrackingUpdate={receiveTarget}
       onRecordingStarted={() => round.recordingStarted()} />
       : <LinearGradient colors={["#56664D", "#414C43", "#252D29"]} style={StyleSheet.absoluteFill} />}
     <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0.85)", "rgba(13,20,17,0)"]} style={[styles.topShade, { height: compact ? 255 : 300 }]} />

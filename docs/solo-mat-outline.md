@@ -7,7 +7,9 @@ Spot Sprint and Red Light, Green Light, before the round starts:
 3. **Lock target** confirms the outline. If none was accepted, it confirms the box itself, so the game never waits for the model.
 4. The existing corner tracker follows the mat. The outline moves with its four corners.
 
-Scoring is unchanged: the server still receives four corners, and the recorded-frame confirmation still applies.
+5. If the mat stays out of view for 1.5 seconds after **Start round**, the round is cancelled (`soloMatWatch.ts`). A dog covering the mat does not count: while the mat cannot be followed, its position is estimated from how the scene moves.
+
+The server still receives four corners in a recorded frame before the cue. They now come from the tracked mat, so the review screen no longer asks for them. Only app builds without the outline still ask.
 
 ## Parts
 
