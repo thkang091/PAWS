@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AccessibilityInfo, ActivityIndicator, AppState, BackHandler, Modal, Platform, StyleSheet, Text, View, useWindowDimensions } from "react-native";
-import { router, Stack, useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { setStatusBarStyle } from "expo-status-bar";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -251,7 +251,6 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
       : !scoped ? "Sign in and choose your dog to save a play record." : null;
 
   return <View style={styles.screen} testID={`solo-camera-${id}`} onLayout={({ nativeEvent: { layout } }) => setViewport(old => old.width === layout.width && old.height === layout.height ? old : { width: layout.width, height: layout.height })}>
-    <Stack.Screen options={{ gestureEnabled: !isActive && !scanBusy }} />
     {!fixture ? <SoloCameraSurface key={cameraEpoch} ref={camera} active={focused && foreground && phase !== "reviewing" && phase !== "interrupted"}
       facing="back" fixedTarget={id !== "trick-combo"} onReadyChange={receiveReady} poseEnabled={false}
       trackingEnabled={trackingEnabled} trackingResetToken={framing.trackingResetToken} onTrackingUpdate={receiveTracking}

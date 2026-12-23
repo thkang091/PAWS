@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AccessibilityInfo, ActivityIndicator, AppState, BackHandler, Modal, Platform, StyleSheet, Text, View, useWindowDimensions } from "react-native";
-import { router, Stack, useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { setStatusBarStyle } from "expo-status-bar";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -117,7 +117,6 @@ export default function LongestHoldCameraScreen({ game, initialStance, preview }
   return <View style={styles.screen} testID="longest-hold-camera" onLayout={({ nativeEvent: { layout } }) => {
     setViewport(old => old.width === layout.width && old.height === layout.height ? old : { width: layout.width, height: layout.height });
   }}>
-    <Stack.Screen options={{ gestureEnabled: !isActive }} />
     {!fixture ? <SoloCameraSurface ref={camera} active={focused && foreground && phase !== "reviewing" && phase !== "interrupted"}
       facing="back" onReadyChange={setReady} poseEnabled={false}
       trackingEnabled={showingGuide} trackingResetToken={framing.trackingResetToken} onTrackingUpdate={framing.receive}
