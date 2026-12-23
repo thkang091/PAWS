@@ -9,6 +9,7 @@ import { useCurrentDog } from "@/hooks/useCurrentDog";
 import { getSupabaseClient } from "@/lib/supabase";
 import { env } from "@/config/env";
 import { GameButton, ui } from "../flow/GameFlowUI";
+import { useNoSwipeBack } from "../flow/useNoSwipeBack";
 import { PlayroomSheet } from "../flow/PlayroomSheet";
 import { createDuelRequestId, DuelRoomApi } from "../flow/duelRoomApi";
 import DuelLiveCamera from "./DuelLiveCamera";
@@ -212,6 +213,8 @@ export function DuelLiveScreen() {
     }
   }, [s, flow.terminal, flow.userId, flow.command, leave]);
   usePreventRemove(focused && !allowedToLeave, requestBack);
+  // A swipe during your own turn would interrupt it.
+  useNoSwipeBack(s?.phase !== "complete" && !flow.terminal);
   useFocusEffect(useCallback(() => {
     setStatusBarStyle("light");
     const back = BackHandler.addEventListener("hardwareBackPress", () => { requestBack(); return true; });
