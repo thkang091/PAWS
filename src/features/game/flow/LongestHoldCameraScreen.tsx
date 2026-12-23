@@ -15,6 +15,7 @@ import { formatGameTime, soloTimeLimitSeconds, type PlayGame } from "./gameFlow"
 import SoloCameraSurface, { soloRoundCameraAvailable, soloTrackingAvailable, soloRecordingTrackingAvailable, type SoloCameraHandle } from "./SoloCameraSurface";
 import { createLongestHoldCapture, type HoldCapturePhase } from "./longestHoldCapture";
 import { deleteSoloVideo, saveSoloRecording } from "./soloRecording";
+import { GameZoomButton, useGameCameraZoom } from "./gameCameraZoom";
 import { soloCameraStyles as styles } from "./soloCameraStyles";
 import { useSoloFramingGuide } from "./useSoloFramingGuide";
 import type { SoloFramingSnapshot } from "./soloFramingGuide";
@@ -42,6 +43,7 @@ export default function LongestHoldCameraScreen({ game, initialStance, preview }
   const [viewport, setViewport] = useState({ width, height });
   const supported = soloRoundCameraAvailable;
   const [leaving, setLeaving] = useState(false);
+  const zoom = useGameCameraZoom();
   const current = useRef({ userId: user?.id, dogId: dog.data?.id, stance });
   current.current = { userId: user?.id, dogId: dog.data?.id, stance };
   const owner = useRef<{ userId: string; dogId: string; stance: Stance; recordedAt: string } | null>(null);
@@ -118,7 +120,7 @@ export default function LongestHoldCameraScreen({ game, initialStance, preview }
     setViewport(old => old.width === layout.width && old.height === layout.height ? old : { width: layout.width, height: layout.height });
   }}>
     {!fixture ? <SoloCameraSurface ref={camera} active={focused && foreground && phase !== "reviewing" && phase !== "interrupted"}
-      facing="back" onReadyChange={setReady} poseEnabled={false}
+      facing="back" wide={zoom.wide} onReadyChange={setReady} poseEnabled={false}
       trackingEnabled={showingGuide} trackingResetToken={framing.trackingResetToken} onTrackingUpdate={framing.receive}
       onRecordingStarted={() => round.recordingStarted()} />
       : <LinearGradient colors={["#56664D", "#414C43", "#252D29"]} style={StyleSheet.absoluteFill} />}
@@ -128,7 +130,8 @@ export default function LongestHoldCameraScreen({ game, initialStance, preview }
     <View style={[styles.chrome, { paddingTop: insets.top + 12, paddingBottom: Math.max(insets.bottom, 16) }]} pointerEvents="box-none">
       <View style={styles.header}>
         <PressScale accessibilityRole="button" accessibilityLabel="Close camera" onPress={requestClose} style={styles.iconButton}><XIcon size={22} color="white" /></PressScale>
-        <Text style={styles.gameTitle} numberOfLines={1}>Longest {shownStance === "sit" ? "Sit" : "Down"}</Text><View style={styles.headerSpacer} />
+        <Text style={styles.gameTitle} numberOfLines={1}>Longest {shownStance === "sit" ? "Sit" : "Down"}</Text>{zoom.available && phase === "setup" ? <GameZoomButton zoom={zoom} disabled={snapshot.capturePending} style={styles.iconButton} />
+          : <View style={styles.headerSpacer} />}
       </View>
       {fixture ? <Text style={extra.fixture}>Development fixture · no camera or record</Text> : null}
       {phase === "running" ? <View style={[styles.liveInstructions, compact && styles.instructionCompact]}>

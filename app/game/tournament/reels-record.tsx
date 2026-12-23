@@ -8,6 +8,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 import { ArrowsCounterClockwiseIcon, CameraRotateIcon, XIcon } from "phosphor-react-native";
 
+import { GameZoomButton, useGameCameraZoom, wideZoomProps } from "@/features/game/flow/gameCameraZoom";
 import { PressScale } from "@/components/ui/PressScale";
 import { RaisedButton } from "@/features/game/arena/RaisedButton";
 import { ReelPlayer } from "@/features/dogReels/components/ReelPlayer";
@@ -34,6 +35,7 @@ export default function ReelRecordScreen() {
   const [permission, requestPermission] = useCameraPermissions();
   const camera = useRef<CameraView | null>(null);
   const [facing, setFacing] = useState<"back" | "front">("back");
+  const zoom = useGameCameraZoom(facing);
   const [recording, setRecording] = useState(false);
   const [take, setTake] = useState<Take | null>(null);
   const [sending, setSending] = useState(false);
@@ -157,7 +159,7 @@ export default function ReelRecordScreen() {
   return (
     <View style={styles.dark}>
       {permission?.granted ? (
-        <CameraView ref={camera} style={StyleSheet.absoluteFill} mode="video" facing={facing} mute videoQuality="720p" />
+        <CameraView key={zoom.wide ? "wide" : "normal"} ref={camera} {...wideZoomProps(zoom.wide)} style={StyleSheet.absoluteFill} mode="video" facing={facing} mute videoQuality="720p" />
       ) : (
         <View style={styles.ask}>
           <Text style={styles.askTitle}>Film your dog</Text>
@@ -179,6 +181,7 @@ export default function ReelRecordScreen() {
         ) : (
           <View />
         )}
+        {zoom.available ? <GameZoomButton zoom={zoom} disabled={recording} style={styles.round} /> : null}
         <PressScale accessibilityRole="button" accessibilityLabel="Switch camera" style={styles.round} onPress={() => setFacing((f) => (f === "back" ? "front" : "back"))} disabled={recording}>
           <CameraRotateIcon size={20} color="#FFFFFF" weight="bold" />
         </PressScale>

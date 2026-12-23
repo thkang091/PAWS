@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ActivityIndicator, Image, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { CameraRotateIcon, CheckIcon, XIcon } from "phosphor-react-native";
+import { GameZoomButton, type GameCameraZoom } from "../flow/gameCameraZoom";
 import { PressScale } from "@/components/ui/PressScale";
 import { accent, layout, radius, space, text as ink, type } from "@/constants/design";
 import { TurnButton } from "./DuelTurnPanels";
@@ -20,7 +21,7 @@ type Props = {
   streamReady: boolean; error: string | null; terminal: boolean; compact?: boolean;
   insetTop: number; insetBottom: number; camera: ReactNode; imageUrl?: string | null; captureFinished?: boolean;
   onCommand: (command: DuelLiveCommand) => void; onVerify: () => void; onLeave: () => void;
-  onRetryConnection: () => void; onSwitchCamera: () => void; onDev: () => void;
+  onRetryConnection: () => void; onSwitchCamera: () => void; zoom?: GameCameraZoom; onDev: () => void;
 };
 
 /** The production screen and development review route render the same view. */
@@ -74,6 +75,7 @@ export function DuelLiveView(p: Props) {
       <View style={styles.header}>
         <PressScale accessibilityRole="button" accessibilityLabel="Leave game" onPress={p.onLeave} style={styles.icon}><XIcon size={22} color={white} /></PressScale>
         <Text style={styles.gameTitle}>{findDuelGame(s?.gameId)?.title ?? "Duel"}</Text>
+        {p.zoom?.available && s?.phase !== "complete" ? <GameZoomButton zoom={p.zoom} disabled={p.blocked || ["countdown", "playing", "verifying"].includes(s?.phase ?? "")} style={styles.icon} /> : null}
         {s?.phase === "complete" ? <View style={styles.headerSpacer} /> : <PressScale accessibilityRole="button" accessibilityLabel="Switch camera" onPress={p.onSwitchCamera} disabled={p.blocked || ["countdown", "playing", "verifying"].includes(s?.phase ?? "")} style={styles.icon}><CameraRotateIcon size={22} color={white} /></PressScale>}
       </View>
       {s ? <View style={styles.players}>

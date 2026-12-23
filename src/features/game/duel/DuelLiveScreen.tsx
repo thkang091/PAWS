@@ -9,6 +9,7 @@ import { useCurrentDog } from "@/hooks/useCurrentDog";
 import { getSupabaseClient } from "@/lib/supabase";
 import { env } from "@/config/env";
 import { GameButton, ui } from "../flow/GameFlowUI";
+import { useGameCameraZoom } from "../flow/gameCameraZoom";
 import { useNoSwipeBack } from "../flow/useNoSwipeBack";
 import { PlayroomSheet } from "../flow/PlayroomSheet";
 import { createDuelRequestId, DuelRoomApi } from "../flow/duelRoomApi";
@@ -34,6 +35,7 @@ export function DuelLiveScreen() {
   const [leaving, setLeaving] = useState(false);
   const [allowedToLeave, setAllowedToLeave] = useState(false);
   const [facing, setFacing] = useState<"back" | "front">("back");
+  const zoom = useGameCameraZoom(facing);
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraGeneration, setCameraGeneration] = useState(0);
   const [streamGeneration, setStreamGeneration] = useState(0);
@@ -239,8 +241,9 @@ export function DuelLiveScreen() {
     <DuelLiveView snapshot={s} userId={flow.userId} now={flow.serverNowMs} compact={height < 740 || width < 360}
       blocked={leaving || capturing || flow.busy || !flow.connected || !scopeMatches} cameraReady={cameraReady} streamReady={streamReady}
       error={error} terminal={flow.terminal} insetTop={insets.top} insetBottom={insets.bottom} imageUrl={imageUrl} captureFinished={captureFinished}
-      camera={<DuelLiveCamera key={cameraGeneration} ref={camera} active={active && s?.phase !== "complete"} facing={facing} onReadyChange={onCameraReady} onError={setMediaError} />}
+      camera={<DuelLiveCamera key={cameraGeneration} ref={camera} active={active && s?.phase !== "complete"} facing={facing} wide={zoom.wide} onReadyChange={onCameraReady} onError={setMediaError} />}
       onCommand={command} onVerify={() => void verify()} onLeave={requestBack} onRetryConnection={reconnect}
+      zoom={{ ...zoom, toggle: () => { camera.current?.cancel(); zoom.toggle(); } }}
       onSwitchCamera={() => { camera.current?.cancel(); setFacing(value => value === "back" ? "front" : "back"); }} onDev={() => setSheet("dev")} />
     <PlayroomSheet visible={sheet === "leave"} title="Leave this game?" rise onClose={() => { if (!leaving) setSheet(null); }}>
       <Text style={ui.body}>Return both players to the room and choose another game together.</Text>

@@ -19,6 +19,7 @@ import { createLongestHoldCapture, type HoldCapturePhase } from "./longestHoldCa
 import { deleteSoloVideo, getRememberedSoloGameConfig, rememberSoloGameConfig, saveSoloRecording } from "./soloRecording";
 import { validateSoloGameConfig, type SoloGameConfig, type SoloPoint, type SoloTrick, type SoloVerifiedGameId } from "./soloGameVerification";
 import { redGreenLightAt } from "./redGreenLight";
+import { GameZoomButton, useGameCameraZoom } from "./gameCameraZoom";
 import { soloCameraStyles as styles } from "./soloCameraStyles";
 import SoloTargetSelector from "./SoloTargetSelector";
 import SoloMatSelector from "./SoloMatSelector";
@@ -60,6 +61,7 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
   const [ready, setReady] = useState(false);
   const supported = soloRoundCameraAvailable && (id === "trick-combo" || soloFixedTargetCameraAvailable);
   const [leaving, setLeaving] = useState(false);
+  const zoom = useGameCameraZoom();
   const [scanAvailable, setScanAvailable] = useState(false);
   const [scanBusy, setScanBusy] = useState(false);
   const [controlsHeight, setControlsHeight] = useState(150);
@@ -278,7 +280,7 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
 
   return <View style={styles.screen} testID={`solo-camera-${id}`} onLayout={({ nativeEvent: { layout } }) => setViewport(old => old.width === layout.width && old.height === layout.height ? old : { width: layout.width, height: layout.height })}>
     {!fixture ? <SoloCameraSurface key={cameraEpoch} ref={camera} active={focused && foreground && phase !== "reviewing" && phase !== "interrupted"}
-      facing="back" fixedTarget={id !== "trick-combo"} onReadyChange={receiveReady} poseEnabled={false}
+      facing="back" wide={zoom.wide} fixedTarget={id !== "trick-combo"} onReadyChange={receiveReady} poseEnabled={false}
       trackingEnabled={trackingEnabled} trackingResetToken={framing.trackingResetToken} onTrackingUpdate={receiveTracking}
       targetTrackingEnabled={trackingEnabled && id !== "trick-combo"} targetSeed={targetSeed} onTargetTrackingUpdate={receiveTarget}
       onRecordingStarted={() => round.recordingStarted()} />
@@ -300,7 +302,8 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
     <View style={[styles.chrome, { paddingTop: insets.top + 12, paddingBottom: Math.max(insets.bottom, 16) }]} pointerEvents="box-none">
       <View style={styles.header}>
         <PressScale accessibilityRole="button" accessibilityLabel="Close camera" onPress={requestClose} style={styles.iconButton}><XIcon size={22} color="white" /></PressScale>
-        <Text style={styles.gameTitle} numberOfLines={1}>{game.title}</Text><View style={styles.headerSpacer} />
+        <Text style={styles.gameTitle} numberOfLines={1}>{game.title}</Text>{zoom.available && phase === "setup" ? <GameZoomButton zoom={zoom} disabled={snapshot.capturePending || scanBusy} style={styles.iconButton} />
+          : <View style={styles.headerSpacer} />}
       </View>
       {fixture ? <Text style={extra.fixture}>Development fixture · no camera or record</Text> : null}
       {phase === "running" ? <View style={[styles.liveInstructions, compact && styles.instructionCompact]} pointerEvents="none">

@@ -19,6 +19,7 @@ export type DuelLiveCameraHandle = {
 export type DuelLiveCameraProps = {
   active: boolean;
   facing?: "back" | "front";
+  wide?: boolean;
   onReadyChange: (ready: boolean) => void;
   onError?: (message: string) => void;
 };

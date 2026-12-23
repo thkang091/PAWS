@@ -4,6 +4,7 @@ import { CameraView, useCameraPermissions } from "expo-camera";
 import { cacheDirectory, deleteAsync } from "expo-file-system/legacy";
 import { PressScale } from "@/components/ui/PressScale";
 import { accent, radius, space, text } from "@/constants/design";
+import { wideZoomProps } from "../flow/gameCameraZoom";
 import { createDuelCameraCapture, DuelCameraError, isDuelCameraCacheImage, type DuelLiveCameraHandle,
   type DuelLiveCameraProps } from "./duelLiveCameraTypes";
 
@@ -11,7 +12,7 @@ export type { DuelLiveCameraFrame, DuelLiveCameraHandle, DuelLiveCameraProps } f
 
 /** Plain photo capture. All optional native Vision consumers remain disabled. */
 const DuelLiveCamera = forwardRef<DuelLiveCameraHandle, DuelLiveCameraProps>(function DuelLiveCamera(
-  { active, facing = "back", onReadyChange, onError }, ref,
+  { active, facing = "back", wide = false, onReadyChange, onError }, ref,
 ) {
   const [permission, requestPermission, getPermission] = useCameraPermissions();
   const [foreground, setForeground] = useState(AppState.currentState === "active");
@@ -23,7 +24,7 @@ const DuelLiveCamera = forwardRef<DuelLiveCameraHandle, DuelLiveCameraProps>(fun
   const callbacks = useRef({ onReadyChange, onError });
   callbacks.current = { onReadyChange, onError };
   const enabled = active && foreground && !!permission?.granted;
-  const viewIdentity = useMemo(() => ({}), [enabled, facing, retry, pictureSize]);
+  const viewIdentity = useMemo(() => ({}), [enabled, facing, wide, retry, pictureSize]);
   const currentView = useRef(viewIdentity);
   currentView.current = viewIdentity;
   const state = useRef({ enabled, facing });
@@ -71,7 +72,7 @@ const DuelLiveCamera = forwardRef<DuelLiveCameraHandle, DuelLiveCameraProps>(fun
     changeReady(false);
     setError(null);
     return () => { epoch.current++; changeReady(false); };
-  }, [enabled, facing, retry, pictureSize, changeReady]);
+  }, [enabled, facing, wide, retry, pictureSize, changeReady]);
 
   useImperativeHandle(ref, () => ({
     async capture(signal) {
@@ -132,8 +133,8 @@ const DuelLiveCamera = forwardRef<DuelLiveCameraHandle, DuelLiveCameraProps>(fun
   // as relying on their native defaults. No barcode or target scanner is used.
   const noAnalysis = { pawsPoseEnabled: false, pawsTrackingEnabled: false,
     pawsTargetTrackingEnabled: false, pawsTrackingDuringRecording: false };
-  return <CameraView ref={camera} key={`${facing}:${retry}:${pictureSize || "detect"}`} style={styles.surface}
-    {...noAnalysis} mode="picture" facing={facing} active={enabled} mute mirror={false}
+  return <CameraView ref={camera} key={`${facing}:${wide ? "wide" : "normal"}:${retry}:${pictureSize || "detect"}`} style={styles.surface}
+    {...noAnalysis} {...wideZoomProps(wide)} mode="picture" facing={facing} active={enabled} mute mirror={false}
     flash="off" enableTorch={false} animateShutter={false} pictureSize={pictureSize}
     onCameraReady={() => void cameraReady()} onMountError={event => cameraFailed(event.message)} />;
 });

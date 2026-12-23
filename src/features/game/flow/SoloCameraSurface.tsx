@@ -3,6 +3,7 @@ import { AppState, Linking, Platform, StyleSheet, Text, View } from "react-nativ
 import { CameraView, useCameraPermissions, useMicrophonePermissions } from "expo-camera";
 import { requireOptionalNativeModule } from "expo-modules-core";
 import { CameraIcon, CameraSlashIcon } from "phosphor-react-native";
+import { wideZoomProps } from "./gameCameraZoom";
 import { PressScale } from "@/components/ui/PressScale";
 import { accent, layout, radius, scene, space, text } from "@/constants/design";
 import type { RecordingClock } from "./longestHoldCapture";
@@ -21,6 +22,7 @@ export type SoloCameraSurfaceProps = {
   onPoseUpdate?: (event: unknown) => void;
   onRecordingStarted?: (event: unknown) => void;
   fixedTarget?: boolean;
+  wide?: boolean;
   targetTrackingEnabled?: boolean;
   targetSeed?: string | null;
   onTargetTrackingUpdate?: (event: unknown) => void;
@@ -111,7 +113,7 @@ function clearStopRetry(recording: PendingRecording | null) {
   if (recording) recording.stopRetry = null;
 }
 
-const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(function SoloCameraSurface({ active, onReadyChange, facing, trackingEnabled = false, trackingResetToken = 0, onTrackingUpdate, poseEnabled = false, onPoseUpdate, onRecordingStarted, fixedTarget = false, targetTrackingEnabled = false, targetSeed = null, onTargetTrackingUpdate }, ref) {
+const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(function SoloCameraSurface({ active, onReadyChange, facing, wide = false, trackingEnabled = false, trackingResetToken = 0, onTrackingUpdate, poseEnabled = false, onPoseUpdate, onRecordingStarted, fixedTarget = false, targetTrackingEnabled = false, targetSeed = null, onTargetTrackingUpdate }, ref) {
   const [permission, requestPermission, getPermission] = useCameraPermissions({ get: false });
   const [microphone, requestMicrophone, getMicrophone] = useMicrophonePermissions({ get: false });
   const [mountError, setMountError] = useState<string | null>(null);
@@ -128,7 +130,8 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
   const requestInFlight = useRef(false);
   const callback = useRef(onReadyChange);
   const lastReady = useRef<boolean | null>(null);
-  const previewKey = `${facing}:${retry}`;
+  // A lens change opens a fresh camera, so nothing followed in the old view carries over.
+  const previewKey = `${facing}:${wide ? "wide" : "normal"}:${retry}`;
   const granted = !!permission?.granted && !!microphone?.granted;
   // Pose is optional. Plain recording never prepares or waits for a pose frame.
   // New native builds can keep the existing rectangle output attached to video.
@@ -301,7 +304,7 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
     const instance = camera.current as (CameraView & { getPawsFocusStatus?: () => Promise<{
       version: number; available: boolean;
       requestedMode: string; actualMode: string | null; isAdjustingFocus: boolean;
-      lensPosition: number | null; deviceType: string | null; supportsContinuous: boolean;
+      lensPosition: number | null; deviceType: string | null; supportsContinuous: boolean; zoomFactor?: number;
     }> }) | null;
     if (!instance?.getPawsFocusStatus) return;
     let cancelled = false;
@@ -316,7 +319,7 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
         const safe = { version: status.version, available: status.available,
           requestedMode: status.requestedMode, actualMode: status.actualMode,
           isAdjustingFocus: status.isAdjustingFocus, lensPosition: status.lensPosition,
-          deviceType: status.deviceType, supportsContinuous: status.supportsContinuous };
+          deviceType: status.deviceType, supportsContinuous: status.supportsContinuous, zoomFactor: status.zoomFactor };
         const value = JSON.stringify(safe);
         if (value !== last) { last = value; console.info("[PAWS camera focus]", safe); }
       } catch { /* Diagnostics must not block camera use in an older build. */ }
@@ -471,7 +474,7 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
 
   return <View style={styles.surface}>
     {/* Expo iOS: "off" is continuous autofocus; "on" focuses once, then locks. */}
-    {canPreview ? <CameraView ref={camera} key={previewKey} {...trackingProps} {...poseProps} {...recordingProps} {...targetProps} style={StyleSheet.absoluteFill} facing={facing} active={active} mode="video" videoQuality="720p" videoBitrate={2_500_000} videoStabilizationMode={fixedTarget ? "off" : "auto"} mute={false} autofocus="off"
+    {canPreview ? <CameraView ref={camera} key={previewKey} {...trackingProps} {...poseProps} {...recordingProps} {...targetProps} {...wideZoomProps(wide)} style={StyleSheet.absoluteFill} facing={facing} active={active} mode="video" videoQuality="720p" videoBitrate={2_500_000} videoStabilizationMode={fixedTarget ? "off" : "auto"} mute={false} autofocus="off"
       onCameraReady={() => {
         if (!mounted.current || !current.current.active || !current.current.granted || current.current.previewKey !== previewKey) return;
         setReady(true);
