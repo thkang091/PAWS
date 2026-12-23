@@ -7,6 +7,7 @@ import { PressScale } from "@/components/ui/PressScale";
 import { accent, layout, radius, scene, space, text } from "@/constants/design";
 import type { RecordingClock } from "./longestHoldCapture";
 import { createSoloCameraPreparation, type SoloCameraPreparation } from "./soloCameraPreparation";
+import { validMatBox, validMatScanResult, type MatScanRequest, type MatScanResult } from "./soloMatOutline";
 import { validLiveTargetScanRequest, validTargetScanResult, type LiveTargetScanRequest, type TargetScanResult } from "./soloTargetGeometry";
 
 export type SoloCameraSurfaceProps = {
@@ -34,6 +35,13 @@ export const soloTargetTrackingAvailable = (() => {
 export const soloLiveTargetScanAvailable = (() => {
   if (!soloTargetTrackingAvailable) return false;
   try { return requireOptionalNativeModule("ExpoCamera")?.pawsTargetScanVersion === 1; }
+  catch { return false; }
+})();
+
+/** Outlines the mat inside the player's box; false when the build has no outline model. */
+export const soloMatScanAvailable = (() => {
+  if (!soloTargetTrackingAvailable) return false;
+  try { return requireOptionalNativeModule("ExpoCamera")?.pawsMatScanVersion === 1; }
   catch { return false; }
 })();
 
@@ -84,6 +92,7 @@ export type SoloCameraHandle = {
   stop: () => void;
   markCue: () => Promise<RecordingClock>;
   scanTarget: (request: LiveTargetScanRequest) => Promise<TargetScanResult>;
+  scanMat: (request: MatScanRequest) => Promise<MatScanResult>;
 };
 
 type PendingRecording = {
@@ -226,6 +235,20 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
       if (!validTargetScanResult(result) || result.version !== 2 || result.requestId !== request.requestId || result.frameId < request.frameId) {
         throw new Error("The live target scan did not return a matching frame.");
       }
+      return result;
+    },
+    async scanMat({ requestId, box }) {
+      const instance = camera.current as (CameraView & {
+        scanPawsMat?: (request: { requestId: string; box: [number, number, number, number] }) => Promise<unknown> }) | null;
+      const key = current.current.previewKey;
+      const usable = () => mounted.current && current.current.active && current.current.granted && current.current.ready &&
+        current.current.targetTrackingEnabled && !recording.current;
+      if (!soloMatScanAvailable || !usable() || !instance?.scanPawsMat || !requestId || !validMatBox(box)) {
+        throw new Error("The mat outline is unavailable.");
+      }
+      const result = await instance.scanPawsMat({ requestId, box: [box.x, box.y, Math.min(1, box.x + box.width), Math.min(1, box.y + box.height)] });
+      if (!usable() || current.current.previewKey !== key || camera.current !== instance) throw new Error("The camera changed during the mat scan.");
+      if (!validMatScanResult(result) || result.requestId !== requestId) throw new Error("The mat outline did not match its request.");
       return result;
     },
     async markCue() {

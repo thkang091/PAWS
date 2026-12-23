@@ -5,6 +5,7 @@ import { CameraIcon } from "phosphor-react-native";
 import { scene, space, text } from "@/constants/design";
 import type { RecordingClock } from "./longestHoldCapture";
 import type { LiveTargetScanRequest, TargetScanResult } from "./soloTargetGeometry";
+import type { MatScanRequest, MatScanResult } from "./soloMatOutline";
 
 export type SoloCameraSurfaceProps = {
   active: boolean;
@@ -24,6 +25,7 @@ export type SoloCameraSurfaceProps = {
 
 export const soloTargetTrackingAvailable = false;
 export const soloLiveTargetScanAvailable = false;
+export const soloMatScanAvailable = false;
 
 export const soloTrackingAvailable = false;
 export const soloRecordingTrackingAvailable = false;
@@ -36,6 +38,7 @@ export type SoloCameraHandle = {
   stop: () => void;
   markCue: () => Promise<RecordingClock>;
   scanTarget: (request: LiveTargetScanRequest) => Promise<TargetScanResult>;
+  scanMat: (request: MatScanRequest) => Promise<MatScanResult>;
 };
 
 const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(function SoloCameraSurface({ active, onReadyChange }, ref) {
@@ -50,6 +53,7 @@ const SoloCameraSurface = forwardRef<SoloCameraHandle, SoloCameraSurfaceProps>(f
     async record() { throw new Error("Recording is available in the PAWS phone app."); },
     stop() {},
     async markCue() { throw new Error("The camera clock is available in the PAWS phone app."); },
+    async scanMat() { throw new Error("The mat outline is available in the PAWS phone app."); },
     async scanTarget() { throw new Error("The target scan is available in the PAWS phone app."); },
   }), []);
 

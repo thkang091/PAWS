@@ -14,13 +14,15 @@ import { accent, text, type } from "@/constants/design";
 import { GameButton, ui } from "./GameFlowUI";
 import { GamePosePicker } from "./GamePosePicker";
 import { formatGameTime, soloTimeLimitSeconds, type PlayGame } from "./gameFlow";
-import SoloCameraSurface, { soloFixedTargetCameraAvailable, soloRoundCameraAvailable, soloTrackingAvailable, soloRecordingTrackingAvailable, soloTargetTrackingAvailable, soloLiveTargetScanAvailable, type SoloCameraHandle } from "./SoloCameraSurface";
+import SoloCameraSurface, { soloFixedTargetCameraAvailable, soloRoundCameraAvailable, soloTrackingAvailable, soloRecordingTrackingAvailable, soloTargetTrackingAvailable, soloLiveTargetScanAvailable, soloMatScanAvailable, type SoloCameraHandle } from "./SoloCameraSurface";
 import { createLongestHoldCapture, type HoldCapturePhase } from "./longestHoldCapture";
 import { deleteSoloVideo, getRememberedSoloGameConfig, rememberSoloGameConfig, saveSoloRecording } from "./soloRecording";
 import { validateSoloGameConfig, type SoloGameConfig, type SoloPoint, type SoloTrick, type SoloVerifiedGameId } from "./soloGameVerification";
 import { redGreenLightAt } from "./redGreenLight";
 import { soloCameraStyles as styles } from "./soloCameraStyles";
 import SoloTargetSelector from "./SoloTargetSelector";
+import SoloMatSelector from "./SoloMatSelector";
+import type { MatBox } from "./soloMatOutline";
 import { targetViewportToImage, type SoloTargetRegion, type TargetPoint, type TargetQuad } from "./soloTargetGeometry";
 import { SoloFramingFeedback, SoloFramingReticle } from "./SoloFramingOverlay";
 import { useSoloFramingGuide } from "./useSoloFramingGuide";
@@ -238,6 +240,12 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
       if (scanJob.current === job) scanJob.current = null;
     }
   };
+  // One frame for the mat, then one for the dog: both at once would compete on screen.
+  const matScan = !fixture && id !== "trick-combo" && soloMatScanAvailable;
+  const scanMat = (box: MatBox) => {
+    if (!camera.current) return Promise.reject(new Error("Camera not ready"));
+    return camera.current.scanMat({ requestId: `mat-scan-${cameraEpoch}-${++scanSequence.current}`, box });
+  };
   const setupNotice = fixture ? null : !supported ? id === "trick-combo" ? "Open this game in the PAWS iPhone development app."
       : "Install the latest PAWS development app to record target games."
       : !scoped ? "Sign in and choose your dog to save a play record." : null;
@@ -252,13 +260,18 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
       : <LinearGradient colors={["#56664D", "#414C43", "#252D29"]} style={StyleSheet.absoluteFill} />}
     <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0.85)", "rgba(13,20,17,0)"]} style={[styles.topShade, { height: compact ? 255 : 300 }]} />
     <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0)", "rgba(13,20,17,0.93)"]} style={styles.bottomShade} />
-    {id !== "trick-combo" && (ready || fixture) ? <SoloTargetSelector viewport={viewport} frame={frameSize} mirrored={false}
+    {matScan && ready ? <SoloMatSelector viewport={viewport} frame={frameSize}
+      enabled={phase === "setup" && focused && foreground} value={region} onChange={setRegion}
+      onScan={scanMat} tracking={targetTracking}
+      resetToken={`${targetEpoch}:${frameSize?.width}:${frameSize?.height}`} headingTop={insets.top + 72}
+      controlsBottom={controlsHeight + Math.max(insets.bottom, 16) + 14} />
+      : id !== "trick-combo" && (ready || fixture) ? <SoloTargetSelector viewport={viewport} frame={frameSize} mirrored={false}
       enabled={phase === "setup" && (!!fixture || focused && foreground)} value={region} onChange={setRegion}
       scanAvailable={!fixture && scanAvailable} onScan={scanTarget} onBusyChange={setScanBusy}
       tracking={!fixture && soloTargetTrackingAvailable ? targetTracking : undefined}
       resetToken={`${targetEpoch}:${frameSize?.width}:${frameSize?.height}`} headingTop={insets.top + (fixture ? 102 : 72)}
       controlsBottom={controlsHeight + Math.max(insets.bottom, 16) + 14} /> : null}
-    {["setup", "starting", "countdown", "cueing", "running", "finishing"].includes(phase) && (ready || fixture) ? <SoloFramingReticle snapshot={shownFraming} width={viewport.width} height={viewport.height} /> : null}
+    {["setup", "starting", "countdown", "cueing", "running", "finishing"].includes(phase) && (ready || fixture) && (!matScan || region) ? <SoloFramingReticle snapshot={shownFraming} width={viewport.width} height={viewport.height} /> : null}
     <View style={[styles.chrome, { paddingTop: insets.top + 12, paddingBottom: Math.max(insets.bottom, 16) }]} pointerEvents="box-none">
       <View style={styles.header}>
         <PressScale accessibilityRole="button" accessibilityLabel="Close camera" onPress={requestClose} style={styles.iconButton}><XIcon size={22} color="white" /></PressScale>

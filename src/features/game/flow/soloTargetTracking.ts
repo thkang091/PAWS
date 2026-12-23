@@ -1,4 +1,4 @@
-import { isValidTargetQuad, type TargetQuad, type TargetSize } from "./soloTargetGeometry";
+import { isValidTargetQuad, type TargetPoint, type TargetQuad, type TargetSize } from "./soloTargetGeometry";
 
 export const TARGET_TRACKING_TTL_MS = 750;
 export const TARGET_TRACKING_FRAME_LIMIT = 8;
@@ -116,7 +116,15 @@ export function createSoloTargetTracking(options: { now?: () => number } = {}) {
 
 /** Carries manual edits through the native track's perspective motion without issuing a new seed on each drag frame. */
 export function reprojectTargetQuad(points: TargetQuad, from: TargetQuad, to: TargetQuad): TargetQuad | null {
-  if (!isValidTargetQuad(points) || !isValidTargetQuad(from) || !isValidTargetQuad(to)) return null;
+  if (!isValidTargetQuad(points)) return null;
+  const transformed = reprojectTargetPoints(points, from, to);
+  // Never clamp a failed projection into a plausible-looking boundary.
+  return transformed && isValidTargetQuad(transformed) ? copyQuad(transformed) : null;
+}
+
+/** Moves any points on the mat's plane, such as its outline, along with its four tracked corners. */
+export function reprojectTargetPoints(points: readonly TargetPoint[], from: TargetQuad, to: TargetQuad): TargetPoint[] | null {
+  if (!isValidTargetQuad(from) || !isValidTargetQuad(to)) return null;
   const rows: number[][] = [];
   from.forEach(({ x, y }, index) => {
     const { x: u, y: v } = to[index];
@@ -138,12 +146,11 @@ export function reprojectTargetQuad(points: TargetQuad, from: TargetQuad, to: Ta
   }
   const h = rows.map(row => row[8]);
   if (h.some(value => !Number.isFinite(value))) return null;
-  const transformed = [];
+  const transformed: TargetPoint[] = [];
   for (const { x, y } of points) {
     const denominator = h[6] * x + h[7] * y + 1;
     if (!Number.isFinite(denominator) || Math.abs(denominator) < 1e-9) return null;
     transformed.push({ x: (h[0] * x + h[1] * y + h[2]) / denominator, y: (h[3] * x + h[4] * y + h[5]) / denominator });
   }
-  // Never clamp a failed projection into a plausible-looking boundary.
-  return isValidTargetQuad(transformed) ? copyQuad(transformed) : null;
+  return transformed;
 }

@@ -7,7 +7,7 @@ export type SoloTargetRegion = {
   frameWidth: number;
   frameHeight: number;
   coordinateSpace: "video-top-left";
-  method: "manual" | "vision-rectangle";
+  method: "manual" | "vision-rectangle" | "mat-outline";
   confirmed: true;
 };
 type TargetScanCandidates = {

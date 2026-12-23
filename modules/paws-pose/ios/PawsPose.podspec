@@ -17,6 +17,8 @@ Pod::Spec.new do |s|
   s.dependency 'ExpoModulesCore'
   s.frameworks = 'AVFoundation', 'Vision', 'CoreImage', 'UIKit'
   s.source_files = '**/*.{h,m,swift}'
+  # An opaque bundle keeps CocoaPods and Xcode from compiling the model; the app does it once on device.
+  s.resources = 'Resources/PawsMatOutline.bundle'
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',
     'SWIFT_COMPILATION_MODE' => 'wholemodule'

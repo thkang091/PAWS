@@ -1,7 +1,184 @@
+diff --git a/node_modules/expo-camera/build/Camera.types.d.ts b/node_modules/expo-camera/build/Camera.types.d.ts
+index 0ee50ec..957a965 100644
+--- a/node_modules/expo-camera/build/Camera.types.d.ts
++++ b/node_modules/expo-camera/build/Camera.types.d.ts
+@@ -309,7 +309,50 @@ export type BarcodeScanningResult = {
+     extra?: AndroidBarcode;
+ };
+ export type ScanningResult = Omit<BarcodeScanningResult, 'bounds' | 'cornerPoints'>;
++export type PawsTargetUpdate = {
++    version: 1;
++    seedId: string | null;
++    frameId: number;
++    hostTimeMs: number;
++    frameWidth: number;
++    frameHeight: number;
++    phase: 'idle' | 'tracking' | 'lost';
++    corners: { x: number; y: number }[] | null;
++    confidence: number;
++};
++export type PawsMatScanOptions = { requestId: string; box: [number, number, number, number] };
++export type PawsMatScanResult = {
++  version: 1;
++  requestId: string;
++  frameId: number;
++  hostTimeMs: number;
++  frameWidth: number;
++  frameHeight: number;
++  maskSize: number;
++  mask: string;
++  score: number;
++};
++export type PawsTargetScanOptions = { requestId: string; frameId: number; tap: { x: number; y: number } };
++export type PawsTargetScanResult = {
++    version: 2;
++    source: 'apple-vision-live-rectangles-v2';
++    requestId: string;
++    frameId: number;
++    hostTimeMs: number;
++    timestampMs: number;
++    frameWidth: number;
++    frameHeight: number;
++    candidates: { corners: { x: number; y: number }[]; confidence: number }[];
++    selectedIndex: number | null;
++};
+ export type CameraViewProps = ViewProps & {
++    pawsTargetTrackingEnabled?: boolean;
++    pawsTargetSeed?: string | null;
++    onPawsTargetUpdate?: (event: PawsTargetUpdate) => void;
++    /** PAWS iOS: align saved video with preview independently of pose analysis. */
++    pawsFixedRecordingOrientation?: boolean;
++    /** PAWS iOS: retain optional bounding-box framing while recording. */
++    pawsTrackingDuringRecording?: boolean;
+     /**
+      * Camera facing. Use one of `CameraType`. When `front`, use the front-facing camera.
+      * When `back`, use the back-facing camera.
+@@ -458,6 +501,18 @@ export type CameraViewProps = ViewProps & {
+ /**
+  * @hidden
+  */
++export type PawsFocusMode = 'locked' | 'autoFocus' | 'continuousAutoFocus' | 'unknown';
++/** Read-only device focus diagnostics; available on PAWS iOS camera version 1. */
++export type PawsFocusStatus = {
++    version: 1;
++    available: boolean;
++    requestedMode: PawsFocusMode;
++    actualMode: PawsFocusMode | null;
++    isAdjustingFocus: boolean;
++    lensPosition: number | null;
++    deviceType: string | null;
++    supportsContinuous: boolean;
++};
+ export interface CameraViewRef {
+     readonly takePicture: (options: CameraPictureOptions) => Promise<CameraCapturedPicture>;
+     readonly takePictureRef?: (options: CameraPictureOptions) => Promise<PictureRef>;
+@@ -468,6 +523,10 @@ export interface CameraViewRef {
+     }>;
+     readonly toggleRecording: () => Promise<void>;
+     readonly stopRecording: () => Promise<void>;
++    readonly getPawsRecordingTime?: () => Promise<{ recording: boolean; videoElapsedMs: number; hostTimestampMs: number; timing: string }>;
++    readonly getPawsFocusStatus?: () => Promise<PawsFocusStatus>;
++    readonly scanPawsMat?: (requestId: string, box: number[]) => Promise<PawsMatScanResult>;
++    readonly scanPawsTarget?: (requestId: string, frameId: number, tapX: number, tapY: number) => Promise<PawsTargetScanResult>;
+     readonly launchModernScanner: () => Promise<void>;
+     readonly resumePreview: () => Promise<void>;
+     readonly pausePreview: () => Promise<void>;
+@@ -476,6 +535,11 @@ export interface CameraViewRef {
+  * @hidden
+  */
+ export type CameraNativeProps = {
++    pawsTargetTrackingEnabled?: boolean;
++    pawsTargetSeed?: string | null;
++    onPawsTargetUpdate?: (event: { nativeEvent: PawsTargetUpdate }) => void;
++    pawsFixedRecordingOrientation?: boolean;
++    pawsTrackingDuringRecording?: boolean;
+     pointerEvents?: any;
+     style?: any;
+     ref?: Ref<CameraViewRef>;
+@@ -581,6 +645,13 @@ export declare class CameraNativeModule extends NativeModule<CameraEvents> {
+     Picture: typeof PictureRef;
+     readonly isModernBarcodeScannerAvailable: boolean;
+     readonly toggleRecordingAsyncAvailable: boolean;
++    readonly pawsFocusVersion?: number;
++    readonly pawsTargetTrackingVersion?: number;
++    readonly pawsMatScanVersion?: number;
++    readonly pawsTargetScanVersion?: number;
++    readonly pawsRecordingVersion?: number;
++    readonly pawsFixedRecordingOrientationVersion?: number;
++    readonly pawsRecordingTrackingVersion?: number;
+     readonly isAvailableAsync: () => Promise<boolean>;
+     readonly launchScanner: (options?: ScanningOptions) => Promise<void>;
+     readonly dismissScanner: () => Promise<void>;
+diff --git a/node_modules/expo-camera/build/CameraView.d.ts b/node_modules/expo-camera/build/CameraView.d.ts
+index da858fa..f86af8e 100644
+--- a/node_modules/expo-camera/build/CameraView.d.ts
++++ b/node_modules/expo-camera/build/CameraView.d.ts
+@@ -153,7 +153,12 @@ export default class CameraView extends Component<CameraViewProps> {
+      * @platform ios
+      */
+     stopRecording(): void;
++    getPawsRecordingTime(): Promise<{ recording: boolean; videoElapsedMs: number; hostTimestampMs: number; timing: string }>;
++    getPawsFocusStatus(): Promise<import('./Camera.types').PawsFocusStatus>;
++    scanPawsMat(options: import('./Camera.types').PawsMatScanOptions): Promise<import('./Camera.types').PawsMatScanResult>;
++    scanPawsTarget(options: import('./Camera.types').PawsTargetScanOptions): Promise<import('./Camera.types').PawsTargetScanResult>;
+     _onCameraReady: () => void;
++    _onPawsTargetUpdate: ({ nativeEvent }: { nativeEvent: import('./Camera.types').PawsTargetUpdate }) => void;
+     _onAvailableLensesChanged: ({ nativeEvent }: {
+         nativeEvent: AvailableLenses;
+     }) => void;
+diff --git a/node_modules/expo-camera/build/CameraView.js b/node_modules/expo-camera/build/CameraView.js
+index 78f8198..0ef1e60 100644
+--- a/node_modules/expo-camera/build/CameraView.js
++++ b/node_modules/expo-camera/build/CameraView.js
+@@ -172,6 +172,24 @@ export default class CameraView extends Component {
+         const recordingOptions = ensureRecordingOptions(options);
+         return this._cameraRef.current?.record(recordingOptions);
+     }
++
++    async getPawsRecordingTime() {
++        if (!this._cameraRef.current?.getPawsRecordingTime) throw new Error('Recording clock is unavailable.');
++        return this._cameraRef.current.getPawsRecordingTime();
++    }
++    /** PAWS: inspect the actual device focus state without changing it. */
++    async getPawsFocusStatus() {
++        if (!this._cameraRef.current?.getPawsFocusStatus) throw new Error('Focus diagnostics are unavailable.');
++        return this._cameraRef.current.getPawsFocusStatus();
++    }
++    async scanPawsMat(options) {
++        if (!this._cameraRef.current?.scanPawsMat) throw new Error('Mat outlines are unavailable.');
++        return this._cameraRef.current.scanPawsMat(options.requestId, options.box);
++    }
++    async scanPawsTarget(options) {
++        if (!this._cameraRef.current?.scanPawsTarget) throw new Error('Live mat scanning is unavailable. Set the corners manually.');
++        return this._cameraRef.current.scanPawsTarget(options.requestId, options.frameId, options.tap.x, options.tap.y);
++    }
+     /**
+      * Pauses or resumes the video recording. Only has an effect if there is an active recording. On `iOS`, this method only supported on `iOS` 18.
+      *
+@@ -223,6 +241,9 @@ export default class CameraView extends Component {
+             this._lastEvents[type] = JSON.stringify(nativeEvent);
+         }
+     };
++    _onPawsTargetUpdate = ({ nativeEvent }) => {
++        this.props.onPawsTargetUpdate?.(nativeEvent);
++    };
+     render() {
+         const nativeProps = ensureNativeProps(this.props);
+         const onBarcodeScanned = this.props.onBarcodeScanned
+@@ -233,7 +254,7 @@ export default class CameraView extends Component {
+             console.warn('The <CameraView> component does not support children. This may lead to inconsistent behaviour or crashes. If you want to render content on top of the Camera, consider using absolute positioning.');
+             loggedRenderingChildrenWarning = true;
+         }
+-        return (_jsx(ExpoCamera, { ...nativeProps, ref: this._cameraRef, onCameraReady: this._onCameraReady, onMountError: this._onMountError, onBarcodeScanned: onBarcodeScanned, onAvailableLensesChanged: this._onAvailableLensesChanged, onPictureSaved: _onPictureSaved, onResponsiveOrientationChanged: this._onResponsiveOrientationChanged }));
++        return (_jsx(ExpoCamera, { ...nativeProps, ref: this._cameraRef, onCameraReady: this._onCameraReady, onPawsTargetUpdate: this._onPawsTargetUpdate, onMountError: this._onMountError, onBarcodeScanned: onBarcodeScanned, onAvailableLensesChanged: this._onAvailableLensesChanged, onPictureSaved: _onPictureSaved, onResponsiveOrientationChanged: this._onResponsiveOrientationChanged }));
+     }
+ }
+ //# sourceMappingURL=CameraView.js.map
 diff --git a/node_modules/expo-camera/ios/CameraViewModule.swift b/node_modules/expo-camera/ios/CameraViewModule.swift
+index 03c82a4..58ba72e 100644
 --- a/node_modules/expo-camera/ios/CameraViewModule.swift
 +++ b/node_modules/expo-camera/ios/CameraViewModule.swift
-@@ -4,7 +4,7 @@
+@@ -4,7 +4,7 @@ import AVFoundation
  import ExpoModulesCore
  import VisionKit
  
@@ -10,7 +187,7 @@ diff --git a/node_modules/expo-camera/ios/CameraViewModule.swift b/node_modules/
  
  struct ScannerContext {
    var controller: Any?
-@@ -38,6 +38,23 @@
+@@ -38,6 +38,25 @@ public final class CameraViewModule: Module, ScannerResultHandler {
        if #available(iOS 18.0, *) { true } else { false }
      }
  
@@ -19,6 +196,8 @@ diff --git a/node_modules/expo-camera/ios/CameraViewModule.swift b/node_modules/
 +    // Exact-frame legacy proposals; JS retains the existing video fallback.
 +    // This capability is synchronization support, not semantic mat accuracy.
 +    Property("pawsTargetScanVersion") { 1 }
++    // 0 when the outline model did not make it into the app; JS keeps the older selector.
++    Property("pawsMatScanVersion") { PawsMatSegmenter.isBundled ? 1 : 0 }
 +    Property("pawsFocusVersion") { 1 }
 +    Property("pawsRecordingVersion") { 1 }
 +    Property("pawsFixedRecordingOrientationVersion") { 1 }
@@ -34,11 +213,10 @@ diff --git a/node_modules/expo-camera/ios/CameraViewModule.swift b/node_modules/
      AsyncFunction("scanFromURLAsync") { (url: URL, _: [BarcodeType], promise: Promise) in
        guard let imageLoader = appContext?.imageLoader else {
          throw ImageLoaderNotFound()
-@@ -72,6 +89,34 @@
-     // swiftlint:disable:next closure_body_length
+@@ -73,6 +92,34 @@ public final class CameraViewModule: Module, ScannerResultHandler {
      View(CameraView.self) {
        Events(cameraEvents)
-+
+ 
 +      Prop("pawsTrackingEnabled") { (view, enabled: Bool?) in
 +        view.pawsTrackingEnabled = enabled ?? false
 +      }
@@ -66,15 +244,14 @@ diff --git a/node_modules/expo-camera/ios/CameraViewModule.swift b/node_modules/
 +      Prop("pawsTrackingDuringRecording") { (view, enabled: Bool?) in
 +        view.pawsTrackingDuringRecording = enabled ?? false
 +      }
- 
++
        Prop("facing") { (view, type: CameraType?) in
          if let type, view.presetCamera != type.toPosition() {
-@@ -278,6 +323,18 @@
-             promise.reject(error)
-           }
+           view.presetCamera = type.toPosition()
+@@ -280,6 +327,22 @@ public final class CameraViewModule: Module, ScannerResultHandler {
          }
-+      }
-+
+       }
+ 
 +      AsyncFunction("getPawsRecordingTime") { view -> [String: Any] in
 +        return await view.getPawsRecordingTime()
 +      }
@@ -85,13 +262,20 @@ diff --git a/node_modules/expo-camera/ios/CameraViewModule.swift b/node_modules/
 +
 +      AsyncFunction("scanPawsTarget") { (view, requestId: String, frameId: Int, tapX: Double, tapY: Double) -> [String: Any] in
 +        return try await view.scanPawsTarget(requestId: requestId, frameId: frameId, tapX: tapX, tapY: tapY)
-       }
- 
++      }
++
++      AsyncFunction("scanPawsMat") { (view, requestId: String, box: [Double]) -> [String: Any] in
++        return try await view.scanPawsMat(requestId: requestId, box: box)
++      }
++
        AsyncFunction("record") { (view, options: CameraRecordingOptions, promise: Promise) in
+         #if targetEnvironment(simulator)
+         if AVCaptureDevice.default(for: .video) == nil {
 diff --git a/node_modules/expo-camera/ios/Current/CameraSessionManager.swift b/node_modules/expo-camera/ios/Current/CameraSessionManager.swift
+index eb8305b..375973d 100644
 --- a/node_modules/expo-camera/ios/Current/CameraSessionManager.swift
 +++ b/node_modules/expo-camera/ios/Current/CameraSessionManager.swift
-@@ -22,6 +22,7 @@
+@@ -22,6 +22,7 @@ protocol CameraSessionManagerDelegate: AnyObject {
  
    func emitAvailableLenses()
    func changePreviewOrientation()
@@ -99,7 +283,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraSessionManager.swift b/n
  }
  
  class CameraSessionManager: NSObject, DeviceDiscoveryDelegate {
-@@ -110,6 +111,9 @@
+@@ -110,6 +111,9 @@ class CameraSessionManager: NSObject, DeviceDiscoveryDelegate {
      }
      if delegate.active {
        if !self.session.isRunning {
@@ -109,7 +293,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraSessionManager.swift b/n
          self.session.startRunning()
        }
      } else {
-@@ -206,6 +210,32 @@
+@@ -206,6 +210,32 @@ class CameraSessionManager: NSObject, DeviceDiscoveryDelegate {
      }
    }
  
@@ -142,7 +326,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraSessionManager.swift b/n
    func updateZoom() {
      guard let device = captureDeviceInput?.device, let delegate else {
        return
-@@ -305,6 +335,7 @@
+@@ -305,6 +335,7 @@ class CameraSessionManager: NSObject, DeviceDiscoveryDelegate {
        for await error in errors where error.code == .mediaServicesWereReset {
          delegate.sessionQueue.async {
            if !self.session.isRunning {
@@ -150,7 +334,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraSessionManager.swift b/n
              self.session.startRunning()
            }
            self.updateSessionAudioIsMuted()
-@@ -343,6 +374,9 @@
+@@ -343,6 +374,9 @@ class CameraSessionManager: NSObject, DeviceDiscoveryDelegate {
        if session.canAddInput(deviceInput) {
          session.addInput(deviceInput)
          captureDeviceInput = deviceInput
@@ -160,7 +344,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraSessionManager.swift b/n
          updateZoom()
        }
      } catch {
-@@ -396,6 +430,7 @@
+@@ -396,6 +430,7 @@ class CameraSessionManager: NSObject, DeviceDiscoveryDelegate {
      delegate.barcodeScanner?.maybeStartBarcodeScanning()
      updateCameraIsActive()
      DispatchQueue.main.async { [weak delegate] in
@@ -168,10 +352,69 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraSessionManager.swift b/n
        delegate?.onCameraReady()
      }
      enableTorch()
+diff --git a/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift b/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift
+index 4db86b1..145e913 100644
+--- a/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift
++++ b/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift
+@@ -9,6 +9,8 @@ protocol CameraVideoRecordingDelegate: AnyObject {
+   var appContext: AppContext? { get }
+   var videoBitrate: Int? { get }
+   var videoStabilizationMode: VideoStabilizationMode { get }
++  @MainActor func pawsFixedPreviewOrientation() throws -> AVCaptureVideoOrientation?
++  func pawsDidStartRecording()
+ }
+ 
+ class CameraVideoRecording: NSObject, AVCaptureFileOutputRecordingDelegate {
+@@ -29,9 +31,26 @@ class CameraVideoRecording: NSObject, AVCaptureFileOutputRecordingDelegate {
+     }
+ 
+     if let connection = videoFileOutput.connection(with: .video) {
+-      let orientation = await delegate?.responsiveWhenOrientationLocked == true ?
+-        delegate?.physicalOrientation ?? .unknown : UIDevice.current.orientation
+-      connection.videoOrientation = ExpoCameraUtils.videoOrientation(for: orientation)
++      do {
++        if let previewOrientation = try await delegate?.pawsFixedPreviewOrientation() {
++          guard connection.isVideoOrientationSupported else {
++            promise.reject(CameraRecordingFailedException())
++            return
++          }
++          // The pose output and preview use interface orientation. Reading the
++          // physical UIDevice orientation here would rotate the saved coordinates
++          // independently (180 degrees even preserves the aspect ratio).
++          connection.videoOrientation = previewOrientation
++        } else {
++          let orientation = await delegate?.responsiveWhenOrientationLocked == true ?
++            delegate?.physicalOrientation ?? .unknown : UIDevice.current.orientation
++          connection.videoOrientation = ExpoCameraUtils.videoOrientation(for: orientation)
++        }
++      } catch {
++        // Never fall back to a different coordinate system for a PAWS recording.
++        promise.reject(CameraRecordingFailedException())
++        return
++      }
+       await setVideoOptions(options: options, for: connection, videoFileOutput: videoFileOutput, promise: promise)
+ 
+       if connection.isVideoOrientationSupported && delegate?.mirror == true {
+@@ -106,6 +125,14 @@ class CameraVideoRecording: NSObject, AVCaptureFileOutputRecordingDelegate {
+     }
+   }
+ 
++  func fileOutput(
++    _ output: AVCaptureFileOutput,
++    didStartRecordingTo fileURL: URL,
++    from connections: [AVCaptureConnection]
++  ) {
++    delegate?.pawsDidStartRecording()
++  }
++
+   func fileOutput(
+     _ output: AVCaptureFileOutput,
+     didFinishRecordingTo outputFileURL: URL,
 diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_modules/expo-camera/ios/Current/CameraView.swift
+index 17470a9..6450fce 100644
 --- a/node_modules/expo-camera/ios/Current/CameraView.swift
 +++ b/node_modules/expo-camera/ios/Current/CameraView.swift
-@@ -17,6 +17,9 @@
+@@ -17,6 +17,9 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
    internal var permissionsManager: EXPermissionsInterface?
  
    internal var barcodeScanner: BarcodeScanner?
@@ -181,18 +424,17 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
    internal lazy var previewLayer = AVCaptureVideoPreviewLayer(session: self.session)
  
    internal var physicalOrientation: UIDeviceOrientation = .unknown
-@@ -52,8 +55,61 @@
+@@ -52,11 +55,64 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
          guard let self else {
            return
          }
 +        if isScanningBarcodes { pawsTracker?.setEnabled(false) }
          barcodeScanner?.setIsEnabled(isScanningBarcodes)
--      }
 +        refreshPawsTracking()
-+      }
-+    }
-+  }
-+
+       }
+     }
+   }
+ 
 +  var pawsTrackingEnabled = false {
 +    didSet {
 +      guard pawsTrackingEnabled != oldValue else { return }
@@ -241,10 +483,13 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
 +    didSet {
 +      guard pawsPoseEnabled != oldValue else { return }
 +      refreshPawsTracking()
-     }
-   }
++    }
++  }
++
+   internal var videoBitrate: Int?
+   var videoStabilizationMode: VideoStabilizationMode = .auto
  
-@@ -64,6 +120,8 @@
+@@ -64,6 +120,8 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
      didSet {
        sessionQueue.async {
          self.sessionManager.updateDevice()
@@ -253,7 +498,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
        }
      }
    }
-@@ -112,6 +170,7 @@
+@@ -112,6 +170,7 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
      didSet {
        sessionQueue.async {
          self.sessionManager.updateCameraIsActive()
@@ -261,7 +506,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
        }
      }
    }
-@@ -120,6 +179,8 @@
+@@ -120,6 +179,8 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
      didSet {
        sessionQueue.async {
          self.sessionManager.updateDevice()
@@ -270,7 +515,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
        }
      }
    }
-@@ -143,6 +204,10 @@
+@@ -143,6 +204,10 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
    let onBarcodeScanned = EventDispatcher()
    let onResponsiveOrientationChanged = EventDispatcher()
    let onAvailableLensesChanged = EventDispatcher()
@@ -281,7 +526,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
  
    internal var deviceOrientation: UIInterfaceOrientation {
      UIApplication.shared.connectedScenes.compactMap {
-@@ -162,6 +227,16 @@
+@@ -162,6 +227,16 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
  
      setupPreview()
      barcodeScanner = createBarcodeScanner()
@@ -298,7 +543,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
      UIDevice.current.beginGeneratingDeviceOrientationNotifications()
      NotificationCenter.default.addObserver(
        self,
-@@ -185,11 +260,13 @@
+@@ -185,11 +260,13 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
        }
        if !session.isRunning && isSessionPaused {
          isSessionPaused = false
@@ -312,7 +557,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
      }
    }
  
-@@ -200,6 +277,8 @@
+@@ -200,6 +277,8 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
        }
        if session.isRunning && !isSessionPaused {
          isSessionPaused = true
@@ -321,7 +566,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
          session.stopRunning()
        }
      }
-@@ -273,6 +352,18 @@
+@@ -273,6 +352,19 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
    }
  
    func record(options: CameraRecordingOptions, promise: Promise) async {
@@ -330,6 +575,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
 +    await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
 +      sessionQueue.async {
 +        self.pawsRecordingRequested = true
++        self.pawsTracker?.releaseMatModel()
 +        if (!self.pawsTrackingDuringRecording && !self.pawsTargetTrackingEnabled) || self.pawsPoseEnabled {
 +          self.pawsTracker?.setEnabled(false)
 +        }
@@ -340,7 +586,7 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
      guard let videoFileOutput = sessionManager.currentVideoFileOutput else {
        promise.reject(CameraOutputNotReadyException())
        return
-@@ -303,6 +394,8 @@
+@@ -303,6 +395,8 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
    public override func removeFromSuperview() {
      super.removeFromSuperview()
      sessionQueue.async { [weak self] in
@@ -349,11 +595,10 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
        self?.sessionManager.stopSession()
      }
      motionManager.stopAccelerometerUpdates()
-@@ -335,7 +428,80 @@
+@@ -335,9 +429,89 @@ public class CameraView: ExpoView, EXAppLifecycleListener, EXCameraInterface, Ca
          physicalOrientation = ExpoCameraUtils.physicalOrientation(for: deviceOrientation)
          previewLayer.connection?.videoOrientation = videoOrientation
        }
--    }
 +      refreshPawsTracking()
 +    }
 +  }
@@ -375,9 +620,9 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
 +        let poseEnabled = self.pawsPoseEnabled && self.active && !self.isSessionPaused && !self.isScanningBarcodes
 +        self.pawsPoseTracker?.setEnabled(poseEnabled, orientation: orientation, mirrored: mirrored)
 +      }
-+    }
-+  }
-+
+     }
+   }
+ 
 +  @MainActor
 +  func pawsFixedPreviewOrientation() throws -> AVCaptureVideoOrientation? {
 +    // Pose and plain target recordings opt in independently. Other consumers
@@ -423,76 +668,174 @@ diff --git a/node_modules/expo-camera/ios/Current/CameraView.swift b/node_module
 +    return try await pawsTracker.scanTarget(requestId: requestId, frameId: frameId, tap: PawsTargetPoint(x: tapX, y: tapY))
 +  }
 +
++  func scanPawsMat(requestId: String, box: [Double]) async throws -> [String: Any] {
++    guard let pawsTracker else {
++      throw NSError(domain: "PawsMatOutline", code: 1, userInfo: [NSLocalizedDescriptionKey: "Mat outlines are unavailable."])
++    }
++    return try await pawsTracker.scanMat(requestId: requestId, box: box)
++  }
++
 +  func pawsDidStartRecording() {
 +    var event = pawsRecordingClock()
 +    // A delegate notification is not the first encoded frame's timestamp.
 +    event["timing"] = "recording-start-callback"
 +    DispatchQueue.main.async { [weak self] in self?.onPawsRecordingStarted(event) }
-   }
- 
-   private func createBarcodeScanner() -> BarcodeScanner {
-diff --git a/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift b/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift
---- a/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift
-+++ b/node_modules/expo-camera/ios/Current/CameraVideoRecording.swift
-@@ -9,6 +9,8 @@
-   var appContext: AppContext? { get }
-   var videoBitrate: Int? { get }
-   var videoStabilizationMode: VideoStabilizationMode { get }
-+  @MainActor func pawsFixedPreviewOrientation() throws -> AVCaptureVideoOrientation?
-+  func pawsDidStartRecording()
- }
- 
- class CameraVideoRecording: NSObject, AVCaptureFileOutputRecordingDelegate {
-@@ -29,9 +31,26 @@
-     }
- 
-     if let connection = videoFileOutput.connection(with: .video) {
--      let orientation = await delegate?.responsiveWhenOrientationLocked == true ?
--        delegate?.physicalOrientation ?? .unknown : UIDevice.current.orientation
--      connection.videoOrientation = ExpoCameraUtils.videoOrientation(for: orientation)
-+      do {
-+        if let previewOrientation = try await delegate?.pawsFixedPreviewOrientation() {
-+          guard connection.isVideoOrientationSupported else {
-+            promise.reject(CameraRecordingFailedException())
-+            return
-+          }
-+          // The pose output and preview use interface orientation. Reading the
-+          // physical UIDevice orientation here would rotate the saved coordinates
-+          // independently (180 degrees even preserves the aspect ratio).
-+          connection.videoOrientation = previewOrientation
-+        } else {
-+          let orientation = await delegate?.responsiveWhenOrientationLocked == true ?
-+            delegate?.physicalOrientation ?? .unknown : UIDevice.current.orientation
-+          connection.videoOrientation = ExpoCameraUtils.videoOrientation(for: orientation)
-+        }
-+      } catch {
-+        // Never fall back to a different coordinate system for a PAWS recording.
-+        promise.reject(CameraRecordingFailedException())
-+        return
-+      }
-       await setVideoOptions(options: options, for: connection, videoFileOutput: videoFileOutput, promise: promise)
- 
-       if connection.isVideoOrientationSupported && delegate?.mirror == true {
-@@ -108,6 +127,14 @@
- 
-   func fileOutput(
-     _ output: AVCaptureFileOutput,
-+    didStartRecordingTo fileURL: URL,
-+    from connections: [AVCaptureConnection]
-+  ) {
-+    delegate?.pawsDidStartRecording()
 +  }
 +
-+  func fileOutput(
-+    _ output: AVCaptureFileOutput,
-     didFinishRecordingTo outputFileURL: URL,
-     from connections: [AVCaptureConnection],
-     error: Error?
+   private func createBarcodeScanner() -> BarcodeScanner {
+     let scanner = BarcodeScanner(session: session, sessionQueue: sessionQueue)
+ 
+diff --git a/node_modules/expo-camera/ios/Current/PawsMatSegmenter.swift b/node_modules/expo-camera/ios/Current/PawsMatSegmenter.swift
+new file mode 100644
+index 0000000..0b57837
+--- /dev/null
++++ b/node_modules/expo-camera/ios/Current/PawsMatSegmenter.swift
+@@ -0,0 +1,139 @@
++import CoreImage
++import CoreML
++import CoreVideo
++import Foundation
++
++/// Outlines the object inside a box with EdgeTAM (Apache 2.0), entirely on device.
++/// The model ships in PawsMatOutline.bundle; scripts/mat-outline exports it.
++/// It returns the raw mask only. JavaScript decides whether that mask is a usable mat.
++final class PawsMatSegmenter {
++  private static let modelVersion = "1"
++  private static let inputSize = 1024
++  private static let maskSize = 256
++  private let lock = NSLock()
++  private var model: MLModel?
++  private var loading = false
++  private var generation = 0
++  // No colour management: the model was exported for the camera's own RGB values.
++  private let context = CIContext(options: [.workingColorSpace: NSNull(), .cacheIntermediates: false])
++
++  static var isBundled: Bool { packageURL != nil }
++
++  private static var packageURL: URL? {
++    let bundles = [Bundle.main, Bundle(for: PawsMatSegmenter.self)] + Bundle.allFrameworks
++    for bundle in bundles {
++      if let url = bundle.url(forResource: "PawsMatOutline", withExtension: "bundle") {
++        let package = url.appendingPathComponent("PawsMatOutline.mlpackage", isDirectory: true)
++        if FileManager.default.fileExists(atPath: package.path) { return package }
++      }
++    }
++    return nil
++  }
++
++  /// Starts loading without blocking the camera. Safe to call repeatedly.
++  func prepare() {
++    lock.lock()
++    guard model == nil, !loading else { lock.unlock(); return }
++    loading = true
++    let token = generation
++    lock.unlock()
++    Task.detached(priority: .userInitiated) { [weak self] in
++      let loaded = try? await Self.load()
++      self?.finishLoading(loaded, token: token)
++    }
++  }
++
++  private func finishLoading(_ loaded: MLModel?, token: Int) {
++    lock.lock()
++    loading = false
++    if token == generation { model = loaded }
++    lock.unlock()
++  }
++
++  /// The model is needed only while choosing a mat, not while recording.
++  func unload() {
++    lock.lock()
++    generation += 1
++    model = nil
++    lock.unlock()
++  }
++
++  private static func load() async throws -> MLModel {
++    let configuration = MLModelConfiguration()
++    configuration.computeUnits = .all
++    let files = FileManager.default
++    let folder = try files.url(for: .cachesDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
++      .appendingPathComponent("PawsMatOutline", isDirectory: true)
++    // A system update can invalidate a compiled model, so its version is part of the name.
++    let system = ProcessInfo.processInfo.operatingSystemVersion
++    let name = "v\(modelVersion)-\(system.majorVersion).\(system.minorVersion).\(system.patchVersion).mlmodelc"
++    let compiled = folder.appendingPathComponent(name, isDirectory: true)
++    if files.fileExists(atPath: compiled.path) {
++      let saved = try? await MLModel.load(contentsOf: compiled, configuration: configuration)
++      if let saved { return saved }
++      try? files.removeItem(at: compiled)
++    }
++    guard let package = packageURL else { throw failure("The mat outline model is missing from this build.") }
++    let temporary = try await MLModel.compileModel(at: package)
++    try? files.removeItem(at: folder)
++    try files.createDirectory(at: folder, withIntermediateDirectories: true)
++    try files.moveItem(at: temporary, to: compiled)
++    return try await MLModel.load(contentsOf: compiled, configuration: configuration)
++  }
++
++  /// `box` is top-left normalized [minX, minY, maxX, maxY] in the upright frame.
++  func outline(_ frame: CVPixelBuffer, box: [Double]) throws -> (mask: String, score: Double) {
++    lock.lock()
++    let current = model
++    lock.unlock()
++    guard let current else {
++      prepare()
++      throw Self.failure("The mat outline model is still loading.")
++    }
++    let input = try resized(frame)
++    let points = try MLMultiArray(shape: [1, 2, 2], dataType: .float32)
++    for (index, value) in box.enumerated() { points[index] = NSNumber(value: Float(value * Double(Self.inputSize))) }
++    let result = try current.prediction(from: MLDictionaryFeatureProvider(dictionary: [
++      "image": MLFeatureValue(pixelBuffer: input), "box": MLFeatureValue(multiArray: points)
++    ]))
++    guard let mask = result.featureValue(for: "mask")?.multiArrayValue, mask.dataType == .float32,
++          mask.shape.map({ $0.intValue }) == [1, Self.maskSize, Self.maskSize],
++          let score = result.featureValue(for: "score")?.multiArrayValue, score.count == 1,
++          score[0].doubleValue.isFinite else {
++      throw Self.failure("The mat outline could not be read.")
++    }
++    return (packed(mask), score[0].doubleValue)
++  }
++
++  /// Stretches the whole frame to the model's square input, exactly as it was trained.
++  private func resized(_ frame: CVPixelBuffer) throws -> CVPixelBuffer {
++    var output: CVPixelBuffer?
++    let attributes = [kCVPixelBufferIOSurfacePropertiesKey as String: [String: Any]()] as CFDictionary
++    CVPixelBufferCreate(kCFAllocatorDefault, Self.inputSize, Self.inputSize, kCVPixelFormatType_32BGRA, attributes, &output)
++    guard let output else { throw Self.failure("The camera frame could not be prepared.") }
++    let image = CIImage(cvPixelBuffer: frame, options: [.colorSpace: NSNull()])
++    let scaled = image.transformed(by: CGAffineTransform(
++      scaleX: CGFloat(Self.inputSize) / image.extent.width, y: CGFloat(Self.inputSize) / image.extent.height))
++    context.render(scaled, to: output, bounds: CGRect(x: 0, y: 0, width: Self.inputSize, height: Self.inputSize), colorSpace: nil)
++    return output
++  }
++
++  /// One bit per cell, row-major, most significant bit first.
++  private func packed(_ mask: MLMultiArray) -> String {
++    let size = Self.maskSize
++    let rowStride = mask.strides[1].intValue, columnStride = mask.strides[2].intValue
++    let values = mask.dataPointer.assumingMemoryBound(to: Float32.self)
++    var bytes = [UInt8](repeating: 0, count: size * size / 8)
++    for y in 0..<size {
++      for x in 0..<size where values[y * rowStride + x * columnStride] > 0 {
++        let cell = y * size + x
++        bytes[cell >> 3] |= UInt8(0x80) >> UInt8(cell & 7)
++      }
++    }
++    return Data(bytes).base64EncodedString()
++  }
++
++  private static func failure(_ message: String) -> NSError {
++    NSError(domain: "PawsMatOutline", code: 1, userInfo: [NSLocalizedDescriptionKey: message])
++  }
++}
 diff --git a/node_modules/expo-camera/ios/Current/PawsObjectTracker.swift b/node_modules/expo-camera/ios/Current/PawsObjectTracker.swift
 new file mode 100644
+index 0000000..b7d2a68
 --- /dev/null
 +++ b/node_modules/expo-camera/ios/Current/PawsObjectTracker.swift
-@@ -0,0 +1,393 @@
+@@ -0,0 +1,425 @@
 +import AVFoundation
 +import Vision
 +
@@ -522,6 +865,7 @@ new file mode 100644
 +  private var analysisDogGeneration = -1
 +  private var analysisTargetGeneration = -1
 +  private let targetTracker = PawsTargetTracker()
++  private let matSegmenter = PawsMatSegmenter()
 +  private var targetFrameId = 0
 +  private var lastTargetFrameTime = -Double.infinity
 +  private var sequence = VNSequenceRequestHandler()
@@ -546,6 +890,7 @@ new file mode 100644
 +    stateLock.lock()
 +    let streamChanged = value != enabled || value && (output == nil || orientation != outputOrientation || mirrored != outputMirrored)
 +    let targetStopped = self.targetEnabled && !(value && targetEnabled)
++    let targetStarted = !self.targetEnabled && value && targetEnabled
 +    if self.dogEnabled != (value && dogEnabled) { dogGeneration += 1 }
 +    if streamChanged || self.targetEnabled != (value && targetEnabled) { targetGeneration += 1 }
 +    self.dogEnabled = value && dogEnabled
@@ -554,7 +899,11 @@ new file mode 100644
 +    if streamChanged { generation += 1 }
 +    let token = generation
 +    stateLock.unlock()
-+    if targetStopped { analysisQueue.async { [weak self] in self?.targetTracker.reset() } }
++    if targetStopped {
++      matSegmenter.unload()
++      analysisQueue.async { [weak self] in self?.targetTracker.reset() }
++    }
++    if targetStarted { matSegmenter.prepare() }
 +    // Turning only one consumer on/off must not interrupt a movie recording.
 +    guard streamChanged else { return }
 +    removeOutput()
@@ -630,6 +979,33 @@ new file mode 100644
 +  }
 +
 +  func scanTarget(requestId: String, frameId: Int, tap: PawsTargetPoint) async throws -> [String: Any] {
++    try await scan { tracker, hostTimeMs in
++      try tracker.targetTracker.scan(requestId: requestId, frameId: frameId, tap: tap, hostTimeMs: hostTimeMs)
++    }
++  }
++
++  /// The box is a screen region, so it applies to the newest frame rather than an older one.
++  func scanMat(requestId: String, box: [Double]) async throws -> [String: Any] {
++    guard !requestId.isEmpty, requestId.utf8.count <= 200, box.count == 4,
++          box.allSatisfy({ $0.isFinite && (0...1).contains($0) }), box[2] - box[0] >= 0.05, box[3] - box[1] >= 0.05 else {
++      throw NSError(domain: "PawsMatOutline", code: 1, userInfo: [NSLocalizedDescriptionKey: "The mat box is invalid."])
++    }
++    return try await scan { tracker, hostTimeMs in
++      guard let frame = tracker.targetTracker.latestUpdate,
++            let image = tracker.targetTracker.latestImage(hostTimeMs: hostTimeMs) else {
++        throw NSError(domain: "PawsMatOutline", code: 1, userInfo: [NSLocalizedDescriptionKey: "The camera frame is unavailable."])
++      }
++      let outline = try tracker.matSegmenter.outline(image, box: box)
++      return ["version": 1, "requestId": requestId, "frameId": frame.frameId, "hostTimeMs": frame.hostTimeMs,
++        "frameWidth": frame.frameWidth, "frameHeight": frame.frameHeight,
++        "maskSize": 256, "mask": outline.mask, "score": outline.score]
++    }
++  }
++
++  /// Frees the outline model before recording. The next scan loads it again.
++  func releaseMatModel() { matSegmenter.unload() }
++
++  private func scan(_ work: @escaping (PawsObjectTracker, Double) throws -> [String: Any]) async throws -> [String: Any] {
 +    let unavailable = NSError(domain: "PawsTargetScan", code: 1,
 +      userInfo: [NSLocalizedDescriptionKey: "The live camera frame is unavailable. Tap the mat again."])
 +    return try await withCheckedThrowingContinuation { continuation in
@@ -669,8 +1045,7 @@ new file mode 100644
 +          finish(.failure(unavailable), nil); return
 +        }
 +        do {
-+          let result = try self.targetTracker.scan(requestId: requestId, frameId: frameId, tap: tap,
-+            hostTimeMs: self.hostTime() * 1000)
++          let result = try work(self, self.hostTime() * 1000)
 +          guard let metadata = self.targetTracker.latestUpdate else { finish(.failure(unavailable), nil); return }
 +          let age = self.hostTime() - metadata.hostTimeMs / 1000
 +          guard age.isFinite, (0...0.75).contains(age) else { finish(.failure(unavailable), nil); return }
@@ -888,6 +1263,7 @@ new file mode 100644
 +}
 diff --git a/node_modules/expo-camera/ios/Current/PawsPoseTracker.swift b/node_modules/expo-camera/ios/Current/PawsPoseTracker.swift
 new file mode 100644
+index 0000000..3532617
 --- /dev/null
 +++ b/node_modules/expo-camera/ios/Current/PawsPoseTracker.swift
 @@ -0,0 +1,142 @@
@@ -1033,340 +1409,12 @@ new file mode 100644
 +    ("tailTop", .tailTop), ("tailMiddle", .tailMiddle), ("tailBottom", .tailBottom)
 +  ]
 +}
-diff --git a/node_modules/expo-camera/src/CameraView.tsx b/node_modules/expo-camera/src/CameraView.tsx
---- a/node_modules/expo-camera/src/CameraView.tsx
-+++ b/node_modules/expo-camera/src/CameraView.tsx
-@@ -12,6 +12,8 @@
-   ScanningResult,
-   VideoCodec,
-   AvailableLenses,
-+  PawsTargetUpdate,
-+  PawsTargetScanOptions,
- } from './Camera.types';
- import ExpoCamera from './ExpoCamera';
- import CameraManager from './ExpoCameraManager';
-@@ -263,6 +265,23 @@
-   async recordAsync(options?: CameraRecordingOptions) {
-     const recordingOptions = ensureRecordingOptions(options);
-     return this._cameraRef.current?.record(recordingOptions);
-+  }
-+
-+  /** PAWS: the native movie output's duration; not a first-frame timestamp. */
-+  async getPawsRecordingTime() {
-+    if (!this._cameraRef.current?.getPawsRecordingTime) throw new Error('Recording clock is unavailable.');
-+    return this._cameraRef.current.getPawsRecordingTime();
-+  }
-+
-+  /** PAWS: inspect the actual device focus state without changing it. */
-+  async getPawsFocusStatus() {
-+    if (!this._cameraRef.current?.getPawsFocusStatus) throw new Error('Focus diagnostics are unavailable.');
-+    return this._cameraRef.current.getPawsFocusStatus();
-+  }
-+
-+  async scanPawsTarget(options: PawsTargetScanOptions) {
-+    if (!this._cameraRef.current?.scanPawsTarget) throw new Error('Live mat scanning is unavailable. Set the corners manually.');
-+    return this._cameraRef.current.scanPawsTarget(options.requestId, options.frameId, options.tap.x, options.tap.y);
-   }
- 
-   /**
-@@ -332,6 +351,10 @@
-       }
-     };
- 
-+  _onPawsTargetUpdate = ({ nativeEvent }: { nativeEvent: PawsTargetUpdate }) => {
-+    this.props.onPawsTargetUpdate?.(nativeEvent);
-+  };
-+
-   render() {
-     const nativeProps = ensureNativeProps(this.props);
-     const onBarcodeScanned = this.props.onBarcodeScanned
-@@ -351,6 +374,7 @@
-         {...nativeProps}
-         ref={this._cameraRef}
-         onCameraReady={this._onCameraReady}
-+        onPawsTargetUpdate={this._onPawsTargetUpdate}
-         onMountError={this._onMountError}
-         onBarcodeScanned={onBarcodeScanned}
-         onAvailableLensesChanged={this._onAvailableLensesChanged}
-diff --git a/node_modules/expo-camera/src/Camera.types.ts b/node_modules/expo-camera/src/Camera.types.ts
---- a/node_modules/expo-camera/src/Camera.types.ts
-+++ b/node_modules/expo-camera/src/Camera.types.ts
-@@ -344,7 +344,42 @@
- export type ScanningResult = Omit<BarcodeScanningResult, 'bounds' | 'cornerPoints'>;
- 
- // @needsAudit
-+export type PawsTargetUpdate = {
-+  version: 1;
-+  seedId: string | null;
-+  frameId: number;
-+  hostTimeMs: number;
-+  frameWidth: number;
-+  frameHeight: number;
-+  phase: 'idle' | 'tracking' | 'lost';
-+  corners: { x: number; y: number }[] | null;
-+  confidence: number;
-+};
-+
-+export type PawsTargetScanOptions = { requestId: string; frameId: number; tap: { x: number; y: number } };
-+export type PawsTargetScanResult = {
-+  version: 2;
-+  source: 'apple-vision-live-rectangles-v2';
-+  requestId: string;
-+  frameId: number;
-+  hostTimeMs: number;
-+  timestampMs: number;
-+  frameWidth: number;
-+  frameHeight: number;
-+  candidates: { corners: { x: number; y: number }[]; confidence: number }[];
-+  selectedIndex: number | null;
-+};
-+
- export type CameraViewProps = ViewProps & {
-+  /** PAWS iOS: reuse the framing output to track a manually seeded mat quad. */
-+  pawsTargetTrackingEnabled?: boolean;
-+  /** JSON {id, frameId, corners}; null clears the current selection. */
-+  pawsTargetSeed?: string | null;
-+  onPawsTargetUpdate?: (event: PawsTargetUpdate) => void;
-+  /** PAWS iOS: align saved video with preview independently of pose analysis. */
-+  pawsFixedRecordingOrientation?: boolean;
-+  /** PAWS iOS: retain optional bounding-box framing while recording. */
-+  pawsTrackingDuringRecording?: boolean;
-   /**
-    * Camera facing. Use one of `CameraType`. When `front`, use the front-facing camera.
-    * When `back`, use the back-facing camera.
-@@ -494,6 +529,20 @@
- /**
-  * @hidden
-  */
-+export type PawsFocusMode = 'locked' | 'autoFocus' | 'continuousAutoFocus' | 'unknown';
-+
-+/** Read-only device focus diagnostics; available on PAWS iOS camera version 1. */
-+export type PawsFocusStatus = {
-+  version: 1;
-+  available: boolean;
-+  requestedMode: PawsFocusMode;
-+  actualMode: PawsFocusMode | null;
-+  isAdjustingFocus: boolean;
-+  lensPosition: number | null;
-+  deviceType: string | null;
-+  supportsContinuous: boolean;
-+};
-+
- export interface CameraViewRef {
-   readonly takePicture: (options: CameraPictureOptions) => Promise<CameraCapturedPicture>;
-   readonly takePictureRef?: (options: CameraPictureOptions) => Promise<PictureRef>;
-@@ -502,6 +551,9 @@
-   readonly record: (options?: CameraRecordingOptions) => Promise<{ uri: string }>;
-   readonly toggleRecording: () => Promise<void>;
-   readonly stopRecording: () => Promise<void>;
-+  readonly getPawsRecordingTime?: () => Promise<{ recording: boolean; videoElapsedMs: number; hostTimestampMs: number; timing: string }>;
-+  readonly getPawsFocusStatus?: () => Promise<PawsFocusStatus>;
-+  readonly scanPawsTarget?: (requestId: string, frameId: number, tapX: number, tapY: number) => Promise<PawsTargetScanResult>;
-   readonly launchModernScanner: () => Promise<void>;
-   readonly resumePreview: () => Promise<void>;
-   readonly pausePreview: () => Promise<void>;
-@@ -511,6 +563,11 @@
-  * @hidden
-  */
- export type CameraNativeProps = {
-+  pawsTargetTrackingEnabled?: boolean;
-+  pawsTargetSeed?: string | null;
-+  onPawsTargetUpdate?: (event: { nativeEvent: PawsTargetUpdate }) => void;
-+  pawsFixedRecordingOrientation?: boolean;
-+  pawsTrackingDuringRecording?: boolean;
-   pointerEvents?: any;
-   style?: any;
-   ref?: Ref<CameraViewRef>;
-@@ -643,6 +700,12 @@
- 
-   readonly isModernBarcodeScannerAvailable: boolean;
-   readonly toggleRecordingAsyncAvailable: boolean;
-+  readonly pawsFocusVersion?: number;
-+  readonly pawsTargetTrackingVersion?: number;
-+  readonly pawsTargetScanVersion?: number;
-+  readonly pawsRecordingVersion?: number;
-+  readonly pawsFixedRecordingOrientationVersion?: number;
-+  readonly pawsRecordingTrackingVersion?: number;
-   readonly isAvailableAsync: () => Promise<boolean>;
-   readonly launchScanner: (options?: ScanningOptions) => Promise<void>;
-   readonly dismissScanner: () => Promise<void>;
-diff --git a/node_modules/expo-camera/build/CameraView.js b/node_modules/expo-camera/build/CameraView.js
---- a/node_modules/expo-camera/build/CameraView.js
-+++ b/node_modules/expo-camera/build/CameraView.js
-@@ -172,6 +172,20 @@
-         const recordingOptions = ensureRecordingOptions(options);
-         return this._cameraRef.current?.record(recordingOptions);
-     }
-+
-+    async getPawsRecordingTime() {
-+        if (!this._cameraRef.current?.getPawsRecordingTime) throw new Error('Recording clock is unavailable.');
-+        return this._cameraRef.current.getPawsRecordingTime();
-+    }
-+    /** PAWS: inspect the actual device focus state without changing it. */
-+    async getPawsFocusStatus() {
-+        if (!this._cameraRef.current?.getPawsFocusStatus) throw new Error('Focus diagnostics are unavailable.');
-+        return this._cameraRef.current.getPawsFocusStatus();
-+    }
-+    async scanPawsTarget(options) {
-+        if (!this._cameraRef.current?.scanPawsTarget) throw new Error('Live mat scanning is unavailable. Set the corners manually.');
-+        return this._cameraRef.current.scanPawsTarget(options.requestId, options.frameId, options.tap.x, options.tap.y);
-+    }
-     /**
-      * Pauses or resumes the video recording. Only has an effect if there is an active recording. On `iOS`, this method only supported on `iOS` 18.
-      *
-@@ -222,6 +236,9 @@
-             this._lastEventsTimes[type] = new Date();
-             this._lastEvents[type] = JSON.stringify(nativeEvent);
-         }
-+    };
-+    _onPawsTargetUpdate = ({ nativeEvent }) => {
-+        this.props.onPawsTargetUpdate?.(nativeEvent);
-     };
-     render() {
-         const nativeProps = ensureNativeProps(this.props);
-@@ -233,7 +250,7 @@
-             console.warn('The <CameraView> component does not support children. This may lead to inconsistent behaviour or crashes. If you want to render content on top of the Camera, consider using absolute positioning.');
-             loggedRenderingChildrenWarning = true;
-         }
--        return (_jsx(ExpoCamera, { ...nativeProps, ref: this._cameraRef, onCameraReady: this._onCameraReady, onMountError: this._onMountError, onBarcodeScanned: onBarcodeScanned, onAvailableLensesChanged: this._onAvailableLensesChanged, onPictureSaved: _onPictureSaved, onResponsiveOrientationChanged: this._onResponsiveOrientationChanged }));
--    }
--}
--//# sourceMappingURL=CameraView.js.map
-\ No newline at end of file
-+        return (_jsx(ExpoCamera, { ...nativeProps, ref: this._cameraRef, onCameraReady: this._onCameraReady, onPawsTargetUpdate: this._onPawsTargetUpdate, onMountError: this._onMountError, onBarcodeScanned: onBarcodeScanned, onAvailableLensesChanged: this._onAvailableLensesChanged, onPictureSaved: _onPictureSaved, onResponsiveOrientationChanged: this._onResponsiveOrientationChanged }));
-+    }
-+}
-+//# sourceMappingURL=CameraView.js.map
-diff --git a/node_modules/expo-camera/build/CameraView.d.ts b/node_modules/expo-camera/build/CameraView.d.ts
---- a/node_modules/expo-camera/build/CameraView.d.ts
-+++ b/node_modules/expo-camera/build/CameraView.d.ts
-@@ -153,7 +153,11 @@
-      * @platform ios
-      */
-     stopRecording(): void;
-+    getPawsRecordingTime(): Promise<{ recording: boolean; videoElapsedMs: number; hostTimestampMs: number; timing: string }>;
-+    getPawsFocusStatus(): Promise<import('./Camera.types').PawsFocusStatus>;
-+    scanPawsTarget(options: import('./Camera.types').PawsTargetScanOptions): Promise<import('./Camera.types').PawsTargetScanResult>;
-     _onCameraReady: () => void;
-+    _onPawsTargetUpdate: ({ nativeEvent }: { nativeEvent: import('./Camera.types').PawsTargetUpdate }) => void;
-     _onAvailableLensesChanged: ({ nativeEvent }: {
-         nativeEvent: AvailableLenses;
-     }) => void;
-@@ -172,4 +176,4 @@
-     }) => void;
-     render(): import("react/jsx-runtime").JSX.Element;
- }
--//# sourceMappingURL=CameraView.d.ts.map
-\ No newline at end of file
-+//# sourceMappingURL=CameraView.d.ts.map
-diff --git a/node_modules/expo-camera/build/Camera.types.d.ts b/node_modules/expo-camera/build/Camera.types.d.ts
---- a/node_modules/expo-camera/build/Camera.types.d.ts
-+++ b/node_modules/expo-camera/build/Camera.types.d.ts
-@@ -309,7 +309,38 @@
-     extra?: AndroidBarcode;
- };
- export type ScanningResult = Omit<BarcodeScanningResult, 'bounds' | 'cornerPoints'>;
-+export type PawsTargetUpdate = {
-+    version: 1;
-+    seedId: string | null;
-+    frameId: number;
-+    hostTimeMs: number;
-+    frameWidth: number;
-+    frameHeight: number;
-+    phase: 'idle' | 'tracking' | 'lost';
-+    corners: { x: number; y: number }[] | null;
-+    confidence: number;
-+};
-+export type PawsTargetScanOptions = { requestId: string; frameId: number; tap: { x: number; y: number } };
-+export type PawsTargetScanResult = {
-+    version: 2;
-+    source: 'apple-vision-live-rectangles-v2';
-+    requestId: string;
-+    frameId: number;
-+    hostTimeMs: number;
-+    timestampMs: number;
-+    frameWidth: number;
-+    frameHeight: number;
-+    candidates: { corners: { x: number; y: number }[]; confidence: number }[];
-+    selectedIndex: number | null;
-+};
- export type CameraViewProps = ViewProps & {
-+    pawsTargetTrackingEnabled?: boolean;
-+    pawsTargetSeed?: string | null;
-+    onPawsTargetUpdate?: (event: PawsTargetUpdate) => void;
-+    /** PAWS iOS: align saved video with preview independently of pose analysis. */
-+    pawsFixedRecordingOrientation?: boolean;
-+    /** PAWS iOS: retain optional bounding-box framing while recording. */
-+    pawsTrackingDuringRecording?: boolean;
-     /**
-      * Camera facing. Use one of `CameraType`. When `front`, use the front-facing camera.
-      * When `back`, use the back-facing camera.
-@@ -458,6 +489,18 @@
- /**
-  * @hidden
-  */
-+export type PawsFocusMode = 'locked' | 'autoFocus' | 'continuousAutoFocus' | 'unknown';
-+/** Read-only device focus diagnostics; available on PAWS iOS camera version 1. */
-+export type PawsFocusStatus = {
-+    version: 1;
-+    available: boolean;
-+    requestedMode: PawsFocusMode;
-+    actualMode: PawsFocusMode | null;
-+    isAdjustingFocus: boolean;
-+    lensPosition: number | null;
-+    deviceType: string | null;
-+    supportsContinuous: boolean;
-+};
- export interface CameraViewRef {
-     readonly takePicture: (options: CameraPictureOptions) => Promise<CameraCapturedPicture>;
-     readonly takePictureRef?: (options: CameraPictureOptions) => Promise<PictureRef>;
-@@ -468,6 +511,9 @@
-     }>;
-     readonly toggleRecording: () => Promise<void>;
-     readonly stopRecording: () => Promise<void>;
-+    readonly getPawsRecordingTime?: () => Promise<{ recording: boolean; videoElapsedMs: number; hostTimestampMs: number; timing: string }>;
-+    readonly getPawsFocusStatus?: () => Promise<PawsFocusStatus>;
-+    readonly scanPawsTarget?: (requestId: string, frameId: number, tapX: number, tapY: number) => Promise<PawsTargetScanResult>;
-     readonly launchModernScanner: () => Promise<void>;
-     readonly resumePreview: () => Promise<void>;
-     readonly pausePreview: () => Promise<void>;
-@@ -476,6 +522,11 @@
-  * @hidden
-  */
- export type CameraNativeProps = {
-+    pawsTargetTrackingEnabled?: boolean;
-+    pawsTargetSeed?: string | null;
-+    onPawsTargetUpdate?: (event: { nativeEvent: PawsTargetUpdate }) => void;
-+    pawsFixedRecordingOrientation?: boolean;
-+    pawsTrackingDuringRecording?: boolean;
-     pointerEvents?: any;
-     style?: any;
-     ref?: Ref<CameraViewRef>;
-@@ -581,6 +632,12 @@
-     Picture: typeof PictureRef;
-     readonly isModernBarcodeScannerAvailable: boolean;
-     readonly toggleRecordingAsyncAvailable: boolean;
-+    readonly pawsFocusVersion?: number;
-+    readonly pawsTargetTrackingVersion?: number;
-+    readonly pawsTargetScanVersion?: number;
-+    readonly pawsRecordingVersion?: number;
-+    readonly pawsFixedRecordingOrientationVersion?: number;
-+    readonly pawsRecordingTrackingVersion?: number;
-     readonly isAvailableAsync: () => Promise<boolean>;
-     readonly launchScanner: (options?: ScanningOptions) => Promise<void>;
-     readonly dismissScanner: () => Promise<void>;
-@@ -593,4 +650,4 @@
-     readonly Type: Record<keyof CameraType, CameraNativeProps['facing']>;
-     readonly FlashMode: Record<keyof FlashMode, CameraNativeProps['flashMode']>;
- }
--//# sourceMappingURL=Camera.types.d.ts.map
-\ No newline at end of file
-+//# sourceMappingURL=Camera.types.d.ts.map
 diff --git a/node_modules/expo-camera/ios/Current/PawsTargetTracker.swift b/node_modules/expo-camera/ios/Current/PawsTargetTracker.swift
 new file mode 100644
+index 0000000..8b94e56
 --- /dev/null
 +++ b/node_modules/expo-camera/ios/Current/PawsTargetTracker.swift
-@@ -0,0 +1,587 @@
+@@ -0,0 +1,593 @@
 +import Foundation
 +import Vision
 +import CoreImage
@@ -1438,6 +1486,12 @@ new file mode 100644
 +  var latestUpdate: PawsTargetUpdate? {
 +    guard let frame = frames.last else { return nil }
 +    return update(frameId: frame.id, time: frame.time, width: frame.width, height: frame.height)
++  }
++
++  /// The newest buffered upright frame, if it is still recent enough to seed from.
++  func latestImage(hostTimeMs: Double) -> CVPixelBuffer? {
++    guard let frame = frames.last, hostTimeMs >= frame.time, hostTimeMs - frame.time <= freshnessMs else { return nil }
++    return frame.image
 +  }
 +
 +  private struct RectangleCandidate {
@@ -1954,3 +2008,183 @@ new file mode 100644
 +    return zip(next, previous).allSatisfy { hypot($0.x - $1.x, $0.y - $1.y) <= 0.15 }
 +  }
 +}
+diff --git a/node_modules/expo-camera/src/Camera.types.ts b/node_modules/expo-camera/src/Camera.types.ts
+index 7cf0a07..26925eb 100644
+--- a/node_modules/expo-camera/src/Camera.types.ts
++++ b/node_modules/expo-camera/src/Camera.types.ts
+@@ -344,7 +344,54 @@ export type BarcodeScanningResult = {
+ export type ScanningResult = Omit<BarcodeScanningResult, 'bounds' | 'cornerPoints'>;
+ 
+ // @needsAudit
++export type PawsTargetUpdate = {
++  version: 1;
++  seedId: string | null;
++  frameId: number;
++  hostTimeMs: number;
++  frameWidth: number;
++  frameHeight: number;
++  phase: 'idle' | 'tracking' | 'lost';
++  corners: { x: number; y: number }[] | null;
++  confidence: number;
++};
++
++export type PawsMatScanOptions = { requestId: string; box: [number, number, number, number] };
++export type PawsMatScanResult = {
++  version: 1;
++  requestId: string;
++  frameId: number;
++  hostTimeMs: number;
++  frameWidth: number;
++  frameHeight: number;
++  maskSize: number;
++  mask: string;
++  score: number;
++};
++export type PawsTargetScanOptions = { requestId: string; frameId: number; tap: { x: number; y: number } };
++export type PawsTargetScanResult = {
++  version: 2;
++  source: 'apple-vision-live-rectangles-v2';
++  requestId: string;
++  frameId: number;
++  hostTimeMs: number;
++  timestampMs: number;
++  frameWidth: number;
++  frameHeight: number;
++  candidates: { corners: { x: number; y: number }[]; confidence: number }[];
++  selectedIndex: number | null;
++};
++
+ export type CameraViewProps = ViewProps & {
++  /** PAWS iOS: reuse the framing output to track a manually seeded mat quad. */
++  pawsTargetTrackingEnabled?: boolean;
++  /** JSON {id, frameId, corners}; null clears the current selection. */
++  pawsTargetSeed?: string | null;
++  onPawsTargetUpdate?: (event: PawsTargetUpdate) => void;
++  /** PAWS iOS: align saved video with preview independently of pose analysis. */
++  pawsFixedRecordingOrientation?: boolean;
++  /** PAWS iOS: retain optional bounding-box framing while recording. */
++  pawsTrackingDuringRecording?: boolean;
+   /**
+    * Camera facing. Use one of `CameraType`. When `front`, use the front-facing camera.
+    * When `back`, use the back-facing camera.
+@@ -494,6 +541,20 @@ export type CameraViewProps = ViewProps & {
+ /**
+  * @hidden
+  */
++export type PawsFocusMode = 'locked' | 'autoFocus' | 'continuousAutoFocus' | 'unknown';
++
++/** Read-only device focus diagnostics; available on PAWS iOS camera version 1. */
++export type PawsFocusStatus = {
++  version: 1;
++  available: boolean;
++  requestedMode: PawsFocusMode;
++  actualMode: PawsFocusMode | null;
++  isAdjustingFocus: boolean;
++  lensPosition: number | null;
++  deviceType: string | null;
++  supportsContinuous: boolean;
++};
++
+ export interface CameraViewRef {
+   readonly takePicture: (options: CameraPictureOptions) => Promise<CameraCapturedPicture>;
+   readonly takePictureRef?: (options: CameraPictureOptions) => Promise<PictureRef>;
+@@ -502,6 +563,10 @@ export interface CameraViewRef {
+   readonly record: (options?: CameraRecordingOptions) => Promise<{ uri: string }>;
+   readonly toggleRecording: () => Promise<void>;
+   readonly stopRecording: () => Promise<void>;
++  readonly getPawsRecordingTime?: () => Promise<{ recording: boolean; videoElapsedMs: number; hostTimestampMs: number; timing: string }>;
++  readonly getPawsFocusStatus?: () => Promise<PawsFocusStatus>;
++  readonly scanPawsMat?: (requestId: string, box: number[]) => Promise<PawsMatScanResult>;
++  readonly scanPawsTarget?: (requestId: string, frameId: number, tapX: number, tapY: number) => Promise<PawsTargetScanResult>;
+   readonly launchModernScanner: () => Promise<void>;
+   readonly resumePreview: () => Promise<void>;
+   readonly pausePreview: () => Promise<void>;
+@@ -511,6 +576,11 @@ export interface CameraViewRef {
+  * @hidden
+  */
+ export type CameraNativeProps = {
++  pawsTargetTrackingEnabled?: boolean;
++  pawsTargetSeed?: string | null;
++  onPawsTargetUpdate?: (event: { nativeEvent: PawsTargetUpdate }) => void;
++  pawsFixedRecordingOrientation?: boolean;
++  pawsTrackingDuringRecording?: boolean;
+   pointerEvents?: any;
+   style?: any;
+   ref?: Ref<CameraViewRef>;
+@@ -643,6 +713,13 @@ export declare class CameraNativeModule extends NativeModule<CameraEvents> {
+ 
+   readonly isModernBarcodeScannerAvailable: boolean;
+   readonly toggleRecordingAsyncAvailable: boolean;
++  readonly pawsFocusVersion?: number;
++  readonly pawsTargetTrackingVersion?: number;
++  readonly pawsMatScanVersion?: number;
++  readonly pawsTargetScanVersion?: number;
++  readonly pawsRecordingVersion?: number;
++  readonly pawsFixedRecordingOrientationVersion?: number;
++  readonly pawsRecordingTrackingVersion?: number;
+   readonly isAvailableAsync: () => Promise<boolean>;
+   readonly launchScanner: (options?: ScanningOptions) => Promise<void>;
+   readonly dismissScanner: () => Promise<void>;
+diff --git a/node_modules/expo-camera/src/CameraView.tsx b/node_modules/expo-camera/src/CameraView.tsx
+index b2cc359..c9236ea 100644
+--- a/node_modules/expo-camera/src/CameraView.tsx
++++ b/node_modules/expo-camera/src/CameraView.tsx
+@@ -12,6 +12,9 @@ import type {
+   ScanningResult,
+   VideoCodec,
+   AvailableLenses,
++  PawsTargetUpdate,
++  PawsTargetScanOptions,
++  PawsMatScanOptions,
+ } from './Camera.types';
+ import ExpoCamera from './ExpoCamera';
+ import CameraManager from './ExpoCameraManager';
+@@ -265,6 +268,29 @@ export default class CameraView extends Component<CameraViewProps> {
+     return this._cameraRef.current?.record(recordingOptions);
+   }
+ 
++  /** PAWS: the native movie output's duration; not a first-frame timestamp. */
++  async getPawsRecordingTime() {
++    if (!this._cameraRef.current?.getPawsRecordingTime) throw new Error('Recording clock is unavailable.');
++    return this._cameraRef.current.getPawsRecordingTime();
++  }
++
++  /** PAWS: inspect the actual device focus state without changing it. */
++  async getPawsFocusStatus() {
++    if (!this._cameraRef.current?.getPawsFocusStatus) throw new Error('Focus diagnostics are unavailable.');
++    return this._cameraRef.current.getPawsFocusStatus();
++  }
++
++  /** PAWS: outline the object inside a box ([minX, minY, maxX, maxY]) on the newest frame. */
++  async scanPawsMat(options: PawsMatScanOptions) {
++    if (!this._cameraRef.current?.scanPawsMat) throw new Error('Mat outlines are unavailable.');
++    return this._cameraRef.current.scanPawsMat(options.requestId, options.box);
++  }
++
++  async scanPawsTarget(options: PawsTargetScanOptions) {
++    if (!this._cameraRef.current?.scanPawsTarget) throw new Error('Live mat scanning is unavailable. Set the corners manually.');
++    return this._cameraRef.current.scanPawsTarget(options.requestId, options.frameId, options.tap.x, options.tap.y);
++  }
++
+   /**
+    * Pauses or resumes the video recording. Only has an effect if there is an active recording. On `iOS`, this method only supported on `iOS` 18.
+    *
+@@ -332,6 +358,10 @@ export default class CameraView extends Component<CameraViewProps> {
+       }
+     };
+ 
++  _onPawsTargetUpdate = ({ nativeEvent }: { nativeEvent: PawsTargetUpdate }) => {
++    this.props.onPawsTargetUpdate?.(nativeEvent);
++  };
++
+   render() {
+     const nativeProps = ensureNativeProps(this.props);
+     const onBarcodeScanned = this.props.onBarcodeScanned
+@@ -351,6 +381,7 @@ export default class CameraView extends Component<CameraViewProps> {
+         {...nativeProps}
+         ref={this._cameraRef}
+         onCameraReady={this._onCameraReady}
++        onPawsTargetUpdate={this._onPawsTargetUpdate}
+         onMountError={this._onMountError}
+         onBarcodeScanned={onBarcodeScanned}
+         onAvailableLensesChanged={this._onAvailableLensesChanged}
