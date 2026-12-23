@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { queryKeys } from "@/constants/queryKeys";
+import { showCareSilver } from "@/features/care/state/careSilver";
 import { removeCareRoutine,
   addCareRoutine,
   completeCareRoutine,
@@ -94,7 +95,8 @@ export const useCompleteCareRoutine = (dogId: string, date: string) => {
 
   return useMutation({
     mutationFn: (routineId: string) => completeCareRoutine(routineId, date),
-    onSuccess: () => {
+    onSuccess: ({ silverEarned }) => {
+      showCareSilver(silverEarned);
       void queryClient.invalidateQueries({ queryKey: queryKeys.careRoutineCompletions(dogId, date) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.dailyRoutineLogs(dogId) });
       void queryClient.invalidateQueries({ queryKey: queryKeys.wallet(dogId) });

@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import { bg } from "@/constants/design";
+import { CareSilverEarned } from "@/features/care/components/CareSilverEarned";
 import { CheckInLock } from "@/features/care/components/CheckInLock";
 import { LaunchTransition } from "@/features/launch/LaunchTransition";
 import { useLaunchPending } from "@/features/launch/launchHandoff";
@@ -96,6 +97,7 @@ export default function RootLayout() {
       <AppProvider>
         <StatusBar style="dark" />
         <RootNavigator />
+        <CareSilverEarned />
         {/* The evening check-in covers every screen once it is due, until it is answered. */}
         <CheckInLock />
         <SoloSubmissionNotice />
