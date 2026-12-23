@@ -35,7 +35,7 @@ begin
 
   -- Care: dates far from today are refused.
   insert into public.dog_care_routines (dog_id, owner_id, routine_key, title, description, icon_key, silver_reward)
-    values (d, u, 'r0', 't', 'd', 'walk', 100) returning id into rt;
+    values (d, u, 'walk', 't', 'd', 'walk', 100) returning id into rt;
   foreach i in array array[-30, -2, 2, 30] loop
     begin
       perform public.complete_dog_care_routine(rt, today + i, 'far' || i);
@@ -44,15 +44,15 @@ begin
       if sqlerrm <> 'invalid_completion_date' then raise; end if;
     end;
   end loop;
-  -- A reward set to 100 pays 5, and a repeat pays nothing.
+  -- A reward set to 100 pays 10, and a repeat pays nothing.
   r := public.complete_dog_care_routine(rt, today, 'c0');
-  assert (r ->> 'silver_earned')::int = 5, 'one routine pays 5';
+  assert (r ->> 'silver_earned')::int = 10, 'the walk pays 10';
   r := public.complete_dog_care_routine(rt, today, 'c0-again');
   assert (r ->> 'silver_earned')::int = 0, 'the same routine pays once a day';
-  -- Twenty more routines stop at 20 for the day, and are still ticked off.
+  -- Meals bring the day to 20. Nineteen more routines pay nothing, and are still ticked off.
   for i in 1..20 loop
     insert into public.dog_care_routines (dog_id, owner_id, routine_key, title, description, icon_key, silver_reward)
-      values (d, u, 'r' || i, 't', 'd', 'walk', 100) returning id into rt;
+      values (d, u, case when i = 1 then 'feeding' else 'r' || i end, 't', 'd', 'walk', 100) returning id into rt;
     perform public.complete_dog_care_routine(rt, today, 'c' || i);
   end loop;
   assert (select silver_balance from public.dog_wallets where dog_id = d) = 20, 'a day of care pays at most 20';

@@ -82,25 +82,40 @@ begin
     raise exception 'someone else''s dog paid';
   exception when others then if sqlerrm <> 'Dog not found' then raise; end if; end;
 
-  -- Care: 5 each and 20 a day over both dogs; the training routine is ticked but paid by Train.
+  -- Care: the walk and meals pay 10 each, once a day over both dogs. Every other routine is ticked and pays nothing.
   delete from public.wallet_transactions where owner_id = u;
   update public.dog_wallets set silver_balance = 0 where dog_id in (d1, d2);
   insert into public.dog_care_routines (dog_id, owner_id, routine_key, title, description, icon_key, silver_reward)
-    values (d1, u, 'training_practice', 't', 'd', 'star', 10) returning id into rt;
-  r := public.complete_dog_care_routine(rt, today, 'sg-tp');
-  assert (r ->> 'silver_earned')::int = 0 and not (r ->> 'already_completed')::boolean, 'practice a training pays nothing in care';
-  for i in 1..6 loop
-    insert into public.dog_care_routines (dog_id, owner_id, routine_key, title, description, icon_key, silver_reward)
-      values (case when i % 2 = 0 then d1 else d2 end, u, 'c' || i, 't', 'd', 'walk', 10) returning id into rt;
-    r := public.complete_dog_care_routine(rt, today, 'sg-c' || i);
-    assert (r ->> 'silver_earned')::int = case when i <= 4 then 5 else 0 end, 'routine ' || i;
+    values (d1, u, 'walk', 't', 'd', 'walk', 0), (d2, u, 'walk', 't', 'd', 'walk', 10),
+           (d1, u, 'feeding', 't', 'd', 'bowl-mix', 0), (d2, u, 'feeding', 't', 'd', 'bowl-mix', 10),
+           (d1, u, 'water', 't', 'd', 'water', 10), (d1, u, 'mental_stimulation', 't', 'd', 'brain', 10),
+           (d1, u, 'training_practice', 't', 'd', 'star', 10), (d1, u, 'custom-x', 't', 'd', 'walk', 10);
+  for rt, fn, i in
+    select c.id, c.routine_key, case when (c.dog_id, c.routine_key) in ((d1, 'walk'), (d2, 'feeding')) then 10 else 0 end
+      from public.dog_care_routines c where c.dog_id in (d1, d2)
+      -- d1's walk and d2's meals come before the same routine on the other dog.
+      order by (c.dog_id, c.routine_key) in ((d1, 'walk'), (d2, 'feeding')) desc
+  loop
+    r := public.complete_dog_care_routine(rt, today, 'sg-care-' || rt);
+    assert (r ->> 'silver_earned')::int = i and not (r ->> 'already_completed')::boolean, fn || ' should pay ' || i;
   end loop;
   assert (select sum(silver_balance) from public.dog_wallets where dog_id in (d1, d2)) = 20, 'twenty a day for one person';
+
+  -- Silver paid at 5 a routine before the change counts: nobody passes 20, or 10 for one routine.
+  update public.dog_care_routine_completions set completion_date = today + 1, silver_awarded = 5
+    where dog_id = d1 and routine_id in (select id from public.dog_care_routines where routine_key in ('walk', 'water', 'mental_stimulation'));
+  select id into rt from public.dog_care_routines where dog_id = d2 and routine_key = 'walk';
+  assert (public.complete_dog_care_routine(rt, today + 1, 'sg-old-1') ->> 'silver_earned')::int = 5, 'a walk paid 5 is topped up to 10';
+  select id into rt from public.dog_care_routines where dog_id = d1 and routine_key = 'feeding';
+  assert (public.complete_dog_care_routine(rt, today + 1, 'sg-old-2') ->> 'silver_earned')::int = 0, 'the old silver already filled the day';
+  delete from public.dog_care_routine_completions where dog_id in (d1, d2);
+  delete from public.wallet_transactions where owner_id = u;
+  update public.dog_wallets set silver_balance = 0 where dog_id in (d1, d2);
 
   -- Solo: no silver, no entry. With it, the fee is taken whether or not the round passes, and a pass pays 5.
   r := public.settle_solo_entry(u, d1, 'longest-sit', sha[1], true);
   assert r = '{"silver":0,"gold":0}', 'too little silver is a free round';
-  perform public.apply_wallet_transaction(d1, 'silver_coin', 110, 'test_top_up', 'sg-top'); -- 10 + 110
+  perform public.apply_wallet_transaction(d1, 'silver_coin', 120, 'test_top_up', 'sg-top');
   r := public.settle_solo_entry(u, d1, 'longest-sit', sha[1], true);
   assert r = '{"silver":50,"gold":5}', 'a pass turns 50 silver into 5 gold';
   assert public.settle_solo_entry(u, d1, 'longest-sit', sha[1], true) = r, 'the same clip settles once';

@@ -1,5 +1,5 @@
 /** Silver is earned in Train and Care and spent on game entries; gold comes back at ten silver to one. SQL decides. */
-export const DAILY_SILVER = { training: 30, careRoutine: 5, careDay: 20 } as const;
+export const DAILY_SILVER = { training: 30, careRoutine: 10, careDay: 20 } as const;
 export const SOLO_ENTRY = { silver: 50, gold: 5 } as const;
 
 export const CHALLENGE_GAME_ECONOMY = {

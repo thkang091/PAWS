@@ -1,4 +1,6 @@
 import { CHALLENGE_GAME_ECONOMY, DAILY_SILVER, SOLO_ENTRY } from "@/config/economy";
+import { ROUTINE_LIBRARY } from "@/constants/careSetup";
+import { defaultCareRoutineTemplates } from "@/services/careService";
 import {
   applyChallengeGameResult,
   createEconomyState,
@@ -7,6 +9,8 @@ import {
   purchaseCoupon,
 } from "@/services/economyService";
 
+jest.mock("@/lib/supabase", () => ({ getSupabaseClient: jest.fn() }));
+
 describe("PAWS two-currency economy", () => {
   it("never gives more than one gold for ten silver, and a full day buys one Solo entry", () => {
     for (const game of Object.values(CHALLENGE_GAME_ECONOMY)) {
@@ -14,6 +18,14 @@ describe("PAWS two-currency economy", () => {
     }
     expect(SOLO_ENTRY.gold * 10).toBe(SOLO_ENTRY.silver);
     expect(DAILY_SILVER.training + DAILY_SILVER.careDay).toBe(SOLO_ENTRY.silver);
+  });
+
+  it("only the walk and meals carry silver, and together they fill a day of care", () => {
+    for (const routines of [ROUTINE_LIBRARY, defaultCareRoutineTemplates]) {
+      const paying = routines.filter((routine) => routine.silverReward > 0);
+      expect(paying.map((routine) => routine.routineKey)).toEqual(["walk", "feeding"]);
+      expect(paying.reduce((sum, routine) => sum + routine.silverReward, 0)).toBe(DAILY_SILVER.careDay);
+    }
   });
 
   it("Challenge Game entry deducts Silver Coins exactly once", () => {

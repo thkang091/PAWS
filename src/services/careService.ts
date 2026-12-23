@@ -1,3 +1,4 @@
+import { DAILY_SILVER } from "@/config/economy";
 import { createIdempotencyKey, getClientOrThrow, mapCareEvent, throwIfError } from "@/services/serviceUtils";
 import type { CareEvent, CareEventType, CareRoutine, CareRoutineCompletion } from "@/types/domain";
 import type { DogCareRoutineCompletionRow, DogCareRoutineRow, Json } from "@/types/database";
@@ -27,10 +28,10 @@ export type CareRoutineTemplate = {
 export type CareRoutineDraft = CareRoutineTemplate;
 
 export const defaultCareRoutineTemplates: CareRoutineTemplate[] = [
-  { routineKey: "walk", title: "Go for a walk", description: "Walk 20 minutes", iconKey: "walk", silverReward: 5, sortOrder: 0 },
-  { routineKey: "feeding", title: "Feed your dog", description: "Record a meal", iconKey: "bowl-mix", silverReward: 5, sortOrder: 1 },
-  { routineKey: "water", title: "Hydrate your dog", description: "Refresh water intake", iconKey: "water", silverReward: 5, sortOrder: 2 },
-  { routineKey: "mental_stimulation", title: "Mental stimulation", description: "Play or train for 15 minutes", iconKey: "brain", silverReward: 5, sortOrder: 3 },
+  { routineKey: "walk", title: "Go for a walk", description: "Walk 20 minutes", iconKey: "walk", silverReward: DAILY_SILVER.careRoutine, sortOrder: 0 },
+  { routineKey: "feeding", title: "Feed your dog", description: "Record a meal", iconKey: "bowl-mix", silverReward: DAILY_SILVER.careRoutine, sortOrder: 1 },
+  { routineKey: "water", title: "Hydrate your dog", description: "Refresh water intake", iconKey: "water", silverReward: 0, sortOrder: 2 },
+  { routineKey: "mental_stimulation", title: "Mental stimulation", description: "Play or train for 15 minutes", iconKey: "brain", silverReward: 0, sortOrder: 3 },
   { routineKey: "training_practice", title: "Practice a training", description: "Complete any training session", iconKey: "star", silverReward: 0, sortOrder: 4 },
 ];
 
@@ -120,7 +121,7 @@ export const saveCareRoutineSetup = async (dogId: string, routineDrafts: CareRou
     routineKey: draft.routineKey.trim(),
     title: draft.title.trim(),
     description: draft.description.trim(),
-    silverReward: Math.min(5, Math.max(0, Math.round(draft.silverReward))),
+    silverReward: Math.min(DAILY_SILVER.careRoutine, Math.max(0, Math.round(draft.silverReward))),
     sortOrder: index,
   })).filter((draft) => draft.routineKey.length > 0 && draft.title.length > 0);
   if (selected.length === 0) throw new Error("Choose at least one daily routine.");
@@ -183,7 +184,7 @@ export const addCareRoutine = async (
       title: draft.title.trim(),
       description: draft.description.trim(),
       icon_key: draft.iconKey,
-      silver_reward: 5,
+      silver_reward: 0,
       sort_order: sortOrder,
       is_active: true,
       reminder_time: draft.reminderTime,

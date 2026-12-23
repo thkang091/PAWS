@@ -3,6 +3,7 @@ import {
   DEFAULT_EXERCISE_MINUTES,
   getBreedEnergyTier,
 } from "@/constants/careHealth";
+import { DAILY_SILVER } from "@/config/economy";
 import type { CareRoutineDraft } from "@/services/careService";
 
 export type EnergyTier = "low" | "medium" | "high" | "very_high";
@@ -47,7 +48,7 @@ export const ROUTINE_LIBRARY: readonly (CareRoutineDraft & { why: string })[] = 
     description: "The day's main outing",
     why: "The one routine every dog needs, whatever the breed.",
     iconKey: "walk",
-    silverReward: 5,
+    silverReward: DAILY_SILVER.careRoutine,
     sortOrder: 0,
   },
   {
@@ -56,7 +57,7 @@ export const ROUTINE_LIBRARY: readonly (CareRoutineDraft & { why: string })[] = 
     description: "Breakfast and dinner",
     why: "Logging meals is how PAWS keeps weight and portions honest.",
     iconKey: "bowl-mix",
-    silverReward: 5,
+    silverReward: DAILY_SILVER.careRoutine,
     sortOrder: 1,
   },
   {
@@ -65,7 +66,7 @@ export const ROUTINE_LIBRARY: readonly (CareRoutineDraft & { why: string })[] = 
     description: "Refill and rinse the bowl",
     why: "Easy to forget, and the first thing a vet asks about.",
     iconKey: "water",
-    silverReward: 5,
+    silverReward: 0,
     sortOrder: 2,
   },
   {
@@ -74,7 +75,7 @@ export const ROUTINE_LIBRARY: readonly (CareRoutineDraft & { why: string })[] = 
     description: "Fifteen minutes of thinking",
     why: "A tired brain settles a dog that a tired body will not.",
     iconKey: "brain",
-    silverReward: 5,
+    silverReward: 0,
     sortOrder: 3,
   },
   {
