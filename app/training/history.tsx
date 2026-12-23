@@ -28,6 +28,7 @@ const TABS: readonly { key: Tab; label: string }[] = [
 
 const REASON: Record<string, string> = {
   care_routine_completed: "Daily care done",
+  solo_round_verified: "Solo round",
   challenge_game_passed: "Challenge passed",
   game_entry_fee: "Game entry",
   challenge_game_entry_fee: "Challenge entry",
@@ -175,7 +176,7 @@ export default function TrainingHistoryScreen() {
       ) : (
         <Animated.View key="coins" entering={rise(0)}>
           <View style={styles.stats}>
-            <Balance tone="gold" value={wallet.data?.goldBalance} label="Gold" from="From challenges" spend="Gift cards" onPress={() => router.push("/game/shop" as never)} />
+            <Balance tone="gold" value={wallet.data?.goldBalance} label="Gold" from="From games" spend="Gift cards" onPress={() => router.push("/game/shop" as never)} />
             <Balance tone="silver" value={wallet.data?.silverBalance} label="Silver" from="From daily care" spend="Games" onPress={() => router.push("/(tabs)/game" as never)} />
           </View>
 

@@ -20,6 +20,8 @@ export type SoloVideoVerification = Readonly<{
   latencyMs: number;
   evidence: DogVideoEvidence;
   assessment: SoloVideoAssessment;
+  /** Gold the server paid for this round. Missing on checks made before Solo paid gold. */
+  gold?: number;
 }>;
 
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -63,10 +65,11 @@ export function parseSoloVideoReceipt(value: unknown): SoloVideoVerification {
   if (canonicalVideoValue(assessment) !== canonicalVideoValue(value.assessment)) {
     throw new Error("The video assessment did not match its evidence. No score was saved.");
   }
+  const gold = typeof value.gold === "number" && Number.isInteger(value.gold) && value.gold > 0 ? value.gold : 0;
   return freeze({ version: 1, provider: "gemini", model: "gemini-4-hydrogen", promptVersion: value.promptVersion,
     rulesVersion, requestId: value.requestId, userId: value.userId, dogId: value.dogId,
     recordingId: value.recordingId, context, videoSha256: value.videoSha256, assessedAt: value.assessedAt,
-    latencyMs: value.latencyMs, evidence, assessment });
+    latencyMs: value.latencyMs, evidence, assessment, ...(gold ? { gold } : {}) });
 }
 
 /** Call only with the response from the authenticated verification transport. */

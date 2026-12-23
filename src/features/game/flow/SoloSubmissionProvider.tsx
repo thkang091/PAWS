@@ -1,6 +1,6 @@
 import { createContext, type PropsWithChildren, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/providers/AuthProvider";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { queryKeys } from "@/constants/queryKeys";
 import { getCurrentDog } from "@/services/profileService";
 import { saveSoloPlayRecord, type SoloPlayOwner } from "./soloPlayRecords";
@@ -15,6 +15,7 @@ const EMPTY: readonly SoloSubmissionJob[] = Object.freeze([]);
 
 export function SoloSubmissionProvider({ children }: PropsWithChildren) {
   const auth = useAuth();
+  const queryClient = useQueryClient();
   const dog = useQuery({ queryKey: queryKeys.currentDog, queryFn: getCurrentDog,
     enabled: !auth.isLoading && !!auth.user });
   const userId = auth.user?.id;
@@ -26,7 +27,11 @@ export function SoloSubmissionProvider({ children }: PropsWithChildren) {
   const currentOwner = useRef<SoloPlayOwner | null>(owner);
   currentOwner.current = owner;
   const [manager] = useState(() => createSoloSubmissionJobs({ owner: () => currentOwner.current,
-    retain: retainSoloRecording, verify: verifySoloRecording, save: saveSoloPlayRecord }));
+    retain: retainSoloRecording, verify: async input => {
+      const checked = await verifySoloRecording(input);
+      if (checked.gold) void queryClient.invalidateQueries({ queryKey: queryKeys.wallet(checked.dogId) });
+      return checked;
+    }, save: saveSoloPlayRecord }));
   const snapshot = useSyncExternalStore(manager.subscribe, manager.getSnapshot, () => EMPTY);
   const publishedOwner = useRef(ownerKey);
   const jobs = publishedOwner.current === ownerKey ? snapshot : EMPTY;

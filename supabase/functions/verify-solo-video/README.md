@@ -1,6 +1,6 @@
 # Solo 영상 검증
 
-`POST /functions/v1/verify-solo-video`는 사용자 JWT를 인증하고 `dogs.owner_id`를 확인한 뒤 Gemini로 영상 근거를 추출합니다. 기존 챌린지·훈련·보상 함수는 호출하지 않습니다. 배포 시 `verify_jwt: true`를 유지합니다. Gemini 키는 서버의 `GEMINI_API_KEY` secret만 사용하며 SDK는 `@supabase/supabase-js@2.109.0`으로 고정합니다.
+`POST /functions/v1/verify-solo-video`는 사용자 JWT를 인증하고 `dogs.owner_id`를 확인한 뒤 Gemini로 영상 근거를 추출합니다. 기존 챌린지·훈련 함수는 호출하지 않습니다. 좋은 라운드(정지·매트 게임은 10초 이상, 나머지는 완주)에는 `award_solo_gold`로 골드를 지급합니다. 배포 시 `verify_jwt: true`를 유지합니다. Gemini 키는 서버의 `GEMINI_API_KEY` secret만 사용하며 SDK는 `@supabase/supabase-js@2.109.0`으로 고정합니다.
 
 요청은 `multipart/form-data`이며 `video` 파일 하나와 `context` JSON 문자열 하나만 받습니다. 전체 본문은 12 MiB + 256 KiB, 영상은 12 MiB, context는 32 KiB 이하입니다. 클라이언트가 보낸 Content-Length와 별개로 실제 스트림 크기를 제한합니다. MP4/MOV 컨테이너의 ftyp·moov·mdat·영상 트랙·mvhd 길이를 확인하고 context의 영상 길이와 500 ms를 초과해 다르면 거절합니다. 별도로 실제 컨테이너 길이가 큐 이후 20초를 끝까지 포함해야 하며, 1 ms의 수치 오차만 허용합니다. 이는 컨테이너 검사이며 코덱 디코딩 검증은 아닙니다.
 
@@ -16,7 +16,7 @@ Google HTTP 오류의 진단은 서버 로그에 생성한 requestId, HTTP 상�
 
 Gemini에 전달하는 JSON Schema에는 segments의 `minItems`/`maxItems`를 넣지 않습니다. 공식 문서에 따르면 배열 개수 제한은 항목 스키마를 반복 확장하여 구조화 출력 상태 한도를 넘길 수 있습니다. 애플리케이션 parser의 **1–512개 제한은 그대로 유지**합니다. nullable integer, enum, additionalProperties는 문서상 지원됩니다. 첫 실제 배포 호출의 503 원인은 당시 진단 로그가 없어서 확정하지 않았으며, 이 변경을 그 오류의 입증된 원인 수정이라고 표현하지 않습니다. [공식 구조화 출력 문서](https://aistudio.google.com/docs/structured-output#simplifying-complex-schemas)
 
-사용자당 동시 한 요청, 인스턴스당 동시 두 요청, 사용자당 분당 세 번의 모델 호출로 제한합니다. **이 상태는 프로세스 메모리뿐입니다.** 서버 인스턴스를 넘는 쿼터·중복 과금 방지·영구 결과 캐시를 보장하지 않습니다. 클라이언트 요청 식별자와 큐 타임스탬프도 서버가 생성한 경기 증명이 아니므로 대회·보상에 대한 부정행위 방지 장치로 사용할 수 없습니다. 서버는 영상·결과를 DB나 Storage에 저장하지 않습니다.
+사용자당 동시 한 요청, 인스턴스당 동시 두 요청, 사용자당 분당 세 번의 모델 호출로 제한합니다. **이 상태는 프로세스 메모리뿐입니다.** 서버 인스턴스를 넘는 쿼터·중복 과금 방지·영구 결과 캐시를 보장하지 않습니다. 클라이언트 요청 식별자와 큐 타임스탬프도 서버가 생성한 경기 증명이 아니므로 강한 부정행위 방지 장치가 아닙니다. 그래서 골드는 영상 지문당 한 번, 게임당 하루 한 번, 강아지당 하루 10, 계정당 하루 30으로 SQL에서 제한합니다. 서버는 영상을 저장하지 않으며, 골드 지급 기록(영상 지문·강아지·게임·날짜·금액)만 DB에 남깁니다.
 
 Spot Sprint와 Red/Green은 실제 녹화 프레임에 사용자가 확인한 물리적 매트/표적을 전달합니다. 핸드헬드 이동 후에도 같은 물리적 표적을 식별할 수 있어야 합니다. 화면상의 고정 다각형을 바닥 좌표로 간주하지 않으며 보이지 않는 발 위치는 unknown으로 반환하도록 지시합니다.
 

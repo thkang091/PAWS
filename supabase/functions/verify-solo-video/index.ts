@@ -4,6 +4,7 @@ import { createSoloVideoHandler } from "./handler.ts";
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
 const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const clientFor = (token: string) => createClient(supabaseUrl, supabaseAnonKey, {
   global: { headers: { Authorization: `Bearer ${token}` } },
   auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -27,5 +28,14 @@ Deno.serve(createSoloVideoHandler({
       .eq("id", dogId).eq("owner_id", userId).maybeSingle();
     if (error) throw new Error("Dog ownership lookup failed.");
     return Boolean(data);
+  },
+  async awardGold({ userId, dogId, gameId, videoSha256 }) {
+    // The only service-role call here: players cannot run the payout function themselves.
+    const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { data, error } = await admin.rpc("award_solo_gold", {
+      p_owner_id: userId, p_dog_id: dogId, p_game: gameId, p_video_sha256: videoSha256,
+    });
+    if (error) throw new Error("Gold award failed.");
+    return typeof data === "number" ? data : 0;
   },
 }));

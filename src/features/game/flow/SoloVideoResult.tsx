@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from "react-native";
 import { bg, pastel, radius, space, text } from "@/constants/design";
 import type { SoloVideoVerification } from "@/features/dog-perception/videoReceipt";
+import { CoinGlyph } from "@/components/ui/StatGlyphs";
 import { GameNote, ui } from "./GameFlowUI";
 import { SOLO_ROUND_SECONDS } from "./gameFlow";
 import { formatHoldTime } from "./longestHoldPresentation";
@@ -30,6 +31,9 @@ export function SoloVideoResult({ verification, showStatus = false }: {
       {assessment.status === "verified" && assessment.scoreMs !== null ? <>
         <Text style={[ui.rowTitle, styles.center]}>{metricNames[assessment.metric] ?? "Verified time"} · {assessment.capped ? "At least " : ""}{formatHoldTime(assessment.scoreMs)}</Text>
       </> : null}
+      {verification.gold ? <View style={styles.gold} testID="solo-gold" accessible accessibilityLabel={`${verification.gold} gold earned`}>
+        <CoinGlyph size={20} tone="gold" /><Text style={ui.rowTitle}>+{verification.gold}</Text>
+      </View> : null}
     </View> : null}
     <GameNote>{assessment.reason}{assessment.status === "unclear" ? " No score awarded." : ""}</GameNote>
     {context.configuration.gameId === "trick-combo" ? <Text style={ui.caption}>{assessment.completedTricks} of 3 selected tricks confirmed</Text>
@@ -55,6 +59,7 @@ const styles = StyleSheet.create({
   result: { alignItems: "center", gap: space.sm, padding: space.lg, borderRadius: radius.card, backgroundColor: pastel.butter },
   score: { fontSize: 52, lineHeight: 60, fontWeight: "600", letterSpacing: -1.2, color: text.primary, fontVariant: ["tabular-nums"] },
   denominator: { fontSize: 22, lineHeight: 28, fontWeight: "500", letterSpacing: 0, color: text.secondary },
+  gold: { flexDirection: "row", alignItems: "center", gap: space.sm },
   center: { textAlign: "center" },
   evidence: { gap: space.md },
   observation: { gap: space.sm, padding: space.md, borderRadius: radius.card, backgroundColor: bg.subtle },

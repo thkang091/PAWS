@@ -252,7 +252,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
       .eq("id", submission_id);
 
     const reviewerNote = [verdict.summary, ...verdict.safetyFlags].filter(Boolean).join(" ").slice(0, 2000) || null;
-    const { error: approveError } = await adminClient.rpc("approve_challenge_submission", {
+    const { data: approved, error: approveError } = await adminClient.rpc("approve_challenge_submission", {
       target_submission_id: submission_id,
       verdict_value: verdict.verdict,
       reviewer_note_value: reviewerNote,
@@ -266,6 +266,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return json({
       verdict: verdict.verdict,
       confidence: verdict.confidence,
+      gold: Number(approved?.gold ?? 0),
       observations: [verdict.summary, ...verdict.observedCheckpoints].filter(Boolean),
       missingEvidence: verdict.missingCheckpoints,
       retryInstruction,

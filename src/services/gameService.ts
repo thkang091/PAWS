@@ -227,7 +227,6 @@ export const submitChallengeGameVideo = async (
   callbacks?.onCharged?.();
   const attempt = attemptResult.attempt as ChallengeGameAttemptRow & {
     id: string;
-    gold_coin_pass_reward: number;
     bonus_xp: number;
   };
 
@@ -244,13 +243,14 @@ export const submitChallengeGameVideo = async (
   const result = verifyData as {
     verdict: "PASS" | "FAIL" | "NEEDS_REVIEW";
     confidence: number;
+    gold?: number;
     observations?: string[];
     retryInstruction?: string | null;
   };
 
   return {
     verdict: result.verdict,
-    goldEarned: result.verdict === "PASS" ? (attempt.gold_coin_pass_reward ?? 0) : 0,
+    goldEarned: result.gold ?? 0,
     bonusXp: result.verdict === "PASS" ? (attempt.bonus_xp ?? 0) : 0,
     confidence: result.confidence ?? 0,
     observations: result.observations ?? [],

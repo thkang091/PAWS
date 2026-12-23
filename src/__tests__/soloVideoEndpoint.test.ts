@@ -339,3 +339,35 @@ test("process-local per-user rate brake rejects a fourth model call and later ex
   expect((await h.handler(request())).status).toBe(429); expect(h.upstream).toHaveBeenCalledTimes(3);
   now += 60_001; expect((await h.handler(request())).status).toBe(200);
 });
+
+test("a good round is paid once by the server and the amount really paid is returned", async () => {
+  const awardGold = jest.fn(async () => 5);
+  const h = harness({ awardGold });
+  const result = await (await h.handler(request())).json();
+  expect(result.gold).toBe(5);
+  expect(awardGold).toHaveBeenCalledTimes(1);
+  expect(awardGold).toHaveBeenCalledWith({ userId: USER, dogId: DOG, gameId: "longest-sit", videoSha256: result.videoSha256 });
+});
+
+test("short or unclear rounds earn no gold", async () => {
+  const awardGold = jest.fn(async () => 5);
+  const short = evidence();
+  short.segments = [{ ...short.segments[0], endMs: 6000 }, { ...short.segments[0], startMs: 6000, posture: "stand" }];
+  const unclear = { ...evidence(), targetDogUnambiguous: false };
+  for (const [value, status] of [[short, "verified"], [unclear, "unclear"]] as const) {
+    const h = harness({ awardGold, fetch: (async () => providerResponse(value)) as typeof fetch });
+    const result = await (await h.handler(request())).json();
+    expect(result.assessment.status).toBe(status);
+    expect(result.gold).toBe(0);
+  }
+  expect(awardGold).not.toHaveBeenCalled();
+});
+
+test("a failed payout keeps the round's result", async () => {
+  const log = jest.spyOn(console, "error").mockImplementation(() => undefined);
+  const h = harness({ awardGold: async () => { throw new Error("database down"); } });
+  const response = await h.handler(request());
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({ gold: 0, assessment: { status: "verified" } });
+  log.mockRestore();
+});

@@ -3,6 +3,7 @@ import {
   SOLO_VIDEO_PROMPT_VERSION,
   soloVideoRulesVersion,
   evaluateSoloVideo,
+  soloRoundEarnsGold,
   parseDogVideoEvidence,
   parseSoloVideoContext,
   type SoloVideoContext,
@@ -48,6 +49,8 @@ export type SoloEndpointDependencies = {
   geminiApiKey: string;
   authenticate: (bearerToken: string) => Promise<Actor | null>;
   ownsDog: (actorId: string, dogId: string, bearerToken: string) => Promise<boolean>;
+  /** Pays a good round and returns the gold really paid, which daily limits can bring to 0. */
+  awardGold?: (input: Readonly<{ userId: string; dogId: string; gameId: string; videoSha256: string }>) => Promise<number>;
   fetch: typeof fetch;
   crypto: Pick<Crypto, "subtle" | "randomUUID">;
   now?: () => number;
@@ -421,12 +424,18 @@ export function createSoloVideoHandler(dependencies: SoloEndpointDependencies): 
       try { evidence = parseDogVideoEvidence(JSON.parse(text), context); }
       catch { fail(502, "invalid_provider_evidence", "The video service returned incomplete or inconsistent evidence. No result was awarded."); }
       const assessment = evaluateSoloVideo(context, evidence);
+      let gold = 0;
+      if (dependencies.awardGold && soloRoundEarnsGold(assessment)) {
+        // A payout problem never hides the player's result. Checking the same clip again pays it if it was missed.
+        try { gold = await dependencies.awardGold({ userId: actorId, dogId: context.dogId, gameId: context.configuration.gameId, videoSha256 }); }
+        catch { console.error("[verify-solo-video] gold_award_failed", requestId); }
+      }
       return json({
         version: 1, provider: "gemini", model: SOLO_GEMINI_MODEL,
         promptVersion: SOLO_VIDEO_PROMPT_VERSION, rulesVersion: soloVideoRulesVersion(context.configuration.gameId),
         requestId, userId: actorId, dogId: context.dogId, recordingId: context.recordingId,
         context, videoSha256, assessedAt: new Date(now()).toISOString(), latencyMs: Math.max(0, now() - started),
-        evidence, assessment, usage: publicUsage(raw),
+        evidence, assessment, gold, usage: publicUsage(raw),
       });
     } catch (error) {
       const known = error instanceof RequestFailure ? error : new RequestFailure(500, "verification_unavailable", "Video verification is unavailable. No result was awarded.");
