@@ -31,6 +31,7 @@ const REASON: Record<string, string> = {
   challenge_game_passed: "Challenge passed",
   game_entry_fee: "Game entry",
   challenge_game_entry_fee: "Challenge entry",
+  challenge_game_refund: "Entry returned",
   coupon_purchase: "Coupon",
   shop_item_purchase: "Shop",
   avatar_item_purchase: "Outfit",

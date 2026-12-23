@@ -206,10 +206,21 @@ Deno.serve(async (req: Request): Promise<Response> => {
   if (gameErr || !game) return json({ error: "Challenge game not found." }, 404);
   if (!game.verifier_prompt?.trim()) return json({ error: "Challenge game has no verifier prompt." }, 400);
 
-  await adminClient
-    .from("dog_training_video_submissions")
-    .update({ status: "processing" })
-    .eq("id", submission_id);
+  if (submission.activity_id !== activity_id) return json({ error: "Submission is for another challenge." }, 400);
+
+  // Spend the attempt the player paid for on this clip. A second request for the same clip stops here.
+  if (challenge_attempt_id) {
+    const { error: bindError } = await adminClient.rpc("bind_challenge_attempt", {
+      p_submission_id: submission_id,
+      p_attempt_id: challenge_attempt_id,
+    });
+    if (bindError) return json({ error: bindError.message }, 409);
+  } else {
+    await adminClient
+      .from("dog_training_video_submissions")
+      .update({ status: "processing" })
+      .eq("id", submission_id);
+  }
 
   try {
     const { data: videoData, error: downloadError } = await adminClient.storage
@@ -222,12 +233,18 @@ Deno.serve(async (req: Request): Promise<Response> => {
     const submissionHash = await sha256Hex(videoBytes);
     const mimeType = videoData.type || inferMimeType(submission.storage_path);
 
+    // Each clip counts once, for every player: the fingerprint is unique, so a reused video is turned away unjudged.
+    const { error: hashError } = await adminClient
+      .from("dog_training_video_submissions")
+      .update({ submission_hash: submissionHash })
+      .eq("id", submission_id);
+    if (hashError) throw new Error(hashError.code === "23505" ? "This video was already submitted. Record a new one." : hashError.message);
+
     const { verdict, raw } = await callGemini(game.verifier_prompt, { bytes: videoBytes, mimeType });
 
     await adminClient
       .from("dog_training_video_submissions")
       .update({
-        submission_hash: submissionHash,
         confidence: verdict.confidence,
         raw_gemini_response: raw,
         observations: { observedCheckpoints: verdict.observedCheckpoints, safetyFlags: verdict.safetyFlags },
@@ -255,10 +272,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Gemini verification failed.";
-    await adminClient
-      .from("dog_training_video_submissions")
-      .update({ status: "error", reviewer_note: message.slice(0, 2000) })
-      .eq("id", submission_id);
+    // Not the player's fault: closes the clip and returns the entry fee.
+    const { error: failError } = await adminClient.rpc("fail_challenge_submission", { p_submission_id: submission_id, p_note: message });
+    if (failError) console.error(`[verify-training-video] refund failed: ${failError.message}`);
     return json({ error: message }, 500);
   }
 });
