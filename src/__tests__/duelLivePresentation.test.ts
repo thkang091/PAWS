@@ -1,27 +1,39 @@
 import { bestObjectLabel, completedTimingPair, duelLiveInstruction, liveRecordLabel, sizeLabel } from "../features/game/duel/duelLivePresentation";
 import { createDuelLiveReview, REVIEW_FRIEND, REVIEW_HOST } from "../features/game/duel/duelLiveReviewFixtures";
 
-test("Just Right explains the required baseline before announcing a confirmed hold", () => {
-  const game = createDuelLiveReview("just-right", "prepare");
-  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST).detail).toContain("Start standing");
-  game.prepareActor(REVIEW_HOST); game.prepareActor(REVIEW_FRIEND);
-  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST).detail).toContain("Start standing");
+test("Just Right gives the target and starting pose, then only the hold", () => {
+  const game = createDuelLiveReview("just-right", "prepare"), seconds = game.state.config.targetSeconds;
+  const start = { title: `Sit for ${seconds} seconds`, detail: "Start standing" };
+  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST)).toEqual(start);
+  game.prepareActor(REVIEW_HOST);
+  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST).title).toBe("Waiting for your friend");
+  game.prepareActor(REVIEW_FRIEND);
+  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST)).toEqual(start);
   game.advanceCue();
-  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST).title).toBe("Ask your dog to sit");
+  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST)).toEqual(start);
   for (const posture of ["stand", "sit", "sit"] as const) game.command(REVIEW_HOST, { action: "dev_observation", observation: { visibility: "clear", posture } });
   expect(game.state.progress.index).toBe(1);
-  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST).title).toBe("Hold, then release");
-  expect(duelLiveInstruction(game.snapshot(REVIEW_FRIEND), REVIEW_FRIEND).title).toBe("Watch MJ");
+  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST)).toEqual({ title: `Hold ${seconds} seconds`, detail: null });
+  expect(duelLiveInstruction(game.snapshot(REVIEW_FRIEND), REVIEW_FRIEND)).toEqual({ title: "MJ’s turn", detail: null });
 });
 
-test("One More waiting instructions follow ready state and the first player's choice", () => {
+test("One More follows ready state, then shows the pose to do now", () => {
   const game = createDuelLiveReview("one-more", "prepare");
   expect(duelLiveInstruction(game.snapshot(REVIEW_FRIEND), REVIEW_FRIEND).title).toBe("MJ is choosing");
   game.command(REVIEW_HOST, { action: "prepare", choice: "sit" });
   expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST).title).toBe("Waiting for your friend");
-  expect(duelLiveInstruction(game.snapshot(REVIEW_FRIEND), REVIEW_FRIEND).title).toBe("Get ready after MJ");
-  game.command(REVIEW_FRIEND, { action: "prepare", choice: "down" }); game.advanceCue();
-  expect(duelLiveInstruction(game.snapshot(REVIEW_FRIEND), REVIEW_FRIEND).detail).toBe("Your next move is ready");
+  expect(duelLiveInstruction(game.snapshot(REVIEW_FRIEND), REVIEW_FRIEND).title).toBe("Choose your move");
+  game.command(REVIEW_FRIEND, { action: "prepare", choice: "down" });
+  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST).title).toBe("Your turn");
+  game.advanceCue();
+  expect(duelLiveInstruction(game.snapshot(REVIEW_HOST), REVIEW_HOST)).toEqual({ title: "Sit", detail: null });
+  expect(duelLiveInstruction(game.snapshot(REVIEW_FRIEND), REVIEW_FRIEND)).toEqual({ title: "MJ’s turn", detail: null });
+});
+
+test("Pawrange says to hold still only until the photo is taken", () => {
+  const game = createDuelLiveReview("pawrange", "playing"), snapshot = game.snapshot(REVIEW_HOST);
+  expect(duelLiveInstruction(snapshot, REVIEW_HOST).title).toBe("Hold still");
+  expect(duelLiveInstruction(snapshot, REVIEW_HOST, true).title).toBe("Your dog can relax");
 });
 
 test("timing comparison reveals both durations only after a pair and during idle gaps", () => {

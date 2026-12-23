@@ -26,30 +26,25 @@ export function liveRecordLabel(item: DuelLiveRecord): string {
   return item.status === "failed" ? "Sequence missed" : `${item.sequenceLength ?? 0} moves completed`;
 }
 
-export function duelLiveInstruction(s: DuelLiveSnapshot, userId: string): { title: string; detail: string } {
+/** One cue, plus a detail only when the player has to know it. A friend's turn just says whose it is. */
+export function duelLiveInstruction(s: DuelLiveSnapshot, userId: string, captureFinished = false): { title: string; detail: string | null } {
   const mine = s.activeUserId === userId, me = s.players.find(p => p.userId === userId);
   const actor = s.players.find(p => p.userId === s.activeUserId), active = actor?.name ?? "Your friend";
   if (s.phase === "complete") return { title: s.result?.reason === "unresolved" ? "Could not compare" : s.result?.reason === "tie" ? "It’s a tie" :
     s.result?.winnerIds.includes(userId) ? "You won this game" : `${s.players.find(p => p.userId === s.result?.winnerIds[0])?.name ?? "Your friend"} wins`,
-    detail: s.result?.reason === "unresolved" ? "Some attempts could not be checked" : s.gameId === "pawrange" ? "Your largest estimated object counts" : "Both players have finished" };
-  if (["interrupted", "inconclusive"].includes(s.phase)) return { title: mine ? "Let’s try that again" : `${active} can try again`, detail: s.progress.message ?? "No result was added for this attempt" };
-  if (s.phase === "countdown") return { title: mine ? "Your turn" : `${active} is starting`, detail: s.gameId === "just-right"
-    ? mine ? `${s.config.targetSeconds} seconds · Start standing, then ask for ${poseName[s.config.stance].toLowerCase()}` : "The timing comparison comes after both turns"
-    : "Start after the countdown" };
-  if (s.gameId === "pawrange") return s.phase === "verifying" ? { title: mine ? "Checking your object" : `${active} is checking`, detail: "Keep the mouth and object visible until capture finishes" }
-    : { title: mine ? "Show what your dog is holding" : `${active}’s turn`, detail: mine ? "Keep the whole object and your dog’s face in view" : "Your camera is ready for your next turn" };
-  if (s.gameId === "just-right") {
-    if (s.phase === "playing") return !mine ? { title: `Watch ${active}`, detail: "The timing comparison comes after both turns" }
-      : s.progress.index === 0 ? { title: `Ask your dog to ${s.config.stance === "down" ? "lie down" : "sit"}`, detail: "Start standing. Count from when your dog takes the pose" }
-      : { title: "Hold, then release", detail: `Count to ${s.config.targetSeconds} in your head, then release` };
-    return { title: `${s.config.targetSeconds ?? "—"} seconds`, detail: me?.ready ? "You’re ready. Waiting for your friend" : `Start standing. On the cue, ask for ${poseName[s.config.stance].toLowerCase()}` };
+    detail: s.result?.reason === "unresolved" ? "Some attempts could not be checked" : null };
+  if (["interrupted", "inconclusive"].includes(s.phase)) return { title: mine ? "Let’s try that again" : `${active} can try again`, detail: s.progress.message };
+  if (s.phase === "preparing" && me?.ready) return { title: "Waiting for your friend", detail: null };
+  if (s.gameId === "just-right" && (mine || s.phase === "preparing")) {
+    const seconds = s.config.targetSeconds === null ? "" : ` ${s.config.targetSeconds} seconds`;
+    return s.phase === "playing" && s.progress.index > 0 ? { title: `Hold${seconds}`, detail: null }
+      : { title: `${poseName[s.config.stance]}${seconds && ` for${seconds}`}`, detail: "Start standing" };
   }
-  if (s.phase === "playing") return { title: mine ? "Repeat, then add your move" : `Watch ${active}`, detail: mine ? "Keep each pose until its check appears"
-    : s.config.sequence.length >= s.config.maxChainLength ? s.setNumber < s.setCount ? "The next set starts after this turn" : "The result follows this turn"
-      : me?.ready ? "Your next move is ready" : "Choose the move you’ll add next" };
-  if (s.phase === "preparing" && me?.ready) return { title: "Waiting for your friend", detail: "Your move is ready. You’ll start when you’re both ready" };
-  if (!mine && !actor?.choice) return { title: `${active} is choosing`, detail: "Choose your next move after theirs appears" };
-  return { title: mine ? "Choose your next move" : `Get ready after ${active}`, detail: "Choose a move to add and ready your next turn" };
+  if (s.gameId === "one-more" && s.phase === "preparing") return { title: !mine && !actor?.choice ? `${active} is choosing` : "Choose your move", detail: null };
+  if (!mine) return { title: `${active}’s turn`, detail: null };
+  if (s.gameId === "pawrange") return { title: s.phase !== "verifying" ? "Show the object and your dog’s face" : captureFinished ? "Your dog can relax" : "Hold still", detail: null };
+  const pose = s.phase === "playing" ? s.config.sequence[Math.min(s.progress.index, s.config.sequence.length - 1)] : undefined;
+  return { title: pose ? poseName[pose] : "Your turn", detail: null };
 }
 
 export function bestObjectLabel(s: DuelLiveSnapshot, userId: string): string {

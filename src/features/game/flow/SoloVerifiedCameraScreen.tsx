@@ -5,27 +5,28 @@ import { setStatusBarStyle } from "expo-status-bar";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useReducedMotion } from "react-native-reanimated";
-import { StopIcon, XIcon } from "phosphor-react-native";
+import { XIcon } from "phosphor-react-native";
 import { PressScale } from "@/components/ui/PressScale";
 import { useAuth } from "@/providers/AuthProvider";
 import { useCurrentDog } from "@/hooks/useCurrentDog";
 import { PawsPoseModule } from "../../../../modules/paws-pose";
-import { accent, text, type } from "@/constants/design";
+import { accent, type } from "@/constants/design";
 import { GameButton, ui } from "./GameFlowUI";
 import { GamePosePicker } from "./GamePosePicker";
-import { formatGameTime, soloTimeLimitSeconds, type PlayGame } from "./gameFlow";
+import { soloTimeLimitSeconds, type PlayGame } from "./gameFlow";
 import SoloCameraSurface, { soloFixedTargetCameraAvailable, soloRoundCameraAvailable, soloTrackingAvailable, soloRecordingTrackingAvailable, soloTargetTrackingAvailable, soloLiveTargetScanAvailable, soloMatScanAvailable, type SoloCameraHandle } from "./SoloCameraSurface";
 import { createLongestHoldCapture, type HoldCapturePhase } from "./longestHoldCapture";
 import { deleteSoloVideo, getRememberedSoloGameConfig, rememberSoloGameConfig, saveSoloRecording } from "./soloRecording";
 import { validateSoloGameConfig, type SoloGameConfig, type SoloPoint, type SoloTrick, type SoloVerifiedGameId } from "./soloGameVerification";
+import { useGameCueHaptic } from "./gameHaptics";
 import { redGreenLightAt } from "./redGreenLight";
 import { GameZoomButton, useGameCameraZoom } from "./gameCameraZoom";
 import { soloCameraStyles as styles } from "./soloCameraStyles";
 import SoloTargetSelector from "./SoloTargetSelector";
-import SoloMatSelector from "./SoloMatSelector";
+import SoloMatSelector, { type SoloMatSelectorHandle } from "./SoloMatSelector";
 import type { MatBox } from "./soloMatOutline";
 import { targetViewportToImage, type SoloTargetRegion, type TargetPoint, type TargetQuad } from "./soloTargetGeometry";
-import { SoloFramingFeedback, SoloFramingReticle } from "./SoloFramingOverlay";
+import { SoloFramingHint, SoloFramingMetrics, SoloFramingReticle } from "./SoloFramingOverlay";
 import { useSoloFramingGuide } from "./useSoloFramingGuide";
 import type { SoloFramingSnapshot } from "./soloFramingGuide";
 import { useSoloTargetTracking } from "./useSoloTargetTracking";
@@ -35,7 +36,7 @@ import { createSoloMatWatch } from "./soloMatWatch";
 import type { SoloVideoTargetReference } from "./soloVideoVerification";
 
 const ACTIVE: HoldCapturePhase[] = ["starting", "countdown", "cueing", "running", "finishing"];
-const MAT_LEFT = "Your mat went out of view. Keep it on screen and try again.";
+const MAT_LEFT = "Your mat went out of view";
 const TRICKS: readonly SoloTrick[] = ["sit", "down", "stand"];
 const trickName = (v: SoloTrick) => v.charAt(0).toUpperCase() + v.slice(1);
 export type SoloCameraPreview = { phase: HoldCapturePhase; elapsed?: number; completedTricks?: number; polygon?: readonly SoloPoint[]; framing?: SoloFramingSnapshot };
@@ -68,6 +69,8 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
   const [targetEpoch, setTargetEpoch] = useState(0);
   const [cameraEpoch, setCameraEpoch] = useState(0);
   const camera = useRef<SoloCameraHandle>(null);
+  const matSelector = useRef<SoloMatSelectorHandle>(null);
+  const [matLockable, setMatLockable] = useState(false);
   const scanJob = useRef<{ key: string; cancelled: boolean; cancel: () => void } | null>(null);
   const scanSequence = useRef(0);
   const scanContextKey = `${id}:${user?.id}:${dog.data?.id}:${cameraEpoch}:${targetEpoch}:${frameSize?.width}:${frameSize?.height}:${viewport.width}:${viewport.height}`;
@@ -188,6 +191,7 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
     if (phase === "countdown") AccessibilityInfo.announceForAccessibility("Ready. Three seconds.");
     if (phase === "running") AccessibilityInfo.announceForAccessibility(cue);
   }, [phase, focused, cue]);
+  useGameCueHaptic(phase === "running" ? cue : null);
   const close = useCallback(() => {
     round.interrupt(); router.dismissTo({ pathname: "/game/play/[gameId]", params: { gameId: id, mode: "solo" } });
   }, [round, id]);
@@ -274,6 +278,8 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
     if (!camera.current) return Promise.reject(new Error("Camera not ready"));
     return camera.current.scanMat({ requestId: `mat-scan-${cameraEpoch}-${++scanSequence.current}`, box });
   };
+  const matSetup = id !== "trick-combo" && (matScan || !!fixture);
+  const choosingMat = matSetup && !region;
   const setupNotice = fixture ? null : !supported ? id === "trick-combo" ? "Open this game in the PAWS iPhone development app."
       : "Install the latest PAWS development app to record target games."
       : !scoped ? "Sign in and choose your dog to save a play record." : null;
@@ -286,62 +292,57 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
       onRecordingStarted={() => round.recordingStarted()} />
       : <LinearGradient colors={["#56664D", "#414C43", "#252D29"]} style={StyleSheet.absoluteFill} />}
     <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0.85)", "rgba(13,20,17,0)"]} style={[styles.topShade, { height: compact ? 255 : 300 }]} />
-    <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0)", "rgba(13,20,17,0.93)"]} style={styles.bottomShade} />
-    {matScan && ready ? <SoloMatSelector viewport={viewport} frame={frameSize}
-      enabled={phase === "setup" && focused && foreground} value={region} onChange={setRegion}
+    {phase !== "running" ? <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0)", "rgba(13,20,17,0.93)"]} style={styles.bottomShade} /> : null}
+    {matSetup && (ready || fixture) ? <SoloMatSelector ref={matSelector} onLockableChange={setMatLockable} preview={!!fixture} viewport={viewport} frame={frameSize}
+      enabled={phase === "setup" && (!!fixture || focused && foreground)} value={region} onChange={setRegion}
       onScan={scanMat} tracking={targetTracking}
       resetToken={`${targetEpoch}:${frameSize?.width}:${frameSize?.height}`} headingTop={insets.top + 72}
       controlsBottom={controlsHeight + Math.max(insets.bottom, 16) + 14} />
-      : id !== "trick-combo" && (ready || fixture) ? <SoloTargetSelector viewport={viewport} frame={frameSize} mirrored={false}
-      enabled={phase === "setup" && (!!fixture || focused && foreground)} value={region} onChange={setRegion}
-      scanAvailable={!fixture && scanAvailable} onScan={scanTarget} onBusyChange={setScanBusy}
-      tracking={!fixture && soloTargetTrackingAvailable ? targetTracking : undefined}
-      resetToken={`${targetEpoch}:${frameSize?.width}:${frameSize?.height}`} headingTop={insets.top + (fixture ? 102 : 72)}
+      : id !== "trick-combo" && ready ? <SoloTargetSelector viewport={viewport} frame={frameSize} mirrored={false}
+      enabled={phase === "setup" && focused && foreground} value={region} onChange={setRegion}
+      scanAvailable={scanAvailable} onScan={scanTarget} onBusyChange={setScanBusy}
+      tracking={soloTargetTrackingAvailable ? targetTracking : undefined}
+      resetToken={`${targetEpoch}:${frameSize?.width}:${frameSize?.height}`} headingTop={insets.top + 72}
       controlsBottom={controlsHeight + Math.max(insets.bottom, 16) + 14} /> : null}
-    {["setup", "starting", "countdown", "cueing", "running", "finishing"].includes(phase) && (ready || fixture) && (!matScan || region) ? <SoloFramingReticle snapshot={shownFraming} width={viewport.width} height={viewport.height} /> : null}
+    {phase === "setup" && (ready || fixture) && !choosingMat ? <SoloFramingReticle snapshot={shownFraming} width={viewport.width} height={viewport.height} /> : null}
+    {phase === "running" && id === "red-light-green-light" ? <View pointerEvents="none" style={[styles.lightFrame,
+      { borderColor: light === "green" ? "#7ED68A" : "#F2766D", borderRadius: insets.top > 30 ? 44 : 0 }]} /> : null}
+    {phase === "interrupted" ? <View pointerEvents="none" style={styles.canceledShade} /> : null}
     <View style={[styles.chrome, { paddingTop: insets.top + 12, paddingBottom: Math.max(insets.bottom, 16) }]} pointerEvents="box-none">
       <View style={styles.header}>
         <PressScale accessibilityRole="button" accessibilityLabel="Close camera" onPress={requestClose} style={styles.iconButton}><XIcon size={22} color="white" /></PressScale>
-        <Text style={styles.gameTitle} numberOfLines={1}>{game.title}</Text>{zoom.available && phase === "setup" ? <GameZoomButton zoom={zoom} disabled={snapshot.capturePending || scanBusy} style={styles.iconButton} />
+        {phase === "running" ? <Text style={styles.timer} accessibilityLabel={`${remaining} seconds left`}>{remaining}</Text>
+          : <Text style={styles.gameTitle} numberOfLines={1}>{phase === "setup" ? game.title : ""}</Text>}
+        {zoom.available && phase === "setup" ? <GameZoomButton zoom={zoom} disabled={snapshot.capturePending || scanBusy} style={styles.iconButton} />
           : <View style={styles.headerSpacer} />}
       </View>
-      {fixture ? <Text style={extra.fixture}>Development fixture · no camera or record</Text> : null}
-      {phase === "running" ? <View style={[styles.liveInstructions, compact && styles.instructionCompact]} pointerEvents="none">
-        <View style={styles.timerPill} accessible accessibilityLabel="Recording. Time remaining" accessibilityValue={{ text: `${remaining} seconds` }}>
-          <View style={styles.recordingDot} /><Text style={[styles.timer, remaining <= 3 && styles.timerEnding]}>{formatGameTime(remaining)}</Text>
-        </View>
-        {id === "red-light-green-light" ? <View style={styles.lightLabel}><View style={[styles.lightIndicator, { backgroundColor: light === "green" ? "#A8D9AE" : "#F6AAA3" }]} /><Text style={styles.lightName}>{light === "green" ? "Green light" : "Red light"}</Text></View> : null}
-        <Text style={[styles.command, compact && styles.commandCompact]}>{cue}</Text>
-        {id === "trick-combo" ? <View style={extra.sequence}>
-          {shownTricks.map((value, index) => <View key={index} style={extra.sequenceItem}>
-            <Text style={extra.sequenceIndex}>{index + 1}</Text>
-            <Text style={extra.sequenceText}>{trickName(value)}</Text>
-          </View>)}
-        </View> : null}
-      </View> : phase === "setup" && id === "trick-combo" && (ready || fixture) ? <View style={[styles.setupInstruction, compact && styles.instructionCompact]} pointerEvents="none">
-        <Text style={styles.instructionTitle}>Choose three tricks in order</Text>
+      {phase === "setup" && (ready || fixture) && !choosingMat && (matSetup || id === "trick-combo") ? <View style={styles.hintSlot} pointerEvents="box-none">
+        <SoloFramingHint snapshot={shownFraming} onReset={!fixture && soloTrackingAvailable ? framing.reset : undefined} />
       </View> : null}
+      {phase === "countdown" ? <Text style={styles.countdown}>{snapshot.countdown}</Text> : null}
+      {phase === "running" ? id === "trick-combo" ? <View style={styles.sequence} pointerEvents="none">
+        {shownTricks.map((value, index) => <View key={index} style={styles.sequenceItem} accessible accessibilityLabel={`${index + 1}. ${trickName(value)}`}>
+          <Text style={styles.sequenceNumber}>{index + 1}</Text>
+          <Text style={styles.sequenceText} numberOfLines={1} adjustsFontSizeToFit>{trickName(value)}</Text>
+        </View>)}
+      </View> : <Text pointerEvents="none" numberOfLines={id === "spot-sprint" ? 2 : 1} adjustsFontSizeToFit
+        style={[styles.command, compact && styles.commandCompact, id === "red-light-green-light" && (light === "green" ? styles.commandGreen : styles.commandRed)]}>{cue}</Text> : null}
       <View style={styles.openFrame} pointerEvents="none" />
       <View style={[styles.controls, compact && styles.controlsCompact]} onLayout={({ nativeEvent: { layout } }) => setControlsHeight(layout.height)}>
-        {(phase === "setup" || isActive) && (ready || fixture) ? <SoloFramingFeedback snapshot={shownFraming}
-          onReset={phase === "setup" && !fixture && soloTrackingAvailable ? framing.reset : undefined} /> : null}
         {phase === "setup" ? <>
+          {ready || fixture ? <SoloFramingMetrics snapshot={shownFraming} /> : null}
           {id === "trick-combo" ? <GamePosePicker poses={TRICKS} selection={tricks} count={3}
             title="Choose three tricks" onConfirm={setTricks} /> : null}
           {setupNotice ? <Text style={extra.help}>{setupNotice}</Text> : null}
-          <GameButton label={scanBusy ? "Scanning target…" : snapshot.capturePending ? "Finishing previous recording…" : "Start round"} disabled={!!fixture || scanBusy || snapshot.capturePending || !ready || !supported || !scoped || !valid} onPress={start} />
+          {matSetup && region ? <PressScale accessibilityRole="button" accessibilityLabel="Choose the mat again" onPress={() => matSelector.current?.chooseAgain()} style={styles.quietButton}><Text style={styles.quietText}>Choose again</Text></PressScale> : null}
+          {choosingMat && !setupNotice ? <GameButton label="Lock target" disabled={!ready || !matLockable} onPress={() => matSelector.current?.lock()} />
+            : <GameButton label={scanBusy ? "Scanning target…" : snapshot.capturePending ? "Finishing previous recording…" : "Start round"} disabled={!!fixture || scanBusy || snapshot.capturePending || !ready || !supported || !scoped || !valid} onPress={start} />}
         </> : ["starting", "countdown", "cueing"].includes(phase) ? <PressScale accessibilityRole="button" accessibilityLabel="Cancel countdown" onPress={round.reset} style={styles.secondaryButton}><Text style={styles.secondaryText}>Cancel</Text></PressScale>
-          : phase === "running" ? <>
-            <Text style={extra.help}>{id === "trick-combo" ? "Take each trick in order. Keep filming until the timer ends." : "Keep filming until the timer ends"}</Text>
-            <Text style={extra.help}>Stopping discards this round</Text>
-            <PressScale accessibilityRole="button" accessibilityLabel="Stop recording" accessibilityHint="Cancels this round and returns to the ready screen without saving." onPress={() => { if (!fixture) close(); }} style={styles.endButton}><StopIcon size={17} weight="fill" color={text.primary} /><Text style={styles.endText}>Stop recording</Text></PressScale>
-          </> : phase === "interrupted" ? <GameButton label="Try again" onPress={round.reset} /> : null}
+          : phase === "interrupted" ? <GameButton label="Try again" onPress={round.reset} /> : null}
       </View>
     </View>
-    {phase === "countdown" ? <View pointerEvents="none" style={styles.centerOverlay}><Text style={styles.go}>Ready…</Text><Text style={extra.readyCount}>{snapshot.countdown}</Text></View>
-      : phase === "running" && elapsed < 1 ? <View pointerEvents="none" style={styles.centerOverlay}><Text style={styles.go}>Go!</Text></View>
-        : ["starting", "cueing", "finishing"].includes(phase) ? <View pointerEvents="none" style={styles.centerOverlay} accessible accessibilityLabel={phase === "finishing" ? "Saving video" : "Preparing recording"} accessibilityState={{ busy: true }}><ActivityIndicator size="large" color={accent.primary} /></View>
-          : phase === "interrupted" ? <View pointerEvents="none" style={styles.centerOverlay}><Text style={styles.centerTitle}>Round interrupted</Text><Text style={styles.centerHelp}>{snapshot.error ?? "Start again when you’re ready."}</Text></View> : null}
+    {["starting", "cueing", "finishing"].includes(phase) ? <View pointerEvents="none" style={styles.centerOverlay} accessible accessibilityLabel={phase === "finishing" ? "Saving video" : "Preparing recording"} accessibilityState={{ busy: true }}><ActivityIndicator size="large" color={accent.primary} /></View>
+      : phase === "interrupted" ? <View pointerEvents="none" style={styles.centerOverlay}><Text accessibilityRole="alert" style={styles.canceledText}>{snapshot.error ?? "Round interrupted"}</Text></View> : null}
     <Modal visible={leaving} transparent animationType={reduceMotion ? "none" : "fade"} onRequestClose={() => setLeaving(false)}>
       <View style={ui.scrim}><View style={ui.dialog} accessibilityViewIsModal><Text style={ui.sectionTitle}>Leave this round?</Text><Text style={ui.body}>This recording will be discarded.</Text>
         <GameButton label="Cancel" onPress={() => setLeaving(false)} /><GameButton secondary label="Leave round" onPress={() => { setLeaving(false); close(); }} />
@@ -352,10 +353,4 @@ export default function SoloVerifiedCameraScreen({ game, preview }: { game: Play
 
 const extra = StyleSheet.create({
   help: { ...type.supporting, color: "#EDF2E7", textAlign: "center" },
-  readyCount: { ...type.sectionTitle, color: "#FFFFFF" },
-  fixture: { ...type.caption, color: "#FFE3A3", textAlign: "center", marginTop: 12 },
-  sequence: { flexDirection: "row", gap: 8, justifyContent: "center", flexWrap: "wrap" },
-  sequenceItem: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.12)" },
-  sequenceText: { ...type.caption, color: "#FFFFFF" },
-  sequenceIndex: { ...type.caption, color: "#FFFFFF" },
 });

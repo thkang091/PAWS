@@ -5,21 +5,22 @@ import { setStatusBarStyle } from "expo-status-bar";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useReducedMotion } from "react-native-reanimated";
-import { CheckIcon, StopIcon, XIcon } from "phosphor-react-native";
+import { CheckIcon, XIcon } from "phosphor-react-native";
 import { PressScale } from "@/components/ui/PressScale";
 import { useAuth } from "@/providers/AuthProvider";
 import { useCurrentDog } from "@/hooks/useCurrentDog";
 import { accent, text, type } from "@/constants/design";
 import { GameButton, ui } from "./GameFlowUI";
-import { formatGameTime, soloTimeLimitSeconds, type PlayGame } from "./gameFlow";
+import { soloTimeLimitSeconds, type PlayGame } from "./gameFlow";
 import SoloCameraSurface, { soloRoundCameraAvailable, soloTrackingAvailable, soloRecordingTrackingAvailable, type SoloCameraHandle } from "./SoloCameraSurface";
 import { createLongestHoldCapture, type HoldCapturePhase } from "./longestHoldCapture";
 import { deleteSoloVideo, saveSoloRecording } from "./soloRecording";
+import { useGameCueHaptic } from "./gameHaptics";
 import { GameZoomButton, useGameCameraZoom } from "./gameCameraZoom";
 import { soloCameraStyles as styles } from "./soloCameraStyles";
 import { useSoloFramingGuide } from "./useSoloFramingGuide";
 import type { SoloFramingSnapshot } from "./soloFramingGuide";
-import { SoloFramingFeedback, SoloFramingReticle } from "./SoloFramingOverlay";
+import { SoloFramingHint, SoloFramingMetrics, SoloFramingReticle } from "./SoloFramingOverlay";
 
 type Stance = "sit" | "down";
 type LiveState = "waiting" | "holding" | "changed" | "unclear";
@@ -74,7 +75,7 @@ export default function LongestHoldCameraScreen({ game, initialStance, preview }
   const elapsed = fixture?.elapsed ?? snapshot.elapsed;
   const remaining = Math.max(0, Math.ceil(timeLimit - elapsed));
   const shownStance = stance;
-  const cue = shownStance === "sit" ? "Sit!" : "Down!";
+  const cue = shownStance === "sit" ? "Sit & stay" : "Down & stay";
   const isActive = activePhases.includes(phase);
   const showingGuide = !fixture && focused && foreground && ready && ["setup", "starting", "countdown", "cueing", "running", "finishing"].includes(phase);
   const framing = useSoloFramingGuide({ enabled: showingGuide,
@@ -103,6 +104,7 @@ export default function LongestHoldCameraScreen({ game, initialStance, preview }
     if (phase === "countdown") AccessibilityInfo.announceForAccessibility("Ready. Three seconds.");
     if (phase === "running") AccessibilityInfo.announceForAccessibility(cue);
   }, [phase, focused, cue]);
+  useGameCueHaptic(phase === "running" ? cue : null);
   const close = useCallback(() => {
     round.interrupt(); router.dismissTo({ pathname: "/game/play/[gameId]", params: { gameId: game.id, mode: "solo", stance: current.current.stance } });
   }, [round, game.id]);
@@ -125,27 +127,26 @@ export default function LongestHoldCameraScreen({ game, initialStance, preview }
       onRecordingStarted={() => round.recordingStarted()} />
       : <LinearGradient colors={["#56664D", "#414C43", "#252D29"]} style={StyleSheet.absoluteFill} />}
     <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0.85)", "rgba(13,20,17,0)"]} style={[styles.topShade, { height: compact ? 255 : 300 }]} />
-    <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0)", "rgba(13,20,17,0.93)"]} style={styles.bottomShade} />
-    {["setup", "starting", "countdown", "cueing", "running", "finishing"].includes(phase) && (ready || fixture) ? <SoloFramingReticle snapshot={shownFraming} width={viewport.width} height={viewport.height} /> : null}
+    {phase !== "running" ? <LinearGradient pointerEvents="none" colors={["rgba(13,20,17,0)", "rgba(13,20,17,0.93)"]} style={styles.bottomShade} /> : null}
+    {phase === "setup" && (ready || fixture) ? <SoloFramingReticle snapshot={shownFraming} width={viewport.width} height={viewport.height} /> : null}
+    {phase === "interrupted" ? <View pointerEvents="none" style={styles.canceledShade} /> : null}
     <View style={[styles.chrome, { paddingTop: insets.top + 12, paddingBottom: Math.max(insets.bottom, 16) }]} pointerEvents="box-none">
       <View style={styles.header}>
         <PressScale accessibilityRole="button" accessibilityLabel="Close camera" onPress={requestClose} style={styles.iconButton}><XIcon size={22} color="white" /></PressScale>
-        <Text style={styles.gameTitle} numberOfLines={1}>Longest {shownStance === "sit" ? "Sit" : "Down"}</Text>{zoom.available && phase === "setup" ? <GameZoomButton zoom={zoom} disabled={snapshot.capturePending} style={styles.iconButton} />
+        {phase === "running" ? <Text style={styles.timer} accessibilityLabel={`${remaining} seconds left`}>{remaining}</Text>
+          : <Text style={styles.gameTitle} numberOfLines={1}>{phase === "setup" ? `Longest ${shownStance === "sit" ? "Sit" : "Down"}` : ""}</Text>}
+        {zoom.available && phase === "setup" ? <GameZoomButton zoom={zoom} disabled={snapshot.capturePending} style={styles.iconButton} />
           : <View style={styles.headerSpacer} />}
       </View>
-      {fixture ? <Text style={extra.fixture}>Development fixture · no camera or record</Text> : null}
-      {phase === "running" ? <View style={[styles.liveInstructions, compact && styles.instructionCompact]}>
-        <View style={styles.timerPill} accessible accessibilityLabel="Recording. Time remaining" accessibilityValue={{ text: `${remaining} seconds` }}>
-          <View style={styles.recordingDot} /><Text style={[styles.timer, remaining <= 3 && styles.timerEnding]}>{formatGameTime(remaining)}</Text>
-        </View>
-        <Text style={[styles.command, compact && styles.commandCompact]}>{shownStance === "sit" ? "Sit & stay" : "Down & stay"}</Text>
-        <Text style={extra.live}>Keep the pose until the timer ends</Text>
-      </View> : phase === "setup" && (ready || fixture) ? <View style={styles.setupInstruction}><Text style={styles.instructionTitle}>Keep your dog in view</Text></View> : null}
+      {phase === "setup" && (ready || fixture) ? <View style={styles.hintSlot} pointerEvents="box-none">
+        <SoloFramingHint snapshot={shownFraming} onReset={!fixture && soloTrackingAvailable ? framing.reset : undefined} />
+      </View> : null}
+      {phase === "countdown" ? <Text style={styles.countdown} testID="hold-ready-overlay">{snapshot.countdown}</Text> : null}
+      {phase === "running" ? <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.command, compact && styles.commandCompact]}>{cue}</Text> : null}
       <View style={styles.openFrame} pointerEvents="none" />
       <View style={[styles.controls, compact && styles.controlsCompact]}>
-        {(phase === "setup" || isActive) && (ready || fixture) ? <SoloFramingFeedback snapshot={shownFraming}
-          onReset={phase === "setup" && !fixture && soloTrackingAvailable ? framing.reset : undefined} /> : null}
         {phase === "setup" ? <>
+          {ready || fixture ? <SoloFramingMetrics snapshot={shownFraming} /> : null}
           <View style={styles.targetRow} accessibilityRole="radiogroup" accessibilityLabel="Hold pose">
             {(["sit", "down"] as const).map(value => <PressScale key={value} accessibilityRole="radio" accessibilityLabel={value === "sit" ? "Sit" : "Down"}
               accessibilityState={{ checked: shownStance === value }} aria-checked={shownStance === value} onPress={() => setStance(value)}
@@ -156,17 +157,11 @@ export default function LongestHoldCameraScreen({ game, initialStance, preview }
           {setupNotice ? <Text style={extra.live}>{setupNotice}</Text> : null}
           <GameButton label={snapshot.capturePending ? "Finishing previous recording…" : "Start round"} disabled={!!fixture || snapshot.capturePending || !ready || !supported || !user?.id || !dog.data?.id || dog.data.ownerId !== user.id} onPress={start} />
         </> : ["starting", "countdown", "cueing"].includes(phase) ? <PressScale accessibilityRole="button" accessibilityLabel="Cancel countdown" onPress={round.reset} style={styles.secondaryButton}><Text style={styles.secondaryText}>Cancel</Text></PressScale>
-          : phase === "running" ? <>
-            <Text style={extra.live}>Stopping discards this round</Text>
-            <PressScale accessibilityRole="button" accessibilityLabel="Stop recording" accessibilityHint="Cancels this round and returns to the ready screen without saving." onPress={() => { if (!fixture) close(); }} style={styles.endButton}><StopIcon size={17} weight="fill" color={text.primary} /><Text style={styles.endText}>Stop recording</Text></PressScale>
-          </> : phase === "interrupted" ? <GameButton label="Try again" onPress={round.reset} /> : null}
+          : phase === "interrupted" ? <GameButton label="Try again" onPress={round.reset} /> : null}
       </View>
     </View>
-    {phase === "countdown" ? <View pointerEvents="none" style={styles.centerOverlay} testID="hold-ready-overlay">
-      <Text style={styles.go}>Ready…</Text><Text style={extra.readyCount}>{snapshot.countdown}</Text>
-    </View> : phase === "running" && elapsed < 1 ? <View pointerEvents="none" style={styles.centerOverlay} testID="hold-cue-overlay"><Text style={styles.go}>{cue}</Text></View>
-      : phase === "starting" || phase === "cueing" || phase === "finishing" ? <View pointerEvents="none" style={styles.centerOverlay} accessible accessibilityLabel={phase === "finishing" ? "Saving video" : "Preparing recording"} accessibilityState={{ busy: true }}><ActivityIndicator size="large" color={accent.primary} /></View>
-        : phase === "interrupted" ? <View pointerEvents="none" style={styles.centerOverlay}><Text style={styles.centerTitle}>Round interrupted</Text><Text style={styles.centerHelp}>{snapshot.error ?? "Start again when you’re ready."}</Text></View> : null}
+    {["starting", "cueing", "finishing"].includes(phase) ? <View pointerEvents="none" style={styles.centerOverlay} accessible accessibilityLabel={phase === "finishing" ? "Saving video" : "Preparing recording"} accessibilityState={{ busy: true }}><ActivityIndicator size="large" color={accent.primary} /></View>
+      : phase === "interrupted" ? <View pointerEvents="none" style={styles.centerOverlay}><Text accessibilityRole="alert" style={styles.canceledText}>{snapshot.error ?? "Round interrupted"}</Text></View> : null}
     <Modal visible={leaving} transparent animationType={reduceMotion ? "none" : "fade"} onRequestClose={() => setLeaving(false)}>
       <View style={ui.scrim}><View style={ui.dialog} accessibilityViewIsModal><Text style={ui.sectionTitle}>Leave this round?</Text><Text style={ui.body}>This recording will be discarded.</Text>
         <GameButton label="Cancel" onPress={() => setLeaving(false)} /><GameButton secondary label="Leave round" onPress={() => { setLeaving(false); close(); }} />
@@ -176,6 +171,4 @@ export default function LongestHoldCameraScreen({ game, initialStance, preview }
 }
 const extra = StyleSheet.create({
   live: { ...type.supporting, color: "#EDF2E7", textAlign: "center" },
-  readyCount: { ...type.sectionTitle, color: "#FFFFFF" },
-  fixture: { ...type.caption, color: "#FFE3A3", textAlign: "center", marginTop: 12 },
 });

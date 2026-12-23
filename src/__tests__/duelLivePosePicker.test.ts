@@ -26,5 +26,5 @@ test("the sixth move asks the waiting player to watch rather than prepare an unu
   game.advanceCue();
   const viewer = game.state.nextUserId!;
   expect(game.state.config.sequence).toHaveLength(6);
-  expect(duelLiveInstruction(game.snapshot(viewer), viewer).detail).toBe("The next set starts after this turn");
+  expect(duelLiveInstruction(game.snapshot(viewer), viewer).title).toMatch(/’s turn$/);
 });

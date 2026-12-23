@@ -15,8 +15,7 @@ test("before acquisition only the center guide appears, with no fake green check
 
 test("a comfortable tracked subject needs no continuing instructions", () => {
   const guide = createSoloFramingGuide();
-  expect(guide.update(tracking(normal, 0), 0)).toMatchObject({ phase: "tracking", hint: "Looks good", distance: "good", visibility: "good", position: "good", box: normal });
-  expect(guide.update(tracking(normal, 1499), 1499).hint).toBe("Looks good");
+  expect(guide.update(tracking(normal, 0), 0)).toMatchObject({ phase: "tracking", hint: null, distance: "good", visibility: "good", position: "good", box: normal });
   expect(guide.update(tracking(normal, 1500), 1500).hint).toBeNull();
 });
 
@@ -66,7 +65,7 @@ test("brief lost tracking keeps the box without claiming visibility", () => {
   expect(guide.update(lost(300), 300)).toMatchObject({ phase: "tracking", box: normal, hint: null, visibility: "unknown" });
   expect(guide.update(lost(600), 600)).toMatchObject({ phase: "lost", hint: "Bring your dog back into view", visibility: "unknown" });
   expect(guide.getSnapshot().box).toBeUndefined();
-  expect(guide.update(tracking(normal, 700), 700)).toMatchObject({ phase: "tracking", hint: "Looks good", visibility: "good" });
+  expect(guide.update(tracking(normal, 700), 700)).toMatchObject({ phase: "tracking", hint: null, visibility: "good" });
 });
 
 test("stale observations cannot claim the dog is still visible", () => {

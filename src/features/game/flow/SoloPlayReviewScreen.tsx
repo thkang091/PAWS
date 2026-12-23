@@ -98,13 +98,12 @@ export default function SoloPlayReviewScreen({ game, recording, routeParams }: {
       disabled={!scopeMatches || !completeVideo || !targetReady || busy} onPress={submit} />
     {!busy ? <TextAction label="Retake round" onPress={retake} /> : null}
   </>}>
-    <GameHeading title="Review your round" description="Watch your video, then submit." />
+    <GameHeading title="Review your round" />
     {!metadataValid ? <GameNote>A complete 20-second round is required. Retake the round.</GameNote>
       : !scopeMatches ? <GameNote>{identityLoading ? "Checking your dog and account…" : "Switch back to the dog and account used for this recording."}</GameNote>
         : <>
           <SoloPlayVideo uri={recording.uri} startMs={capture!.cueVideoMs} busy={busy} onState={setVideo} />
-          <View style={styles.summary}><Text style={ui.rowTitle}>{SOLO_ROUND_SECONDS}-second round</Text>
-            <Text style={ui.caption}>Ready for review</Text></View>
+          <View style={styles.summary}><Text style={ui.rowTitle}>{SOLO_ROUND_SECONDS}-second round</Text></View>
           <SoloPlaySettings configuration={configuration!} />
           {needsTarget && !recordedTarget && configuration && configuration.targetPolygon && configuration.targetFrameSize
             ? <SoloReviewTarget key={`${recording.id}:${capture!.userId}:${capture!.dogId}`} uri={recording.uri} cueVideoMs={capture!.cueVideoMs}

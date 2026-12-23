@@ -20,7 +20,6 @@ export type SoloFramingSnapshot = {
 const ISSUE_HOLD_MS = 900;
 const LOST_GRACE_MS = 550;
 const MAX_OBSERVATION_AGE_MS = 1000;
-const GOOD_NOTICE_MS = 1500;
 const CENTER_HINT = "Bring your dog to the center";
 type Issue = "closer" | "back" | "up" | "down" | "center";
 const HINTS: Record<Issue, string> = {
@@ -92,7 +91,6 @@ export function createSoloFramingGuide() {
   let candidateIssue: Issue | null = null;
   let issueSince = 0;
   let settledIssue: Issue | null = null;
-  let goodNoticeSince: number | null = null;
   let distance = emptyMetric();
   let position = emptyMetric();
 
@@ -100,7 +98,6 @@ export function createSoloFramingGuide() {
     candidateIssue = null;
     settledIssue = null;
     issueSince = 0;
-    goodNoticeSince = null;
     distance = emptyMetric();
     position = emptyMetric();
   };
@@ -152,23 +149,15 @@ export function createSoloFramingGuide() {
       clearFeedback();
       candidateIssue = assessment.issue;
       issueSince = nowMs;
-      if (assessment.issue === null) goodNoticeSince = nowMs;
     } else if (candidateIssue !== assessment.issue) {
       candidateIssue = assessment.issue;
       issueSince = nowMs;
     }
 
-    if (nowMs - issueSince >= ISSUE_HOLD_MS && settledIssue !== candidateIssue) {
-      const hadIssue = settledIssue !== null;
-      settledIssue = candidateIssue;
-      if (candidateIssue === null && hadIssue) goodNoticeSince = nowMs;
-      else if (candidateIssue !== null) goodNoticeSince = null;
-    }
+    if (nowMs - issueSince >= ISSUE_HOLD_MS) settledIssue = candidateIssue;
     // Hide old advice as soon as the situation changes instead of briefly
     // telling the user to move closer while the subject has already grown.
-    const hint = assessment.issue !== null
-      ? settledIssue === assessment.issue ? HINTS[assessment.issue] : null
-      : settledIssue === null && goodNoticeSince !== null && nowMs - goodNoticeSince < GOOD_NOTICE_MS ? "Looks good" : null;
+    const hint = assessment.issue !== null && settledIssue === assessment.issue ? HINTS[assessment.issue] : null;
     snapshot = {
       phase: "tracking", box: lastBox, hint,
       distance: settleMetric(distance, assessment.distance, nowMs),

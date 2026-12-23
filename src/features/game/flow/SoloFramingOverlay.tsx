@@ -16,25 +16,23 @@ function FramingMetric({ label, status }: { label: string; status: SoloFramingSt
   </View>;
 }
 
-export function SoloFramingFeedback({ snapshot, onReset }: { snapshot: SoloFramingSnapshot; onReset?: () => void }) {
-  const hint = snapshot.phase === "unavailable" ? "Tracking unavailable · frame manually"
-    : snapshot.hint ?? (snapshot.phase === "tracking" && snapshot.visibility === "good" ? "Dog detected"
-      : snapshot.phase === "tracking" ? "Finding your dog again…" : "Place your dog inside the frame");
-  return <View style={soloCameraStyles.framingFeedback} testID="solo-framing-feedback">
-    <View style={soloCameraStyles.framingMetrics}>
-      <FramingMetric label="Distance" status={snapshot.distance} />
-      <FramingMetric label="Visibility" status={snapshot.visibility} />
-      <FramingMetric label="Position" status={snapshot.position} />
-    </View>
-    <View style={soloCameraStyles.framingHintRow}>
-      <View style={soloCameraStyles.hintSpacer} />
-      <Text style={soloCameraStyles.framingHint} accessibilityLiveRegion="polite">{hint}</Text>
-      {onReset && (snapshot.phase === "tracking" || snapshot.phase === "lost") ? <PressScale
-        accessibilityRole="button" accessibilityLabel="Recenter tracking" onPress={onReset} style={soloCameraStyles.resetTracking}>
-        <ArrowsClockwiseIcon size={17} color="#DEE6D8" />
-      </PressScale> : <View style={soloCameraStyles.hintSpacer} />}
-    </View>
+export function SoloFramingMetrics({ snapshot }: { snapshot: SoloFramingSnapshot }) {
+  return <View style={soloCameraStyles.framingMetrics} testID="solo-framing-metrics">
+    <FramingMetric label="Distance" status={snapshot.distance} />
+    <FramingMetric label="Visibility" status={snapshot.visibility} />
+    <FramingMetric label="Position" status={snapshot.position} />
   </View>;
+}
+
+/** Shown only while something needs fixing. Tapping it makes the phone look for the dog again. */
+export function SoloFramingHint({ snapshot, onReset }: { snapshot: SoloFramingSnapshot; onReset?: () => void }) {
+  const hint = snapshot.phase === "unavailable" ? "Tracking unavailable · frame manually" : snapshot.hint;
+  if (!hint) return null;
+  const canReset = !!onReset && (snapshot.phase === "tracking" || snapshot.phase === "lost");
+  const label = <Text style={soloCameraStyles.hintText} accessibilityLiveRegion="polite">{hint}</Text>;
+  return canReset ? <PressScale accessibilityRole="button" accessibilityLabel={hint} accessibilityHint="Looks for your dog again"
+    hitSlop={6} onPress={onReset} style={soloCameraStyles.hintPill}>{label}<ArrowsClockwiseIcon size={16} color="#DEE6D8" /></PressScale>
+    : <View style={soloCameraStyles.hintPill}>{label}</View>;
 }
 
 export function SoloFramingReticle({ snapshot, width, height }: {
@@ -49,7 +47,8 @@ export function SoloFramingReticle({ snapshot, width, height }: {
   const guideHeight = Math.min(height * (compact ? 0.28 : 0.34), guideWidth);
   return <View style={StyleSheet.absoluteFill} pointerEvents="none" accessible={false} testID="solo-framing-reticle">
     {box ? <View style={[styles.reticle, { left: box.x * width, top: box.y * height, width: box.width * width, height: box.height * height }]}>
-      <View testID="solo-tracked-dog-box" style={[styles.trackedBox, snapshot.visibility !== "good" && styles.uncertain]} />
+      <View testID="solo-tracked-dog-box" style={[styles.trackedBox,
+        (snapshot.distance === "adjust" || snapshot.position === "adjust") && styles.adjust, snapshot.visibility !== "good" && styles.uncertain]} />
     </View> : <View testID="solo-centering-reticle" style={[styles.reticle, {
       left: (width - guideWidth) / 2, top: height * (compact ? 0.40 : 0.44) - guideHeight / 2, width: guideWidth, height: guideHeight,
     }]}>
@@ -67,5 +66,6 @@ const styles = StyleSheet.create({
   bottomLeft: { bottom: 0, left: 0, borderBottomWidth: 2, borderLeftWidth: 2, borderBottomLeftRadius: 12 },
   bottomRight: { bottom: 0, right: 0, borderBottomWidth: 2, borderRightWidth: 2, borderBottomRightRadius: 12 },
   trackedBox: { ...StyleSheet.absoluteFill, borderWidth: 2, borderRadius: 12, borderColor: "rgba(217,237,185,0.95)" },
+  adjust: { borderColor: "#FFD367" },
   uncertain: { borderColor: "rgba(255,255,255,0.35)", borderStyle: "dashed" },
 });

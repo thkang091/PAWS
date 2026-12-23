@@ -7,7 +7,7 @@ import type { SoloFramingSnapshot } from "@/features/game/flow/soloFramingGuide"
 const searching: SoloFramingSnapshot = { phase: "centering", hint: "Bring your dog to the center",
   distance: "unknown", visibility: "unknown", position: "unknown" };
 const tracked: SoloFramingSnapshot = { phase: "tracking", box: { x: .24, y: .30, width: .50, height: .28 },
-  hint: "Looks good", distance: "good", visibility: "good", position: "good" };
+  hint: null, distance: "good", visibility: "good", position: "good" };
 // These rectangles are explicit display fixtures, never native detection results.
 const framingStates: Record<string, SoloFramingSnapshot> = {
   searching, tracking: tracked, detected: tracked,
@@ -35,6 +35,7 @@ export default function SoloDevelopmentScreen() {
     ready: { phase: "countdown", polygon, framing },
     running: { phase: "running", elapsed: 6.2, completedTricks: 1, polygon, framing },
     red: { phase: "running", elapsed: 8.4, polygon, framing },
+    canceled: { phase: "interrupted", polygon, framing },
     complete: { phase: "running", elapsed: 9.7, completedTricks: 3, polygon, framing },
   };
   const preview = fixtures[params.stage ?? "setup"];

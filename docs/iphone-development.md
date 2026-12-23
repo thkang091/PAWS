@@ -144,7 +144,7 @@ Install this build over the existing PAWS development app, then reconnect to the
 HTTPS development server. The installation QR and server-connection QR are different.
 Choose Longest Sit / Down → Set up camera → Sit or Down → Start round. After the
 Ready and posture cue, complete the 20-second countdown and submit the video for
-its on-device check. Stop recording cancels an unfinished round and returns to
+its on-device check. The X cancels an unfinished round and returns to
 the ready screen. A signed-in account with a selected dog is required to save the result.
 Personal-best cards are currently hidden. Physical-device recording, inference
 accuracy, permissions, interruption recovery and save/reopen behavior still need
@@ -212,7 +212,7 @@ Spot and Red/Green use a confirmed target boundary. The dog box remains a framin
 No posture verification runs in this play flow. A saved play has `verificationStatus: unverified` and `scoreMs: null`;
 20 seconds means the round window, never a claimed hold time. The full movie also includes the Ready pre-roll.
 Video copies and settings stay in app document storage on this device, scoped to the current user and dog.
-Open **Solo → Play records** to watch them again. Stop recording discards an incomplete round and returns to its rules screen.
+Open **Solo → Play records** to watch them again. Closing with the X discards an incomplete round and returns to its rules screen.
 
 Build 9 decouples fixed recording orientation and recording clock events from posture analysis, and keeps the dog tracker
 attached while recording. Older build 8 supports the AI-free Hold/Combo recording clock, but target recordings and continued

@@ -1,15 +1,21 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, PanResponder, StyleSheet, Text, View } from "react-native";
+import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
+import { PanResponder, StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
-import { PressScale } from "@/components/ui/PressScale";
-import { accent, radius, scene, space, text } from "@/constants/design";
+import { accent, radius, space, text } from "@/constants/design";
 import { imageToTargetViewport, isValidTargetQuad, targetViewportToImage, validTargetSize,
   type SoloTargetRegion, type TargetPoint, type TargetQuad, type TargetSize } from "./soloTargetGeometry";
 import { boxAround, boxQuad, dragMatBox, matOutlineFromScan, validMatBox, type BoxHandle, type MatBox, type MatScanResult } from "./soloMatOutline";
 import { reprojectTargetPoints } from "./soloTargetTracking";
 import type { useSoloTargetTracking } from "./useSoloTargetTracking";
 
+/** The screen owns the buttons, so the same place locks the mat and then starts the round. */
+export type SoloMatSelectorHandle = { lock: () => void; chooseAgain: () => void };
+
 type Props = {
+  ref?: Ref<SoloMatSelectorHandle>;
+  onLockableChange?: (lockable: boolean) => void;
+  /** Development rendering only: draws the given mat as if it were being followed. */
+  preview?: boolean;
   viewport: TargetSize;
   /** Actual upright camera dimensions. */
   frame: TargetSize | null;
@@ -34,9 +40,9 @@ const HANDLE_REACH = 36;
 const MIN_BOX = 72;
 
 /** The player frames the mat; the phone keeps looking for its outline inside that box. */
-export default function SoloMatSelector({ viewport, frame, enabled, value, onChange, onScan, tracking, resetToken, headingTop, controlsBottom }: Props) {
+export default function SoloMatSelector({ ref, onLockableChange, preview = false, viewport, frame, enabled, value, onChange, onScan, tracking, resetToken, headingTop, controlsBottom }: Props) {
   const limits = useMemo<MatBox>(() => {
-    const top = Math.min(headingTop + 44, viewport.height * 0.4), bottom = Math.max(viewport.height - controlsBottom - 60, top + MIN_BOX * 2);
+    const top = Math.min(headingTop + 44, viewport.height * 0.4), bottom = Math.max(viewport.height - controlsBottom, top + MIN_BOX * 2);
     return { x: 12, y: top, width: Math.max(MIN_BOX, viewport.width - 24), height: Math.min(bottom, viewport.height) - top };
   }, [viewport.width, viewport.height, headingTop, controlsBottom]);
   const startingBox = (): MatBox => {
@@ -45,7 +51,8 @@ export default function SoloMatSelector({ viewport, frame, enabled, value, onCha
   };
   /** Screen points. Null until the player moves it, so it stays centred while the layout settles. */
   const [ownBox, setOwnBox] = useState<MatBox | null>(null);
-  const [mat, setMat] = useState<Mat | null>(null);
+  const [mat, setMat] = useState<Mat | null>(() => preview && value ? { seedId: null, seedCorners: value.corners, corners: value.corners,
+    outlines: [value.corners], frame: { width: value.frameWidth, height: value.frameHeight }, outlined: true } : null);
   const [dragging, setDragging] = useState(false);
   const [attempts, setAttempts] = useState(0);
   const box = ownBox ?? startingBox();
@@ -190,15 +197,18 @@ export default function SoloMatSelector({ viewport, frame, enabled, value, onCha
     onChange(null);
   };
 
+  useImperativeHandle(ref, () => ({ lock, chooseAgain }));
+  const lockable = enabled && !value && !dragging && !!frame && (!!mat || attempts > 0);
+  useEffect(() => { onLockableChange?.(lockable); }, [lockable, onLockableChange]);
+
   if (!validTargetSize(viewport)) return null;
   // Once locked, a mat that is no longer followed is not drawn over whatever is there now.
-  const shown = mat && (tracked || !value) ? mat : null;
+  const shown = mat && (tracked || !value || preview) ? mat : null;
   const path = shown?.outlines.map(outline => {
     const points = reprojectTargetPoints(outline, shown.seedCorners, shown.corners);
     return points ? `M${points.map(p => toScreen(p, shown.frame)).map(p => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L")}Z` : "";
   }).join("");
   const handles = value || !enabled ? null : shown ? screenBoxAround(shown.corners, shown.frame) : box;
-  const looking = !mat && attempts === 0;
 
   return <View style={StyleSheet.absoluteFill} pointerEvents="box-none" testID="solo-mat-selector">
     <View style={StyleSheet.absoluteFill} {...pan.panHandlers} pointerEvents={enabled && !value ? "auto" : "none"} accessible
@@ -208,23 +218,11 @@ export default function SoloMatSelector({ viewport, frame, enabled, value, onCha
       {handles && !shown ? <Rect x={handles.x} y={handles.y} width={handles.width} height={handles.height} rx={4} fill="none" stroke={accent.deep} strokeWidth={2.5} strokeDasharray="8 5" /> : null}
       {handles ? boxQuad(handles).map((p, index) => <Circle key={index} cx={p.x} cy={p.y} r={8} fill={accent.deep} stroke={text.primary} strokeWidth={2} />) : null}
     </Svg>
-    {enabled ? <View pointerEvents="none" style={[styles.heading, { top: headingTop }]}><Text style={styles.title}>{value ? "Target locked" : "Frame your mat"}</Text></View> : null}
-    {enabled ? <View style={[styles.controls, { bottom: controlsBottom }]} pointerEvents="box-none">
-      {value ? <PressScale accessibilityRole="button" onPress={chooseAgain} style={styles.secondary}><Text style={styles.secondaryText}>Choose again</Text></PressScale>
-        : <PressScale accessibilityRole="button" accessibilityLabel="Lock target" accessibilityState={{ busy: looking, disabled: looking || dragging }}
-          disabled={looking || dragging} onPress={lock} style={styles.primary}>
-          {looking && !dragging ? <ActivityIndicator color={text.primary} /> : <Text style={styles.primaryText}>Lock target</Text>}
-        </PressScale>}
-    </View> : null}
+    {enabled && !value ? <View pointerEvents="none" style={[styles.heading, { top: headingTop }]}><Text style={styles.title}>Frame your mat</Text></View> : null}
   </View>;
 }
 
 const styles = StyleSheet.create({
   heading: { position: "absolute", alignSelf: "center", borderRadius: radius.pill, backgroundColor: "rgba(28,27,26,0.74)", paddingHorizontal: space.lg, paddingVertical: space.sm },
   title: { color: text.inverse, fontWeight: "600", fontSize: 14 },
-  controls: { position: "absolute", left: 0, right: 0, alignItems: "center" },
-  primary: { minHeight: 44, minWidth: 132, paddingHorizontal: space.lg, alignItems: "center", justifyContent: "center", borderRadius: radius.pill, backgroundColor: accent.deep },
-  primaryText: { color: text.primary, fontWeight: "600", fontSize: 14 },
-  secondary: { minHeight: 44, minWidth: 132, paddingHorizontal: space.lg, alignItems: "center", justifyContent: "center", borderRadius: radius.pill, backgroundColor: scene.sageDeep },
-  secondaryText: { color: text.inverse, fontSize: 14, fontWeight: "600" },
 });
