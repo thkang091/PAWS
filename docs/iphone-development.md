@@ -158,7 +158,18 @@ binaries retain a manual center guide and can still record normally.
 
 Official guide: https://docs.expo.dev/tutorial/eas/ios-development-build-for-devices/
 
-## Build 12 — current development build
+## Build 13 — current development build
+
+Build 13 finished on 2026-12-22 from `final_polish` (7519e01):
+https://expo.dev/accounts/tminjae1124/projects/paws/builds/a0a726c2-5ef5-45d4-9db0-575ee6f64402
+
+Every game camera opens at 0.7x, with a switch to 1x: all Solo games, Duel, and Tournament filming. 0.7x is a crop of
+the ultra-wide back camera (`pawsWideZoom` in the expo-camera patch), so preview, recording, photos and tracking share
+one view. The front camera, phones without that lens and older builds stay at 1x with no switch. QR scanning and the
+system camera used for Tournament photos are unchanged. **The view, focus and low-light quality still need a check on
+the physical iPhone.** [Build evidence and QR codes](qa/ios-build13-2026-12-22/).
+
+## Build 12 — previous development build
 
 Build 12 finished on 2026-12-22 from `final_polish` (cb785a0):
 https://expo.dev/accounts/tminjae1124/projects/paws/builds/ab06f2ad-c6cd-4589-8edb-99f2c05944f6
