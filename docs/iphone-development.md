@@ -158,7 +158,16 @@ binaries retain a manual center guide and can still record normally.
 
 Official guide: https://docs.expo.dev/tutorial/eas/ios-development-build-for-devices/
 
-## Build 13 — current development build
+## Build 14 — current development build
+
+Build 14 finished on 2026-12-22 from `final_polish` (24bb2d8):
+https://expo.dev/accounts/tminjae1124/projects/paws/builds/08abffdc-a701-49ed-a1b7-54520a2e007e
+
+iOS mutes haptics while the microphone records. This build allows them as each Solo recording starts (in the expo-camera
+patch), so the short buzz at the start of a round and on each cue change can be felt. Duel takes silent photos and does
+not need it. **The buzz still needs a check on the physical iPhone.** [Build evidence and QR codes](qa/ios-build14-2026-12-22/).
+
+## Build 13 — previous development build
 
 Build 13 finished on 2026-12-22 from `final_polish` (7519e01):
 https://expo.dev/accounts/tminjae1124/projects/paws/builds/a0a726c2-5ef5-45d4-9db0-575ee6f64402
